@@ -396,6 +396,54 @@ ok(_mr() === 150, '_minRaiseRel : clamp au tapis');
 S.seatData[1].money = 1000; S.highestBet = 20; S.minRaise = 0;
 ok(_mr() === 40, '_minRaiseRel : minimumRaise pas encore reçu → repli sur la BB');
 
+// Accidental-call blocker (AccidentallyCallBlocker, on by default — parity
+// GameActionBar.qml): a Check/Call caption change while the bar is live locks
+// the Call button 1 s, except in the first 0.5 s after the bar came alive.
+{
+  const _realNow = Date.now; let _now = 1e12; Date.now = () => _now;
+  const callOnclick = () => { const m = ga.innerHTML.match(/class="btn-action btn-(?:call|check)[^"]*" onclick="([^"]*)"/); return m ? m[1] : ''; };
+  const callClass = () => { const m = ga.innerHTML.match(/class="(btn-action btn-(?:call|check)[^"]*)"/); return m ? m[1] : ''; };
+  S._inShowdown = S._boardDealing = S._roundEnded = false; S._actionSent = false; S._actedStreet = -1;
+  S.commCards = [null, null, null, null, null]; S.seatData[1] = { money: 1000, bet: 0, folded: false };
+  S.seatData[2] = { money: 1000, bet: 0 }; S.highestBet = 0; S.turnPid = 2; S._preAction = '';
+  window._callBlockerReset();
+  A.renderMyTurnActions(true);                       // bar comes alive: Check
+  ok(!callClass().includes('call-blocked') && !window._callBlockedNow(), 'call blocker: a bar that just came alive is not locked');
+  _now += 200; S.highestBet = 50; A.renderMyTurnActions(true);
+  ok(!window._callBlockedNow(), 'call blocker: a change in the first 0.5 s does not lock (amounts settling)');
+  _now += 600; S.highestBet = 120; A.renderMyTurnActions(true);   // opponent raises
+  ok(window._callBlockedNow() && callClass().includes('call-blocked'), 'call blocker: Call $50 → $120 locks and dims the Call button');
+  ok(/^if\(window\._callBlockedNow&&window\._callBlockedNow\(\)\)return;/.test(callOnclick()), 'call blocker: the button\'s onclick (keys click it too) drops the click while locked');
+  _now += 400; A.renderMyTurnActions(true);
+  ok(window._callBlockedNow(), 'call blocker: still locked 0.4 s later (same caption)');
+  _now += 700;
+  ok(!window._callBlockedNow(), 'call blocker: released after 1 s');
+  A.renderMyTurnActions(true);
+  ok(!callClass().includes('call-blocked'), 'call blocker: released button rendered at full opacity');
+  // Check (pre-selection) → my turn with a bet to call: the case of the chat report (26/11).
+  S.highestBet = 0; S.seatData[1].bet = 0; S.seatData[2].bet = 0; A.renderMyTurnActions(true);
+  _now += 1200; S.highestBet = 40; S.turnPid = 1; A.renderMyTurnActions();
+  ok(window._callBlockedNow() && callClass().includes('btn-call'), 'call blocker: Check → Call $40 at the turn start locks the Call button');
+  // Only the button is guarded: a pre-armed action / auto mode still plays.
+  const sentCb = []; S.ws = { readyState: 1, send: (d) => sentCb.push(d) };
+  A.doAction(3, 40);
+  ok(sentCb.length === 1, 'call blocker: doAction itself (auto mode, pre-armed call) is not blocked');
+  // Option off: nothing locks.
+  const _advKeep = window._advGet;
+  window._advGet = (k, d) => (k === 'guard_call' ? false : d);
+  window._callBlockerReset(); S._actionSent = false; S.turnPid = 2; S.highestBet = 0; S.seatData[1].bet = 0;
+  A.renderMyTurnActions(true); _now += 1000; S.highestBet = 60; A.renderMyTurnActions(true);
+  ok(!window._callBlockedNow() && !callClass().includes('call-blocked'), 'call blocker: option off → never locks');
+  window._advGet = _advKeep;
+  // Folded / bar dead: no lock, and coming back alive restarts the 0.5 s grace.
+  window._callBlockerReset(); S.highestBet = 0; A.renderMyTurnActions(true);
+  _now += 1000; S.seatData[1].folded = true; S.highestBet = 80; A.renderMyTurnActions(true);
+  ok(!window._callBlockedNow(), 'call blocker: a dead bar (folded) never locks');
+  S.seatData[1].folded = false; S._foldBarFrozen = false;
+  window._callBlockerReset(); S._actionSent = false;
+  Date.now = _realNow;
+}
+
 // Ponts window
 ok(window.doAction === A.doAction && window.renderMyTurnActions === A.renderMyTurnActions &&
    window._runPreAction === A._runPreAction && window._playAutoMode === A._playAutoMode &&

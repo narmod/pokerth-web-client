@@ -1,4 +1,7 @@
-2026-11-29 version 2.1.11-web.167 (current series):
+2026-11-29 version 2.1.11-web.168 (current series):
+- improvement: the Call button now locks for one second when its amount changes under your mouse (a bet or raise just came in), so a click meant for Check or a smaller call no longer calls by accident; on by default like in the desktop client, it can be switched off in Advanced options › Betting & turn
+
+2026-11-29 version 2.1.11-web.167:
 - bugfix: when the page could not load its settings, logging in to pokerth.net waited 20 seconds and failed; it now reaches the game server
 
 2026-11-28 version 2.1.11-web.164:

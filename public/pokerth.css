@@ -5038,6 +5038,9 @@ body:not(.adv-no-chatnick) #g-chat-msgs .msg .who { cursor: pointer; -webkit-use
 .actions-preview .btn-action { pointer-events: auto; filter: saturate(0.5); opacity: 0.62; }
 .actions-preview .btn-action:disabled { pointer-events: none; filter: grayscale(0.9); opacity: 0.4; }
 .actions-preview .btn-action.prearmed { filter: none; opacity: 1; }  /* action pre-armee : pleine couleur */
+/* Accidental-call blocker: Call locked 1 s after its caption changed (QML 0.4). */
+#g-actions .btn-action.call-blocked,
+#g-actions .actions-preview .btn-action.call-blocked { opacity: 0.4; cursor: not-allowed; }
 /* Rien a decider pour l'instant — main jetee, tapis, ou j'ai deja parle et
    personne ne m'a relance depuis : les 4 touches d'action forment une zone
    morte jusqu'a ce que la parole revienne (relance adverse ou street

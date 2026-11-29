@@ -453,7 +453,7 @@ function openAdvancedOptions() {
   sync('adv-fadelosers', 'fade_losers', true);
   sync('adv-flag', 'show_flag', true);
   sync('adv-ownclick', 'own_click', false);
-  sync('adv-guardcall', 'guard_call', false);  // défaut web : anti-call accidentel désactivé
+  sync('adv-guardcall', 'guard_call', true);   // on by default, as AccidentallyCallBlocker=1 upstream (configfile.cpp)
   sync('adv-guardraise', 'guard_raise', true);  // garde-fou montant hors bornes (parité QML 2.1.5)
   // Globe de traduction : défaut = comportement QML 2.1.5 (ligne survolée /
   // tapée seulement) ; coché = bouton permanent sur toutes les lignes.
@@ -962,7 +962,7 @@ function _cfgCollectWebSettings(withNotes) {
   out.ShowBlindButtons          = B('show_blinds', true);
   out.ShowPotPercentButtons     = B('pot_btns', true);
   out.AntiPeekMode              = B('own_click', false);
-  out.AccidentallyCallBlocker   = B('guard_call', false);
+  out.AccidentallyCallBlocker   = B('guard_call', true);
   out.EnableBetInputFocusSwitch = B('focus_bet', false);
   out.ShowCountryFlagInAvatar   = B('show_flag', true);
   out.ShowPingStateInAvatar     = B('ping_avatar', true);
@@ -12786,7 +12786,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.11-web.167'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.11-web.168'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

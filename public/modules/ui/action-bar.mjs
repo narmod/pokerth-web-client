@@ -292,6 +292,48 @@ function _minRaiseRel() {
 }
 window._minRaiseRel = _minRaiseRel;
 
+// Accidental-call blocker state (see renderMyTurnActions).
+var _cbLive = false, _cbLiveAt = 0, _cbCaption = '', _cbTmr = null;
+// Locks the Call button for `ms`: the clicks on it are dropped
+// (_callBlockedNow, in the button's onclick — keys click it too) and it is
+// dimmed meanwhile. Two clocks: `caption` (a caption change) only guards the
+// button, so a pre-armed action or an auto mode playing at the turn start is
+// never swallowed; the other one (a Check/Call refused by doAction's race
+// guard) is also checked by doAction, as before.
+function _callBlockFor(ms, caption) {
+  var key = caption ? '_callCapBlockUntil' : '_callBlockUntil';
+  var until = Date.now() + ms;
+  if (!(window[key] > until)) window[key] = until;
+  clearTimeout(_cbTmr);
+  var end = Math.max(window._callBlockUntil || 0, window._callCapBlockUntil || 0);
+  _cbTmr = setTimeout(function () {
+    _cbTmr = null;
+    var els = document.querySelectorAll('#g-actions .call-blocked');
+    for (var i = 0; i < els.length; i++) els[i].classList.remove('call-blocked');
+  }, Math.max(0, end - Date.now()) + 20);
+}
+function _guardCallOn() {
+  try { return window._advGet ? window._advGet('guard_call', true) : true; } catch (e) { return true; }
+}
+function _callBlockedNow() {
+  var now = Date.now();
+  return now < (window._callBlockUntil || 0) || now < (window._callCapBlockUntil || 0);
+}
+window._callBlockedNow = _callBlockedNow;
+// live: the bar can be acted on (not _barLocked). caption: what the Check/Call
+// button says. Called on every render of the bar.
+function _callBlockerUpdate(live, caption) {
+  var now = Date.now();
+  if (!live) { _cbLive = false; _cbCaption = ''; return; }
+  if (!_cbLive) { _cbLive = true; _cbLiveAt = now; }
+  else if (_cbCaption && caption !== _cbCaption && now - _cbLiveAt >= 500
+           && _guardCallOn()) {
+    _callBlockFor(1000, true);
+  }
+  _cbCaption = caption;
+}
+window._callBlockerReset = function () { _cbLive = false; _cbCaption = ''; window._callBlockUntil = 0; window._callCapBlockUntil = 0; };
+
 function _barLocked() {
   if (S._inShowdown || S._boardDealing || S._roundEnded) return true;
   // My action is on its way: nothing to decide until the server answers —
@@ -451,24 +493,16 @@ function renderMyTurnActions(preview) {
   const myBet   = (S.seatData[S.myId] || {}).bet || 0;
   const toCall  = Math.max(0, S.highestBet - myBet);
   const canCheck = toCall === 0;
-  // ── Anti-Call accidentel : grosse relance ? ──
-  // Vrai si "à suivre" a au moins DOUBLÉ et bondi de >= 2 BB depuis ma dernière
-  // décision sur CETTE street (suivi remis à zéro par street via le nombre de
-  // cartes du board). Si vrai, le clic Call passera par App.confirmCall (2e tap).
-  var _bigRaise = false;
-  if (!preview) {
-    // Anti-call accidentel : INACTIF par défaut (choix web) ; actif seulement si coché.
-    var _gc = false; try { _gc = (localStorage.getItem('pth_guard_call') === '1'); } catch (e) {}
-    var _ncomm = (S.commCards || []).filter(function (c) { return c != null; }).length;
-    if (_ncomm !== window._lastBoardCount) { window._lastCallSeen = -1; window._lastBoardCount = _ncomm; }
-    if (_gc && !canCheck && toCall > 0) {
-      var _bb = Math.max(1, S.smallBlind * 2);
-      var _base = (window._lastCallSeen >= 0) ? window._lastCallSeen : _bb;
-      if (toCall >= 2 * _base && (toCall - _base) >= 2 * _bb) _bigRaise = true;
-    }
-    window._lastCallSeen = toCall;
-    window._callConfirmArmed = false; // panneau frais : aucune confirmation en attente
-  }
+  // ── Accidental-call blocker (AccidentallyCallBlocker, on by default) ──
+  // Parity GameActionBar.qml / gametableimpl.cpp: while the bar is live (my
+  // turn, or pre-selection allowed), a change of the Check/Call caption — an
+  // opponent bet or raised — locks the Call button for 1 s, so a click already
+  // aimed at « Check » or a smaller call does not call the new amount. Not in
+  // the first 0.5 s after the bar comes alive (amounts still settling, QML
+  // _callBlockerHot). Only the button is locked: auto modes and pre-armed
+  // actions are not.
+  _callBlockerUpdate(!_barLocked(), canCheck ? 'check' : ('call:' + Math.min(toCall, myMoney)));
+  var _callBlocked = _callBlockedNow();
   const minBet  = _minRaiseRel();
   const p33  = Math.min(myMoney, Math.max(minBet, Math.round(S.pot * 0.33)));
   const p50  = Math.min(myMoney, Math.max(minBet, Math.round(S.pot * 0.5)));
@@ -492,12 +526,6 @@ function renderMyTurnActions(preview) {
     callLabel  = window.pkTerm('call') + ' <b>' + fmtChips(toCall) + '</b>';
     callAction = 'App.doAction(3,' + toCall + ')';
     callClass  = 'btn-call';
-  }
-  // Anti-Call accidentel : si grosse relance + option active, exiger un 2e tap.
-  if (_bigRaise && callClass === 'btn-call') {
-    var _ca   = (toCall >= myMoney) ? 6 : 3;
-    var _camt = (toCall >= myMoney) ? myMoney : toCall;
-    callAction = 'App.confirmCall(' + _ca + ',' + _camt + ')';
   }
   const raiseLabel = S.highestBet > 0 ? window.pkTerm('raise') : window.pkTerm('bet');
 
@@ -575,7 +603,7 @@ function renderMyTurnActions(preview) {
     + '</div>'
     + '<div class="act-buttons-row">'
     +   '<button class="btn-action btn-fold' + _preCls('fold') + '" onclick="' + _preClk('fold', 'App.doAction(1,0)') + '" title="Fold (F)">' + window.pkTerm('fold') + '<span class="act-key">' + KB.fold.toUpperCase() + '</span></button>'
-    +   '<button class="btn-action ' + callClass + _preCls('call') + '" onclick="' + _preClk('call', callAction) + '" title="Call/Check (C)">' + callLabel + '<span class="act-key">' + KB.call.toUpperCase() + '</span></button>'
+    +   '<button class="btn-action ' + callClass + _preCls('call') + (_callBlocked ? ' call-blocked' : '') + '" onclick="if(window._callBlockedNow&&window._callBlockedNow())return;' + _preClk('call', callAction) + '" title="Call/Check (C)">' + callLabel + '<span class="act-key">' + KB.call.toUpperCase() + '</span></button>'
     +   '<button class="btn-action btn-raise raise-btn' + _preCls('raise') + '"' + da + ' onclick="' + _preClk('raise', 'App.doRaise()') + '" title="Raise (R)">' + raiseLabel + (canRaise ? ' <b class="raise-btn-amt">' + fmtChips(minBet) + '</b>' : '') + '<span class="act-key">' + KB.raise.toUpperCase() + '</span></button>'
     + '</div>'
     + '</div>';
@@ -665,8 +693,8 @@ function doAction(action, bet) {
     if (window._callBlockUntil && Date.now() < window._callBlockUntil) return;
     if (_gCall > _gExp) {
       S._preAction = '';
-      var _gc2 = false; try { _gc2 = (localStorage.getItem('pth_guard_call') === '1'); } catch (e) {}
-      if (_gc2) window._callBlockUntil = Date.now() + 1200;
+      // QML onActionRejected: lock the Call button 1 s (AccidentallyCallBlocker).
+      if (_guardCallOn()) _callBlockFor(1000);
       try { renderMyTurnActions(); } catch (e) {}
       return;
     }
@@ -696,6 +724,8 @@ function doAction(action, bet) {
   catch (e) { document.getElementById('g-actions').innerHTML = '<div class="waiting-msg">' + t('actionSent') + '</div>'; }
   stopTurnTimer();
 }
+// No longer wired (2.1.11-web.168: the Call button is locked 1 s instead, as in
+// the QML client); kept for App.confirmCall callers.
 // Anti-Call accidentel : 1er tap arme la confirmation (le bouton Call devient
 // ambre « Confirm $X ? »), un 2e tap dans les 3 s valide l'action. Au-delà, ou
 // sur un nouveau panneau, l'armement retombe (cf. reset dans renderMyTurnActions).

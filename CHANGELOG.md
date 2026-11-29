@@ -343,6 +343,15 @@ highlights below.
   card's record. `newDeck(rnd)` takes an optional stream (additive). New key `arModeTimeD` × 83 catalogues.
 
 ### Changed
+- **Accidental-call blocker: QML behaviour, on by default** (`web.168`) — chat 26/11: « I tried to click on Check but
+  it had switched to Call ». Parity `GameActionBar.qml` / `gametableimpl.cpp` and `AccidentallyCallBlocker = 1` by
+  default upstream (`configfile.cpp`; the web had it off). While the bar is live (my turn or pre-selection), a change
+  of the Check/Call caption locks the Call button for 1 s (dimmed, clicks and keys dropped by its onclick), not in the
+  first 0.5 s after the bar comes alive; a Check/Call refused by `doAction`'s race guard also locks it 1 s (QML
+  `onActionRejected`). Replaces the web-only « second tap to confirm after a big raise » (`confirmCall`, no longer
+  wired). Only the button is guarded: auto modes and pre-armed actions still play. Same option and label
+  (`guard_call`, « Prevent accidental Call after a big raise », QML wording); an explicit choice already stored stays.
+  `scripts/test-action-bar.mjs` +11.
 - **Screen kept awake in the waiting room** (`web.150`) — server log (2026-11-21): 30 of the 33 late or missing
   start ACKs (« start timeout after 20s, starting anyway ») came from web pages, mostly iPhones, often the same
   players several games in a row: the screen locks while the table fills, the page is frozen, and the whole table

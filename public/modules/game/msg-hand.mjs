@@ -329,6 +329,7 @@ function onHandStart(sub) {
     try { window._sdWinners = new Set(); } catch (e) {} // reset surbrillance gagnants (nouvelle main)
     window._ownReveal = false; // cartes propres re-masquées à chaque main (si option active)
     window._lastCallSeen = -1; window._callConfirmArmed = false; // reset anti-Call (nouvelle main)
+    try { if (window._callBlockerReset) window._callBlockerReset(); } catch (_e) {} // call blocker: new hand
 
     // ── SPECTATOR BOOTSTRAP ──
     // When the user joined as spectator of a hand-in-progress, the
