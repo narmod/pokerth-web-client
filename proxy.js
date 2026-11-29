@@ -1112,6 +1112,19 @@ function _tlsFromBody(d, host, port) {
   return _serverTlsOpts(host, port);
 }
 
+// Host names of the pokerth.net web front, never a game server (see
+// DEFAULT_ALLOWED_HOSTS). A bridge asked for one of them goes to the server of
+// the Internet / PokerTH.net entry (serverlist or admin-selected), as /app-config
+// would have told the page; null when that server is unknown.
+function _facadeTarget(host) {
+  if (!/^(www\.)?pokerth\.net$/i.test(String(host || '').trim())) return null;
+  var srv = _activePokerthnetServer();
+  if (!srv || !srv.host || /^(www\.)?pokerth\.net$/i.test(String(srv.host))) return null;
+  var pt = parseInt(srv.port, 10);
+  if (!(pt > 0 && pt < 65536)) return null;
+  return { host: String(srv.host), port: pt, tls: !!srv.tls };
+}
+
 function _effectiveTarget() {
   var src = _pokerthnetSource();
   var srv = _activePokerthnetServer();
@@ -17288,9 +17301,15 @@ wss.on('connection', (ws, req) => {
   // raise an unhandled 'error' and kill the process (scripts/test-ws-reject-crash.mjs).
   ws.on('error', function () {});
   const params = new URLSearchParams(_rawQueryString(req.url));
-  const host   = params.get('host') || 'pokerth.net';
-  const port   = parseInt(params.get('port') || '7234', 10);
-  const useTls = params.get('tls') !== '0' && !FORCE_NOTLS;
+  // pokerth.net is the web front (Cloudflare): no game server listens there.
+  // A page that missed /app-config falls back on pokerth.net:7234 (pokerth.js)
+  // and its bridge never connected: 20 s of silence, « Mute bridge », then
+  // « init timeout » for the player (proxy log 29/11). Dial the Internet /
+  // PokerTH.net server this proxy serves instead; with none, nothing changes.
+  const _facade = _facadeTarget(params.get('host') || 'pokerth.net');
+  const host   = _facade ? _facade.host : (params.get('host') || 'pokerth.net');
+  const port   = _facade ? _facade.port : parseInt(params.get('port') || '7234', 10);
+  const useTls = (_facade ? _facade.tls : params.get('tls') !== '0') && !FORCE_NOTLS;
   const sid    = params.get('sid') || null;
   // &fresh=1 : le client déclare une poignée de main NEUVE (page relancée,
   // état protocolaire vierge — il attend l'Announce puis enverra un Init).
@@ -17298,7 +17317,7 @@ wss.on('connection', (ws, req) => {
   // Mode CHOISI par le joueur, transmis par le client (&mode=), pour le ciblage
   // des diffusions. Cf. _attachWs : le repli sur le nom d'hote amont reste pour
   // les onglets ouverts avant la mise a jour du client.
-  const modeParam = (function () { const m = params.get('mode'); return (m === 'pthnet' || m === 'lan' || m === 'offline') ? m : null; })();
+  const modeParam = (function () { const m = params.get('mode'); return (m === 'pthnet' || m === 'lan' || m === 'offline') ? m : (_facade ? 'pthnet' : null); })();
   ws._modeParam = modeParam;
   // &live=1: the socket comes from /live (spectator view). Descriptive only --
   // the admin board and nothing else; broadcast targeting still uses _bcMode.

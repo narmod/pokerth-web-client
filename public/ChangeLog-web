@@ -1,4 +1,7 @@
-2026-11-28 version 2.1.11-web.164 (current series):
+2026-11-29 version 2.1.11-web.167 (current series):
+- bugfix: when the page could not load its settings, logging in to pokerth.net waited 20 seconds and failed; it now reaches the game server
+
+2026-11-28 version 2.1.11-web.164:
 - bugfix: pressing Tab in the chat to complete a nickname did nothing and raised an error; it completes the name again
 
 2026-11-28 version 2.1.11-web.162:

@@ -444,6 +444,11 @@ highlights below.
   clears both stores. `scripts/test-admin-key-storage.mjs` (9 checks).
 
 ### Fixed
+- **A bridge asked for pokerth.net reaches the game server** (`web.167`) — proxy log 29/11: a page without
+  `/app-config` falls back on `pokerth.net:7234` (`pokerth.js`), the Cloudflare web front where no game server
+  listens; the bridge never connected, « Mute bridge » after 20 s, « init timeout » for the player. `proxy.js`
+  (`_facadeTarget`) now dials the Internet / PokerTH.net server it serves (serverlist or admin-selected: host, port,
+  TLS) for `pokerth.net` / `www.pokerth.net`; with no such server nothing changes. `scripts/test-proxy-facade.mjs`.
 - **Tab nickname completion in chat works again** (`web.164`) — client error log 26–28/11: « ReferenceError: S is
   not defined » in `_attachChatKeys` (`pokerth.js`). The Tab handler passed `S.myName` to `_rankNickMatches`, but `S`
   is not in scope there (it is local to other IIFEs); it now reads `window.PthState.myName`. Scope analysis
