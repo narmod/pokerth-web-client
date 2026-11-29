@@ -16,6 +16,9 @@ release. Per-build detail is on the
 highlights below.
 
 ### Added
+- **Privacy: listening now, every language** (`web.166`) — the sentence added to `pvSrvVotes` in `web.163` (what the
+  music player plays is sent while connected, as a total per title, never stored) is translated in the 81 other
+  catalogues; `es-419` derived from `es` (`scripts/es-419-rules.mjs`).
 - **Admin: Music tile** (`web.165`) — beside the five entry-mode tiles of Overview, Live › Sessions and Live › Map:
   the players listening right now (tracks · radios; on Overview, the title most listened to). Not a filter — a player
   in any mode may listen — so on Sessions and Map a click opens « Listening now ». Six columns on a wide screen.
