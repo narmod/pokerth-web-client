@@ -146,7 +146,8 @@ OV.render(panel, {
 });
 const txt = (id) => doc.getElementById(id).textContent;
 ok(/All clear/.test(txt('ovAlerts')), 'the alert row paints');
-ok(doc.querySelectorAll('#ovModes .ovmode').length === 5, 'five mode cards');
+ok(doc.querySelectorAll('#ovModes .ovmode').length === 6, 'five mode cards and the Music card (web.165)');
+ok(/Music/.test(txt('ovModes')), 'the Music card is there');
 ok(/321 online on the server · 12 tables/.test(txt('ovModes')), 'Internet adds the server-wide figure when the server publishes one');
 ok(/on 2 servers/.test(txt('ovModes')), 'LAN names its servers');
 ok(doc.querySelectorAll('#ovChart .ovbar').length === 2 && doc.querySelector('#ovChart .ovbar.today'), 'one bar per day, today marked');

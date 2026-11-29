@@ -79,8 +79,10 @@ ok(!$('seBridges') && !$('seNotify'), 'the two old lists are gone, one table hol
 const rows = () => [...doc.querySelectorAll('#seList .lrow:not(.lhd)')];
 ok(rows().length === 7, 'seven rows: three bridges and four notice channels, found ' + rows().length);
 ok(doc.querySelectorAll('#seList .lhd').length === 1, 'with one header row');
-const tiles = [...doc.querySelectorAll('#seTiles .setile')];
+const tiles = [...doc.querySelectorAll('#seTiles .setile[data-sm]')];
 ok(tiles.length === 5, 'five tiles, one per entry mode');
+const mt = doc.querySelector('#seTiles .setile[data-mus]');
+ok(!!mt && /Music/.test(mt.textContent) && !mt.hasAttribute('data-sm'), 'a sixth tile, Music, beside them — not a mode filter (web.165)');
 const tn = (k) => doc.querySelector('#seTiles [data-sm="' + k + '"] .ovmn').textContent;
 ok(tn('net') === '2' && tn('lan') === '2' && tn('off') === '1' && tn('live') === '1' && tn('arc') === '1', 'Internet 2 · LAN 2 · Training 1 · Live 1 · Mini-games 1 (' + ['net', 'lan', 'off', 'live', 'arc'].map(tn).join(',') + ')');
 ok(/1 in a game · 0 on the page/.test($('seTiles').textContent), 'Mini-games splits the players in a game from those on the page');

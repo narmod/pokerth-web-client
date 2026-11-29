@@ -16,6 +16,9 @@ release. Per-build detail is on the
 highlights below.
 
 ### Added
+- **Admin: Music tile** (`web.165`) — beside the five entry-mode tiles of Overview, Live › Sessions and Live › Map:
+  the players listening right now (tracks · radios; on Overview, the title most listened to). Not a filter — a player
+  in any mode may listen — so on Sessions and Map a click opens « Listening now ». Six columns on a wide screen.
 - **Admin: listening now** (`web.163`) — Live › Sessions gains a « Listening now » card: how many players listen to
   each track or radio station at this instant, refreshed with the connections (5 s). The proxy announces `MLIVE:1`
   on every connection it serves (game bridge and notice channels); only then does the client

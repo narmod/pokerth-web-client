@@ -22,7 +22,7 @@
      body text, secondary text) so every panel follows the theme unchanged. */
   :root{--bg:#0E1319;--side:#11171F;--panel:#161D27;--line:rgba(160,172,196,.16);--gold:#E7ECF3;--cream:#E7ECF3;--text:#9AA6B8;--muted:#9AA6B8;
         --navfg:#C9D2DE;--hover:rgba(160,172,196,.08);--accent:#3DBE86;--accent-soft:#1E2A22;--accent-text:#7FD3AA;--sidew:256px;
-        --m-net:#3DBE86;--m-lan:#E8A93B;--m-off:#B48AE8;--m-live:#5AA3F0;--m-arc:#E8D25A;--m-all:#E879A6;
+        --m-net:#3DBE86;--m-lan:#E8A93B;--m-off:#B48AE8;--m-live:#5AA3F0;--m-arc:#E8D25A;--m-all:#E879A6;--m-mus:#F0845A;
         --ok-bg:#172420;--ok-line:#2B4A3B;--ok-text:#7FD3AA;--warn-bg:#231F14;--warn-line:#4A3E20;--warn-text:#F1C46C;--err-bg:#241817;--err-line:#4E2C28;--err-text:#F4A296;--info-bg:#161D27;--info-line:rgba(160,172,196,.22);--info-text:#9AA6B8}
   *{box-sizing:border-box}
   body{margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--cream);min-height:100vh}
@@ -670,7 +670,7 @@
   /* ── Light admin theme (data-admin-theme="light") ───────────── */
   :root[data-admin-theme="light"]{--bg:#F4F6F9;--side:#FFFFFF;--panel:#ffffff;--line:rgba(28,38,58,.14);--gold:#1d222b;--cream:#1b2230;--text:#566071;--muted:#5A6678;
         --navfg:#2C3644;--hover:rgba(29,34,43,.05);--accent:#187A50;--accent-soft:#E3F3EA;--accent-text:#13704A;
-        --m-net:#1F8F5F;--m-lan:#B9770E;--m-off:#7A4FC0;--m-live:#2F6FC4;--m-arc:#8A7A10;--m-all:#B83E78;
+        --m-net:#1F8F5F;--m-lan:#B9770E;--m-off:#7A4FC0;--m-live:#2F6FC4;--m-arc:#8A7A10;--m-all:#B83E78;--m-mus:#C2532B;
         --ok-bg:#E8F5EE;--ok-line:#B9DFC9;--ok-text:#13704A;--warn-bg:#FDF4E2;--warn-line:#EDD3A0;--warn-text:#8A5A0B;--err-bg:#FCEBE8;--err-line:#F0C3BB;--err-text:#A3362A;--info-bg:#FFFFFF;--info-line:rgba(28,38,58,.14);--info-text:#5A6678}
   :root[data-admin-theme="light"] input[type=password],
   :root[data-admin-theme="light"] select,
@@ -1171,10 +1171,10 @@
   /* Entry-mode tiles: « Live/spectator tool » takes two lines on a phone. The
      tiles share their rows (subgrid), so the figures of a row stay level. */
   #ovModes>.ovmode,#seTiles>.ovmode,#lmTiles>.ovmode{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:4px;align-content:start}
-  /* Five entry modes since Mini-games joined the live views (web.144): five
-     columns on a wide screen, three below, and on a phone the odd last tile
-     takes the row (as #pkTiles). */
-  #ovModes,#seTiles,#lmTiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+  /* Five entry modes since Mini-games joined the live views (web.144), and
+     Music beside them (web.165, listeners right now, not an entry mode): six
+     columns on a wide screen, three below, two on a phone. */
+  #ovModes,#seTiles,#lmTiles{grid-template-columns:repeat(6,minmax(0,1fr))}
   @media(max-width:1199px){ #ovModes,#seTiles,#lmTiles{grid-template-columns:repeat(3,minmax(0,1fr))} }
   @media(max-width:760px){ #ovModes,#seTiles,#lmTiles{grid-template-columns:repeat(2,minmax(0,1fr))} #ovModes>.ovmode:last-child:nth-child(odd),#seTiles>.ovmode:last-child:nth-child(odd),#lmTiles>.ovmode:last-child:nth-child(odd){grid-column:1/-1} }
 </style>
@@ -1543,7 +1543,7 @@
         <div id="seMsg" class="msg"></div>
         <div id="seList" class="ltab"><div class="empty">Loading…</div></div>
       </div>
-      <div class="card">
+      <div class="card" id="mlCard">
         <div class="boardhead"><h2>Listening now</h2><span id="mlSum" class="headnote"></span></div>
         <p class="muted">What the players’ music panels are playing right now, tracks and radio stations alike, refreshed with the connections above. A total per title only: no name, nothing kept.</p>
         <details class="more"><summary>Who is seen</summary><p class="muted">A player counts while connected to this proxy — a game, training, the Mini-games page or the notice channel of a direct pokerth.net session — and stops counting on pause, stop or when the page closes. The login screen alone is not seen. One browser tab counts once, whatever its connections.</p></details>
@@ -8091,13 +8091,20 @@
     var boxes=[$('seTiles'),$('lmTiles')].filter(Boolean); if(!boxes.length) return;
     var n={net:[0,0],lan:[0,{}],off:[0],live:[0],arc:[0,0]};
     rows.forEach(function(r){ n[r.k][0]++; if(r.k==='net'&&!r.notify) n.net[1]++; if(r.k==='lan') n.lan[1][r.where]=1; if(r.k==='arc'&&r.sub==='in a game') n.arc[1]++; });
+    // Music (web.165): the listeners of « Listening now », beside the modes.
+    // Not a filter — a player in any mode may listen — so a click goes to
+    // that card instead.
+    var mu=d&&d.music, mn=0, mt=0;
+    if(mu) mu.forEach(function(r){ mn+=r.n||0; if(!r.stream) mt+=r.n||0; });
+    var msub=!mu?'restart the proxy to see it':(mn?mt+' on tracks · '+(mn-mt)+' on radios':'nobody listening');
+    var mtile='<button type="button" class="ovmode setile" data-mus="1" style="--mc:var(--m-mus)" title="See what is playing"><span class="ovmh"><i class="lvdot"></i><span>Music</span></span><b class="ovmn">'+(mu?mn:'…')+'</b><span class="ovms">'+msub+'</span></button>';
     var html=SE_MODES.map(function(m){
       var c=n[m[0]][0], sub=m[0]==='net'?(n.net[1]+' through this proxy · '+(c-n.net[1])+' direct')
         : m[0]==='lan'?(c?'on '+Object.keys(n.lan[1]).length+' server'+(Object.keys(n.lan[1]).length===1?'':'s'):'no LAN table right now')
         : m[0]==='off'?'playing the bots offline'
         : m[0]==='arc'?(c?n.arc[1]+' in a game · '+(c-n.arc[1])+' on the page':'nobody on the page'):'watching on /live';
       return '<button type="button" class="ovmode setile'+(_seSel===m[0]?' on':'')+'" data-sm="'+m[0]+'" style="--mc:'+m[2]+'" aria-pressed="'+(_seSel===m[0])+'"><span class="ovmh"><i class="lvdot"></i><span>'+m[1]+'</span></span><b class="ovmn">'+c+'</b><span class="ovms">'+sub+'</span></button>';
-    }).join('');
+    }).join('')+mtile;
     boxes.forEach(function(b){ b.innerHTML=html; });
   }
   // ── Live map (Live › Map, web.195) ──────────────────────────────────────
@@ -8222,6 +8229,14 @@
     if(ch) ch.addEventListener('click',pick);
     if(ti) ti.addEventListener('click',pick);
     if(lt) lt.addEventListener('click',pick);
+    // The Music tile opens « Listening now » (Sessions), from Map too.
+    function mus(e){
+      if(!(e.target.closest&&e.target.closest('[data-mus]'))) return;
+      var p=$('panel-sessions'), go=function(){ var c=$('mlCard'); if(c&&c.scrollIntoView) c.scrollIntoView({behavior:'smooth',block:'start'}); };
+      if(p&&p.style.display==='none'){ var tb=document.querySelector('.tab[data-t="sessions"]'); if(tb) tb.click(); setTimeout(go,60); } else go();
+    }
+    if(ti) ti.addEventListener('click',mus);
+    if(lt) lt.addEventListener('click',mus);
     if(f) f.addEventListener('input',_seRender);
   })();
   // Every 5 s while Sessions is open and the browser tab visible; coming back

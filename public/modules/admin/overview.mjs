@@ -254,6 +254,20 @@ function modesHtml(now, live) {
   }).join('');
 }
 
+// Music (web.165): the players listening right now (/admin/sessions « music »,
+// proxy.js musicLiveSnapshot), beside the entry modes — not one of them: a
+// player in any mode may listen. The title most listened to on a second line.
+function musicTileHtml(music) {
+  let n = 0, nt = 0, sub;
+  if (Array.isArray(music)) {
+    music.forEach((r) => { n += r.n || 0; if (!r.stream) nt += r.n || 0; });
+    const nw = (t) => '<span class="nw">' + t + '</span>';
+    sub = n ? nw(nt + ' on tracks') + ' · ' + nw((n - nt) + ' on radios') + '<br>' + nw('top: ') + esc(music[0].title) : 'nobody listening';
+  } else sub = 'restart the proxy to see it';
+  return '<div class="ovmode" style="--mc:var(--m-mus)"><div class="ovmh">' + icon('music', 'ovmi') + '<span>Music</span></div>' +
+    '<b class="ovmn">' + (Array.isArray(music) ? nf(n) : '…') + '</b><span class="ovms">' + sub + '</span></div>';
+}
+
 function chartHtml(rows) {
   if (!rows.length) return '<div class="empty">No figures yet.</div>';
   if (!rows.some((r) => r.has && r.total)) return '<div class="empty">No connection counted over these 14 days yet.</div>';
@@ -392,7 +406,7 @@ export function render(root, st) {
   const q = (id) => root.querySelector('#' + id);
   const set = (id, html) => { const el = q(id); if (el && el.innerHTML !== html) el.innerHTML = html; };
   if (st.status || st.landir || st.errors) set('ovAlerts', alertsHtml(alertsFrom(st)));
-  if (st.sessions) set('ovModes', modesHtml(nowByMode(st.sessions), st.live));
+  if (st.sessions) set('ovModes', modesHtml(nowByMode(st.sessions), st.live) + musicTileHtml(st.sessions.music));
   if (st.visits) {
     const keep = _tipAt;
     set('ovChart', st.visits.ok ? chartHtml(dailyByMode(st.visits.series, st.visits.todayKey)) : '<div class="empty err">Could not load the statistics.</div>');
