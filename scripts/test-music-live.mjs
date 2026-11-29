@@ -55,8 +55,8 @@ ok(/_pthMusicLive\.ctl\(S\.ws, data\)/.test(pjs), 'the game socket answers the p
 ok(/_pthMusicLive\.ctl\(sck, e\.data\)/.test(pjs), 'the notice channel (pokerth.net direct, training) answers it too');
 ok(/musicLiveCtl\(me, e\.data\)/.test(pres), 'the Mini-games channel answers it too');
 ok(html.indexOf('src="modules/net/music-live.mjs"') > 0 && sw.indexOf("'/modules/net/music-live.mjs'") > 0, 'the module is loaded by the page and precached');
-ok(!/nick|chatNick|playerId/.test(proxySrc.slice(proxySrc.indexOf('function musicLiveSnapshot'), proxySrc.indexOf('function musicLiveSnapshot') + 900)),
-  'the snapshot carries no nickname');
+ok(!/\.chatNick|\.nick\b|playerId/.test(proxySrc.slice(proxySrc.indexOf('function _mliveMeta'), proxySrc.indexOf('function _mliveMeta') + 2200)),
+  'the music snapshots read no nickname');
 
 // ── 3. The real proxy ───────────────────────────────────────────────────
 const T = fs.mkdtempSync(path.join(os.tmpdir(), 'mlive-'));
@@ -77,7 +77,8 @@ for (const k of ['STATS_FILE', 'STATS_META_FILE', 'AUDIT_FILE', 'VISITS_FILE', '
 const px = spawn(process.execPath, [path.join(root, 'proxy.js'), '--notls'], { cwd: root, env: Object.assign({}, process.env, env), stdio: 'ignore' });
 const base = 'http://127.0.0.1:' + PORT;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const snap = async () => (await (await fetch(base + '/admin/sessions', { headers: { Authorization: 'Bearer ' + TOKEN } })).json()).music;
+const full = async () => (await fetch(base + '/admin/sessions', { headers: { Authorization: 'Bearer ' + TOKEN } })).json();
+const snap = async () => (await full()).music;
 function open(q) {
   return new Promise((res, rej) => {
     const w = new WebSocket('ws://127.0.0.1:' + PORT + '/?' + q);
@@ -91,11 +92,12 @@ try {
   ok(Array.isArray(await snap()) && (await snap()).length === 0, '/admin/sessions carries an empty « music » list');
   const w1 = await open('notify=1&mode=pthnet&v=test');
   const w2 = await open('notify=1&mode=arcade&v=test');
+  const w4 = await open('notify=1&mode=offline&v=test');
   await sleep(150);
   ok(w1.got.indexOf('MLIVE:1') >= 0 && w2.got.indexOf('MLIVE:1') >= 0, 'the proxy announces itself on notice channels');
   const TAB = 'abcdefgh12345678';
   w1.send('M:' + TAB + ':t1'); w2.send('M:' + TAB + ':t1');
-  w1.send('M:zzzzzzzz00000000:r1');
+  w4.send('M:zzzzzzzz00000000:r1');
   w1.send('M:yyyyyyyy00000000:nope'); w1.send('M:bad:t1'); w1.send('M:' + 'x'.repeat(120));
   await sleep(150);
   let m = await snap();
@@ -104,13 +106,20 @@ try {
   ok(by.r1 && by.r1.n === 1 && by.r1.stream === true && by.r1.title === 'Some Radio', 'a radio station is counted, with its title');
   ok(by.t1.title === 'First Song' && by.t1.artist === 'Someone' && by.t1.stream === false, 'a track carries its title and artist');
   ok(!by.nope && m.length === 2, 'unknown ids and malformed frames create nothing');
+  // One row per listener (web.167): each connection says what it plays.
+  const fs1 = await full();
+  const mus = fs1.notify.filter((r) => r.mu);
+  ok(mus.length === 2, 'two notice rows carry a title: the two-socket tab once, the radio tab once (' + mus.length + ')');
+  ok(mus.some((r) => r.mu.id === 't1' && r.mu.title === 'First Song' && r.mu.stream === false)
+    && mus.some((r) => r.mu.id === 'r1' && r.mu.stream === true), 'a row says title and kind');
+  ok(fs1.notify.every((r) => r.mu === null || typeof r.mu === 'object') && !mus.some((r) => 'nick' in r.mu), 'no nickname in what a row plays');
   w2.close(); await sleep(150);
   m = await snap();
   ok(m.some((r) => r.id === 't1' && r.n === 1), 'closing one of the two sockets keeps the tab listening');
   w1.send('M:' + TAB + ':'); await sleep(150);
   m = await snap();
   ok(!m.some((r) => r.id === 't1') && m.some((r) => r.id === 'r1'), 'pause/stop removes that tab only');
-  w1.close(); await sleep(200);
+  w1.close(); w4.close(); await sleep(200);
   ok((await snap()).length === 0, 'a closed page leaves nothing behind');
   const w3 = await open('notify=1&mode=pthnet&v=test');
   for (let i = 0; i < 40; i++) w3.send('M:flood' + String(i).padStart(3, '0') + 'aaaa:t1');
@@ -127,6 +136,8 @@ try {
   ok(g.readyState === 1, 'a dozen « M: » frames do not close the bridge (no malformed-frame strikes)');
   ok(upBytes.indexOf('M:bridgetab') < 0, 'no « M: » frame is relayed to the PokerTH server');
   ok((await snap()).length === 2, 'the bridge listeners are counted');
+  const gb = (await full()).bridges.find((b) => b.mode === 'lan' || b.host === '127.0.0.1');
+  ok(gb && gb.mu && (gb.mu.id === 't1' || gb.mu.id === 'r1'), 'a bridge row says what its socket plays');
   g.close(); await sleep(200);
   ok((await snap()).length === 0, 'and gone with the bridge');
 } catch (e) {

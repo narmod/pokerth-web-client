@@ -471,7 +471,8 @@ ok(!/class="tsec"/.test(admin) && !/\.tsec\b/.test(admin), 'no section-inside-a-
 ok((admin.match(/<p class="muted fsnote" data-fs="[a-z_ ]+" data-master="1"><\/p>/g) || []).length === 3 && /var FS_HOME=\{lobby_clock:\['lobby'/.test(admin), 'the lobby clock, Events tab and polls cards point at their Features switch, and back (web.188)');
 // web.195: the live map is a page of its own, Live › Map, with the same mode tiles as Sessions.
 ok(panel('panel-livemap').includes('id="lmMap"') && panel('panel-livemap').includes('id="lmTiles"') && !panel('panel-sessions').includes('id="lmMap"'), 'Live › Map holds the live map, with its tiles');
-ok(/_lmRender\(rows\.filter\(function\(r\)\{ return _seSel==='all' \|\| r\.k===_seSel; \}\), d\);/.test(admin), 'drawn from the connections of the mode picked on the tiles');
+ok(/var picked=rows\.filter\(_seIn\);/.test(admin) && /_lmRender\(picked, d\);/.test(admin) && /function _seIn\(r\)\{ return _seSel==='all' \|\| \(_seSel==='mus' \? !!r\.mu : r\.k===_seSel\); \}/.test(admin),
+  'drawn from the connections of the mode picked on the tiles (Music: those playing, web.167)');
 ok(/if\(t==='sessions'\|\|t==='livemap'\)\{ seStart\(\); \}/.test(admin), 'one 5 s poll serves both pages');
 ok(/var page = card\.closest\('\.tsub'\) \|\| card\.closest\('\[id\^="panel-"\]'\);\n      if\(page && page\.querySelectorAll\('\.card'\)\.length===1\) return;/.test(admin), 'the only card of a page does not fold (web.187)');
 ok(/#panel-traffic \.card>\.boardhead>h2\{white-space:nowrap\}/.test(admin), 'a card title does not break, so its note can take the slack');

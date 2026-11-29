@@ -8063,8 +8063,19 @@
   // costs. Tiles on top count them by mode; a filter and the mode chips only
   // narrow what is shown (nothing is read again).
   var _seData=null, _seSel='all';
-  try{ var _sm=localStorage.getItem('pth_admin_se_mode'); if(['all','net','lan','off','live','arc'].indexOf(_sm)>=0) _seSel=_sm; }catch(e){}
+  try{ var _sm=localStorage.getItem('pth_admin_se_mode'); if(['all','net','lan','off','live','arc','mus'].indexOf(_sm)>=0) _seSel=_sm; }catch(e){}
   var SE_MODES=[['net','Internet','var(--m-net)'],['lan','LAN','var(--m-lan)'],['off','Training','var(--m-off)'],['live','Live/spectator tool','var(--m-live)'],['arc','Mini-games','var(--m-arc)']];
+  // Music (web.167): not an entry mode — a connection of any mode may be
+  // listening — but picked like one: its tile and chip narrow the list and the
+  // map to the connections playing music, one row per listener, the title in
+  // place of the nickname (never both).
+  var SE_MUS=['mus','Music','var(--m-mus)'];
+  function _seIn(r){ return _seSel==='all' || (_seSel==='mus' ? !!r.mu : r.k===_seSel); }
+  function _seMusRow(r){
+    return Object.assign({},r,{who:r.mu.title, named:true,
+      sub:(r.mu.artist?r.mu.artist+' · ':'')+(r.mu.stream?'radio':'track'),
+      kick:r.notify?'this notice channel':'bridge #'+r.id});
+  }
   // Mini-games (mode 'arcade', web.144): a notice channel opened by the
   // Mini-games page, which tells the game on screen (games/presence.mjs).
   function _seKind(x,notify){ return x.live?'live':(notify?(x.mode==='offline'?'off':(x.mode==='arcade'?'arc':'net')):(x.mode==='lan'?'lan':'net')); }
@@ -8075,14 +8086,14 @@
         sub:b.live?'/live':(b.auth?'account':(b.nick?'guest':'not logged in yet')), cc:b.cc,
         where:b.host+':'+b.port+(b.tls?' · TLS':''), dev:_seDev(b.ua), ver:b.ver, ip:b.ip, at:b.startedAt,
         io:'↑'+_seBytes(b.bIn)+' ↓'+_seBytes(b.bOut), state:!b.upstream?'connecting':(b.grace?'reconnect grace':(!b.attached?'detached':'live')),
-        kick:b.nick||('bridge #'+b.id)});
+        kick:b.nick||('bridge #'+b.id), mu:b.mu||null});
     });
     (d.notify||[]).forEach(function(c){
       var k=_seKind(c,true);
       out.push({k:k, notify:true, id:c.id, who:k==='live'?'Spectator':(k==='off'?'Training':(k==='arc'?'Mini-games':'Direct client')), named:false,
         sub:k==='live'?'/live':(k==='off'?'against the bots':(k==='arc'?(c.game?'in a game':'on the page'):'straight to pokerth.net')), cc:c.cc,
         where:k==='off'?'offline':(k==='arc'?(c.game?(ARC_GAMES[c.game]||c.game):'the page\u2019s home'):'pokerth.net, direct'), dev:_seDev(c.ua), ver:c.ver, ip:c.ip, at:c.startedAt, io:'',
-        state:c.attached?'live':'detached', kick:'this notice channel'});
+        state:c.attached?'live':'detached', kick:'this notice channel', mu:c.mu||null});
     });
     out.sort(function(a,b){ return a.at-b.at; });
     return out;
@@ -8091,13 +8102,14 @@
     var boxes=[$('seTiles'),$('lmTiles')].filter(Boolean); if(!boxes.length) return;
     var n={net:[0,0],lan:[0,{}],off:[0],live:[0],arc:[0,0]};
     rows.forEach(function(r){ n[r.k][0]++; if(r.k==='net'&&!r.notify) n.net[1]++; if(r.k==='lan') n.lan[1][r.where]=1; if(r.k==='arc'&&r.sub==='in a game') n.arc[1]++; });
-    // Music (web.165): the listeners of « Listening now », beside the modes.
-    // Not a filter — a player in any mode may listen — so a click goes to
-    // that card instead.
-    var mu=d&&d.music, mn=0, mt=0;
-    if(mu) mu.forEach(function(r){ mn+=r.n||0; if(!r.stream) mt+=r.n||0; });
-    var msub=!mu?'restart the proxy to see it':(mn?mt+' on tracks · '+(mn-mt)+' on radios':'nobody listening');
-    var mtile='<button type="button" class="ovmode setile" data-mus="1" style="--mc:var(--m-mus)" title="See what is playing"><span class="ovmh"><i class="lvdot"></i><span>Music</span></span><b class="ovmn">'+(mu?mn:'…')+'</b><span class="ovms">'+msub+'</span></button>';
+    // Music (web.165, a filter since web.167): the connections playing music
+    // now, tracks and radios. A proxy older than the per-connection field
+    // (web.167) sends the totals only: the count reads « … ».
+    var known=d&&d.music&&rows.some(function(r){ return r.mu!==undefined; }), mn=0, mt=0;
+    rows.forEach(function(r){ if(r.mu){ mn++; if(!r.mu.stream) mt++; } });
+    var msub=!known?'restart the proxy to see it':(mn?mt+' on tracks · '+(mn-mt)+' on radios':'nobody listening');
+    var mon=_seSel==='mus';
+    var mtile='<button type="button" class="ovmode setile'+(mon?' on':'')+'" data-sm="mus" style="--mc:var(--m-mus)" aria-pressed="'+mon+'"><span class="ovmh"><i class="lvdot"></i><span>Music</span></span><b class="ovmn">'+(known?mn:'…')+'</b><span class="ovms">'+msub+'</span></button>';
     var html=SE_MODES.map(function(m){
       var c=n[m[0]][0], sub=m[0]==='net'?(n.net[1]+' through this proxy · '+(c-n.net[1])+' direct')
         : m[0]==='lan'?(c?'on '+Object.keys(n.lan[1]).length+' server'+(Object.keys(n.lan[1]).length===1?'':'s'):'no LAN table right now')
@@ -8131,12 +8143,15 @@
         .catch(function(){ _lmBusy=false; box.innerHTML='<div class="empty err">Could not load the map outline.</div>'; });
       return;
     }
-    var K={}; SE_MODES.forEach(function(m){ K[m[0]]=m; });
+    // The Music view folds its listeners in one colour, whatever their mode.
+    var MODES=SE_MODES;
+    if(_seSel==='mus'){ MODES=[SE_MUS]; rows=rows.map(function(r){ return Object.assign({},r,{k:'mus'}); }); }
+    var K={}; MODES.forEach(function(m){ K[m[0]]=m; });
     var C={}, tot={}, n=0, max=0;
     rows.forEach(function(r){ var cc=/^[A-Z]{2}$/.test(r.cc||'')?r.cc:'ZZ', c=C[cc]||(C[cc]={m:{},n:0}); c.m[r.k]=(c.m[r.k]||0)+1; c.n++; tot[r.k]=(tot[r.k]||0)+1; n++; });
     Object.keys(C).forEach(function(cc){ if(cc!=='ZZ' && C[cc].n>max) max=C[cc].n; });
-    function main(c){ return SE_MODES.slice().sort(function(a,b){ return (c.m[b[0]]||0)-(c.m[a[0]]||0); })[0]; }
-    function split(c){ return SE_MODES.filter(function(m){ return c.m[m[0]]; }).map(function(m){ return c.m[m[0]]+' '+m[1]; }).join(', '); }
+    function main(c){ return MODES.slice().sort(function(a,b){ return (c.m[b[0]]||0)-(c.m[a[0]]||0); })[0]; }
+    function split(c){ return MODES.filter(function(m){ return c.m[m[0]]; }).map(function(m){ return c.m[m[0]]+' '+m[1]; }).join(', '); }
     if(!GEO_VIEWS.some(function(v){ return v[0]===_lmView; }) || !(M.views&&M.views[_lmView])) _lmView='world';
     var vs=$('lmViews'); if(vs) vs.innerHTML=GEO_VIEWS.map(function(v){ var on=v[0]===_lmView; return '<button type="button" data-k="'+v[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+v[1]+'</button>'; }).join('');
     var lmax=Math.log(1+max)||1, vb=(M.views&&M.views[_lmView])||[0,0,M.w,M.h];
@@ -8148,13 +8163,13 @@
     box.innerHTML=_geoHours(M,vb,_lmView)+'<svg viewBox="'+vb.join(' ')+'" role="img" aria-label="Map of the connections open right now, by country and entry mode">'+(_geoNight&&M.proj?_geoSphere(M):'')+paths.join('')+_geoNightSvg(M)+'</svg>';
     var ccs=Object.keys(C).sort(function(a,b){ return C[b].n-C[a].n || (a<b?-1:1); });
     if(ls) ls.innerHTML=ccs.length ? ccs.slice(0,15).map(function(cc){
-        var c=C[cc], stk=SE_MODES.map(function(m){ var v=c.m[m[0]]||0; return v?'<i style="display:block;width:'+(100*v/c.n).toFixed(1)+'%;background:'+m[2]+'"></i>':''; }).join('');
+        var c=C[cc], stk=MODES.map(function(m){ var v=c.m[m[0]]||0; return v?'<i style="display:block;width:'+(100*v/c.n).toFixed(1)+'%;background:'+m[2]+'"></i>':''; }).join('');
         return '<div class="georow">'+_geoFlag(cc)+'<span class="nm">'+_annEsc(_geoName(cc))+'</span><span class="stk" title="'+_annEsc(split(c))+'">'+stk+'</span><span class="ct">'+c.n+'</span></div>';
       }).join('')+(ccs.length>15?'<div class="muted">and '+(ccs.length-15)+' more</div>':'')
       : '<div class="empty">'+(d&&((d.bridges||[]).length+(d.notify||[]).length)?'No connection matches the filter.':'Nobody connected right now.')+'</div>';
-    if(lg) lg.innerHTML=SE_MODES.map(function(m){ return '<span class="lmk"><i style="background:'+m[2]+'"></i>'+m[1]+' <b>'+(tot[m[0]]||0)+'</b></span>'; }).join('')+_geoNightLegend();
+    if(lg) lg.innerHTML=MODES.map(function(m){ return '<span class="lmk"><i style="background:'+m[2]+'"></i>'+m[1]+' <b>'+(tot[m[0]]||0)+'</b></span>'; }).join('')+_geoNightLegend();
     var nc=ccs.filter(function(cc){ return cc!=='ZZ'; }).length;
-    if(nt) nt.textContent=n+' connection'+(n===1?'':'s')+' · '+nc+' countr'+(nc===1?'y':'ies')+' · read '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+    if(nt) nt.textContent=n+' '+(_seSel==='mus'?'listener':'connection')+(n===1?'':'s')+' · '+nc+' countr'+(nc===1?'y':'ies')+' · read '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
   }
   // Listening now: totals per title from /admin/sessions (proxy.js,
   // musicLiveSnapshot). Same rows as Traffic › Music, one colour per kind.
@@ -8180,21 +8195,22 @@
     var rows=_seRows(d), q=(($('seFilter')||{}).value||'').trim().toLowerCase();
     _seTiles(rows,d);
     if(ch) ch.innerHTML='<button type="button" class="chip'+(_seSel==='all'?' on':'')+'" data-sm="all" aria-pressed="'+(_seSel==='all')+'">All</button>'
-      +SE_MODES.map(function(m){ var on=_seSel===m[0]; return '<button type="button" class="chip'+(on?' on':'')+'" data-sm="'+m[0]+'" aria-pressed="'+on+'"><i style="background:'+m[2]+'"></i>'+m[1]+'</button>'; }).join('');
+      +SE_MODES.concat([SE_MUS]).map(function(m){ var on=_seSel===m[0]; return '<button type="button" class="chip'+(on?' on':'')+'" data-sm="'+m[0]+'" aria-pressed="'+on+'"><i style="background:'+m[2]+'"></i>'+m[1]+'</button>'; }).join('');
     var nB=(d.bridges||[]).length, nN=(d.notify||[]).length;
     if(sum) sum.textContent=(nB+nN)+' connection'+(nB+nN===1?'':'s')+' · '+nB+' bridge'+(nB===1?'':'s')+' · '+nN+' notice channel'+(nN===1?'':'s')
       +(d.maxClients?' · cap '+d.maxClients:' · no cap');
-    var shown=rows.filter(function(r){
-      if(_seSel!=='all' && r.k!==_seSel) return false;
+    var picked=rows.filter(_seIn);
+    if(_seSel==='mus') picked=picked.map(_seMusRow);
+    var shown=picked.filter(function(r){
       if(!q) return true;
       return [r.who,r.sub,r.cc?_geoName(r.cc):'',r.where,r.dev,r.ver,r.state].join(' ').toLowerCase().indexOf(q)>=0;
     });
-    _lmRender(rows.filter(function(r){ return _seSel==='all' || r.k===_seSel; }), d);
+    _lmRender(picked, d);
     list.innerHTML='';
     if(!rows.length){ list.innerHTML='<div class="empty">Nobody connected right now.</div>'; return; }
-    if(!shown.length){ list.innerHTML='<div class="empty">No connection matches the filter.</div>'; return; }
+    if(!shown.length){ list.innerHTML='<div class="empty">'+(_seSel==='mus'&&!picked.length?'Nobody is listening to music right now.':'No connection matches the filter.')+'</div>'; return; }
     var hd=document.createElement('div'); hd.className='lrow lhd';
-    hd.innerHTML='<span>Mode</span><span>Who</span><span>Country</span><span>Where</span><span>Device · version</span><span>Since</span><span>State</span><span></span>';
+    hd.innerHTML='<span>Mode</span><span>'+(_seSel==='mus'?'Playing':'Who')+'</span><span>Country</span><span>Where</span><span>Device · version</span><span>Since</span><span>State</span><span></span>';
     list.appendChild(hd);
     var M={}; SE_MODES.forEach(function(m){ M[m[0]]=m; });
     shown.forEach(function(r){
@@ -8229,14 +8245,6 @@
     if(ch) ch.addEventListener('click',pick);
     if(ti) ti.addEventListener('click',pick);
     if(lt) lt.addEventListener('click',pick);
-    // The Music tile opens « Listening now » (Sessions), from Map too.
-    function mus(e){
-      if(!(e.target.closest&&e.target.closest('[data-mus]'))) return;
-      var p=$('panel-sessions'), go=function(){ var c=$('mlCard'); if(c&&c.scrollIntoView) c.scrollIntoView({behavior:'smooth',block:'start'}); };
-      if(p&&p.style.display==='none'){ var tb=document.querySelector('.tab[data-t="sessions"]'); if(tb) tb.click(); setTimeout(go,60); } else go();
-    }
-    if(ti) ti.addEventListener('click',mus);
-    if(lt) lt.addEventListener('click',mus);
     if(f) f.addEventListener('input',_seRender);
   })();
   // Every 5 s while Sessions is open and the browser tab visible; coming back

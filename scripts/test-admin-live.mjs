@@ -28,22 +28,25 @@ const CANNED = {
   '/admin/status': { ok: true, version: '2.1.10-web.127', uptimeSec: 60, sockets: 0, update: {} },
   '/admin/sessions': { ok: true, now: NOW, maxClients: 500,
     bridges: [
-      { id: 11, mode: 'pthnet', host: 'pthsrv.pokerth.net', port: 7236, tls: true, nick: 'Ann<b>', auth: true, cc: 'DE', ua: UA_WIN, ver: '2.1.10-web.126', ip: '203.0.113.x', startedAt: NOW - 65000, bIn: 2048, bOut: 4096, upstream: true, attached: true },
+      { id: 11, mode: 'pthnet', host: 'pthsrv.pokerth.net', port: 7236, tls: true, nick: 'Ann<b>', auth: true, cc: 'DE', ua: UA_WIN, ver: '2.1.10-web.126', ip: '203.0.113.x', startedAt: NOW - 65000, bIn: 2048, bOut: 4096, upstream: true, attached: true, mu: { id: 't1', title: 'Night <i>Song', artist: 'Someone', stream: false } },
       { id: 12, mode: 'lan', host: 'club.example.org', port: 7234, tls: false, nick: '', cc: 'FR', ua: UA_AND, ver: '2.1.10-web.126', ip: '198.51.100.x', startedAt: NOW - 5000, bIn: 10, bOut: 20, upstream: true, attached: true, grace: true },
       { id: 13, mode: 'lan', host: 'other.example.org', port: 7234, startedAt: NOW - 3000, upstream: false },
     ],
     notify: [
-      { id: 21, mode: 'pthnet', cc: 'BR', ua: UA_WIN, ver: '2.1.10-web.126', ip: '192.0.2.x', startedAt: NOW - 1000, attached: true },
-      { id: 22, mode: 'offline', cc: 'JP', ua: UA_AND, startedAt: NOW - 900, attached: true },
+      { id: 21, mode: 'pthnet', cc: 'BR', ua: UA_WIN, ver: '2.1.10-web.126', ip: '192.0.2.x', startedAt: NOW - 1000, attached: true, mu: null },
+      { id: 22, mode: 'offline', cc: 'JP', ua: UA_AND, startedAt: NOW - 900, attached: true, mu: { id: 'r1', title: 'Jazz Radio', artist: '', stream: true } },
       { id: 23, mode: 'pthnet', live: true, cc: 'ZZ', startedAt: NOW - 800, attached: false },
       { id: 24, mode: 'arcade', game: 'tapis', cc: 'FR', startedAt: NOW - 700, attached: true },
-    ] },
+    ],
+    music: [{ id: 't1', title: 'Night <i>Song', artist: 'Someone', stream: false, n: 1 }, { id: 'r1', title: 'Jazz Radio', artist: '', stream: true, n: 1 }] },
   '/admin/errors': { ok: true, now: NOW, since: NOW - 864e5,
     groups: [
       { sig: 'a', msg: "TypeError: x is <undefined>", src: 'https://example.org/pokerth.js', line: 10, col: 2, stack: 'at f (pokerth.js:10:2)', first: NOW - 2 * 864e5, last: NOW - 60000, count: 7, vers: ['2.1.10-web.126', '2.1.10-web.125'], uas: [UA_WIN, UA_BOT], bots: 1, modes: ['pthnet', 'offline'], ips: 3, ipsMore: false },
       { sig: 'b', msg: 'Script error.', src: '', line: 0, col: 0, stack: '', first: NOW - 3 * 864e5, last: NOW - 3 * 864e5, count: 2, vers: [], uas: [UA_BOT], bots: 1, modes: [], ips: 1 },
     ] },
 };
+// The live map's outline, so Live › Map draws in the Music view too.
+CANNED['/vendor/world-110m.json'] = JSON.parse(readFileSync(join(root, 'public', 'vendor', 'world-110m.json'), 'utf8'));
 const posts = [];
 const clip = [], blobs = [], downloads = [];
 const dom = new JSDOM(html, {
@@ -80,9 +83,10 @@ const rows = () => [...doc.querySelectorAll('#seList .lrow:not(.lhd)')];
 ok(rows().length === 7, 'seven rows: three bridges and four notice channels, found ' + rows().length);
 ok(doc.querySelectorAll('#seList .lhd').length === 1, 'with one header row');
 const tiles = [...doc.querySelectorAll('#seTiles .setile[data-sm]')];
-ok(tiles.length === 5, 'five tiles, one per entry mode');
-const mt = doc.querySelector('#seTiles .setile[data-mus]');
-ok(!!mt && /Music/.test(mt.textContent) && !mt.hasAttribute('data-sm'), 'a sixth tile, Music, beside them — not a mode filter (web.165)');
+ok(tiles.length === 6, 'six tiles: the five entry modes and Music');
+const mt = doc.querySelector('#seTiles .setile[data-sm="mus"]');
+ok(!!mt && /Music/.test(mt.textContent) && mt.querySelector('.ovmn').textContent === '2' && /1 on tracks · 1 on radios/.test(mt.textContent), 'the Music tile counts the connections playing music (web.167)');
+ok(!!doc.querySelector('#seModes [data-sm="mus"]'), 'Music has its chip too');
 const tn = (k) => doc.querySelector('#seTiles [data-sm="' + k + '"] .ovmn').textContent;
 ok(tn('net') === '2' && tn('lan') === '2' && tn('off') === '1' && tn('live') === '1' && tn('arc') === '1', 'Internet 2 · LAN 2 · Training 1 · Live 1 · Mini-games 1 (' + ['net', 'lan', 'off', 'live', 'arc'].map(tn).join(',') + ')');
 ok(/1 in a game · 0 on the page/.test($('seTiles').textContent), 'Mini-games splits the players in a game from those on the page');
@@ -114,6 +118,25 @@ doc.querySelector('#seTiles [data-sm="arc"]').click();
 doc.querySelector('#seTiles [data-sm="off"]').click();
 ok(rows().length === 1 && /Training/.test(rows()[0].textContent), 'a tile filters too');
 ok(window.localStorage.getItem('pth_admin_se_mode') === 'off', 'the choice is remembered');
+doc.querySelector('#seTiles [data-sm="mus"]').click();
+ok(rows().length === 2 && mt && doc.querySelector('#seTiles [data-sm="mus"]').classList.contains('on'), 'the Music tile keeps one row per listener, and shows it is on');
+const mtxt = $('seList').textContent;
+ok(/Night <i>Song/.test(mtxt) && !doc.querySelector('#seList .lwho i i') && /Jazz Radio/.test(mtxt), 'the title, as text, in the Who column');
+ok(!/Ann/.test(mtxt), 'never the nickname beside it');
+ok(/Playing/.test(doc.querySelector('#seList .lhd').textContent), 'the column reads « Playing »');
+ok(/Someone · track/.test(mtxt) && /radio/.test(mtxt), 'artist and kind under the title');
+ok(/Internet/.test(rows()[0].querySelector('.lmode').textContent) && /Training/.test(rows()[1].querySelector('.lmode').textContent), 'each listener keeps its own mode');
+await tick(200);
+ok(/^2 listeners/.test($('lmNote').textContent), 'the map counts listeners (' + $('lmNote').textContent.slice(0, 30) + ')');
+ok(/Music <b>2<\/b>/.test($('lmLegend').innerHTML) && !/Internet/.test($('lmLegend').textContent), 'the map legend is Music only, in one colour');
+ok(!!doc.querySelector('#lmTiles [data-sm="mus"].on'), 'the Map tiles show Music picked too');
+const conf0 = window.confirm;
+window.confirm = (m) => { ok(!/Ann/.test(m), 'disconnecting from the Music view names no player'); return false; };
+rows()[0].querySelector('.lact .del').click();
+await tick();
+window.confirm = conf0;
+doc.querySelector('#seTiles [data-sm="mus"]').click();
+ok(rows().length === 7, 'Music clicked again goes back to All');
 doc.querySelector('#seModes [data-sm="all"]').click();
 $('seFilter').value = 'brazil';
 $('seFilter').dispatchEvent(new window.Event('input'));

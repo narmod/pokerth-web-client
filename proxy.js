@@ -9799,15 +9799,35 @@ function _mliveDrop(ws) {
 }
 // Totals per title for the admin, most listened first. A title removed from
 // the catalogue meanwhile is still listed, under its id.
-function musicLiveSnapshot() {
-  const n = {};
-  _mlive.forEach(function (e) { n[e.id] = (n[e.id] || 0) + 1; });
+function _mliveMeta() {
   const meta = {};
   try { musicListForClient().forEach(function (t) { if (t && t.id) meta[t.id] = t; }); } catch (e) {}
+  return meta;
+}
+function musicLiveSnapshot(meta) {
+  const n = {};
+  _mlive.forEach(function (e) { n[e.id] = (n[e.id] || 0) + 1; });
+  if (!meta) meta = _mliveMeta();
   return Object.keys(n).map(function (id) {
     const t = meta[id] || {};
     return { id: id, title: String(t.title || id), artist: String(t.artist || t.genre || ''), stream: !!t.stream, n: n[id] };
   }).sort(function (a, b) { return (b.n - a.n) || a.title.localeCompare(b.title); });
+}
+// What each connection plays, for the Music view of Live › Sessions (one row
+// per listener, web.167): socket → { id, title, artist, stream }. A tab heard
+// on two sockets is given to one of them only, so it is listed once. The
+// admin shows the title in place of the nickname, never both.
+function musicLiveBySocket(meta) {
+  const out = new Map();
+  if (!meta) meta = _mliveMeta();
+  _mlive.forEach(function (e) {
+    let w = null;
+    e.socks.forEach(function (s) { if (!w && s && s.readyState === 1 && !out.has(s)) w = s; });
+    if (!w) return;
+    const t = meta[e.id] || {};
+    out.set(w, { id: e.id, title: String(t.title || e.id), artist: String(t.artist || t.genre || ''), stream: !!t.stream });
+  });
+  return out;
 }
 // ── Aide de l'As (modules/guide) : compteurs anonymes ─────────────────────
 // POST /__guide { ctx, ev } — aucun identifiant de visiteur, aucun pseudo,
@@ -16834,6 +16854,8 @@ function _maskIp(ip) {
 function _sessionsSnapshot() {
   const now = Date.now();
   const bridges = [];
+  let meta = {}, mBy = new Map();
+  try { meta = _mliveMeta(); mBy = musicLiveBySocket(meta); } catch (e) {}
   _liveSessions.forEach(function (S) {
     bridges.push({
       id: S.id, sid: S.sid ? String(S.sid).slice(0, 8) : '',
@@ -16846,6 +16868,7 @@ function _sessionsSnapshot() {
       attached: !!(S.ws && S.ws.readyState === 1),
       grace: !!S.grace,
       bIn: S.bIn || 0, bOut: S.bOut || 0, msgs: S.n || 0,
+      mu: (S.ws && mBy.get(S.ws)) || null,
     });
   });
   const notify = [];
@@ -16854,13 +16877,13 @@ function _sessionsSnapshot() {
       if (!c._notify) return;
       notify.push({ id: c._nid, mode: c._bcMode || '', live: !!c._live, ver: c._ver || '', cc: c._cc || '', game: c._game || '',
                     ua: c._ua || '', ip: _maskIp(c._ip), startedAt: c._startedAt || now,
-                    attached: c.readyState === 1 });
+                    attached: c.readyState === 1, mu: mBy.get(c) || null });
     });
   } catch (e) {}
   bridges.sort(function (a, b) { return a.startedAt - b.startedAt; });
   notify.sort(function (a, b) { return a.startedAt - b.startedAt; });
   let music = [];
-  try { music = musicLiveSnapshot(); } catch (e) {}
+  try { music = musicLiveSnapshot(meta); } catch (e) {}
   return { ok: true, now: now, maxClients: _maxClients(), bridges: bridges, notify: notify, music: music };
 }
 // Déconnexion manuelle depuis le tableau de bord. Un pont est fermé pour de

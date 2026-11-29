@@ -16,6 +16,11 @@ release. Per-build detail is on the
 highlights below.
 
 ### Added
+- **Admin: Music picked like a mode** (`web.169`) — on Live › Sessions and Live › Map the Music tile (and its new chip)
+  now narrows the same table and map as the entry modes: one row per listener, the title and artist in place of the
+  nickname (never both, the column reads « Playing »), each row keeping its own mode, country and device; the map folds
+  the listeners by country in one colour. `/admin/sessions` rows carry `mu` (`musicLiveBySocket`: a tab heard on two
+  sockets is given to one). Disconnecting from that view names the connection, not the player.
 - **Privacy: listening now, every language** (`web.166`) — the sentence added to `pvSrvVotes` in `web.163` (what the
   music player plays is sent while connected, as a total per title, never stored) is translated in the 81 other
   catalogues; `es-419` derived from `es` (`scripts/es-419-rules.mjs`).
