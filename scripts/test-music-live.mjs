@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// « Listening now » (admin Live › Sessions): what the music panels play at
-// this instant, as totals per title. Run: node scripts/test-music-live.mjs
+// « Listening now »: what the music panels play at this instant — the Music
+// tile and view of Live › Sessions and Map, the Music card of Overview. Run: node scripts/test-music-live.mjs
 //
 // The failures worth guarding are the silent ones: a client writing « M: »
 // frames to a socket that is not our proxy (pokerth.net direct, an older

@@ -16,6 +16,9 @@ release. Per-build detail is on the
 highlights below.
 
 ### Added
+- **Admin: « Listening now » card removed** (`web.170`) — the Music view of Live › Sessions replaces it (Arnaud's
+  call); its « who is seen » note moves into the table's help. The per-title totals stay in `/admin/sessions` for the
+  Overview Music card.
 - **Admin: Music picked like a mode** (`web.169`) — on Live › Sessions and Live › Map the Music tile (and its new chip)
   now narrows the same table and map as the entry modes: one row per listener, the title and artist in place of the
   nickname (never both, the column reads « Playing »), each row keeping its own mode, country and device; the map folds
