@@ -1,4 +1,7 @@
-2026-11-29 version 2.1.11-web.168 (current series):
+2026-11-30 version 2.1.12-web.0 (current series):
+- improvement: the web client now follows PokerTH 2.1.12 and introduces itself to the server as version 2.1.12
+
+2026-11-29 version 2.1.11-web.168:
 - improvement: the Call button now locks for one second when its amount changes under your mouse (a bet or raise just came in), so a click meant for Check or a smaller call no longer calls by accident; on by default like in the desktop client, it can be switched off in Advanced options › Betting & turn
 
 2026-11-29 version 2.1.11-web.167:

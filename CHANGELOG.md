@@ -8,6 +8,19 @@ web counter (`2.1.5` → `2.1.5-web.0`). Granular, per-build tags are published 
 [GitHub Releases](https://github.com/narmod/pokerth-web-client/releases) page;
 this file captures what matters to players and operators.
 
+## 2.1.12-web line (2026)
+
+Opened with `v2.1.12-web.0` (2026-11-30), following the upstream **2.1.12**
+release (`pokerth/pokerth` `99e25e3`, server restarted on 2.1.12 the same day).
+Per-build detail is on the
+[GitHub Releases](https://github.com/narmod/pokerth-web-client/releases) page;
+highlights below.
+
+### Changed
+- **Upstream 2.1.12** (`web.0`) — version bumped to `2.1.12-web.0` in the three version files; `buildInit` derives
+  the announced client version from `BUILD_VERSION`, so the web client now introduces itself as 2.1.12 (the server
+  only accepts the current and the previous release, upstream `c3a2863`). No protocol change in this release.
+
 ## 2.1.11-web line (2026)
 
 Opened with `v2.1.11-web.0` (2026-11-01), following the upstream **2.1.11**
