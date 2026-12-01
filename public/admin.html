@@ -1974,6 +1974,7 @@
         <div class="muted" style="margin:2px 0 6px">Times are shown in your own time zone; the log files keep UTC. quiet logs connections, disconnections and errors only — no per-message line, so far less written to disk under load. Applied live, no restart.</div>
         <div class="ltool"><input id="logFilter" class="filter" type="search" placeholder="Filter the lines: a nickname, an address, a word…" autocomplete="off"><label class="ltog"><input type="checkbox" id="logProblems"> Problems only</label><span id="logCount" class="headnote"></span></div>
         <pre id="logs" class="logs"></pre>
+        <div class="ltool" style="margin-top:8px"><span class="muted">Saved logs</span><select id="logDay" aria-label="Day to download"><option value="">…</option></select><button id="logsDownload" class="use">Download</button><span id="logDaysNote" class="headnote"></span></div>
       </div>
     </div>
 
@@ -6482,7 +6483,7 @@
         else dbSetState('Failed: '+((d&&d.error)||'forbidden'),'err');
       }).catch(function(){ dbSetState('Network error.','err'); });
   }
-  function loadServer(){ loadStatus(!cfgAnyDirty()); loadLogs(); loadUpdateLog(); autoUpdLoad(); }
+  function loadServer(){ loadStatus(!cfgAnyDirty()); loadLogs(); loadLogDays(); loadUpdateLog(); autoUpdLoad(); }
   // Live auto-refresh of the Server tab (status + logs) every 5s while it's the
   // active panel and the page is visible; suspended during maintenance restarts.
   var srvTimer=null, srvBusy=false;
@@ -6525,6 +6526,28 @@
     var c=$('logCount'); if(c) c.textContent=(q||pb)?(L.length+' of '+_logLines.length+' lines'):(_logLines.length+' lines');
     p.scrollTop=p.scrollHeight;
   }
+  // Proxy log kept on disk, one file per UTC day (server/log-files.js, web.3):
+  // the recent lines above are the last ~45 minutes only.
+  function _logSize(b){ return b>=1048576 ? (b/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(b/1024))+' kB'; }
+  function loadLogDays(){
+    api('/admin/logs/files').then(function(r){return r.json();}).then(function(d){
+      var sel=$('logDay'); if(!sel||!d||!d.ok) return;
+      var cur=sel.value, days=d.days||[];
+      var opts=days.map(function(e){ return '<option value="'+e.day+'">'+e.day+' (UTC, '+_logSize(e.size)+')</option>'; });
+      if(days.length>1) opts.push('<option value="all">All '+days.length+' days</option>');
+      sel.innerHTML=opts.join('')||'<option value="">none yet</option>';
+      if(cur && sel.querySelector('option[value="'+cur+'"]')) sel.value=cur;
+      $('logsDownload').disabled=!days.length;
+      $('logDaysNote').textContent='Kept '+d.keepDays+' days, at most '+d.maxMb+' MB a day (LOG_KEEP_DAYS, LOG_MAX_MB).';
+    }).catch(function(){});
+  }
+  function downloadLog(){
+    var day=$('logDay')&&$('logDay').value, m=$('logQuickMsg'); if(!day) return;
+    api('/admin/logs/download?day='+encodeURIComponent(day)).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.blob(); }).then(function(b){
+      var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='pokerth-web-proxy-'+day+'.log';
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
+    }).catch(function(e){ if(m){ m.textContent='Download failed ('+e.message+').'; m.className='msg err'; } });
+  }
   function loadLogs(){ api('/admin/logs').then(function(r){return r.json();}).then(function(d){ _logLines=fmtLogTimes((d.lines||[]).join('\n')).split('\n'); _logRender(); }).catch(function(){}); }
   if($('logFilter')) $('logFilter').addEventListener('input',_logRender);
   if($('logProblems')) $('logProblems').addEventListener('change',_logRender);
@@ -6562,7 +6585,8 @@
   }
   wireCopy('logsCopy','logs');
   wireCopy('updlogCopy','updlog');
-  $('refreshLogs').addEventListener('click', loadLogs);
+  $('refreshLogs').addEventListener('click', function(){ loadLogs(); loadLogDays(); });
+  $('logsDownload').addEventListener('click', downloadLog);
   $('savePeriod').addEventListener('click', function(){
     var per=$('period').value, m=$('periodmsg');
     api('/admin/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resetPeriod:per,token:tok()})})

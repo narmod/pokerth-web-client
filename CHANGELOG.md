@@ -16,6 +16,17 @@ Per-build detail is on the
 [GitHub Releases](https://github.com/narmod/pokerth-web-client/releases) page;
 highlights below.
 
+### Added
+- **Proxy log kept on disk, downloadable from the admin panel** (`web.3`) — the panel showed only the in-memory ring
+  (400 lines, ~45 min): the 01/12 rejoin loops were gone when the log was copied. New `server/log-files.js`: every ring
+  line is also appended to `logs/proxy-YYYY-MM-DD.log` (UTC day) beside `admin-config.json` (`/data/logs` in Docker),
+  buffered (1 write/s, flushed on SIGTERM and exit), `LOG_KEEP_DAYS` days (7), `LOG_MAX_MB` per day (50, then one
+  marker line), `LOG_DIR` to move it. Admin › Server › Recent logs: « Saved logs » day picker (or all days) +
+  Download (`/admin/logs/files`, `/admin/logs/download?day=`, master key only, anything but a day refused). The
+  proxy now logs `[i] Login "<nick>" (sid xxxxxxxx) → host:port` at a session's first Init, so its sids read against
+  the game server's « Player "X" connected ». Privacy: new `pvSrvLog` line (83 languages) and `privacy.html`.
+  Tests: `test-log-files` (21).
+
 ### Fixed
 - **One tab per nickname: no more rejoin ping-pong** (`web.2`) — server log 29/11–01/12
   (`claude/ANALYSE_LOGS_2026-12-01.md`): 4 web players logged in 5–8 times in under a minute, each session « replaced

@@ -26,6 +26,9 @@ stats.meta.json
 # Runtime, server-owned admin config (reset period, defaults, admin music list…)
 admin-config.json
 
+# Proxy log kept on disk by day (server/log-files.js; LOG_DIR moves it).
+/logs/
+
 # Admin audit log (who changed what, master + delegate keys). Server-owned,
 # untracked, kept across updates like admin-config.json.
 admin-audit.json

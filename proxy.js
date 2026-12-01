@@ -46,8 +46,12 @@ const _PINO_LEVEL = { log: 'info', warn: 'warn', error: 'error' };
 
 // In-memory ring buffer of recent log lines, exposed (token-gated) at /admin/logs.
 const LOG_RING = []; const LOG_MAX = 400;
+// Same lines, kept on disk by day (server/log-files.js, set up once
+// ADMIN_CONFIG_FILE is known); the first ones wait in _LOG_EARLY until then.
+let _logSink = null; const _LOG_EARLY = [];
+const _CONSOLE_ORIG = {};
 ['log', 'warn', 'error'].forEach(function (m) {
-  const orig = console[m].bind(console);
+  const orig = _CONSOLE_ORIG[m] = console[m].bind(console);
   console[m] = function () {
     let line = '';
     try {
@@ -56,8 +60,11 @@ const LOG_RING = []; const LOG_MAX = 400;
         try { return JSON.stringify(a); } catch (e) { return String(a); }
       });
       line = parts.join(' ');
-      LOG_RING.push(new Date().toISOString() + ' [' + m + '] ' + line);
+      const stamped = new Date().toISOString() + ' [' + m + '] ' + line;
+      LOG_RING.push(stamped);
       if (LOG_RING.length > LOG_MAX) LOG_RING.shift();
+      if (_logSink) _logSink(stamped);
+      else if (_LOG_EARLY.length < LOG_MAX) _LOG_EARLY.push(stamped);
     } catch (e) {}
     if (_pino) { try { _pino[_PINO_LEVEL[m]](line); return; } catch (e) {} }
     orig.apply(console, arguments);
@@ -449,6 +456,23 @@ function saveAdminConfig() {
   catch (e) { try { fs.unlinkSync(tmp); } catch (e2) {} }
   try { fs.writeFileSync(ADMIN_CONFIG_FILE, data, { mode: 0o600 }); } catch (e) { console.error('[admin] config write failed:', e.message); }
 }
+
+// ── Proxy log on disk (server/log-files.js, web.3) ──
+// Beside admin-config.json (/data in the Docker image), one file per UTC day,
+// LOG_KEEP_DAYS days (7), LOG_MAX_MB per day (50). Downloaded from the admin
+// panel (/admin/logs/files, /admin/logs/download). LOG_DIR moves it.
+const LOG_FILES = require('./server/log-files.js').createLogFiles({
+  dir: process.env.LOG_DIR || path.join(path.dirname(ADMIN_CONFIG_FILE), 'logs'),
+  keepDays: parseInt(process.env.LOG_KEEP_DAYS || '7', 10) || 7,
+  maxBytes: (parseInt(process.env.LOG_MAX_MB || '50', 10) || 50) * 1048576,
+  // Not console.error: it would feed this very log.
+  onError: function (msg) { try { _CONSOLE_ORIG.error('[log] ' + msg); } catch (e) {} }
+});
+_LOG_EARLY.forEach(function (l) { LOG_FILES.write(l); });
+_LOG_EARLY.length = 0;
+_logSink = LOG_FILES.write;
+// A crash exits without SIGTERM: the last second of lines is written anyway.
+process.on('exit', function () { try { LOG_FILES.flush(); } catch (e) {} });
 
 // ── LAN server directory (players propose, admin approves) ──────────────────
 // See server/lan-directory.js. Approved servers join the dial allowlist
@@ -12931,6 +12955,29 @@ function handleAdmin(req, res, reqPathOnly, query) {
     if (!adminAuthed(query)) return adminJson(res, 403, { ok: false, error: STATS_ADMIN_TOKEN ? 'forbidden' : 'admin disabled (no token set)' });
     return adminJson(res, 200, { ok: true, lines: LOG_RING.slice(-300) });
   }
+  // Proxy log kept on disk (server/log-files.js): the days available, then one
+  // day — or all of them, oldest first — as a plain-text download.
+  if (reqPathOnly === '/admin/logs/files') {
+    if (!adminAuthed(query)) return adminJson(res, 403, { ok: false, error: STATS_ADMIN_TOKEN ? 'forbidden' : 'admin disabled (no token set)' });
+    LOG_FILES.flush();
+    return adminJson(res, 200, { ok: true, days: LOG_FILES.list(), keepDays: LOG_FILES.keepDays, maxMb: Math.round(LOG_FILES.maxBytes / 1048576) });
+  }
+  if (reqPathOnly === '/admin/logs/download' && req.method === 'GET') {
+    if (!adminAuthed(query)) return adminJson(res, 403, { ok: false, error: STATS_ADMIN_TOKEN ? 'forbidden' : 'admin disabled (no token set)' });
+    const _lday = String(query.day || '');
+    const _lfiles = LOG_FILES.filesFor(_lday);
+    if (!_lfiles) return adminJson(res, 404, { ok: false, error: 'no log for this day' });
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store',
+      'Content-Disposition': 'attachment; filename="pokerth-web-proxy-' + (_lday === 'all' ? 'all' : _lday) + '.log"' });
+    (function next(i) {
+      if (i >= _lfiles.length) return res.end();
+      const rs = fs.createReadStream(_lfiles[i]);
+      rs.on('error', function () { next(i + 1); });
+      rs.on('end', function () { next(i + 1); });
+      rs.pipe(res, { end: false });
+    })(0);
+    return;
+  }
   // ── Préférences liées au compte (sync opt-in du config.xml, phase 2) ──
   // Auth par jeton de session émis à l'InitAck d'un login authentifié (voir
   // _issueSyncToken). GET = lire le blob du compte ; PUT/POST = l'écrire.
@@ -15752,6 +15799,7 @@ const httpServer = http.createServer((req, res) => {
       // Online brute force through these GETs is unrealistic anyway: the token
       // is a high-entropy value from the environment, not a guessable password.
       if (req.method === 'GET' && (reqPathOnly === '/admin/status' || reqPathOnly === '/admin/logs'
+          || reqPathOnly === '/admin/logs/files'
           || reqPathOnly === '/admin/sessions' || reqPathOnly === '/admin/broadcasts'
           || reqPathOnly === '/admin/clock')) {
         res._rlNoPenalty = true;
@@ -17118,7 +17166,9 @@ function _initNickGuid(payload) {
       const m = init[7][0].toString('utf8').match(/(?:^|,)n=([^,]+)/);
       if (m) nick = m[1].replace(/=2C/g, ',').replace(/=3D/g, '=');
     }
-    return (nick && guid) ? { nick: nick.slice(0, 32), guid } : null;
+    // guid null on a first login (no previous session): the nickname alone
+    // still names the session in the log (web.3).
+    return nick ? { nick: nick.slice(0, 32), guid } : null;
   } catch (e) { return null; }
 }
 /** Closes the ghosts of this device (see above); returns how many. */
@@ -17129,6 +17179,10 @@ function _closeSameDeviceGhosts(S, payload) {
   S.initChecked = true;
   const ig = _initNickGuid(payload);
   if (!ig) return 0;
+  // Who this sid is, so the proxy log reads against the game server's
+  // (« Player "X" … connected »): the 01/12 log had sids only (web.3).
+  console.log('[i] Login "' + ig.nick + '" (' + (S.sid ? 'sid ' + S.sid.slice(0, 8) : '#' + S.id) + ') → ' + S.host + ':' + S.port);
+  if (!ig.guid) return 0;
   const h = String(S.host).toLowerCase(), p = parseInt(S.port, 10);
   const doomed = [];
   _liveSessions.forEach(function (G) {
@@ -17566,6 +17620,7 @@ function _flushPendingWrites() {
   try { if (_pollsSaveTimer) { clearTimeout(_pollsSaveTimer); _pollsSaveTimer = null; fs.writeFileSync(POLLS_FILE, JSON.stringify(_polls)); } } catch (e) { console.error('[polls] final write failed:', e.message); }
   try { if (_visitsSaveTimer) { clearTimeout(_visitsSaveTimer); _visitsSaveTimer = null; fs.writeFileSync(VISITS_FILE, JSON.stringify(visitsStore)); } } catch (e) { console.error('[visits] final write failed:', e.message); }
   try { if (_auditTimer) { clearTimeout(_auditTimer); _auditTimer = null; fs.writeFileSync(AUDIT_FILE, JSON.stringify(_audit)); } } catch (e) { console.error('[audit] final write failed:', e.message); }
+  try { LOG_FILES.flush(); } catch (e) {}
 }
 function _shutdown(sig) {
   if (_shuttingDown) return;

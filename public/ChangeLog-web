@@ -1,4 +1,7 @@
-2026-12-01 version 2.1.12-web.2 (current series):
+2026-12-01 version 2.1.12-web.3 (current series):
+- improvement: the privacy page now says that the connection log of this site records the time, your nickname and the game server when you connect, to find the cause of connection problems, and that it is deleted after 7 days
+
+2026-12-01 version 2.1.12-web.2:
 - bugfix: with the game open in two tabs or windows of the same browser under one nickname, they no longer take the seat from each other every few seconds until the server blocks the connection; the tab left behind says the game moved to another tab and offers « Play here »
 
 2026-12-01 version 2.1.12-web.1:
