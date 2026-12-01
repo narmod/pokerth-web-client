@@ -344,7 +344,7 @@ export const strings = {
     connErrVersion: 'Nekompatibilná verzia',
     connErrFull: 'Server je plný',
     connErrAuth: 'Overenie zlyhalo',
-    connErrNickTaken: 'Prezývka je obsadená', connErrElsewhere: "Váš účet sa prihlásil na inej karte alebo inom zariadení",
+    connErrNickTaken: 'Prezývka je obsadená', connErrElsewhere: "Váš účet sa prihlásil na inej karte alebo inom zariadení", tabElsewhere: "Táto prezývka teraz hrá v inej karte alebo okne tohto prehliadača. Stlačte Hrať tu a vezmite si ju späť.", tabPlayHere: "Hrať tu",
     connErrNickInvalid: 'Neplatná prezývka',
     connErrMaintenance: 'Údržba',
     connErrBlocked: 'Zablokované',

@@ -5151,6 +5151,31 @@ const App = (() => {
 
   // [Phase 2 / 9d] _handleCtrlFrame déplacée dans public/modules/ui/misc.mjs.
 
+  // ── One tab per nickname (modules/net/tab-lock.mjs) ──
+  // Called by the lock when another tab of this browser opens a session under
+  // our nickname on our server. pending: our own claim lost a tie. Returns
+  // false when this tab is not playing (already back on the login screen
+  // after a server refusal): nothing to do, nothing to say.
+  function _tabLockYield(pending) {
+    var live = pending || !!S.ws || (!S._intentionalDisconnect && !!S._lastConnectParams);
+    if (!live) return false;
+    try { App.disconnect(); } catch (e) {}
+    var msg = t('tabElsewhere');
+    setStatus(msg, 'err');
+    try { window._connLostShow && window._connLostShow(msg, { here: true }); } catch (e) {}
+    return true;
+  }
+  function _tabLockInit() {
+    if (window._pthTabLockReady || !window.PthTabLock) return;
+    window._pthTabLockReady = true;
+    window.PthTabLock.init({ onYield: _tabLockYield });
+  }
+  // « Play here » in the Connection lost window: take the session back.
+  window._tabLockPlayHere = function () {
+    try { window._connLostClose && window._connLostClose(); } catch (e) {}
+    try { App.connect(); } catch (e) {}
+  };
+
   // ── Canal notify-only (mode pokerth.net direct) ──────────────────────
   // En direct, la socket de jeu va droit sur wss://www.pokerth.net/pthlive :
   // elle ne traverse pas notre proxy, donc broadcastNotice() côté serveur ne
@@ -6850,6 +6875,25 @@ const App = (() => {
         return;
       }
 
+      // ── One tab per nickname (modules/net/tab-lock.mjs, web.2) ──
+      // Server log 29/11–01/12: two tabs of one browser took the same seat
+      // from each other every few seconds until the login rate limit. A NEW
+      // server session first asks the other tabs of this browser: the one
+      // playing under this nickname on this server steps aside (disconnect +
+      // « Play here »), then this connect goes on. Automatic reconnects
+      // (preserve, backoff, watchdog) never claim. Training and « Play
+      // nearby » are not concerned.
+      if (!_preserve && !_off && !window._nearbyConnect && !opts._tabClaimed && window.PthTabLock) {
+        _tabLockInit();
+        var _tlSelf = this, _tlOpts = Object.assign({}, opts, { _tabClaimed: true });
+        window.PthTabLock.claim(S.myName, host, port).then(function (r) {
+          if (!r || !r.go) return;   // disconnect() or a newer connect() came meanwhile
+          setTimeout(function () { _tlSelf.connect(_tlOpts); },
+                     r.yielded ? window.PthTabLock.AFTER_YIELD_MS : 0);
+        });
+        return;
+      }
+
       const useTls   = $('use-tls').checked;
       const tlsParam = useTls ? '1' : '0';
       // Close any existing connection first
@@ -7307,6 +7351,8 @@ const App = (() => {
       try { window._inviteDrop && window._inviteDrop(true); } catch (e) {}
       // A connect() still held by the /app-config gate must not fire later.
       window._cfgGateTok = (window._cfgGateTok || 0) + 1;
+      // …nor one waiting for the other tabs (net/tab-lock.mjs).
+      try { window.PthTabLock && window.PthTabLock.release(); } catch (e) {}
       S._intentionalDisconnect = true;
       _closeNotifyWS();
       S._wasAuthenticated = false;
@@ -12784,7 +12830,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.1'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.2'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

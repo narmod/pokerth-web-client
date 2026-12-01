@@ -344,7 +344,7 @@ export const strings = {
     connErrVersion: 'Onversoenbare weergawe',
     connErrFull: 'Bediener is vol',
     connErrAuth: 'Stawing het misluk',
-    connErrNickTaken: 'Bynaam is reeds in gebruik', connErrElsewhere: "Jou rekening het van 'n ander oortjie of toestel aangemeld",
+    connErrNickTaken: 'Bynaam is reeds in gebruik', connErrElsewhere: "Jou rekening het van 'n ander oortjie of toestel aangemeld", tabElsewhere: "Hierdie bynaam speel nou in 'n ander oortjie of venster van hierdie blaaier. Druk Speel hier om dit terug te neem.", tabPlayHere: "Speel hier",
     connErrNickInvalid: 'Ongeldige bynaam',
     connErrMaintenance: 'Onderhoud',
     connErrBlocked: 'Geblokkeer',

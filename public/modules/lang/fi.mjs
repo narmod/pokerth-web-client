@@ -343,7 +343,7 @@ export const strings = {
     connErrVersion: 'Yhteensopimaton versio',
     connErrFull: 'Palvelin täynnä',
     connErrAuth: 'Todennus epäonnistui',
-    connErrNickTaken: 'Nimimerkki on jo varattu', connErrElsewhere: "Tilillesi kirjauduttiin toisesta välilehdestä tai laitteesta",
+    connErrNickTaken: 'Nimimerkki on jo varattu', connErrElsewhere: "Tilillesi kirjauduttiin toisesta välilehdestä tai laitteesta", tabElsewhere: "Tämä nimimerkki pelaa nyt tämän selaimen toisessa välilehdessä tai ikkunassa. Paina Pelaa täällä ottaaksesi sen takaisin.", tabPlayHere: "Pelaa täällä",
     connErrNickInvalid: 'Virheellinen nimimerkki',
     connErrMaintenance: 'Huolto',
     connErrBlocked: 'Estetty',

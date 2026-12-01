@@ -349,7 +349,7 @@ export const strings = {
     connErrVersion: 'Несовместимая версия',
     connErrFull: 'Сервер переполнен',
     connErrAuth: 'Ошибка аутентификации',
-    connErrNickTaken: 'Никнейм уже занят', connErrElsewhere: "В ваш аккаунт вошли с другой вкладки или другого устройства",
+    connErrNickTaken: 'Никнейм уже занят', connErrElsewhere: "В ваш аккаунт вошли с другой вкладки или другого устройства", tabElsewhere: "Этот ник сейчас играет в другой вкладке или окне этого браузера. Нажмите «Играть здесь», чтобы вернуть его.", tabPlayHere: "Играть здесь",
     connErrNickInvalid: 'Недопустимый никнейм',
     connErrMaintenance: 'Техобслуживание',
     connErrBlocked: 'Заблокировано',

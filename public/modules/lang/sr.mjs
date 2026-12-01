@@ -344,7 +344,7 @@ export const strings = {
     connErrVersion: 'Некомпатибилна верзија',
     connErrFull: 'Сервер је пун',
     connErrAuth: 'Аутентификација није успела',
-    connErrNickTaken: 'Надимак је заузет', connErrElsewhere: "Ваш налог се пријавио са друге картице или другог уређаја",
+    connErrNickTaken: 'Надимак је заузет', connErrElsewhere: "Ваш налог се пријавио са друге картице или другог уређаја", tabElsewhere: "Овај надимак сада игра у другој картици или прозору овог прегледача. Притисните Играј овде да га вратите.", tabPlayHere: "Играј овде",
     connErrNickInvalid: 'Неважећи надимак',
     connErrMaintenance: 'Одржавање',
     connErrBlocked: 'Блокирано',

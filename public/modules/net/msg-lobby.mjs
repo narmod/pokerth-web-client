@@ -1018,11 +1018,14 @@ function onGameListSpectatorLeft(sub) {
 // ── Fenetre « Connexion perdue » (parite QML connectionLostPopup) ────────
 // Meme carcasse que l'avertissement de timeout (kcm-card) ; le motif est
 // deja traduit par onError. Escape ferme, comme le popup officiel.
-function _connLostShow(msg) {
+// opts.here: « Play here » button (session taken by another tab, net/tab-lock.mjs).
+function _connLostShow(msg, opts) {
   var modal = document.getElementById('conn-lost-modal');
   var el = document.getElementById('clm-msg');
   if (!modal || !el) return;
   el.textContent = msg || '';
+  var here = document.getElementById('clm-here');
+  if (here) here.style.display = (opts && opts.here) ? '' : 'none';
   modal.style.display = 'flex';
 }
 function _connLostClose() {

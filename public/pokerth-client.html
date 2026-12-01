@@ -3342,6 +3342,7 @@ function _processAvatarFile(file) {
 <script type="module" src="modules/ui/pm.mjs"></script>
 <script type="module" src="modules/net/watchdog.mjs"></script>
 <script type="module" src="modules/net/reconn-hold.mjs"></script>
+<script type="module" src="modules/net/tab-lock.mjs"></script>
 <script type="module" src="modules/ui/chat-nick.mjs"></script>
 <script type="module" src="modules/chat/nick-complete.mjs"></script>
 <script type="module" src="modules/game/showdown.mjs"></script>
@@ -3807,6 +3808,7 @@ if ('serviceWorker' in navigator && !window.LIVE_MODE) {
     <div class="kcm-title" id="clm-title" data-i18n="connLostTitle">Connection lost</div>
     <div class="kcm-msg" id="clm-msg">&mdash;</div>
     <div class="kcm-btns">
+      <button class="kcm-cancel" type="button" id="clm-here" style="display:none" onclick="window._tabLockPlayHere()" data-i18n="tabPlayHere">Play here</button>
       <button class="kcm-confirm" type="button" id="clm-ok" onclick="window._connLostClose()" data-kn-focus data-i18n="timeoutWarnOk">OK</button>
     </div>
   </div>

@@ -345,7 +345,7 @@ export const strings = {
     connErrVersion: '版本不相容',
     connErrFull: '伺服器已滿',
     connErrAuth: '身份驗證失敗',
-    connErrNickTaken: '暱稱已被佔用', connErrElsewhere: "你的帳號已在另一個分頁或裝置上登入",
+    connErrNickTaken: '暱稱已被佔用', connErrElsewhere: "你的帳號已在另一個分頁或裝置上登入", tabElsewhere: "這個暱稱目前正在此瀏覽器的另一個分頁或視窗中遊戲。按「在這裡玩」即可取回。", tabPlayHere: "在這裡玩",
     connErrNickInvalid: '暱稱無效',
     connErrMaintenance: '維護中',
     connErrBlocked: '已被封禁',

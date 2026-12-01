@@ -344,7 +344,7 @@ export const strings = {
     connErrVersion: 'Versión incompatible',
     connErrFull: 'O servidor está cheo',
     connErrAuth: 'Fallou a autenticación',
-    connErrNickTaken: 'O alcume xa está en uso', connErrElsewhere: "A túa conta conectouse desde outra lapela ou outro dispositivo",
+    connErrNickTaken: 'O alcume xa está en uso', connErrElsewhere: "A túa conta conectouse desde outra lapela ou outro dispositivo", tabElsewhere: "Este alcume está a xogar agora noutra lapela ou xanela deste navegador. Preme Xogar aquí para recuperalo.", tabPlayHere: "Xogar aquí",
     connErrNickInvalid: 'Alcume non válido',
     connErrMaintenance: 'Mantemento',
     connErrBlocked: 'Bloqueado',

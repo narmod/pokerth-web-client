@@ -17,6 +17,16 @@ Per-build detail is on the
 highlights below.
 
 ### Fixed
+- **One tab per nickname: no more rejoin ping-pong** (`web.2`) — server log 29/11–01/12
+  (`claude/ANALYSE_LOGS_2026-12-01.md`): 4 web players logged in 5–8 times in under a minute, each session « replaced
+  by rejoin session » the previous one, until the login rate limit blocked their address; Guest24878 alternated 2.1.11
+  and 2.1.12 session by session (two tabs of one browser). New `modules/net/tab-lock.mjs`: before a new server
+  session (`App.connect` without `preserve`) a tab claims « nickname@host:port » on a BroadcastChannel; a tab
+  connected or reconnecting under that key calls `App.disconnect()` (close 4001, seat kept for the rejoin) and shows
+  « Connection lost » with the reason and a « Play here » button; the claimant waits 250 ms for answers, then 1 s more
+  if a tab stepped aside. Automatic reconnects never claim. Simultaneous claims: the tab id decides, one goes on.
+  Training, « Play nearby » and browsers without BroadcastChannel unchanged. 2 strings × 83 languages.
+  Tests: `test-tab-lock` (15).
 - **History shows every action again** (`web.1`) — `logAction` no longer drops action lines when Log interval is
   « hand » / « game », nor every line when « Enable logging » is off. Upstream `guilog.cpp` always appends to the
   History browser; `LogOnOff` / `LogInterval` only gate the log *file* writes (here the `.pdb` autosave, unchanged).

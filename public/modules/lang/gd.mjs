@@ -345,7 +345,7 @@ export const strings = {
     connErrVersion: 'Tionndadh neo-fhreagarrach',
     connErrFull: 'Tha am frithealaiche làn',
     connErrAuth: 'Dh\'fhàillig an dearbhadh',
-    connErrNickTaken: 'Tha am far-ainm air a chleachdadh', connErrElsewhere: "Chaidh do chunntas a chlàradh a-steach o thaba no uidheam eile",
+    connErrNickTaken: 'Tha am far-ainm air a chleachdadh', connErrElsewhere: "Chaidh do chunntas a chlàradh a-steach o thaba no uidheam eile", tabElsewhere: "Tha am far-ainm seo a' cluich a-nis ann an taba no uinneag eile dhen bhrabhsair seo. Brùth Cluich an-seo gus fhaighinn air ais.", tabPlayHere: "Cluich an-seo",
     connErrNickInvalid: 'Far-ainm mì-dhligheach',
     connErrMaintenance: 'Obair-càraidh',
     connErrBlocked: 'Air a bhacadh',

@@ -346,7 +346,7 @@ export const strings = {
     connErrVersion: 'Uyumsuz sürüm',
     connErrFull: 'Sunucu dolu',
     connErrAuth: 'Kimlik doğrulama başarısız',
-    connErrNickTaken: 'Takma ad zaten alınmış', connErrElsewhere: "Hesabınıza başka bir sekmeden veya cihazdan giriş yapıldı",
+    connErrNickTaken: 'Takma ad zaten alınmış', connErrElsewhere: "Hesabınıza başka bir sekmeden veya cihazdan giriş yapıldı", tabElsewhere: "Bu takma ad şu anda bu tarayıcının başka bir sekmesinde veya penceresinde oynuyor. Geri almak için Burada oyna'ya basın.", tabPlayHere: "Burada oyna",
     connErrNickInvalid: 'Geçersiz takma ad',
     connErrMaintenance: 'Bakım',
     connErrBlocked: 'Engellendi',

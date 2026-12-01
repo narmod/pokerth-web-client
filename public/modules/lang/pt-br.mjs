@@ -345,7 +345,7 @@ export const strings = {
     connErrVersion: 'Versão incompatível',
     connErrFull: 'Servidor cheio',
     connErrAuth: 'Falha na autenticação',
-    connErrNickTaken: 'Apelido já em uso', connErrElsewhere: "Sua conta foi conectada em outra aba ou outro dispositivo",
+    connErrNickTaken: 'Apelido já em uso', connErrElsewhere: "Sua conta foi conectada em outra aba ou outro dispositivo", tabElsewhere: "Este apelido agora está jogando em outra aba ou janela deste navegador. Toque em Jogar aqui para recuperá-lo.", tabPlayHere: "Jogar aqui",
     connErrNickInvalid: 'Apelido inválido',
     connErrMaintenance: 'Manutenção',
     connErrBlocked: 'Bloqueado',

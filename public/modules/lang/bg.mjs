@@ -344,7 +344,7 @@ export const strings = {
     connErrVersion: 'Несъвместима версия',
     connErrFull: 'Сървърът е пълен',
     connErrAuth: 'Неуспешна автентикация',
-    connErrNickTaken: 'Прякорът е зает', connErrElsewhere: "Профилът ви е влязъл от друг раздел или друго устройство",
+    connErrNickTaken: 'Прякорът е зает', connErrElsewhere: "Профилът ви е влязъл от друг раздел или друго устройство", tabElsewhere: "Този псевдоним вече играе в друг раздел или прозорец на този браузър. Натиснете „Играй тук“, за да го върнете.", tabPlayHere: "Играй тук",
     connErrNickInvalid: 'Невалиден прякор',
     connErrMaintenance: 'Поддръжка',
     connErrBlocked: 'Блокирано',

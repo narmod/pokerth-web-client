@@ -351,7 +351,7 @@ export const strings = {
     connErrVersion: 'Inkompatible Version',
     connErrFull: 'Server voll',
     connErrAuth: 'Authentifizierung fehlgeschlagen',
-    connErrNickTaken: 'Spitzname bereits vergeben', connErrElsewhere: "Ihr Konto wurde in einem anderen Tab oder auf einem anderen Gerät angemeldet",
+    connErrNickTaken: 'Spitzname bereits vergeben', connErrElsewhere: "Ihr Konto wurde in einem anderen Tab oder auf einem anderen Gerät angemeldet", tabElsewhere: "Dieser Spielername spielt jetzt in einem anderen Tab oder Fenster dieses Browsers. Drücke Hier spielen, um ihn zurückzuholen.", tabPlayHere: "Hier spielen",
     connErrNickInvalid: 'Ungültiger Spitzname',
     connErrMaintenance: 'Wartung',
     connErrBlocked: 'Gesperrt',

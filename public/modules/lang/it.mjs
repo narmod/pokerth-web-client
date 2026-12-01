@@ -351,7 +351,7 @@ export const strings = {
     connErrVersion: 'Versione incompatibile',
     connErrFull: 'Server pieno',
     connErrAuth: 'Autenticazione fallita',
-    connErrNickTaken: 'Nickname già in uso', connErrElsewhere: "Il tuo account si è connesso da un'altra scheda o da un altro dispositivo",
+    connErrNickTaken: 'Nickname già in uso', connErrElsewhere: "Il tuo account si è connesso da un'altra scheda o da un altro dispositivo", tabElsewhere: "Questo nickname ora sta giocando in un'altra scheda o finestra di questo browser. Premi Gioca qui per riprenderlo.", tabPlayHere: "Gioca qui",
     connErrNickInvalid: 'Nickname non valido',
     connErrMaintenance: 'Manutenzione',
     connErrBlocked: 'Bloccato',

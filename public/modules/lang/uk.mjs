@@ -343,7 +343,7 @@ export const strings = {
     connErrVersion: 'Несумісна версія',
     connErrFull: 'Сервер переповнений',
     connErrAuth: 'Помилка автентифікації',
-    connErrNickTaken: 'Псевдонім уже зайнятий', connErrElsewhere: "У ваш обліковий запис увійшли з іншої вкладки або іншого пристрою",
+    connErrNickTaken: 'Псевдонім уже зайнятий', connErrElsewhere: "У ваш обліковий запис увійшли з іншої вкладки або іншого пристрою", tabElsewhere: "Цей нік зараз грає в іншій вкладці або вікні цього браузера. Натисніть «Грати тут», щоб повернути його.", tabPlayHere: "Грати тут",
     connErrNickInvalid: 'Недійсний псевдонім',
     connErrMaintenance: 'Технічні роботи',
     connErrBlocked: 'Заблоковано',

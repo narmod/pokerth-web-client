@@ -344,7 +344,7 @@ export const strings = {
     connErrVersion: 'Μη συμβατή έκδοση',
     connErrFull: 'Ο διακομιστής είναι πλήρης',
     connErrAuth: 'Η ταυτοποίηση απέτυχε',
-    connErrNickTaken: 'Το ψευδώνυμο χρησιμοποιείται ήδη', connErrElsewhere: "Ο λογαριασμός σας συνδέθηκε από άλλη καρτέλα ή συσκευή",
+    connErrNickTaken: 'Το ψευδώνυμο χρησιμοποιείται ήδη', connErrElsewhere: "Ο λογαριασμός σας συνδέθηκε από άλλη καρτέλα ή συσκευή", tabElsewhere: "Αυτό το ψευδώνυμο παίζει τώρα σε άλλη καρτέλα ή παράθυρο αυτού του προγράμματος περιήγησης. Πατήστε Παίξε εδώ για να το πάρετε πίσω.", tabPlayHere: "Παίξε εδώ",
     connErrNickInvalid: 'Μη έγκυρο ψευδώνυμο',
     connErrMaintenance: 'Συντήρηση',
     connErrBlocked: 'Αποκλεισμένο',

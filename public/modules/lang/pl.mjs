@@ -350,7 +350,7 @@ export const strings = {
     connErrVersion: 'Niezgodna wersja',
     connErrFull: 'Serwer pełny',
     connErrAuth: 'Błąd uwierzytelniania',
-    connErrNickTaken: 'Pseudonim już zajęty', connErrElsewhere: "Twoje konto zalogowało się na innej karcie lub innym urządzeniu",
+    connErrNickTaken: 'Pseudonim już zajęty', connErrElsewhere: "Twoje konto zalogowało się na innej karcie lub innym urządzeniu", tabElsewhere: "Ten pseudonim gra teraz w innej karcie lub oknie tej przeglądarki. Naciśnij Graj tutaj, aby go odzyskać.", tabPlayHere: "Graj tutaj",
     connErrNickInvalid: 'Nieprawidłowy pseudonim',
     connErrMaintenance: 'Konserwacja',
     connErrBlocked: 'Zablokowano',

@@ -345,7 +345,7 @@ export const strings = {
     connErrVersion: 'Versão incompatível',
     connErrFull: 'Servidor cheio',
     connErrAuth: 'Falha na autenticação',
-    connErrNickTaken: 'A alcunha já está em uso', connErrElsewhere: "A sua conta foi ligada noutro separador ou noutro dispositivo",
+    connErrNickTaken: 'A alcunha já está em uso', connErrElsewhere: "A sua conta foi ligada noutro separador ou noutro dispositivo", tabElsewhere: "Esta alcunha está agora a jogar noutro separador ou janela deste navegador. Prima Jogar aqui para a recuperar.", tabPlayHere: "Jogar aqui",
     connErrNickInvalid: 'Alcunha inválida',
     connErrMaintenance: 'Manutenção',
     connErrBlocked: 'Bloqueado',

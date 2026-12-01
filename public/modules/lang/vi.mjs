@@ -344,7 +344,7 @@ export const strings = {
     connErrVersion: 'Phiên bản không tương thích',
     connErrFull: 'Máy chủ đã đầy',
     connErrAuth: 'Xác thực thất bại',
-    connErrNickTaken: 'Biệt danh đã được dùng', connErrElsewhere: "Tài khoản của bạn đã được đăng nhập từ một thẻ hoặc thiết bị khác",
+    connErrNickTaken: 'Biệt danh đã được dùng', connErrElsewhere: "Tài khoản của bạn đã được đăng nhập từ một thẻ hoặc thiết bị khác", tabElsewhere: "Biệt danh này hiện đang chơi trong một thẻ hoặc cửa sổ khác của trình duyệt này. Nhấn Chơi ở đây để lấy lại.", tabPlayHere: "Chơi ở đây",
     connErrNickInvalid: 'Biệt danh không hợp lệ',
     connErrMaintenance: 'Bảo trì',
     connErrBlocked: 'Bị chặn',

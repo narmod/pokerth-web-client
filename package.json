@@ -1,6 +1,6 @@
 {
   "name": "pokerth-web-client",
-  "version": "2.1.12-web.1",
+  "version": "2.1.12-web.2",
   "description": "Experimental modern web client for PokerTH using a WebSocket-to-TCP proxy.",
   "main": "proxy.js",
   "private": false,
@@ -110,6 +110,7 @@
     "test:msg-hand": "node scripts/test-msg-hand.mjs",
     "test:seat-render": "node scripts/test-seat-render.mjs",
     "test:msg-lobby": "node scripts/test-msg-lobby.mjs",
+    "test:tab-lock": "node scripts/test-tab-lock.mjs",
     "test:msg-social": "node scripts/test-msg-social.mjs",
     "test:invite-link": "node scripts/test-invite-link.mjs",
     "test:table-cards": "node scripts/test-table-cards.mjs",

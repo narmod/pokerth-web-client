@@ -344,7 +344,7 @@ export const strings = {
     connErrVersion: 'Nesuderinama versija',
     connErrFull: 'Serveris pilnas',
     connErrAuth: 'Autentifikavimas nepavyko',
-    connErrNickTaken: 'Slapyvardis jau naudojamas', connErrElsewhere: "Į jūsų paskyrą prisijungta kitame skirtuke arba įrenginyje",
+    connErrNickTaken: 'Slapyvardis jau naudojamas', connErrElsewhere: "Į jūsų paskyrą prisijungta kitame skirtuke arba įrenginyje", tabElsewhere: "Šis slapyvardis dabar žaidžia kitame šios naršyklės skirtuke ar lange. Paspauskite Žaisti čia, kad jį susigrąžintumėte.", tabPlayHere: "Žaisti čia",
     connErrNickInvalid: 'Netinkamas slapyvardis',
     connErrMaintenance: 'Techninė priežiūra',
     connErrBlocked: 'Užblokuota',

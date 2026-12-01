@@ -343,7 +343,7 @@ export const strings = {
     connErrVersion: 'Inkompatibel version',
     connErrFull: 'Servern är full',
     connErrAuth: 'Autentisering misslyckades',
-    connErrNickTaken: 'Smeknamnet är upptaget', connErrElsewhere: "Ditt konto loggades in från en annan flik eller enhet",
+    connErrNickTaken: 'Smeknamnet är upptaget', connErrElsewhere: "Ditt konto loggades in från en annan flik eller enhet", tabElsewhere: "Det här smeknamnet spelar nu i en annan flik eller ett annat fönster i den här webbläsaren. Tryck på Spela här för att ta tillbaka det.", tabPlayHere: "Spela här",
     connErrNickInvalid: 'Ogiltigt smeknamn',
     connErrMaintenance: 'Underhåll',
     connErrBlocked: 'Blockerad',

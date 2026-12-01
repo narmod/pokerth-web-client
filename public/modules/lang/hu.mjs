@@ -344,7 +344,7 @@ export const strings = {
     connErrVersion: 'Inkompatibilis verzió',
     connErrFull: 'A szerver megtelt',
     connErrAuth: 'A hitelesítés sikertelen',
-    connErrNickTaken: 'A becenév foglalt', connErrElsewhere: "A fiókodba egy másik lapon vagy eszközön jelentkeztek be",
+    connErrNickTaken: 'A becenév foglalt', connErrElsewhere: "A fiókodba egy másik lapon vagy eszközön jelentkeztek be", tabElsewhere: "Ez a becenév most a böngésző egy másik lapján vagy ablakában játszik. Nyomd meg a Játék itt gombot a visszavételhez.", tabPlayHere: "Játék itt",
     connErrNickInvalid: 'Érvénytelen becenév',
     connErrMaintenance: 'Karbantartás',
     connErrBlocked: 'Letiltva',

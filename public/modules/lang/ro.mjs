@@ -344,7 +344,7 @@ export const strings = {
     connErrVersion: 'Versiune incompatibilă',
     connErrFull: 'Serverul este plin',
     connErrAuth: 'Autentificare eșuată',
-    connErrNickTaken: 'Pseudonimul este ocupat', connErrElsewhere: "Contul tău s-a conectat dintr-o altă filă sau de pe alt dispozitiv",
+    connErrNickTaken: 'Pseudonimul este ocupat', connErrElsewhere: "Contul tău s-a conectat dintr-o altă filă sau de pe alt dispozitiv", tabElsewhere: "Acest pseudonim joacă acum într-o altă filă sau fereastră a acestui browser. Apăsați Joacă aici pentru a-l lua înapoi.", tabPlayHere: "Joacă aici",
     connErrNickInvalid: 'Pseudonim invalid',
     connErrMaintenance: 'Mentenanță',
     connErrBlocked: 'Blocat',

@@ -343,7 +343,7 @@ export const strings = {
     connErrVersion: 'Inkompatibel versjon',
     connErrFull: 'Serveren er full',
     connErrAuth: 'Autentisering mislyktes',
-    connErrNickTaken: 'Kallenavnet er opptatt', connErrElsewhere: "Kontoen din ble logget inn fra en annen fane eller enhet",
+    connErrNickTaken: 'Kallenavnet er opptatt', connErrElsewhere: "Kontoen din ble logget inn fra en annen fane eller enhet", tabElsewhere: "Dette kallenavnet spiller nå i en annen fane eller et annet vindu i denne nettleseren. Trykk Spill her for å ta det tilbake.", tabPlayHere: "Spill her",
     connErrNickInvalid: 'Ugyldig kallenavn',
     connErrMaintenance: 'Vedlikehold',
     connErrBlocked: 'Blokkert',

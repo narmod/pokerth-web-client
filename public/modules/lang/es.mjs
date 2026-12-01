@@ -352,7 +352,7 @@ export const strings = {
     connErrVersion: 'Versión incompatible',
     connErrFull: 'Servidor lleno',
     connErrAuth:'Error de autenticación',
-    connErrNickTaken: 'Apodo ya en uso', connErrElsewhere: "Tu cuenta se ha conectado desde otra pestaña u otro dispositivo",
+    connErrNickTaken: 'Apodo ya en uso', connErrElsewhere: "Tu cuenta se ha conectado desde otra pestaña u otro dispositivo", tabElsewhere: "Este apodo está jugando ahora en otra pestaña o ventana de este navegador. Pulsa Jugar aquí para recuperarlo.", tabPlayHere: "Jugar aquí",
     connErrNickInvalid: 'Apodo no válido',
     connErrMaintenance: 'Mantenimiento',
     connErrBlocked: 'Bloqueado',
