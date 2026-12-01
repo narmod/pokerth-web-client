@@ -826,7 +826,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Liity yhteisöön Discordissa',
     privacyTitle:'Tietosuoja',
-    pvUpdated:'Viimeksi päivitetty: 19. lokakuuta 2026',
+    pvUpdated:"Viimeksi päivitetty: 1. joulukuuta 2026",
     pvWhoH:'Kuka tätä ylläpitää',
     pvWho:'PokerTH-verkkoasiakas on vapaa ja avoimen lähdekoodin harrastusprojekti, jota ylläpitää yksityishenkilö, Arnaud Obscur (”narmod”), yhteistyössä PokerTH-projektin kanssa. Se ei ole yritys eikä sillä ole kaupallista tarkoitusta: ei mainoksia, ei tietojen myyntiä, ei mainosprofilointia, ei kolmansien osapuolten seuraimia.',
     pvLocalH:'Mikä pysyy selaimessasi',

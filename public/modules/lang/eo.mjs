@@ -560,7 +560,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Aliĝu al la komunumo ĉe Discord',
     privacyTitle:'Privateco',
-    pvUpdated:'Laste ĝisdatigita: 19 oktobro 2026',
+    pvUpdated:"Laste ĝisdatigita: 1 decembro 2026",
     pvWhoH:'Kiu mastrumas ĉi tion',
     pvWho:'La retkliento de PokerTH estas libera kaj malfermitkoda hobia projekto, prizorgata de privatulo, Arnaud Obscur ("narmod"), kunlabore kun la projekto PokerTH. Ĝi ne estas firmao kaj ne havas komercan celon: neniuj reklamoj, neniu vendo de datumoj, neniu reklama profilado, neniuj eksteraj spuriloj.',
     pvLocalH:'Kio restas en via retumilo',

@@ -556,7 +556,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Discord پر کمیونٹی میں شامل ہوں',
     privacyTitle:'رازداری',
-    pvUpdated:'آخری تازہ کاری: ۱۹ اکتوبر ۲۰۲۶',
+    pvUpdated:"آخری تازہ کاری: ۱ دسمبر ۲۰۲۶",
     pvWhoH:'اسے کون چلاتا ہے',
     pvWho:'PokerTH ویب کلائنٹ ایک آزاد اور اوپن سورس شوقیہ منصوبہ ہے، جسے ایک فرد، Arnaud Obscur ‏("narmod")، PokerTH منصوبے کے تعاون سے چلاتا ہے۔ یہ کوئی کمپنی نہیں اور اس کا کوئی تجارتی مقصد نہیں: نہ اشتہار، نہ ڈیٹا کی فروخت، نہ اشتہاری پروفائلنگ، نہ تیسرے فریق کے ٹریکر۔',
     pvLocalH:'جو آپ کے براؤزر میں رہتا ہے',

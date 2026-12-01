@@ -558,7 +558,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Bergabunglah dengan komunitas di Discord',
     privacyTitle:'Privasi',
-    pvUpdated:'Terakhir diperbarui: 19 Oktober 2026',
+    pvUpdated:"Terakhir diperbarui: 1 Desember 2026",
     pvWhoH:'Siapa yang menjalankan ini',
     pvWho:'Klien Web PokerTH adalah proyek hobi gratis dan sumber terbuka, dipelihara oleh perorangan, Arnaud Obscur ("narmod"), bekerja sama dengan proyek PokerTH. Ini bukan perusahaan dan tidak memiliki tujuan komersial: tanpa iklan, tanpa penjualan data, tanpa profil iklan, tanpa pelacak pihak ketiga.',
     pvLocalH:'Yang tetap di peramban Anda',

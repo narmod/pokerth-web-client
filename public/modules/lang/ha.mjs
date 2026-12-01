@@ -560,7 +560,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Shiga al\'umma a Discord',
     privacyTitle:'Sirri',
-    pvUpdated:'An sabunta na ƙarshe: 19 ga Oktoba 2026',
+    pvUpdated:"An sabunta na ƙarshe: 1 ga Disamba 2026",
     pvWhoH:'Wa ke gudanar da wannan',
     pvWho:'Abokin cinikin yanar gizo na PokerTH aiki ne na sha\'awa na kyauta kuma buɗaɗɗen tushe, wanda wani mutum, Arnaud Obscur ("narmod"), ke kula da shi tare da haɗin gwiwar aikin PokerTH. Ba kamfani ba ne kuma ba shi da manufar kasuwanci: babu talla, babu sayar da bayanai, babu bibiyar talla, babu masu bibiya na wasu.',
     pvLocalH:'Abin da ke zama a burauzarka',

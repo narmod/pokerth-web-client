@@ -827,7 +827,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Tham gia cộng đồng trên Discord',
     privacyTitle:'Quyền riêng tư',
-    pvUpdated:'Cập nhật lần cuối: 19 tháng 10, 2026',
+    pvUpdated:"Cập nhật lần cuối: 1 tháng 12, 2026",
     pvWhoH:'Ai vận hành trang này',
     pvWho:'PokerTH Web Client là một dự án sở thích tự do, mã nguồn mở, được duy trì bởi một cá nhân, Arnaud Obscur (“narmod”), hợp tác với dự án PokerTH. Đây không phải công ty và không có mục đích thương mại: không quảng cáo, không bán dữ liệu, không lập hồ sơ quảng cáo, không trình theo dõi bên thứ ba.',
     pvLocalH:'Những gì lưu trong trình duyệt của bạn',

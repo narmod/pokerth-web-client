@@ -826,7 +826,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Prisijunkite prie bendruomenės „Discord“',
     privacyTitle:'Privatumas',
-    pvUpdated:'Paskutinį kartą atnaujinta: 2026 m. spalio 19 d.',
+    pvUpdated:"Paskutinį kartą atnaujinta: 2026 m. gruodžio 1 d.",
     pvWhoH:'Kas tai prižiūri',
     pvWho:'„PokerTH“ žiniatinklio klientas – laisvas atvirojo kodo mėgėjiškas projektas, kurį prižiūri privatus asmuo Arnaud Obscur („narmod“), bendradarbiaudamas su „PokerTH“ projektu. Tai ne įmonė ir jokių komercinių tikslų nėra: jokių reklamų, jokio duomenų pardavimo, jokio reklaminio profiliavimo, jokių trečiųjų šalių sekimo priemonių.',
     pvLocalH:'Kas lieka jūsų naršyklėje',

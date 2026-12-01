@@ -560,7 +560,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Ymunwch â\'r gymuned ar Discord',
     privacyTitle:'Preifatrwydd',
-    pvUpdated:'Diweddarwyd ddiwethaf: 19 Hydref 2026',
+    pvUpdated:"Diweddarwyd ddiwethaf: 1 Rhagfyr 2026",
     pvWhoH:'Pwy sy\'n rhedeg hwn',
     pvWho:'Prosiect hobi rhydd a chod agored yw cleient gwe PokerTH, sy\'n cael ei gynnal gan unigolyn, Arnaud Obscur ("narmod"), mewn cydweithrediad â phrosiect PokerTH. Nid cwmni mohono ac nid oes ganddo nod masnachol: dim hysbysebion, dim gwerthu data, dim proffilio hysbysebu, dim tracwyr trydydd parti.',
     pvLocalH:'Beth sy\'n aros yn eich porwr',

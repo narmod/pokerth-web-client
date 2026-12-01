@@ -557,7 +557,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Discord वर कम्युनिटीत सामील व्हा',
     privacyTitle:'गोपनीयता',
-    pvUpdated:'शेवटचं अपडेट: 19 ऑक्टोबर 2026',
+    pvUpdated:"शेवटचं अपडेट: 1 डिसेंबर 2026",
     pvWhoH:'हे कोण चालवतं',
     pvWho:'PokerTH Web Client हा मोफत, ओपन सोर्स छंद प्रोजेक्ट आहे; Arnaud Obscur ("narmod") ही एक व्यक्ती PokerTH प्रोजेक्टच्या सहकार्याने त्याची देखभाल करते. ही कंपनी नाही आणि याचा कोणताही व्यावसायिक हेतू नाही: जाहिराती नाहीत, डेटा विक्री नाही, जाहिरात प्रोफाइलिंग नाही आणि थर्ड-पार्टी ट्रॅकर्स नाहीत.',
     pvLocalH:'तुमच्या ब्राउझरमध्ये काय राहतं',

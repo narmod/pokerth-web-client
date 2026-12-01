@@ -830,7 +830,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Word lid van de community op Discord',
     privacyTitle:'Privacy',
-    pvUpdated:'Laatst bijgewerkt: 19 oktober 2026',
+    pvUpdated:"Laatst bijgewerkt: 1 december 2026",
     pvWhoH:'Wie beheert dit',
     pvWho:'De PokerTH-webclient is een vrij en open-source hobbyproject, onderhouden door een particulier, Arnaud Obscur (“narmod”), in samenwerking met het PokerTH-project. Het is geen bedrijf en heeft geen commercieel doel: geen advertenties, geen verkoop van gegevens, geen advertentieprofilering, geen trackers van derden.',
     pvLocalH:'Wat in je browser blijft',

@@ -556,7 +556,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'به جامعه در Discord بپیوندید',
     privacyTitle:'حریم خصوصی',
-    pvUpdated:'آخرین به‌روزرسانی: ۱۹ اکتبر ۲۰۲۶',
+    pvUpdated:"آخرین به‌روزرسانی: ۱ دسامبر ۲۰۲۶",
     pvWhoH:'چه کسی این را می‌گرداند',
     pvWho:'کلاینت وب PokerTH یک پروژهٔ تفریحی آزاد و متن‌باز است که یک فرد، Arnaud Obscur ‏(«narmod»)، با همکاری پروژهٔ PokerTH نگه می‌دارد. شرکت نیست و هدف تجاری ندارد: بدون تبلیغ، بدون فروش داده، بدون نمایه‌سازی تبلیغاتی، بدون ردیاب شخص ثالث.',
     pvLocalH:'آنچه در مرورگرتان می‌ماند',

@@ -830,7 +830,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Gabh pàirt sa choimhearsnachd air Discord',
     privacyTitle:'Prìobhaideachd',
-    pvUpdated:'Air ùrachadh mu dheireadh: 19 an Dàmhair 2026',
+    pvUpdated:"Air ùrachadh mu dheireadh: 1 an Dùbhlachd 2026",
     pvWhoH:'Cò tha a\' ruith seo',
     pvWho:'Tha cliant-lìn PokerTH na phròiseact cur-seachad saor le còd fosgailte, air a chumail suas le neach fa leth, Arnaud Obscur (“narmod”), ann an co-obrachadh le pròiseact PokerTH. Chan e companaidh a th\' ann agus chan eil adhbhar malairteach aige: gun sanasachd, gun reic dàta, gun phròifileadh shanasan, gun luchd-tracaidh treas-phàrtaidh.',
     pvLocalH:'Na dh\'fhuiricheas sa bhrabhsair agad',

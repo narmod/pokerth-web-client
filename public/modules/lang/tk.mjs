@@ -560,7 +560,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Discord-daky jemgyýete goşulyň',
     privacyTitle:'Gizlinlik',
-    pvUpdated:'Soňky täzelenme: 2026-njy ýylyň 19-njy oktýabry',
+    pvUpdated:"Soňky täzelenme: 2026-njy ýylyň 1-nji dekabry",
     pvWhoH:'Muny kim alyp barýar',
     pvWho:'PokerTH web müşderisi — bir adamyň, Arnaud Obscur ("narmod"), PokerTH taslamasy bilen hyzmatdaşlykda alyp barýan mugt we açyk çeşmeli meýletin taslamasy. Bu kompaniýa däl we täjirçilik maksady ýok: mahabat ýok, maglumat satylmaýar, mahabat yzarlamasy ýok, üçünji tarapyň yzarlaýjylary ýok.',
     pvLocalH:'Brauzeriňizde näme galýar',

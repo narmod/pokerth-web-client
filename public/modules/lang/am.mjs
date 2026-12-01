@@ -557,7 +557,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'በ Discord ላይ ማህበረሰቡን ይቀላቀሉ',
     privacyTitle:'ግላዊነት',
-    pvUpdated:'ለመጨረሻ ጊዜ የዘመነው፦ ጥቅምት 19, 2026',
+    pvUpdated:"ለመጨረሻ ጊዜ የዘመነው፦ ዲሴምበር 1, 2026",
     pvWhoH:'ይህን ማን ያስተዳድራል',
     pvWho:'የ PokerTH የድር ደንበኛ በአንድ ግለሰብ Arnaud Obscur ("narmod") ከ PokerTH ፕሮጀክት ጋር በመተባበር የሚጠበቅ ነጻ እና ክፍት ምንጭ የትርፍ ጊዜ ፕሮጀክት ነው። ኩባንያ አይደለም እና የንግድ ዓላማ የለውም፦ ማስታወቂያዎች የሉም፣ የውሂብ ሽያጭ የለም፣ የማስታወቂያ መገለጫ የለም፣ የሶስተኛ ወገን መከታተያዎች የሉም።',
     pvLocalH:'በአሳሽዎ ውስጥ የሚቆየው',

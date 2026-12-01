@@ -560,7 +560,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Batu komunitatera Discord-en',
     privacyTitle:'Pribatutasuna',
-    pvUpdated:'Azken eguneraketa: 2026ko urriaren 19a',
+    pvUpdated:"Azken eguneraketa: 2026ko abenduaren 1a",
     pvWhoH:'Nork kudeatzen du hau',
     pvWho:'PokerTH web bezeroa doako eta kode irekiko zaletasun-proiektu bat da, pertsona batek mantentzen duena, Arnaud Obscur-ek («narmod»), PokerTH proiektuarekin lankidetzan. Ez da enpresa bat eta ez du helburu komertzialik: ez dago iragarkirik, ez datu-salmentarik, ez publizitate-profilaketarik, ez hirugarrenen jarraitzailerik.',
     pvLocalH:'Zer geratzen den zure nabigatzailean',

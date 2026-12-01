@@ -7494,7 +7494,7 @@ function seoFaqPage(res, method, lang) {
 // advertised only when its catalogue carries every key below; the heading and
 // the search description come from seo-i18n/privacy.js.
 var PV_KEYS = ['pvUpdated', 'pvWhoH', 'pvWho', 'pvLocalH', 'pvLocal', 'pvServerH',
-  'pvSrv1', 'pvSrvSync', 'pvSrvErr', 'pvSrvVotes', 'pvSrvGuide', 'pvSrv3', 'pvSrvLan', 'pvSrv2',
+  'pvSrv1', 'pvSrvSync', 'pvSrvErr', 'pvSrvVotes', 'pvSrvGuide', 'pvSrv3', 'pvSrvLan', 'pvSrv2', 'pvSrvLog',
   'pvThirdH', 'pvThird', 'pvThirdTr', 'pvThirdRadio', 'pvThirdPdb', 'pvAcctH', 'pvAcct',
   'pvLicH', 'pvLic1', 'pvLicSrc', 'pvLicLicense', 'pvLicGnu', 'pvLic2',
   'pvRightsH', 'pvRights', 'pvRightsGh'];
@@ -7544,7 +7544,7 @@ function _seoPrivacyFromCat(S, h1) {
     '<p class="updated">' + esc(S.pvUpdated) + '</p>' +
     h2('pvWhoH') + p('pvWho') +
     h2('pvLocalH') + p('pvLocal') +
-    h2('pvServerH') + '<ul>' + ['pvSrv1', 'pvSrvSync', 'pvSrvErr', 'pvSrvVotes', 'pvSrvGuide', 'pvSrv3', 'pvSrvLan', 'pvSrv2'].map(item).join('') + '</ul>' +
+    h2('pvServerH') + '<ul>' + ['pvSrv1', 'pvSrvSync', 'pvSrvErr', 'pvSrvVotes', 'pvSrvGuide', 'pvSrv3', 'pvSrvLan', 'pvSrv2', 'pvSrvLog'].map(item).join('') + '</ul>' +
     h2('pvThirdH') + p('pvThird') + p('pvThirdTr') + p('pvThirdRadio') + p('pvThirdPdb') +
     h2('pvAcctH') + p('pvAcct') +
     '<p>' + a('https://www.pokerth.net/ucp.php?mode=privacy', 'pokerth.net/ucp.php?mode=privacy') + '</p>' +

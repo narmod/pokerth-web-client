@@ -560,7 +560,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Discord’da hamjamiyatga qoʻshiling',
     privacyTitle:'Maxfiylik',
-    pvUpdated:'Oxirgi yangilanish: 2026-yil 19-oktabr',
+    pvUpdated:"Oxirgi yangilanish: 2026-yil 1-dekabr",
     pvWhoH:'Buni kim yuritadi',
     pvWho:'PokerTH veb-mijozi — bepul va ochiq kodli havaskorlik loyihasi boʻlib, uni jismoniy shaxs Arnaud Obscur ("narmod") PokerTH loyihasi bilan hamkorlikda yuritadi. Bu kompaniya emas va hech qanday tijorat maqsadi yoʻq: reklama yoʻq, maʼlumotlar sotilmaydi, reklama profillari tuzilmaydi, uchinchi tomon kuzatuvchilari yoʻq.',
     pvLocalH:'Brauzeringizda nima qoladi',

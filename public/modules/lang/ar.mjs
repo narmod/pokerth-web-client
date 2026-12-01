@@ -559,7 +559,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'انضم إلى المجتمع على Discord',
     privacyTitle:'الخصوصية',
-    pvUpdated:'آخر تحديث: 19 أكتوبر 2026',
+    pvUpdated:"آخر تحديث: 1 ديسمبر 2026",
     pvWhoH:'من يدير هذا',
     pvWho:'عميل ويب PokerTH مشروع هواية حر ومفتوح المصدر، يديره فرد، Arnaud Obscur ‏(«narmod»)، بالتعاون مع مشروع PokerTH. ليس شركة ولا غرض تجاري له: لا إعلانات، لا بيع بيانات، لا تنميط إعلاني، لا متتبّعات طرف ثالث.',
     pvLocalH:'ما يبقى في متصفحك',

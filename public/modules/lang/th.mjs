@@ -558,7 +558,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'เข้าร่วมชุมชนบน Discord',
     privacyTitle:'ความเป็นส่วนตัว',
-    pvUpdated:'อัปเดตล่าสุด: 19 ตุลาคม 2026',
+    pvUpdated:"อัปเดตล่าสุด: 1 ธันวาคม 2026",
     pvWhoH:'ใครดูแลสิ่งนี้',
     pvWho:'PokerTH Web Client เป็นโครงการงานอดิเรกฟรีและโอเพนซอร์ส ดูแลโดยบุคคลคนเดียวคือ Arnaud Obscur ("narmod") ร่วมมือกับโครงการ PokerTH ไม่ใช่บริษัทและไม่มีจุดประสงค์เชิงพาณิชย์: ไม่มีโฆษณา ไม่ขายข้อมูล ไม่ทำโปรไฟล์โฆษณา ไม่มีตัวติดตามบุคคลที่สาม',
     pvLocalH:'สิ่งที่อยู่ในเบราว์เซอร์ของคุณ',

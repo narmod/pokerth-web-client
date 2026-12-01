@@ -827,7 +827,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Sluit aan by die gemeenskap op Discord',
     privacyTitle:'Privaatheid',
-    pvUpdated:'Laas opgedateer: 19 Oktober 2026',
+    pvUpdated:"Laas opgedateer: 1 Desember 2026",
     pvWhoH:'Wie bedryf dit',
     pvWho:'Die PokerTH-webkliënt is \'n vrye oopbron-stokperdjieprojek, onderhou deur \'n individu, Arnaud Obscur (“narmod”), in samewerking met die PokerTH-projek. Dit is nie \'n maatskappy nie en het geen kommersiële doel nie: geen advertensies, geen verkoop van data, geen advertensieprofilering, geen derdeparty-spoorders nie.',
     pvLocalH:'Wat in jou blaaier bly',

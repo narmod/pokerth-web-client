@@ -560,7 +560,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Bí páirteach sa phobal ar Discord',
     privacyTitle:'Príobháideacht',
-    pvUpdated:'Nuashonraithe go deireanach: 19 Deireadh Fómhair 2026',
+    pvUpdated:"Nuashonraithe go deireanach: 1 Nollaig 2026",
     pvWhoH:'Cé a reáchtálann é seo',
     pvWho:'Tionscadal caitheamh aimsire saor agus foinse oscailte is ea cliant gréasáin PokerTH, á chothabháil ag duine aonair, Arnaud Obscur ("narmod"), i gcomhar le tionscadal PokerTH. Ní comhlacht é agus níl aon aidhm tráchtála aige: gan fógraí, gan díol sonraí, gan próifíliú fógraíochta, gan rianaitheoirí tríú páirtí.',
     pvLocalH:'Cad a fhanann i do bhrabhsálaí',

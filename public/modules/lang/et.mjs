@@ -550,7 +550,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Liitu kogukonnaga Discordis',
     privacyTitle:'Privaatsus',
-    pvUpdated:'Viimati uuendatud: 19. oktoober 2026',
+    pvUpdated:"Viimati uuendatud: 1. detsember 2026",
     pvWhoH:'Kes seda haldab',
     pvWho:'PokerTH veebiklient on vaba ja avatud lähtekoodiga harrastusprojekt, mida haldab üksikisik Arnaud Obscur („narmod“) koostöös PokerTH projektiga. See ei ole ettevõte ega oma ärilist eesmärki: reklaame ei ole, andmeid ei müüda, reklaamiprofiile ei koostata ja kolmandate osapoolte jälitajaid ei kasutata.',
     pvLocalH:'Mis jääb sinu brauserisse',

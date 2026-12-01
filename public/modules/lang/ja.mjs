@@ -822,7 +822,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Discordコミュニティに参加しよう',
     privacyTitle:'プライバシー',
-    pvUpdated:'最終更新: 2026年10月19日',
+    pvUpdated:"最終更新: 2026年12月1日",
     pvWhoH:'運営者について',
     pvWho:'PokerTH ウェブクライアントは、PokerTH プロジェクトと協力して個人（Arnaud Obscur「narmod」）が維持している、自由なオープンソースの趣味プロジェクトです。企業ではなく、商業目的はありません。広告なし、データ販売なし、広告プロファイリングなし、第三者トラッカーなしです。',
     pvLocalH:'ブラウザに保存されるもの',

@@ -556,7 +556,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Komdu í samfélagið á Discord',
     privacyTitle:'Persónuvernd',
-    pvUpdated:'Síðast uppfært: 19. október 2026',
+    pvUpdated:"Síðast uppfært: 1. desember 2026",
     pvWhoH:'Hver rekur þetta',
     pvWho:'PokerTH Web Client er ókeypis, opið áhugamannaverkefni sem einstaklingur, Arnaud Obscur („narmod“), heldur úti í samstarfi við PokerTH verkefnið. Þetta er ekki fyrirtæki og hefur engan viðskiptalegan tilgang: engar auglýsingar, engin sala gagna, engin auglýsingagreining og engir rekjarar þriðja aðila.',
     pvLocalH:'Það sem verður eftir í vafranum þínum',

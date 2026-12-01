@@ -827,7 +827,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Csatlakozz a közösséghez a Discordon',
     privacyTitle:'Adatvédelem',
-    pvUpdated:'Utolsó frissítés: 2026. október 19.',
+    pvUpdated:"Utolsó frissítés: 2026. december 1.",
     pvWhoH:'Ki üzemelteti',
     pvWho:'A PokerTH webes kliens egy szabad, nyílt forráskódú hobbiprojekt, amelyet egy magánszemély, Arnaud Obscur („narmod”) tart karban a PokerTH projekttel együttműködve. Nem cég, és nincs kereskedelmi célja: nincs reklám, nincs adateladás, nincs hirdetési profilozás, nincsenek harmadik féltől származó követők.',
     pvLocalH:'Mi marad a böngésződben',

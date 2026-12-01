@@ -558,7 +558,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Sumali sa komunidad sa Discord',
     privacyTitle:'Privacy',
-    pvUpdated:'Huling na-update: Oktubre 19, 2026',
+    pvUpdated:"Huling na-update: Disyembre 1, 2026",
     pvWhoH:'Sino ang nagpapatakbo nito',
     pvWho:'Ang PokerTH Web Client ay isang libre at open-source na hobby project, pinapanatili ng isang indibidwal, si Arnaud Obscur ("narmod"), sa pakikipagtulungan sa proyektong PokerTH. Hindi ito kumpanya at walang komersyal na layunin: walang ad, walang pagbebenta ng data, walang advertising profiling, walang third-party tracker.',
     pvLocalH:'Ang nananatili sa iyong browser',

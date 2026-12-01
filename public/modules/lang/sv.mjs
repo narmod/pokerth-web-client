@@ -825,7 +825,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Gå med i gemenskapen på Discord',
     privacyTitle:'Integritet',
-    pvUpdated:'Senast uppdaterad: 19 oktober 2026',
+    pvUpdated:"Senast uppdaterad: 1 december 2026",
     pvWhoH:'Vem driver detta',
     pvWho:'PokerTH-webbklienten är ett fritt hobbyprojekt med öppen källkod, som underhålls av en privatperson, Arnaud Obscur (”narmod”), i samarbete med PokerTH-projektet. Det är inget företag och har inget kommersiellt syfte: inga annonser, ingen försäljning av data, ingen annonsprofilering, inga tredjepartsspårare.',
     pvLocalH:'Vad som stannar i din webbläsare',

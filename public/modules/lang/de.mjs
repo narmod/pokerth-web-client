@@ -834,7 +834,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Tritt der Community auf Discord bei',
     privacyTitle:'Datenschutz',
-    pvUpdated:'Zuletzt aktualisiert: 19. Oktober 2026',
+    pvUpdated:"Zuletzt aktualisiert: 1. Dezember 2026",
     pvWhoH:'Wer betreibt das',
     pvWho:'Der PokerTH Web Client ist ein freies Open-Source-Hobbyprojekt, gepflegt von einer Privatperson, Arnaud Obscur („narmod“), in Zusammenarbeit mit dem PokerTH-Projekt. Es ist kein Unternehmen und verfolgt keinen kommerziellen Zweck: keine Werbung, kein Datenverkauf, kein Werbeprofiling, keine Tracker von Drittanbietern.',
     pvLocalH:'Was in Ihrem Browser bleibt',

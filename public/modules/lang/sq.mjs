@@ -559,7 +559,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Bashkohu me komunitetin në Discord',
     privacyTitle:'Privatësia',
-    pvUpdated:'Përditësuar për herë të fundit: 19 tetor 2026',
+    pvUpdated:"Përditësuar për herë të fundit: 1 dhjetor 2026",
     pvWhoH:'Kush e menaxhon këtë',
     pvWho:'Klienti Web i PokerTH është një projekt hobi falas dhe me burim të hapur, i mirëmbajtur nga një individ, Arnaud Obscur (“narmod”), në bashkëpunim me projektin PokerTH. Nuk është kompani dhe nuk ka qëllim komercial: pa reklama, pa shitje të dhënash, pa profilizim reklamash, pa gjurmues të palëve të treta.',
     pvLocalH:'Çfarë mbetet në shfletuesin tënd',

@@ -822,7 +822,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'加入 Discord 社群',
     privacyTitle:'隱私',
-    pvUpdated:'最後更新：2026年10月19日',
+    pvUpdated:"最後更新：2026年12月1日",
     pvWhoH:'營運者',
     pvWho:'PokerTH 網頁用戶端是一個自由開源的業餘專案，由個人 Arnaud Obscur（“narmod”）與 PokerTH 專案合作維護。它不是公司，沒有商業目的：無廣告、不出售資料、無廣告輪廓分析、無第三方追蹤器。',
     pvLocalH:'保留在瀏覽器中的內容',

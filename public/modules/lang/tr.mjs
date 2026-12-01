@@ -827,7 +827,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Discord\'da topluluğa katıl',
     privacyTitle:'Gizlilik',
-    pvUpdated:'Son güncelleme: 19 Ekim 2026',
+    pvUpdated:"Son güncelleme: 1 Aralık 2026",
     pvWhoH:'Bunu kim yürütüyor',
     pvWho:'PokerTH Web İstemcisi, PokerTH projesiyle iş birliği içinde bir birey, Arnaud Obscur (“narmod”) tarafından sürdürülen özgür ve açık kaynaklı bir hobi projesidir. Bir şirket değildir ve ticari amacı yoktur: reklam yok, veri satışı yok, reklam profillemesi yok, üçüncü taraf izleyici yok.',
     pvLocalH:'Tarayıcınızda kalanlar',

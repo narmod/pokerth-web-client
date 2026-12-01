@@ -558,7 +558,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Jiunge na jumuiya kwenye Discord',
     privacyTitle:'Faragha',
-    pvUpdated:'Ilisasishwa mwisho: Oktoba 19, 2026',
+    pvUpdated:"Ilisasishwa mwisho: Desemba 1, 2026",
     pvWhoH:'Nani anaendesha hii',
     pvWho:'PokerTH Web Client ni mradi wa hobi wa bure na wa chanzo huria, unaosimamiwa na mtu mmoja, Arnaud Obscur ("narmod"), kwa ushirikiano na mradi wa PokerTH. Si kampuni na hauna lengo la kibiashara: hakuna matangazo, hakuna uuzaji wa data, hakuna wasifu wa matangazo, hakuna vifuatiliaji vya wengine.',
     pvLocalH:'Kinachobaki kwenye kivinjari chako',

@@ -558,7 +558,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Discord-এ কমিউনিটিতে যোগ দিন',
     privacyTitle:'গোপনীয়তা',
-    pvUpdated:'সর্বশেষ আপডেট: ১৯ অক্টোবর ২০২৬',
+    pvUpdated:"সর্বশেষ আপডেট: ১ ডিসেম্বর ২০২৬",
     pvWhoH:'কে এটি চালায়',
     pvWho:'PokerTH Web Client একটি ফ্রি ও ওপেন-সোর্স শখের প্রকল্প, একজন ব্যক্তি Arnaud Obscur ("narmod") দ্বারা রক্ষণাবেক্ষণ করা হয়, PokerTH প্রকল্পের সহযোগিতায়। এটি কোনো কোম্পানি নয় এবং কোনো বাণিজ্যিক উদ্দেশ্য নেই: কোনো বিজ্ঞাপন নেই, ডেটা বিক্রি নেই, বিজ্ঞাপনী প্রোফাইলিং নেই, তৃতীয় পক্ষের ট্র্যাকার নেই।',
     pvLocalH:'আপনার ব্রাউজারে যা থাকে',

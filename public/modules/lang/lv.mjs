@@ -559,7 +559,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Pievienojies kopienai Discord',
     privacyTitle:'Privātums',
-    pvUpdated:'Pēdējoreiz atjaunināts: 2026. gada 19. oktobrī',
+    pvUpdated:"Pēdējoreiz atjaunināts: 2026. gada 1. decembrī",
     pvWhoH:'Kas to uztur',
     pvWho:'PokerTH tīmekļa klients ir brīvs un atvērtā pirmkoda hobija projekts, ko uztur privātpersona Arnaud Obscur ("narmod") sadarbībā ar PokerTH projektu. Tas nav uzņēmums, un tam nav komerciāla mērķa: nav reklāmu, datu pārdošanas, reklāmas profilēšanas vai trešo pušu izsekotāju.',
     pvLocalH:'Kas paliek tavā pārlūkā',

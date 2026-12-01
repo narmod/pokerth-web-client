@@ -831,7 +831,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Pridružite se zajednici na Discordu',
     privacyTitle:'Privatnost',
-    pvUpdated:'Zadnje ažuriranje: 19. listopada 2026.',
+    pvUpdated:"Zadnje ažuriranje: 1. decembra 2026.",
     pvWhoH:'Tko ovim upravlja',
     pvWho:'PokerTH web klijent slobodan je hobi projekt otvorenog koda koji održava privatna osoba, Arnaud Obscur („narmod“), u suradnji s projektom PokerTH. Nije tvrtka i nema komercijalnu svrhu: bez oglasa, bez prodaje podataka, bez oglašivačkog profiliranja, bez trackera trećih strana.',
     pvLocalH:'Što ostaje u vašem pregledaču',

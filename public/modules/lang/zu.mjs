@@ -560,7 +560,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Joyina umphakathi ku-Discord',
     privacyTitle:'Ubumfihlo',
-    pvUpdated:'Kubuyekezwe okokugcina: 19 Okthoba 2026',
+    pvUpdated:"Kubuyekezwe okokugcina: 1 Disemba 2026",
     pvWhoH:'Ubani oqhuba lokhu',
     pvWho:'Iklayenti lewebhu le-PokerTH liyiphrojekthi yokuzithandela yamahhala neyomthombo ovulekile, enakekelwa ngumuntu oyedwa, u-Arnaud Obscur ("narmod"), ngokubambisana nephrojekthi ye-PokerTH. Akuyona inkampani futhi akunanhloso yezentengiselwano: azikho izikhangiso, akukho kuthengiswa kwedatha, akukho kulandelelwa kwezikhangiso, azikho izilandeleli zangaphandle.',
     pvLocalH:'Okuhlala esipheqululini sakho',

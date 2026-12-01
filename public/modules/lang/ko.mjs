@@ -631,7 +631,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Discord 커뮤니티에 참여하세요',
     privacyTitle:'개인정보 보호',
-    pvUpdated:'마지막 업데이트: 2026년 10월 19일',
+    pvUpdated:"마지막 업데이트: 2026년 12월 1일",
     pvWhoH:'운영자 안내',
     pvWho:'PokerTH 웹 클라이언트는 PokerTH 프로젝트와 협력하여 개인(Arnaud Obscur, “narmod”)이 유지하는 자유 오픈소스 취미 프로젝트입니다. 회사가 아니며 상업적 목적이 없습니다. 광고 없음, 데이터 판매 없음, 광고 프로파일링 없음, 제3자 추적기 없음.',
     pvLocalH:'브라우저에 남는 것',

@@ -28,6 +28,11 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Build-id fallbacks follow 2.1.12** (`web.4`) — the `BUILD_VERSION`-less fallbacks were left at 2.1.11 by
+  `web.0`: `public/proto/index.mjs` (`P = 12`, build id 0x302010c) and `net/messages.mjs`
+  (`UPSTREAM_PATCH = 12`). `test-build-id` green again. Privacy « Last updated » set to December 1, 2026
+  (`privacy.html`, `pvUpdated` in 83 languages) for the `web.3` connection-log line, which the translated
+  `/privacy` pages (`_seoPrivacyFromCat`, `PV_KEYS`) were missing.
 - **One tab per nickname: no more rejoin ping-pong** (`web.2`) — server log 29/11–01/12
   (`claude/ANALYSE_LOGS_2026-12-01.md`): 4 web players logged in 5–8 times in under a minute, each session « replaced
   by rejoin session » the previous one, until the login rate limit blocked their address; Guest24878 alternated 2.1.11

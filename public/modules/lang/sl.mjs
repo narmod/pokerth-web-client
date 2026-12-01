@@ -559,7 +559,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Pridruži se skupnosti na Discordu',
     privacyTitle:'Zasebnost',
-    pvUpdated:'Nazadnje posodobljeno: 19. oktober 2026',
+    pvUpdated:"Nazadnje posodobljeno: 1. december 2026",
     pvWhoH:'Kdo upravlja to stran',
     pvWho:'Spletni odjemalec PokerTH je brezplačen in odprtokoden hobi projekt, ki ga vzdržuje posameznik, Arnaud Obscur (»narmod«), v sodelovanju s projektom PokerTH. Ni podjetje in nima komercialnega namena: brez oglasov, brez prodaje podatkov, brez oglasnega profiliranja, brez sledilnikov tretjih oseb.',
     pvLocalH:'Kaj ostane v tvojem brskalniku',

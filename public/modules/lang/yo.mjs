@@ -560,7 +560,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'Darapọ̀ mọ́ àwùjọ lórí Discord',
     privacyTitle:'Àṣírí',
-    pvUpdated:'Àtúnṣe ìkẹyìn: 19 Oṣù Kẹwàá 2026',
+    pvUpdated:"Àtúnṣe ìkẹyìn: 1 Oṣù Kejìlá 2026",
     pvWhoH:'Ta ló ń ṣe èyí',
     pvWho:'Oníbàárà wẹ́ẹ̀bù PokerTH jẹ́ iṣẹ́ àkànṣe ìfẹ́ ọ̀fẹ́ àti orísun ṣíṣí, tí ẹnìkan, Arnaud Obscur ("narmod"), ń tọ́jú ní ìfọwọ́sowọ́pọ̀ pẹ̀lú iṣẹ́ àkànṣe PokerTH. Kì í ṣe ilé-iṣẹ́, kò sì ní èrò òwò: kò sí ìpolówó, kò sí títa dátà, kò sí ìtọpinpin ìpolówó, kò sí olùtọpinpin ẹlòmíràn.',
     pvLocalH:'Ohun tí ó wà nínú aṣàwákiri rẹ',
