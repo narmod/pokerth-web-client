@@ -1,4 +1,7 @@
-2026-11-30 version 2.1.12-web.0 (current series):
+2026-12-01 version 2.1.12-web.1 (current series):
+- bugfix: the History window during a game now always shows every action, as in the desktop clients; the Log interval and Enable logging settings only control how often log files are saved
+
+2026-11-30 version 2.1.12-web.0:
 - improvement: the web client now follows PokerTH 2.1.12 and introduces itself to the server as version 2.1.12
 
 2026-11-29 version 2.1.11-web.168:

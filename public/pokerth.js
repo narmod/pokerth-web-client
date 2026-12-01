@@ -337,9 +337,9 @@ function setDefaultCommunity(v) {
   } catch (e) {}
 }
 window.setDefaultCommunity = setDefaultCommunity;
-// Intervalle du journal (parite QML LogInterval) : 'action' (chaque action)
-// ou 'hand' (une entree par etape de main seulement). Persiste ; lu en direct
-// par logAction via _getLogInterval.
+// Intervalle du journal (parite QML LogInterval) : rythme d'ecriture des
+// fichiers de log seulement (sauvegarde .pdb automatique). Ne filtre JAMAIS la
+// fenetre Historique, qui montre toutes les actions (parite guilog.cpp).
 // Index officiel (configfile.cpp defaut "1", log.cpp) :
 //   0 = after every action · 1 = after every hand · 2 = after every game.
 // Les anciennes valeurs texte ('action'/'hand') restent lues pour ne pas
@@ -5944,13 +5944,11 @@ const App = (() => {
   // d'un gagnant est ecrite, on ne sait pas encore si un autre joueur ramassera
   // davantage sur la meme main. Une valeur inconnue ne pose aucune classe.
   function logAction(entry, isAction, role) {
-    // Parite QML LogsSettings : LogOnOff coupe la collecte (les entrees deja
-    // enregistrees restent affichees) ; LogInterval 'hand' saute les lignes
-    // d'action individuelles (isAction) et ne garde que les etapes de main.
-    try {
-      if (!_advGet('log_on', true)) return;
-      if (isAction && _getLogInterval() === 'hand') return;
-    } catch (e) {}
+    // Parite guilog.cpp : la fenetre Historique affiche TOUTES les lignes,
+    // toujours. LogOnOff et LogInterval ne reglent que l'ecriture des fichiers
+    // de log (ici : sauvegarde .pdb automatique, cf. pdb-autosave.mjs), jamais
+    // le detail de l'historique en jeu. `isAction` reste dans la signature
+    // pour les appelants existants.
     var _src = (typeof entry === 'function') ? entry : function(){ return entry; };
     // Enveloppe systematique : le role est porte par la fonction stockee, et
     // deux appels peuvent partager la meme fonction source avec des roles
@@ -12786,7 +12784,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.0'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.1'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

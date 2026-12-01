@@ -16,6 +16,12 @@ Per-build detail is on the
 [GitHub Releases](https://github.com/narmod/pokerth-web-client/releases) page;
 highlights below.
 
+### Fixed
+- **History shows every action again** (`web.1`) — `logAction` no longer drops action lines when Log interval is
+  « hand » / « game », nor every line when « Enable logging » is off. Upstream `guilog.cpp` always appends to the
+  History browser; `LogOnOff` / `LogInterval` only gate the log *file* writes (here the `.pdb` autosave, unchanged).
+  Reported on the forum (t=1223, p=17584).
+
 ### Changed
 - **Upstream 2.1.12** (`web.0`) — version bumped to `2.1.12-web.0` in the three version files; `buildInit` derives
   the announced client version from `BUILD_VERSION`, so the web client now introduces itself as 2.1.12 (the server
