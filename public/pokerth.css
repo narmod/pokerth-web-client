@@ -11579,7 +11579,9 @@ html[data-box-accent][data-seat-struct="qml"] .seat-plate { border-color: var(--
 
 /* ── Traduction du chat (API navigateur, opt-in) : bouton 🌐 par message,
    visible seulement quand body.chat-tr-on (option activee ET API dispo). ── */
-.chat-tr-btn { display: none; background: none; border: none; cursor: pointer; font-size: var(--fs-xs); padding: 0 3px; margin-left: 4px; opacity: 0.45; vertical-align: baseline; line-height: 1; }
+/* user-select:none: a copied chat line no longer carries the 🌐 (lobby chat
+   04/12: a pasted quote ended with the globe). */
+.chat-tr-btn { display: none; background: none; border: none; cursor: pointer; font-size: var(--fs-xs); padding: 0 3px; margin-left: 4px; opacity: 0.45; vertical-align: baseline; line-height: 1; -webkit-user-select: none; user-select: none; }
 body.chat-tr-on .msg .chat-tr-btn { display: inline; visibility: hidden; }
 /* Parite QML 2.1.5 : le globe n'apparait que sur la ligne sous le pointeur.
    On masque en VISIBILITY (pas display) : la place reste reservee, donc aucun

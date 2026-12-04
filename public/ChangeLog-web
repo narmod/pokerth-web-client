@@ -1,4 +1,7 @@
-2026-12-01 version 2.1.12-web.3 (current series):
+2026-12-04 version 2.1.12-web.5 (current series):
+- bugfix: copying a chat message no longer copies the 🌐 translate button with it
+
+2026-12-01 version 2.1.12-web.3:
 - improvement: the privacy page now says that the connection log of this site records the time, your nickname and the game server when you connect, to find the cause of connection problems, and that it is deleted after 7 days
 
 2026-12-01 version 2.1.12-web.2:

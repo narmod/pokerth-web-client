@@ -28,6 +28,9 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Copying a chat line no longer copies the 🌐** (`web.5`) — lobby chat 02–04/12: a quote pasted by hand ended
+  with the translate globe. `.chat-tr-btn` (lobby, table and private chat) is now `user-select: none`, so a
+  selection skips it.
 - **Build-id fallbacks follow 2.1.12** (`web.4`) — the `BUILD_VERSION`-less fallbacks were left at 2.1.11 by
   `web.0`: `public/proto/index.mjs` (`P = 12`, build id 0x302010c) and `net/messages.mjs`
   (`UPSTREAM_PATCH = 12`). `test-build-id` green again. Privacy « Last updated » set to December 1, 2026
