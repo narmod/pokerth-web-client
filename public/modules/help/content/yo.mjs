@@ -390,7 +390,7 @@ export const help = {
               
             "Ohun orin nínú àkójọ orí ojú-ewé ń ṣí aṣeré orin lounge kékeré: yan orin láti inú àkójọ orin, ṣe é/dá dúró, èyí tó ṣáájú/èyí tó kàn, dà á pọ̀, àti tún orin kan ṣe, gbogbo àkójọ tàbí kò sí. A ń rántí ìró, orin tí a yàn àti ọ̀nà àtúnṣe. Ìṣeré kì í bẹ̀rẹ̀ fúnra rẹ̀ rárá — aṣàwákiri nílò ìfọwọ́kàn — aṣeré náà sì dá dúró pátápátá yàtọ̀ sí ohùn eré.",
             "Àtàǹpàkò méjì nísàlẹ̀ orúkọ orin ń sọ bóyá o fẹ́ràn ohun tí ó ń dún. Ìbò àìlórúkọ kan fún ẹ̀rọ kọ̀ọ̀kan, títí kan rédíò, o sì lè yí i padà tàbí mú un padà nígbàkúùgbà; àfi bí alábòójútó bá ṣí àpapọ̀ payá, àtàǹpàkò tìrẹ nìkan ni o ń rí.",
-            "Lórí iPhone àti iPad, aṣeré ń lo ìṣeré lásán ní àkọ́kọ́, kí orin lè máa bá a lọ pẹ̀lú CarPlay, Bluetooth tàbí ojú tí a tì; a ń ṣètò ìró pẹ̀lú bọ́tìnì ẹ̀rọ tàbí ọkọ̀. Àṣàyàn “Ìró nínú ìṣàfilọ́lẹ̀” ń dá ọ̀pá ìró, ìwọ̀ntúnwọ̀nsì àti mítà VU padà, ṣùgbọ́n ohùn lè máa dá dúró nínú ọkọ̀."] },
+            "Ìràwọ̀ tó wà lẹ́gbẹ̀ẹ́ àwọn àtàǹpàkò ń fi orin náà sínú Àwọn àyànfẹ́ rẹ, àkójọ orin tirẹ̀ nínú táàbù Àwọn àyànfẹ́; tún tẹ̀ ẹ́ láti yọ ọ́ kúrò. Rédíò tó ní ìràwọ̀ máa ń lọ sí òkè táàbù Àwọn rédíò. Àwọn àyànfẹ́ máa ń wà lórí ẹ̀rọ yìí, pẹ̀lú àkọọ́lẹ̀ tí a forúkọ sílẹ̀, wọ́n á tẹ̀lé ọ lọ sí àwọn ẹ̀rọ rẹ mìíràn.", "Lórí iPhone àti iPad, aṣeré ń lo ìṣeré lásán ní àkọ́kọ́, kí orin lè máa bá a lọ pẹ̀lú CarPlay, Bluetooth tàbí ojú tí a tì; a ń ṣètò ìró pẹ̀lú bọ́tìnì ẹ̀rọ tàbí ọkọ̀. Àṣàyàn “Ìró nínú ìṣàfilọ́lẹ̀” ń dá ọ̀pá ìró, ìwọ̀ntúnwọ̀nsì àti mítà VU padà, ṣùgbọ́n ohùn lè máa dá dúró nínú ọkọ̀."] },
         { id: "sounds",
           t: "Ipa ohùn",
           b: [

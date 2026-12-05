@@ -643,6 +643,8 @@
   .envrow .trend.up{color:#5ec269}.envrow .trend.down{color:#e26d6d}.envrow .trend.flat{color:var(--text);opacity:.55}.envrow .trend.na{color:var(--text);opacity:.3}
   .envrow .votes{flex:none;min-width:74px;text-align:right;color:var(--text);font-size:.74rem;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:help}
   .envrow .votes.none{opacity:.35}
+  .envrow .favs{flex:none;min-width:44px;text-align:right;color:var(--warn-text);font-size:.74rem;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:help}
+  .envrow .favs.none{opacity:.35;color:var(--text)}
   .envrow .nrbadge{flex:none;width:56px;text-align:right;color:var(--text);opacity:.7;font-size:.74rem;font-variant-numeric:tabular-nums;white-space:nowrap}
   /* Sur telephone les quatre colonnes fixes (badge, barre, compte, tendance)
      ne laissaient plus un pixel au nom, qui disparaissait. La ligne se plie en
@@ -3645,7 +3647,7 @@
   // leaderboard
   // ── Music (background tracks) ──
   var mzPlays={}, mzPlaysKnown=false;
-  var mzVotes={}, mzVotesKnown=false;
+  var mzVotes={}, mzVotesKnown=false, mzFavs={}, mzFavsKnown=false;
   function mzSay(t,cls){ var m=$('mzMsg'); if(m){ m.textContent=t; m.className='msg '+(cls||''); } }
   function mzProg(f){ var p=$('mzProg'); if(p){ p.classList.add('on'); p.firstElementChild.style.width=Math.round((f||0)*100)+'%'; } }
   function mzProgHide(){ var p=$('mzProg'); if(p){ p.classList.remove('on'); p.firstElementChild.style.width='0'; } }
@@ -3798,6 +3800,17 @@
     b.title='Thumbs up / down from players on this entry. One vote per device, and nothing about who voted is recorded.';
     return b;
   }
+  // Etoiles (favoris) : combien d'appareils ont mis l'entree dans leurs favoris.
+  function mzFavBadge(p){
+    if(!mzFavsKnown) return null;
+    var n=mzFavs[p.id]||0;
+    if(!n) return null;
+    var b=document.createElement('span');
+    b.className='mzplays';
+    b.textContent='\u2605 '+n;
+    b.title='Players who starred this entry (their Favourites). One star per device, and nothing about who starred is recorded.';
+    return b;
+  }
   function mzRenderList(all){ var el=$('mzList'); if(!el)return; mzAll=all||[];
     var ct=$('mzCntT'), cr=$('mzCntR');
     var nT=mzAll.filter(function(p){return !p.stream;}).length, nR=mzAll.length-nT;
@@ -3826,6 +3839,7 @@
       }
       var pb=mzPlayBadge(p); if(pb) row.appendChild(pb);
       var vb=mzVoteBadge(p); if(vb) row.appendChild(vb);
+      var fb=mzFavBadge(p); if(fb) row.appendChild(fb);
       var tg=document.createElement('button'); tg.className='toggle '+(on?'on':'off'); tg.textContent=on?'On':'Off'; tg.title=on?'Audible to players \u2014 tap to hide':'Hidden \u2014 tap to show'; tg.addEventListener('click',function(){mzToggle(p.id,on);});
       row.appendChild(tg);
       var up=document.createElement('button'); up.className='use'; up.textContent='\u25B2'; up.title='Move up'; up.style.cssText='padding:6px 9px'; if(pi===0)up.disabled=true; up.addEventListener('click',function(){ mzMove(p.id,-1,arr); }); row.appendChild(up);
@@ -3841,17 +3855,17 @@
     var tOn=T.filter(function(p){ return p.active!==false; }).length, rOn=R.filter(function(p){ return p.active!==false; }).length;
     var plays=0, up=0, dn=0;
     T.forEach(function(p){ plays+=mzPlays[p.id]||0; });
-    mzAll.forEach(function(p){ var v=mzVotes[p.id]||{}; up+=v.up||0; dn+=v.down||0; });
+    var fv=0; mzAll.forEach(function(p){ var v=mzVotes[p.id]||{}; up+=v.up||0; dn+=v.down||0; fv+=mzFavs[p.id]||0; });
     var en=$('mzEnabled')&&$('mzEnabled').value==='1';
     var X=[['Player',en?'On':'Off',en?'in every player menu':'hidden, /music/* answers 404',en?'var(--ok-text)':'var(--muted)'],
            ['Tracks',tOn+'<small class="ovof"> / '+T.length+'</small>',(T.length-tOn)+' hidden','var(--accent)'],
            ['Radios',rOn+'<small class="ovof"> / '+R.length+'</small>',(R.length-rOn)+' hidden','var(--m-lan)'],
-           ['Plays',mzPlaysKnown?plays.toLocaleString():'\u2014',mzVotesKnown?('votes \u25B2 '+up+' \u00b7 \u25BC '+dn):'tracks started by players','var(--warn-text)']];
+           ['Plays',mzPlaysKnown?plays.toLocaleString():'\u2014',mzVotesKnown?('votes \u25B2 '+up+' \u00b7 \u25BC '+dn+(mzFavsKnown?' \u00b7 \u2605 '+fv:'')):'tracks started by players','var(--warn-text)']];
     box.innerHTML=X.map(function(t){ return '<div class="ovmode" style="--mc:'+t[3]+'"><span class="ovmh"><span>'+t[0]+'</span></span><b class="ovmn">'+t[1]+'</b><span class="ovms">'+t[2]+'</span></div>'; }).join('');
   }
   if($('mzFilter')) $('mzFilter').addEventListener('input',function(){ mzRenderList(mzAll); });
   if($('mzEnabled')) $('mzEnabled').addEventListener('change',_mzTiles);
-  function mzRefresh(){ api('/admin/music-list?t='+Date.now()).then(function(r){return r.json();}).then(function(d){ if($('mzEnabled')&&d&&typeof d.enabled==='boolean')$('mzEnabled').value=d.enabled?'1':'0'; mzPlaysKnown=(d&&d.plays!==undefined); mzPlays=(d&&d.plays)||{}; mzVotesKnown=(d&&d.votes!==undefined); mzVotes=(d&&d.votes)||{}; if($('mzVotesPub')&&d&&typeof d.votesPublic==='boolean')$('mzVotesPub').value=d.votesPublic?'1':'0'; if(d.ok)mzRenderList(d.tracks); else mzRenderList([]); }).catch(function(){ var el=$('mzList'); if(el)el.innerHTML='<div class="empty">Could not load tracks.</div>'; }); }
+  function mzRefresh(){ api('/admin/music-list?t='+Date.now()).then(function(r){return r.json();}).then(function(d){ if($('mzEnabled')&&d&&typeof d.enabled==='boolean')$('mzEnabled').value=d.enabled?'1':'0'; mzPlaysKnown=(d&&d.plays!==undefined); mzPlays=(d&&d.plays)||{}; mzVotesKnown=(d&&d.votes!==undefined); mzVotes=(d&&d.votes)||{}; mzFavsKnown=(d&&d.favs!==undefined); mzFavs=(d&&d.favs)||{}; if($('mzVotesPub')&&d&&typeof d.votesPublic==='boolean')$('mzVotesPub').value=d.votesPublic?'1':'0'; if(d.ok)mzRenderList(d.tracks); else mzRenderList([]); }).catch(function(){ var el=$('mzList'); if(el)el.innerHTML='<div class="empty">Could not load tracks.</div>'; }); }
   (function(){ var d=$('mzDrop'), f=$('mzFile'); if(d&&f){ d.addEventListener('click',function(){f.click();}); d.addEventListener('dragover',function(e){e.preventDefault();d.classList.add('hot');}); d.addEventListener('dragleave',function(){d.classList.remove('hot');}); d.addEventListener('drop',function(e){e.preventDefault();d.classList.remove('hot');if(e.dataTransfer.files[0])mzUpload(e.dataTransfer.files[0]);}); f.addEventListener('change',function(){if(f.files[0])mzUpload(f.files[0]);}); } })();
 
   (function(){ // segmentés : formulaire d'ajout (Track|Radio) et bibliothèque (Tracks|Radios)
@@ -4120,6 +4134,7 @@
   // Pouces (proxy 2.1.9-web.307+) : cumul depuis le debut du vote, radios
   // comprises ; _musVotesKnown=false sur un proxy anterieur (pas de colonne).
   var _musVotes={}, _musVoteTitles={}, _musVotesSince=0, _musVotesKnown=false;
+  var _musFavs={}, _musFavsSince=0, _musFavsKnown=false;   // étoiles (favoris) : total par entrée
   // Periode du tableau de bord : un seul nombre de jours pour tout l'onglet,
   // memorise dans le navigateur comme le theme. 14 par defaut : c'est la
   // fenetre que les graphes ont toujours eue.
@@ -4795,7 +4810,30 @@
     var v=_musVotes[k]||{}, up=v.up||0, dn=v.down||0;
     var since=_musVotesSince?(' since '+_stDate(_musVotesSince)):'';
     return '<span class="votes'+(up||dn?'':' none')+'" title="Thumbs up / down from players'+since+', one vote per device (running totals)">'
-      +(up||dn? '\u25B2 '+up+' \u00b7 \u25BC '+dn : '\u2014')+'</span>';
+      +(up||dn? '\u25B2 '+up+' \u00b7 \u25BC '+dn : '\u2014')+'</span>'+_musFavCell(k);
+  }
+  // Etoiles (favoris) d'une entree : combien d'appareils l'ont mise dans leurs
+  // favoris. Meme regle que les pouces : rien sur un proxy qui ne les envoie pas.
+  function _musFavCell(k){
+    if(!_musFavsKnown) return '';
+    var n=_musFavs[k]||0, since=_musFavsSince?(' since '+_stDate(_musFavsSince)):'';
+    return '<span class="favs'+(n?'':' none')+'" title="Players who starred this entry (their Favourites)'+since+', one star per device (running totals)">'+(n?'\u2605 '+n:'\u2014')+'</span>';
+  }
+  // Le classement des favoris : ce que les joueurs veulent reentendre. Radios
+  // comprises (une radio etoilee remonte en tete de leur onglet Radios).
+  function _musFavTop(){
+    if(!_musFavsKnown) return '';
+    var ids=Object.keys(_musFavs).filter(function(k){ return (_musFavs[k]||0)>0; });
+    if(!ids.length) return '<div class="muted" style="margin:14px 0 4px">Most starred: no favourites yet</div>';
+    ids.sort(function(a,b){ return (_musFavs[b]||0)-(_musFavs[a]||0); });
+    var h='<div class="muted" style="margin:14px 0 4px">Most starred (players\u2019 Favourites)</div>';
+    ids.slice(0,MUS_TOP).forEach(function(k){
+      var m=_musVoteTitles[k]||null, nm=m?m.title:_musName(k);
+      h+='<div class="envrow"><span class="nmx"'+(m||_musTitles[k]?'':' style="opacity:.6;font-style:italic" title="removed from the catalogue"')+'>'+_annEsc(nm)
+        +(m&&m.stream?' <span class="muted" style="font-size:.72rem">\u00b7 radio</span>':'')+'</span>'+_musFavCell(k)+'</div>';
+    });
+    if(ids.length>MUS_TOP) h+='<div class="muted" style="margin-top:6px">'+(ids.length-MUS_TOP)+' more starred</div>';
+    return h;
   }
   // Tendance d'un titre : sa PART des lectures, seconde moitie de la periode
   // contre la premiere (jours pleins : ni aujourd'hui ni le jour ou le
@@ -4852,9 +4890,9 @@
   function _musVotedElsewhere(shown){
     if(!_musVotesKnown) return '';
     var ids=Object.keys(_musVotes).filter(function(k){ var v=_musVotes[k]||{}; return (v.up||v.down) && shown.indexOf(k)<0; });
-    if(!ids.length) return '';
+    if(!ids.length) return _musFavTop();
     ids.sort(function(a,b){ var x=_musVotes[a], y=_musVotes[b]; return ((y.up||0)+(y.down||0))-((x.up||0)+(x.down||0)); });
-    var h='<div class="muted" style="margin:14px 0 4px">Voted on, outside this ranking</div>';
+    var h=_musFavTop()+'<div class="muted" style="margin:14px 0 4px">Voted on, outside this ranking</div>';
     ids.forEach(function(k){
       var m=_musVoteTitles[k]||null, nm=m?m.title:_musName(k);
       h+='<div class="envrow"><span class="nmx"'+(m?'':' style="opacity:.6;font-style:italic" title="removed from the catalogue"')+'>'+_annEsc(nm)
@@ -5493,7 +5531,9 @@
       ['Plays',_tsN(tot),_musPeriodDays||_isH24()?_tsPerLbl():'all time','var(--accent)'],
       ['Most played',keys.length?_annEsc(_musName(keys[0])):'—',keys.length?(_tsN(M[keys[0]])+' plays · '+_tsPc(M[keys[0]],tot)):'nothing played yet','var(--warn-text)',1],
       ['Titles played',_tsN(keys.length),'different tracks','var(--m-live)'],
-      ['Votes',_musVotesKnown?_tsN(up+dn):'—',_musVotesKnown?('▲ '+_tsN(up)+' · ▼ '+_tsN(dn)+' · running totals'):'not recorded by this proxy','var(--ok-text)']]);
+      ['Votes',_musVotesKnown?_tsN(up+dn):'—',_musVotesKnown?('▲ '+_tsN(up)+' · ▼ '+_tsN(dn)+(_musFavsKnown?' · ★ '+_tsN(_tsFavSum()):'')+' · running totals'):'not recorded by this proxy','var(--ok-text)']]);
+  }
+  function _tsFavSum(){ var n=0; Object.keys(_musFavs||{}).forEach(function(k){ n+=_musFavs[k]||0; }); return n;
   }
   // Ace's Help: the first-launch offer, the tips, the Ranking funnel.
   function _tsAce(){
@@ -5647,7 +5687,7 @@
       // `counted` = days the counter ran in the window (proxy.js visitCountedIn);
       // `days` (days with a play) for an older proxy. A quiet week is a quiet
       // week, not a reason to show all-time figures.
-      _musKnown=(d.music!==undefined); _musPeriodDays=(d.musicPeriod&&(d.musicPeriod.counted!=null?d.musicPeriod.counted:d.musicPeriod.days))||0; _musData=(_musPeriodDays||(d.h24&&d.musicPeriod))?(d.musicPeriod.plays||{}):(d.music||{}); _musTitles=d.musicTitles||{}; _musSince=d.musicSince||0; _musVotesKnown=(d.musicVotes!==undefined); _musVotes=d.musicVotes||{}; _musVoteTitles=d.musicVoteTitles||{}; _musVotesSince=d.musicVotesSince||0; renderMusic();
+      _musKnown=(d.music!==undefined); _musPeriodDays=(d.musicPeriod&&(d.musicPeriod.counted!=null?d.musicPeriod.counted:d.musicPeriod.days))||0; _musData=(_musPeriodDays||(d.h24&&d.musicPeriod))?(d.musicPeriod.plays||{}):(d.music||{}); _musTitles=d.musicTitles||{}; _musSince=d.musicSince||0; _musVotesKnown=(d.musicVotes!==undefined); _musVotes=d.musicVotes||{}; _musVoteTitles=d.musicVoteTitles||{}; _musVotesSince=d.musicVotesSince||0; _musFavsKnown=(d.musicFavs!==undefined); _musFavs=d.musicFavs||{}; _musFavsSince=d.musicFavsSince||0; renderMusic();
       _guideKnown=(d.guide!==undefined); _guidePeriodDays=(d.guidePeriod&&(d.guidePeriod.counted!=null?d.guidePeriod.counted:d.guidePeriod.days))||0; _guideData=(_guidePeriodDays||(d.h24&&d.guidePeriod))?(d.guidePeriod.summary||null):(d.guide||null); _guideSince=d.guideSince||0; renderGuide();
       _srcKnown=(d.srcPeriod!==undefined); _srcData=d.srcPeriod||null; _srcSince=d.refSince||0; renderSrc();
       _arcKnown=(d.arcade!==undefined); _arcPeriodDays=(d.arcadePeriod&&(d.arcadePeriod.counted!=null?d.arcadePeriod.counted:d.arcadePeriod.days))||0; _arcData=(_arcPeriodDays||(d.h24&&d.arcadePeriod))?(d.arcadePeriod.summary||null):(d.arcade||null); _arcSince=d.arcadeSince||0; renderArcade();

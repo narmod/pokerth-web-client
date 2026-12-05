@@ -390,7 +390,7 @@ export const help = {
               
             "Başlıq menyularındakı musiqi bəndi kiçik lounge musiqi pleyerini açır: pleylistdən trek seçin, oxut/fasilə, əvvəlki/növbəti, qarışdır və bir treki, bütün pleylisti təkrarla və ya heç nəyi. Səs səviyyəsi, seçilmiş trek və təkrar rejimi yadda saxlanılır. Oxutma heç vaxt özü başlamır — brauzerlər toxunuş tələb edir — və pleyer oyun səs effektlərindən tamamilə müstəqildir.",
             "Trekin adının altındakı iki baş barmaq oxunanın xoşunuza gəlib-gəlmədiyini bildirir. Hər cihaz üçün bir anonim səs, radiolar da daxil, istənilən vaxt onu dəyişə və ya geri götürə bilərsiniz; operator cəmləri açmasa, yalnız öz barmağınızı görürsünüz.",
-            "iPhone və iPad-də pleyer standart olaraq sadə oxutmadan istifadə edir, beləliklə musiqi CarPlay, Bluetooth və ya kilidli ekranla davam edir; səs səviyyəsi o zaman cihazın və ya avtomobilin düymələri ilə tənzimlənir. “Tətbiqdaxili səs səviyyəsi” seçimi səs sürüşdürücüsünü, balansı və VU-metri geri qaytarır, lakin avtomobildə səs kəsilə bilər."] },
+            "Baş barmaqların yanındakı ulduz treki Sevimlilərinə, Sevimlilər tabında ayrıca pleylistə əlavə edir; çıxarmaq üçün yenidən toxun. Ulduzlu radio Radiolar tabının ən yuxarısına keçir. Sevimlilər bu cihazda qalır və qeydiyyatlı hesabla digər cihazlarına da keçir.", "iPhone və iPad-də pleyer standart olaraq sadə oxutmadan istifadə edir, beləliklə musiqi CarPlay, Bluetooth və ya kilidli ekranla davam edir; səs səviyyəsi o zaman cihazın və ya avtomobilin düymələri ilə tənzimlənir. “Tətbiqdaxili səs səviyyəsi” seçimi səs sürüşdürücüsünü, balansı və VU-metri geri qaytarır, lakin avtomobildə səs kəsilə bilər."] },
         { id: "sounds",
           t: "Səs effektləri",
           b: [

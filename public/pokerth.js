@@ -1680,6 +1680,20 @@ function _guideMergeIn(o) {
     return !!st.mergeIn(o);
   } catch (e) { return false; }
 }
+// Favoris du lecteur de musique (modules/music-favs.mjs) : { id: ms }, temps
+// négatif = étoile retirée. FUSION id par id, l'action la plus récente gagne —
+// un écrasement ferait revenir l'étoile retirée sur le téléphone dès que le
+// bureau repousse sa liste. Pont window._musicFavStore ; module pas encore
+// chargé → blob mis de côté (window._musicFavPendingSync), fusionné à son
+// chargement.
+var _MUSICFAV_SYNC_KEYS = ['pth_music_favs'];
+function _musicFavMergeIn(o) {
+  try {
+    var st = window._musicFavStore;
+    if (!st || typeof st.mergeIn !== 'function') { window._musicFavPendingSync = o; return false; }
+    return !!st.mergeIn(o);
+  } catch (e) { return false; }
+}
 var _cfgWebForcePush = false;   // le local était plus riche : repousser après fusion
 function _achNorm(k, v) {       // sérialisation stable (comparaisons fiables)
   try {
@@ -1754,6 +1768,10 @@ function _cfgWebCollect() {
     var v = _cfgLs(k);
     if (v != null && v.length <= 20000) o[k] = v;
   });
+  _MUSICFAV_SYNC_KEYS.forEach(function (k) {
+    var v = _cfgLs(k);
+    if (v != null && v.length <= 20000) o[k] = v;
+  });
   return o;
 }
 function _cfgWebDirty() {
@@ -1799,6 +1817,9 @@ function _cfgWebApply(o) {
   } catch (e) {}
   try {
     if (_guideMergeIn(o)) { _cfgWebForcePush = true; _cfgSyncPushSoon(1500); }
+  } catch (e) {}
+  try {
+    if (_musicFavMergeIn(o)) { _cfgWebForcePush = true; _cfgSyncPushSoon(1500); }
   } catch (e) {}
   // Même fusion que pour le config.xml : une clé modifiée ici depuis le dernier
   // envoi (elle diffère de l'instantané poussé) n'est PAS écrasée par le
@@ -12830,7 +12851,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.6'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.7'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

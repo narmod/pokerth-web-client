@@ -1411,7 +1411,7 @@ function _processAvatarFile(file) {
     '/modules/net/avatar-cache.mjs',
     '/modules/ui/misc.mjs',
     '/modules/ui/adv-search.mjs',
-    '/modules/music.mjs', '/modules/lang/en.mjs', '/fonts/fonts.css'];
+    '/modules/music.mjs', '/modules/music-favs.mjs', '/modules/lang/en.mjs', '/fonts/fonts.css'];
   try {
     var lg = (localStorage.getItem('pth_lang') || '').toLowerCase().split('-')[0];
     var m = { fr:'fr', de:'de', es:'es', it:'it', nl:'nl', pl:'pl', ru:'ru', pt:'pt-br' };
@@ -3189,7 +3189,7 @@ function _processAvatarFile(file) {
   </div>
   <div class="pv-scroll" tabindex="-1" data-kn-focus data-kn-read>
     <div class="pv-body">
-      <p class="pv-updated" data-i18n="pvUpdated">Last updated: December 1, 2026</p>
+      <p class="pv-updated" data-i18n="pvUpdated">Last updated: December 5, 2026</p>
       <h3 data-i18n="pvWhoH">Who runs this</h3>
       <p data-i18n="pvWho">The PokerTH Web Client is a free and open-source hobby project, maintained by an individual, Arnaud Obscur ("narmod"), in collaboration with the PokerTH project. It is not a company and has no commercial purpose: no ads, no sale of data, no advertising profiling, no third-party trackers.</p>
       <h3 data-i18n="pvLocalH">What stays in your browser</h3>
@@ -3200,6 +3200,7 @@ function _processAvatarFile(file) {
         <li data-i18n="pvSrvSync">Settings sync (registered accounts): when you log in with a registered pokerth.net account, your settings (the config.xml shared with the desktop client, plus web options such as theme, seats, shortcuts, language, avatar choice and ignore list) are stored on this server under your account name, so they follow you to other devices. On by default; it can be turned off in Advanced options.</li>
         <li data-i18n="pvSrvErr">Error reports: when a script error occurs, the error message, page, client version, browser user agent and a shortened IP address are sent to the server admin to fix bugs. They are kept in memory only and erased when the server restarts. On by default; it can be turned off in Advanced options.</li>
         <li data-i18n="pvSrvVotes">Polls and music votes: if you answer a poll or rate a track, your answer is stored with the hashed identifier so that each device counts once. Track plays are counted without any identifier. What the music player is playing (a track or a radio station) is also sent while you are connected, so that the server operator can see how many players listen to each title right now: only a total per title, with no name, held in memory and never stored.</li>
+        <li data-i18n="pvSrvFavs">Music favourites: the tracks and radios you star are kept in your browser and, with a registered account, synced like your settings. Each star is also counted once per device with the hashed identifier, so that the operator can see which titles players like most: only a total per title is shown.</li>
         <li data-i18n="pvSrvGuide">Ace’s Help: whether the first-launch offer is accepted, which tips are shown, followed or put off, and how the local backup offer is answered (create, restore, protect, later) are counted without any identifier. The tips you have already seen are kept in your browser and, with a registered account, synced like your settings.</li>
         <li data-i18n="pvSrv3">Leaderboard: if you play on a LAN or private server through this client, your nickname, avatar choice and game statistics are stored for the leaderboard. Resetting your statistics removes the entry.</li>
         <li data-i18n="pvSrvTd">Tournament witnesses: at a table opened by this site's tournament director, your client sends the director your nickname and a summary of the game when it ends, when you are out or when you leave: the stacks of the players at the start of each hand and the winner — never your cards. If you registered for the tournament in this browser, your personal code goes with it. The summary is kept with the tournament to check its result. You can turn it off in the advanced options (Network).</li>

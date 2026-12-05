@@ -77,17 +77,17 @@ const enS = cats.en;
 for (const [k, needle] of [['pvSrv1', 'These totals may be combined'], ['pvSrv1', 'connected right now in each country'],
   ['pvSrv1', 'as a guest or with an account'], ['pvSrvGuide', 'backup offer'], ['pvSrvLan', 'salted hash'],
   ['pvSrvLan', 'For the admins only'], ['pvAcct', 'passes them on'], ['pvAcct', 'password manager'], ['pvAcct', 'guests included'], ['pvAcct', 'webmaster@pokerth.net'],
-  ['pvSrvLog', 'deleted after 7 days'], ['pvUpdated', 'December 1, 2026']]) {
+  ['pvSrvLog', 'deleted after 7 days'], ['pvSrvFavs', 'only a total per title is shown'], ['pvUpdated', 'December 5, 2026']]) {
   ok(enS[k].indexOf(needle) !== -1 && priv.indexOf(needle) !== -1, 'English ' + k + ' matches privacy.html: “' + needle + '”');
 }
-const same = codes.filter(c => c !== 'en' && ['pvSrv1', 'pvSrvGuide', 'pvSrvLan', 'pvSrvLog'].some(k => cats[c][k] === enS[k]));
+const same = codes.filter(c => c !== 'en' && ['pvSrv1', 'pvSrvGuide', 'pvSrvLan', 'pvSrvLog', 'pvSrvFavs'].some(k => cats[c][k] === enS[k]));
 ok(!same.length, 'the updated items are translated, not copied from English' + (same.length ? ': ' + same.join(' ') : ''));
 
 const fromCat = new Function(fn('_seoPrivacyFromCat') + '; return _seoPrivacyFromCat;')();
 const fr = fromCat(cats.fr, 'PokerTH Web Client — Politique de confidentialité');
 ok(/^<h1>PokerTH Web Client — Politique/.test(fr), 'translated page opens with its own <h1>');
 ok((fr.match(/<h2>/g) || []).length === (priv.match(/<h2>/g) || []).length, 'translated page has the same sections as the English one');
-ok((fr.match(/<li>/g) || []).length === 12, 'translated page lists the 9 server items and the 3 licence links');
+ok((fr.match(/<li>/g) || []).length === 13, 'translated page lists the 10 server items and the 3 licence links');
 ok(/<li><strong>Statistiques de visite<\/strong> : /.test(fr), 'the "Label :" lead-in is set bold (French spacing kept)');
 ok(/<li><strong>[^<]+<\/strong>：/.test(fromCat(cats.zh)), 'a full-width colon is recognised too');
 const evil = Object.fromEntries(PV_KEYS.map(k => [k, 'x<script>y']));

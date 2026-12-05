@@ -1,4 +1,8 @@
-2026-12-05 version 2.1.12-web.6 (current series):
+2026-12-05 version 2.1.12-web.7 (current series):
+- new: a star beside the thumbs of the music player puts the track in your Favourites, a playlist of its own in the new Favourites tab; a starred radio moves to the top of the Radios tab
+- new: with a registered pokerth.net account, your favourites follow you on every browser and device
+
+2026-12-05 version 2.1.12-web.6:
 - improvement: on a phone held sideways, the login screen shows a bigger PokerTH logo and the « Web Client » label again
 
 2026-12-04 version 2.1.12-web.5:

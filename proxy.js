@@ -7494,7 +7494,7 @@ function seoFaqPage(res, method, lang) {
 // advertised only when its catalogue carries every key below; the heading and
 // the search description come from seo-i18n/privacy.js.
 var PV_KEYS = ['pvUpdated', 'pvWhoH', 'pvWho', 'pvLocalH', 'pvLocal', 'pvServerH',
-  'pvSrv1', 'pvSrvSync', 'pvSrvErr', 'pvSrvVotes', 'pvSrvGuide', 'pvSrv3', 'pvSrvLan', 'pvSrv2', 'pvSrvLog',
+  'pvSrv1', 'pvSrvSync', 'pvSrvErr', 'pvSrvVotes', 'pvSrvFavs', 'pvSrvGuide', 'pvSrv3', 'pvSrvLan', 'pvSrv2', 'pvSrvLog',
   'pvThirdH', 'pvThird', 'pvThirdTr', 'pvThirdRadio', 'pvThirdPdb', 'pvAcctH', 'pvAcct',
   'pvLicH', 'pvLic1', 'pvLicSrc', 'pvLicLicense', 'pvLicGnu', 'pvLic2',
   'pvRightsH', 'pvRights', 'pvRightsGh'];
@@ -7544,7 +7544,7 @@ function _seoPrivacyFromCat(S, h1) {
     '<p class="updated">' + esc(S.pvUpdated) + '</p>' +
     h2('pvWhoH') + p('pvWho') +
     h2('pvLocalH') + p('pvLocal') +
-    h2('pvServerH') + '<ul>' + ['pvSrv1', 'pvSrvSync', 'pvSrvErr', 'pvSrvVotes', 'pvSrvGuide', 'pvSrv3', 'pvSrvLan', 'pvSrv2', 'pvSrvLog'].map(item).join('') + '</ul>' +
+    h2('pvServerH') + '<ul>' + ['pvSrv1', 'pvSrvSync', 'pvSrvErr', 'pvSrvVotes', 'pvSrvFavs', 'pvSrvGuide', 'pvSrv3', 'pvSrvLan', 'pvSrv2', 'pvSrvLog'].map(item).join('') + '</ul>' +
     h2('pvThirdH') + p('pvThird') + p('pvThirdTr') + p('pvThirdRadio') + p('pvThirdPdb') +
     h2('pvAcctH') + p('pvAcct') +
     '<p>' + a('https://www.pokerth.net/ucp.php?mode=privacy', 'pokerth.net/ucp.php?mode=privacy') + '</p>' +
@@ -9405,6 +9405,7 @@ function emptyVisitsStore() {
     allM: { pokerthnet: 0, lan: 0, offline: 0, live: 0 },
     env: {}, envSince: 0, langDiagSince: 0, music: {}, musicSince: 0, hourSince: 0, modeHourSince: 0, pthSince: 0,
     musicVotes: {}, musicVotesSince: 0,
+    musicFavs: {}, musicFavsSince: 0,
     guide: {}, guideSince: 0,
     arcade: {}, arcadeSince: 0,
     refSince: 0, geoSince: 0
@@ -9434,6 +9435,8 @@ try {
     visitsStore.musicSince = (typeof _vs.musicSince === 'number') ? _vs.musicSince : 0;
     visitsStore.musicVotes = (_vs.musicVotes && typeof _vs.musicVotes === 'object') ? _vs.musicVotes : {};
     visitsStore.musicVotesSince = (typeof _vs.musicVotesSince === 'number') ? _vs.musicVotesSince : 0;
+    visitsStore.musicFavs = (_vs.musicFavs && typeof _vs.musicFavs === 'object') ? _vs.musicFavs : {};
+    visitsStore.musicFavsSince = (typeof _vs.musicFavsSince === 'number') ? _vs.musicFavsSince : 0;
     visitsStore.hourSince = (typeof _vs.hourSince === 'number') ? _vs.hourSince : 0;
     visitsStore.modeHourSince = (typeof _vs.modeHourSince === 'number') ? _vs.modeHourSince : 0;
     visitsStore.pthSince = (typeof _vs.pthSince === 'number') ? _vs.pthSince : 0;
@@ -10165,10 +10168,49 @@ function musicVoteTotals() {
 // elles n'ont pas d'écoutes). Une entrée retirée du catalogue n'y figure pas ;
 // le tableau de bord retombe alors sur son identifiant.
 function musicVoteTitles() {
-  const out = {}, v = visitsStore.musicVotes || {};
+  const out = {}, v = visitsStore.musicVotes || {}, f = visitsStore.musicFavs || {};
   try {
-    musicListForClient().forEach(function (t) { if (t && t.id && v[t.id]) out[t.id] = { title: t.title || t.id, stream: !!t.stream }; });
+    musicListForClient().forEach(function (t) { if (t && t.id && (v[t.id] || f[t.id])) out[t.id] = { title: t.title || t.id, stream: !!t.stream }; });
   } catch (e) {}
+  return out;
+}
+// ── Étoiles (favoris) sur la musique ──────────────────────────────────────
+// La liste de favoris vit sur l'appareil du joueur (public/modules/music-favs.mjs)
+// et suit son compte par /prefs-web ; ici on ne fait que COMPTER, pour que
+// l'admin voie ce qui est le plus mis en favori. POST /__music-fav
+// { id, vid, fav: 1|0 }. Même procédé que les pouces : un appareil = une étoile
+// par entrée, dédupliquée sur un hachage salé par l'id (préfixe distinct de
+// celui des votes), jamais d'IP, jamais de pseudo. Radios comprises. Les
+// totaux ne sont jamais renvoyés aux joueurs.
+const MUSIC_FAVERS_MAX = 20000;   // garde-fou de cardinalité, par entrée
+function _musicFavHash(trackId, rawVid) {
+  return crypto.createHash('sha256').update('mf|' + String(trackId) + '|' + String(rawVid)).digest('hex').slice(0, 12);
+}
+// Idempotent : reposter le même état ne compte pas deux fois.
+function recordMusicFav(id, rawVid, on) {
+  if (!musicVotable(id) || !rawVid) return null;
+  if (!visitsStore.musicFavs || typeof visitsStore.musicFavs !== 'object') visitsStore.musicFavs = {};
+  let b = visitsStore.musicFavs[id];
+  if (!b || typeof b !== 'object') b = visitsStore.musicFavs[id] = { n: 0, favers: {} };
+  if (!b.favers || typeof b.favers !== 'object') b.favers = {};
+  if (typeof b.n !== 'number') b.n = Object.keys(b.favers).length;
+  const h = _musicFavHash(id, rawVid);
+  const had = !!b.favers[h];
+  if (!!on === had) return { id: id, fav: had };
+  if (on) {
+    if (Object.keys(b.favers).length >= MUSIC_FAVERS_MAX) return { id: id, fav: false };
+    b.favers[h] = 1; b.n++;
+  } else {
+    delete b.favers[h]; b.n = Math.max(0, b.n - 1);
+  }
+  if (!visitsStore.musicFavsSince) visitsStore.musicFavsSince = Date.now();
+  saveVisitsSoon();
+  return { id: id, fav: !!on };
+}
+// Projection pour le tableau de bord : le total par entrée, jamais les hachages.
+function musicFavTotals() {
+  const out = {}, f = visitsStore.musicFavs || {};
+  Object.keys(f).forEach(function (k) { const n = (f[k] && f[k].n) || 0; if (n > 0) out[k] = n; });
   return out;
 }
 // Titres à afficher en face des identifiants dans le tableau de bord. Une
@@ -10965,6 +11007,9 @@ function visitsSummaryRead(periodDays, h24, range) {
     musicVotes: musicVoteTotals(),
     musicVotesSince: visitsStore.musicVotesSince || 0,
     musicVoteTitles: musicVoteTitles(),
+    // Étoiles (favoris) : même cumul, un total par entrée.
+    musicFavs: musicFavTotals(),
+    musicFavsSince: visitsStore.musicFavsSince || 0,
     // Aide de l'As : totaux depuis le début, et sur la période choisie (jours comptés)
     guide: visitGuideDevRate(GUIDE_STATS.summary(visitsStore.guide || {}), Object.keys(visitsStore.days), visitGuideDevSinceKey()),
     guidePeriod: (function () {
@@ -13539,7 +13584,7 @@ function handleAdmin(req, res, reqPathOnly, query) {
     // bibliotheque. Les radios n'y figurent jamais (elles ne sont pas mesurees).
     // votes : pouces haut/bas, radios comprises (elles ne sont pas dans plays).
     // votesPublic dit si les joueurs voient les totaux ou votent a l'aveugle.
-    return adminJson(res, 200, { ok: true, enabled: musicEnabled(), tracks: musicListForAdmin(), plays: visitsStore.music || {}, votes: musicVoteTotals(), votesPublic: musicVotesPublic() });
+    return adminJson(res, 200, { ok: true, enabled: musicEnabled(), tracks: musicListForAdmin(), plays: visitsStore.music || {}, votes: musicVoteTotals(), favs: musicFavTotals(), votesPublic: musicVotesPublic() });
   }
   // Interrupteur global du lecteur. Portee 'music' : un token delegue a la musique
   // peut couper le lecteur sans avoir le token maitre.
@@ -16355,6 +16400,29 @@ const httpServer = http.createServer((req, res) => {
   // Radios are votable even though they are not counted as plays. Totals come
   // back only when the admin has revealed them; otherwise the reply carries the
   // caller's own thumb and nothing else.
+  // Star (favourite) on a track or a radio: counted once per device, totals for
+  // the admin only. The player's list itself never comes here.
+  if (reqPathOnly === '/__music-fav') {
+    if (req.method !== 'POST') { res.writeHead(405); res.end('Method not allowed'); return; }
+    readJsonBody(req, function (d) {
+      function j(code, obj) {
+        res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify(obj));
+      }
+      if (!musicEnabled()) return j(404, { ok: false, error: 'music disabled' });
+      if (!_beaconOk(req)) return j(429, { ok: false, error: 'too many requests' });
+      const id = (d && typeof d.id === 'string') ? d.id : '';
+      const vid = (d && typeof d.vid === 'string') ? d.vid.slice(0, 128) : '';
+      if (!id) return j(400, { ok: false, error: 'id required' });
+      if (!vid) return j(400, { ok: false, error: 'vid required' });
+      if (!(d.fav === 1 || d.fav === 0)) return j(400, { ok: false, error: 'fav must be 1 or 0' });
+      const out = recordMusicFav(id, vid, d.fav === 1);
+      if (!out) return j(404, { ok: false, error: 'unknown track' });
+      out.ok = true;
+      return j(200, out);
+    });
+    return;
+  }
   if (reqPathOnly === '/__music-vote') {
     if (req.method !== 'POST') { res.writeHead(405); res.end('Method not allowed'); return; }
     readJsonBody(req, function (d) {
@@ -16763,7 +16831,7 @@ function _ipRateOk(m, ip, max, windowMs) {
   r.n++;
   return r.n <= max;
 }
-// Anonymous beacons (/__visit, /__music, /__guide, /__music-vote): a normal
+// Anonymous beacons (/__visit, /__music, /__guide, /__music-vote, /__music-fav): a normal
 // page sends a handful an hour; 300 000 random visitor ids in a few minutes
 // took visits.json to 20 MB and stalled the event loop on every save. Past the
 // limit a beacon is answered as usual and not counted.

@@ -9065,6 +9065,13 @@ html[data-seat-edit="1"] #g-seats .seat.seat-ghost { outline: none; cursor: defa
 .music-vbtn.is-active { color: var(--sel,var(--gold)); border-color: var(--sel,var(--gold)); background: rgba(var(--sel-rgb,var(--gold-rgb)),0.16); }
 .music-vote-n { font-size: var(--fs-2xs); font-weight: 700; font-variant-numeric: tabular-nums; }
 .music-vote-n[hidden] { display: none; }
+/* Étoile (favoris) à droite des pouces : même pastille, dorée une fois posée.
+   Visible même quand les pouces sont masqués (hors ligne, LAN : pas de
+   compteur serveur, mais la liste de favoris vit sur l'appareil). */
+.music-rate { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); }
+.music-fbtn[hidden] { display: none; }
+.music-fbtn.is-active { color: var(--gold); border-color: var(--gold); background: rgba(var(--gold-rgb), 0.16); }
+.music-pl-fav { flex: 0 0 auto; color: var(--gold); font-size: var(--fs-sm); line-height: 1; }
 .music-marquee { overflow: hidden; white-space: nowrap; }
 .music-marquee-txt {
   display: inline-block; font-size: var(--fs-md); color: var(--text); font-weight: 600;
@@ -9161,6 +9168,10 @@ html[data-seat-edit="1"] #g-seats .seat.seat-ghost { outline: none; cursor: defa
 .music-shade-row .music-marquee { flex: 1 1 auto; min-width: 0; }
 .music-shade-ctrl { display: flex; align-items: center; gap: var(--sp-3); }
 .music-shade-vote { margin-top: 0; margin-left: auto; }
+.music-shade-rate { margin-left: auto; }
+.music-shade-rate .music-shade-vote { margin-left: 0; }
+.music-shade-rate .music-fbtn { padding: 2px 6px; }
+.music-shade-rate .music-fbtn svg { width: 13px; height: 13px; }
 .music-shade-vote .music-vbtn { padding: 2px 6px; }
 .music-shade-vote .music-vbtn svg { width: 13px; height: 13px; }
 /* ── Lecteur plein condensé (narmod 15/09, maquette D) ──

@@ -469,7 +469,7 @@ export const strings = {
     // ── Tooltips wired from previously-hardcoded title= attributes ──
     handsHelpTooltip:'撲克牌型大小', soundTooltip:'靜音 / 取消靜音', soundVolume:'遊戲音效', logTooltip:'日誌',
     chatTooltip:'聊天', winResetTooltip:'重設視窗', moreTooltip:'更多', closeTooltip:'關閉', refreshTooltip:'重新整理',
-    musicTooltip:'音效 & 音樂', musicPanelTitle:'音樂播放器', musicNowPlaying:'正在播放', musicNoTracks:'沒有可用曲目', musicVolume:'音量', musicPlay:'播放', musicPause:'暫停', musicStop:'停止', musicNext:'下一首', musicPrev:'上一首', musicTrack:'曲目', musicRepeat:'重複', musicRepeatOne:'單曲循環', musicRepeatAll:'清單循環', musicRepeatOff:'播放一次', musicPlayer:'播放器', musicShuffle:'隨機播放', musicPlaylist:'播放清單', musicBalance:'平衡', musicCompact:'精簡', musicExpand:'展開', musicMoveUp:'上移', musicMoveDown:'下移', musicRadios: '電台', musicLike: '喜歡', musicDislike: '不合我的口味', musicIosVolume: 'App 內音量（使用 CarPlay / 藍牙時可能斷續）',
+    musicTooltip:'音效 & 音樂', musicPanelTitle:'音樂播放器', musicNowPlaying:'正在播放', musicNoTracks:'沒有可用曲目', musicVolume:'音量', musicPlay:'播放', musicPause:'暫停', musicStop:'停止', musicNext:'下一首', musicPrev:'上一首', musicTrack:'曲目', musicRepeat:'重複', musicRepeatOne:'單曲循環', musicRepeatAll:'清單循環', musicRepeatOff:'播放一次', musicPlayer:'播放器', musicShuffle:'隨機播放', musicPlaylist:'播放清單', musicBalance:'平衡', musicCompact:'精簡', musicExpand:'展開', musicMoveUp:'上移', musicMoveDown:'下移', musicRadios: '電台', musicLike: '喜歡', musicDislike: '不合我的口味', musicFavs: "收藏", musicFavAdd: "加入收藏", musicFavRemove: "取消收藏", musicFavEmpty: "播放曲目時按 ☆，就可以把它加到這裏。", musicIosVolume: 'App 內音量（使用 CarPlay / 藍牙時可能斷續）',
     avatarTooltip:'我的 PokerTH 頭像', profileTooltip:'我的資料', gameDetailsTooltip:'遊戲詳情',
     adminBadgeTooltip:'你建立了此牌桌', statsTooltip:'本場統計',
     kickTooltip:'踢出玩家', kickSubtitle:'選擇要踢出牌桌的玩家', closeTableTooltip:'關閉牌桌', langTooltip:'切換語言', themeTooltip:'主題', themeGreen:'綠色', themeDark:'深色', themeLight:'淺色', modeAuto:'自動', modeLight:'淺色', modeDark:'深色', styleBy:'作者:', styleSelected:'已選擇', importTable:'匯入牌桌（.zip）', importDeck:'匯入牌組（.zip）', betDisplayTitle:'下注顯示：', betDisplayInset:'下注顯示在玩家框內', betDisplayClassic:'下注顯示在玩家框旁', importSeat:'匯入座位包（.zip）', importError:'匯入失敗', confirmDeleteStyle:'刪除這個匯入的樣式？', delete:'刪除', advSecAppearance:'外觀', advDarkMode:'深色模式', themePokerthOfficial:'PokerTH Dark', themePokerthOfficialLight:'PokerTH Light', tableTooltip:'牌桌', tableGreen:'綠色', tableBlue:'藍色', tableBordeaux:'酒紅色', tableSlate:'石板灰', tablePokerthOfficial: 'PokerTH 預設 QML 牌桌樣式', tableGreenFelt:'綠色牌桌', tableCasino:'綠色賭場', tableDanuxi:"Danuxi Blue", tableMute:"Mute", tableMute2:"Mute 02", tableTeal:"Teal", tableLemming:"Lemming", tableMatrix:"Matrix", tableStarTrek:"Star Trek", tableTripSixes:"TripSixes", tableWanted:"Wanted", tableXanax:"Xanax", tableSaloon:"Saloon", tablePirates:"Pirates", tableMileHighClub:"Mile High Club", tableTerminusHotel2:"Terminus Hotel 2", tableBbcAnthem:"BBC Anthem", tableDisco:"Disco", tableIvoireChene:"Ivoire & Ch\u00eane", tableDiscworld:"Discworld", cardbackPirates:"Pirates", cardbackMileHighClub:"Mile High Club", cardbackTerminusHotel2:"Terminus Hotel 2", cardbackBbcAnthem:"BBC Anthem", cardbackDisco:"Disco", cardbackDanuxi:"Danuxi", cardbackMatrix:"Matrix", cardbackNobusBlack:"Nobus Classic Black", cardbackNobusBlue:"Nobus Classic Blue", cardbackNobusGreen:"Nobus Classic Green", cardbackNobusRed:"Nobus Classic Red", tablePhoto:'紋理', sectionPalette:'調色盤', sectionTable:'牌桌', sectionDeck:'紙牌', sectionButtons:'按鈕', sectionPucks:'按鈕 D/SB/BB', buttonsDefault:'扁平', buttonsGlossy:'光澤', pucksDefault:'籌碼', pucksPokerth:'PokerTH', pucksAuto:'自動（牌桌）', pucksCasino:'賭場', deckClassic:'經典', deckSvg:'PokerTH', sectionPresets:'主題', sectionCustomize:'自訂', presetPokerthOfficial:'PokerTH Dark', presetPokerthOfficialLight:'PokerTH Light', presetCasino:'綠色賭場', presetCustom:'自訂',
@@ -560,7 +560,7 @@ export const strings = {
     // v0.3.675 : carte Discord compacte sous la card de login
     discordCardText:'加入 Discord 社群',
     privacyTitle:'隱私',
-    pvUpdated:"最後更新：2026年12月1日",
+    pvUpdated:"最後更新：2026年12月5日",
     pvWhoH:'營運者',
     pvWho:'PokerTH 網頁客戶端是一個自由開源的業餘專案，由個人 Arnaud Obscur（“narmod”）與 PokerTH 專案合作維護。它不是公司，沒有商業目的：無廣告、不出售資料、無廣告輪廓分析、無第三方追蹤器。',
     pvLocalH:'保留在瀏覽器中的內容',
@@ -573,6 +573,7 @@ export const strings = {
     pvSrvGuide:'A 牌小幫手：首次啟動時的邀請是否被接受，哪些提示被顯示、採納或延後，以及對本機備份提議的回應（建立、還原、保護、稍後），都會在不帶任何識別碼的情況下統計。你已看過的提示會儲存在瀏覽器中，使用註冊帳戶時會像設定一樣同步。',
     pvSrvLan:'伺服器提交（LAN）：當你從登入頁面提交伺服器時，其資料（名稱、地址、描述、連結、活動的最後一天）會傳送給管理員，獲批准後會向所有玩家顯示。你在「只供管理員閱覽」下填寫的內容——你的暱稱、給管理員的備註、聯絡方式——只有管理員能看到：管理員一旦批准或拒絕該申請，聯絡方式便會刪除，備註則作為該伺服器的內部備註保留。申請不會連同任何 IP 地址儲存，只儲存該地址的加鹽雜湊值，保留 30 日，用來統計同一地址發出的申請數目。',
     pvSrv2:'技術連線資料：提供與保護服務需要你的 IP 位址，基於安全目的（限速、封鎖濫用連線）它可能出現在伺服器記錄中。不會用於其他任何用途。', pvSrvLog: "連線記錄：當你經本網站連線到遊戲伺服器時，時間、你的暱稱同伺服器會寫入本伺服器嘅記錄，用嚟搵出連線問題嘅原因。只有管理員可以睇；記錄會喺 7 日後刪除。",
+    pvSrvFavs:"音樂收藏：你加星的曲目和電台會儲存在你的瀏覽器中，使用註冊帳戶時會像設定一樣同步。每粒星亦會連同經雜湊處理的識別碼，每部裝置計算一次，讓營運者了解玩家最喜歡哪些曲目：只顯示每個曲目的總數。",
     pvSrv3:'排行榜：如果你透過本客戶端在區域網絡或私人伺服器上遊戲，你的暱稱、頭像選擇與遊戲統計會儲存用於排行榜。重設統計會刪除該項目。',
     pvThirdH:'第三方服務',
     pvThird:'當您連線 pokerth.net（或任何其他遊戲伺服器）時，您使用的是獨立於本網頁客戶端營運、有自己規則的服務。本頁面僅涉及網頁客戶端及託管它的伺服器。',

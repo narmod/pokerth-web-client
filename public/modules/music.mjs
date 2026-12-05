@@ -36,6 +36,10 @@
 // usual credit/licenseUrl line for attribution. Stations must be HTTPS (mixed
 // content) and ideally CORS-enabled; non-CORS stations fall back to a plain
 // audio element outside the WebAudio graph (see _playBypass).
+// Favourites (the star next to the thumbs): a store of its own, also read by
+// the account sync in pokerth.js (window._musicFavStore).
+import * as Favs from './music-favs.mjs';
+
 const MANIFEST_URL = '/music/tracks.json';
 const LS_TRACK  = 'pth_music_track';
 const LS_VOL    = 'pth_music_vol';
@@ -103,7 +107,7 @@ let _shade = false;   // mode compact « windowshade »
 let _radioEl = null;    // élément de secours hors WebAudio
 let _bypass  = false;   // true = la lecture courante passe par _radioEl
 let _corsTried = false; // un flux vient d'être tenté en CORS (erreur ⇒ repli)
-let _mode  = 'pl';      // onglet actif de la liste : 'pl' (pistes) | 'radio' (flux live)
+let _mode  = 'pl';      // onglet actif de la liste : 'pl' (pistes) | 'fav' (favoris) | 'radio' (flux live)
 let _plOpen = false;    // liste dépliée (préservé à travers les re-rendus)
 // Suivi de la piste en cours dans la liste : la liste se centre sur la piste
 // jouée ; si l'utilisateur la fait défiler, on le laisse faire et on y revient
@@ -565,11 +569,23 @@ function _curIsStream() { return _isStream(_byId(_curId)); }
 function _active()      { return (_bypass && _radioEl) ? _radioEl : _audio; }
 // Groupes : la navigation (next/prev/shuffle/répétition) reste DANS l'onglet
 // courant — la playlist n'enchaîne jamais sur une radio et inversement.
-function _group(m)      { m = m || _mode; return _tracks.filter(function (t) { return _isStream(t) === (m === 'radio'); }); }
+// Onglet Favoris : les pistes étoilées, dans l'ordre où elles ont été
+// étoilées — jamais de radio (un flux ne finit pas : il bloquerait
+// l'enchaînement). Une radio étoilée remonte en tête de l'onglet Radios.
+function _group(m) {
+  m = m || _mode;
+  if (m === 'fav') return Favs.list().map(_byId).filter(function (t) { return t && !_isStream(t); });
+  var g = _tracks.filter(function (t) { return _isStream(t) === (m === 'radio'); });
+  if (m === 'radio') {
+    var on = g.filter(function (t) { return Favs.isFav(t.id); });
+    if (on.length) g = on.concat(g.filter(function (t) { return !Favs.isFav(t.id); }));
+  }
+  return g;
+}
 function _gIndex(id, g) { g = g || _group(); for (var i = 0; i < g.length; i++) if (g[i].id === id) return i; return -1; }
 function getMode()      { return _mode; }
 function setMode(m) {
-  if (m !== 'pl' && m !== 'radio') return;
+  if (m !== 'pl' && m !== 'radio' && m !== 'fav') return;
   if (_mode !== m) { _mode = m; try { localStorage.setItem(LS_MODE, m); } catch (e) {} }
   _render();
 }
@@ -651,6 +667,34 @@ function _voteClick(v) {
   });
 }
 
+// ── Étoile (favoris) ──────────────────────────────────────────────────
+// Locale d'abord : la liste vit sur l'appareil (music-favs.mjs) et suit le
+// compte par /prefs-web. Le serveur ne fait que COMPTER les étoiles, comme les
+// pouces : une voix par appareil, sur un hachage salé du même `pth_vid`
+// anonyme — jamais d'IP, jamais de pseudo. Hors ligne ou en LAN, l'étoile
+// marche quand même ; seul le comptage se perd.
+function _favPost(id, on) {
+  try {
+    fetch('/__music-fav', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id, vid: _vid(), fav: on ? 1 : 0 }), cache: 'no-store', keepalive: true
+    }).catch(function () {});
+  } catch (e) {}
+}
+function _favClick() {
+  var id = _curId;
+  if (!id || !_byId(id)) return;
+  var on = Favs.toggle(id);              // 'pth-music-favs' → _render()
+  try { if (typeof window._cfgSyncMark === 'function') window._cfgSyncMark(Favs.KEY); } catch (e) {}
+  _favPost(id, on);
+}
+function _favBtn(extra) {
+  var on = !!(_curId && Favs.isFav(_curId));
+  var lbl = on ? _t('musicFavRemove', 'Remove from favourites') : _t('musicFavAdd', 'Add to favourites');
+  return '<button type="button" class="music-vbtn music-fbtn' + (on ? ' is-active' : '') + (extra || '') + '" data-mfav="1" aria-pressed="' + on + '"' +
+    (_curId && _byId(_curId) ? '' : ' hidden') + ' title="' + _esc(lbl) + '" aria-label="' + _esc(lbl) + '">' + _icon(on ? 'star-on' : 'star') + '</button>';
+}
+
 function _countPlay(t) {
   if (!t || _isStream(t)) return;
   try {
@@ -671,7 +715,7 @@ async function play(id) {
   var t = id ? _byId(id) : (_byId(_curId) || _group()[0] || _tracks[0]);
   if (!t) { _render(); return; }
   var stream = _isStream(t);
-  if ((_mode === 'radio') !== stream) {    // lecture hors onglet → suivre la piste
+  if ((_mode === 'radio') !== stream || (_mode === 'fav' && !Favs.isFav(t.id))) {    // lecture hors onglet → suivre la piste
     _mode = stream ? 'radio' : 'pl';
     try { localStorage.setItem(LS_MODE, _mode); } catch (e) {}
   }
@@ -747,8 +791,10 @@ function toggleTrack(id) {
   if (isPlaying()) { pause(); return Promise.resolve(); }
   return play(id);
 }
-function next() { var g = _group(); if (g.length < 2) return play((g[0] && g[0].id) || _curId); if (_shuffle) return play(_randId(g)); var i = _gIndex(_curId, g); if (i < 0) i = 0; return play(g[(i + 1) % g.length].id); }
-function prev() { var g = _group(); if (g.length < 2) return play((g[0] && g[0].id) || _curId); if (_shuffle) return play(_randId(g)); var i = _gIndex(_curId, g); if (i < 0) i = 0; return play(g[(i - 1 + g.length) % g.length].id); }
+// Piste en cours hors de l'onglet (retirée des favoris pendant l'écoute) :
+// on repart du début de l'onglet.
+function next() { var g = _group(); if (g.length < 2) return play((g[0] && g[0].id) || _curId); if (_shuffle) return play(_randId(g)); var i = _gIndex(_curId, g); if (i < 0) return play(g[0].id); return play(g[(i + 1) % g.length].id); }
+function prev() { var g = _group(); if (g.length < 2) return play((g[0] && g[0].id) || _curId); if (_shuffle) return play(_randId(g)); var i = _gIndex(_curId, g); if (i < 0) return play(g[0].id); return play(g[(i - 1 + g.length) % g.length].id); }
 
 // ── Playback position / seeking ──
 // VBR / streamed MP3s advertise duration=Infinity until the browser scans the
@@ -886,8 +932,8 @@ async function refresh() {
   await loadManifest(true);
   if (!_curId) { try { _curId = localStorage.getItem(LS_TRACK) || null; } catch (e) {} }
   if (_curId && _index(_curId) < 0) _curId = null;          // saved track gone from manifest
-  if (!_group().length && _group(_mode === 'pl' ? 'radio' : 'pl').length)
-    _mode = (_mode === 'pl' ? 'radio' : 'pl');              // onglet vide → basculer sur l'autre
+  if (_mode !== 'fav' && !_group().length && _group(_mode === 'pl' ? 'radio' : 'pl').length)
+    _mode = (_mode === 'pl' ? 'radio' : 'pl');              // onglet vide → basculer sur l'autre (Favoris vide garde son aide)
   if (!_curId && _tracks.length) _curId = (_group()[0] || _tracks[0]).id;   // default (not persisted)
   _render();
 }
@@ -908,7 +954,9 @@ function _icon(name) {
     'mv-down': '<path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     volume: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.8a4.5 4.5 0 0 1 0 6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
     'thumb-up':   '<rect x="2.6" y="10.2" width="3.8" height="9.4" rx="1"/><path d="M8 10.6l3.9-6.9a1.55 1.55 0 0 1 2.85 1.05L14 9.1h4.9a1.7 1.7 0 0 1 1.64 2.14l-1.72 6.3A2.2 2.2 0 0 1 16.7 19.6H8z"/>',
-    'thumb-down': '<rect x="2.6" y="4.4" width="3.8" height="9.4" rx="1"/><path d="M8 13.4l3.9 6.9a1.55 1.55 0 0 0 2.85-1.05L14 14.9h4.9a1.7 1.7 0 0 0 1.64-2.14l-1.72-6.3A2.2 2.2 0 0 0 16.7 4.4H8z"/>'
+    'thumb-down': '<rect x="2.6" y="4.4" width="3.8" height="9.4" rx="1"/><path d="M8 13.4l3.9 6.9a1.55 1.55 0 0 0 2.85-1.05L14 14.9h4.9a1.7 1.7 0 0 0 1.64-2.14l-1.72-6.3A2.2 2.2 0 0 0 16.7 4.4H8z"/>',
+    star:      '<path d="M12 3.6l2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.7l-5.12 2.7.98-5.72L3.7 9.64l5.75-.84z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    'star-on': '<path d="M12 3.6l2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.7l-5.12 2.7.98-5.72L3.7 9.64l5.75-.84z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
   };
   return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' + (P[name] || '') + '</svg>';
 }
@@ -948,20 +996,29 @@ function _render() {
   var vuBars = '';
   for (var b = 0; b < 7; b++) vuBars += '<span class="music-vu-bar"></span>';
 
+  // Radios : les étoilées restent groupées en tête, donc ↑/↓ ne franchit pas
+  // la frontière. Favoris : ordre d'étoilage, pas de ↑/↓.
+  var _fv = function (t) { return !!(t && Favs.isFav(t.id)); };
+  var _canMove = multi && _mode !== 'fav';
   var plItems = grp.map(function (t, i) {
+    var upOff = i === 0 || (_mode === 'radio' && _fv(t) !== _fv(grp[i - 1]));
+    var dnOff = i === grp.length - 1 || (_mode === 'radio' && _fv(t) !== _fv(grp[i + 1]));
     return '<li class="music-pl-item' + (t.id === _curId ? ' is-cur' : '') + '" role="option" tabindex="0"' +
            ' aria-selected="' + (t.id === _curId) + '" data-track-id="' + _esc(t.id) + '">' +
            '<span class="music-pl-num">' + (i + 1) + '</span>' +
            '<span class="music-pl-ttl">' + _esc(t.title || t.id) + (t.artist ? ' \u2014 ' + _esc(t.artist) : '') + '</span>' +
+           (_mode !== 'fav' && _fv(t) ? '<span class="music-pl-fav" aria-hidden="true">\u2605</span>' : '') +
            (_isStream(t) ? '<span class="music-pl-live">LIVE</span>' : '') +
            (t.id === _curId ? '<span class="music-pl-eq">' + (playing ? '\u25B8' : '\u2016') + '</span>' : '') +
-           (multi ? '<span class="music-pl-move">' +
-             '<button type="button" class="music-pl-mv" data-plmove="up" data-plid="' + _esc(t.id) + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="' + _esc(_t('musicMoveUp', 'Move up')) + '">' + _icon('mv-up') + '</button>' +
-             '<button type="button" class="music-pl-mv" data-plmove="down" data-plid="' + _esc(t.id) + '"' + (i === grp.length - 1 ? ' disabled' : '') + ' aria-label="' + _esc(_t('musicMoveDown', 'Move down')) + '">' + _icon('mv-down') + '</button>' +
+           (_canMove ? '<span class="music-pl-move">' +
+             '<button type="button" class="music-pl-mv" data-plmove="up" data-plid="' + _esc(t.id) + '"' + (upOff ? ' disabled' : '') + ' aria-label="' + _esc(_t('musicMoveUp', 'Move up')) + '">' + _icon('mv-up') + '</button>' +
+             '<button type="button" class="music-pl-mv" data-plmove="down" data-plid="' + _esc(t.id) + '"' + (dnOff ? ' disabled' : '') + ' aria-label="' + _esc(_t('musicMoveDown', 'Move down')) + '">' + _icon('mv-down') + '</button>' +
            '</span>' : '') +
            '</li>';
   }).join('');
-  if (!plItems) plItems = '<li class="music-pl-empty" data-i18n="musicNoTracks">' + _esc(_t('musicNoTracks', 'No tracks available')) + '</li>';
+  if (!plItems) plItems = _mode === 'fav'
+    ? '<li class="music-pl-empty" data-i18n="musicFavEmpty">' + _esc(_t('musicFavEmpty', 'Tap \u2606 while a track is playing to add it here.')) + '</li>'
+    : '<li class="music-pl-empty" data-i18n="musicNoTracks">' + _esc(_t('musicNoTracks', 'No tracks available')) + '</li>';
 
   var credit = (cur && cur.credit)
     ? '<div class="music-credit">' + (cur.licenseUrl && /^https?:\/\//i.test(String(cur.licenseUrl))
@@ -976,9 +1033,12 @@ function _render() {
         '<button type="button" class="music-tbtn" data-mact="prev"' + (multi ? '' : ' disabled') + ' aria-label="' + _esc(_t('musicPrev', 'Previous')) + '">' + _icon('prev') + '</button>' +
         '<button type="button" class="music-tbtn music-tbtn-main" data-mact="toggle" aria-label="' + _esc(_t(ppKey, playing ? 'Pause' : 'Play')) + '">' + ppIcon + '</button>' +
         '<button type="button" class="music-tbtn" data-mact="next"' + (multi ? '' : ' disabled') + ' aria-label="' + _esc(_t('musicNext', 'Next')) + '">' + _icon('next') + '</button>' +
+        '<div class="music-rate music-shade-rate">' +
         '<div class="music-vote music-shade-vote" hidden>' +
           '<button type="button" class="music-vbtn" data-mvote="up" aria-pressed="false" title="' + _esc(_t('musicLike', 'I like this track')) + '" data-i18n-title="musicLike" aria-label="' + _esc(_t('musicLike', 'I like this track')) + '">' + _icon('thumb-up') + '<span class="music-vote-n" hidden></span></button>' +
           '<button type="button" class="music-vbtn" data-mvote="down" aria-pressed="false" title="' + _esc(_t('musicDislike', 'Not for me')) + '" data-i18n-title="musicDislike" aria-label="' + _esc(_t('musicDislike', 'Not for me')) + '">' + _icon('thumb-down') + '<span class="music-vote-n" hidden></span></button>' +
+        '</div>' +
+        _favBtn() +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -993,9 +1053,13 @@ function _render() {
         '<span class="music-time music-cur" data-mact="lcd" role="button" tabindex="0" title="' + _esc(_t('musicNowPlaying', 'Now playing')) + '">' + _curLabel(_cur, _dur, _canSeek) + '</span>' +
         ((_vuDead || !playing || _bypass || _noGraph()) ? '' : '<span class="music-vu" aria-hidden="true">' + vuBars + '</span>') +
         // ── pouces haut/bas sur la piste en cours, alignés à droite avec le temps ──
+        // + étoile (favoris), visible même sans compteur serveur (hors ligne, LAN)
+        '<div class="music-rate">' +
         '<div class="music-vote" hidden>' +
           '<button type="button" class="music-vbtn" data-mvote="up" aria-pressed="false" title="' + _esc(_t('musicLike', 'I like this track')) + '" data-i18n-title="musicLike" aria-label="' + _esc(_t('musicLike', 'I like this track')) + '">' + _icon('thumb-up') + '<span class="music-vote-n" hidden></span></button>' +
           '<button type="button" class="music-vbtn" data-mvote="down" aria-pressed="false" title="' + _esc(_t('musicDislike', 'Not for me')) + '" data-i18n-title="musicDislike" aria-label="' + _esc(_t('musicDislike', 'Not for me')) + '">' + _icon('thumb-down') + '<span class="music-vote-n" hidden></span></button>' +
+        '</div>' +
+        _favBtn() +
         '</div>' +
       '</div>' +
       '<div class="music-marquee"><span class="music-marquee-txt">' + (nowTxt || _esc(_t('musicNoTracks', 'No tracks available'))) + '</span></div>' +
@@ -1044,6 +1108,10 @@ function _render() {
         '<span data-i18n="musicPlaylist">' + _esc(_t('musicPlaylist', 'Playlist')) + '</span>' +
         '<span class="music-pl-count">' + _group('pl').length + '</span>' +
       '</button>' +
+      '<button type="button" class="music-tab' + (_mode === 'fav' ? ' is-active' : '') + '" data-mtab="fav" aria-pressed="' + (_mode === 'fav') + '">' +
+        '<span data-i18n="musicFavs">' + _esc(_t('musicFavs', 'Favourites')) + '</span>' +
+        '<span class="music-pl-count">' + _group('fav').length + '</span>' +
+      '</button>' +
       '<button type="button" class="music-tab' + (_mode === 'radio' ? ' is-active' : '') + '" data-mtab="radio" aria-pressed="' + (_mode === 'radio') + '">' +
         '<span data-i18n="musicRadios">' + _esc(_t('musicRadios', 'Radios')) + '</span>' +
         '<span class="music-pl-count">' + _group('radio').length + '</span>' +
@@ -1083,6 +1151,9 @@ function _wire() {
       e.stopPropagation();
       _voteClick(btn.getAttribute('data-mvote') === 'up' ? 1 : -1);
     });
+  });
+  _bodyEl.querySelectorAll('[data-mfav]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) { e.stopPropagation(); _favClick(); });
   });
   _bodyEl.querySelectorAll('[data-mtab]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -1372,7 +1443,10 @@ try { _curId = localStorage.getItem(LS_TRACK) || null; } catch (e) {}
 try { var _rm = localStorage.getItem(LS_REPEAT); if (_rm === 'one' || _rm === 'all' || _rm === 'off') _repeat = _rm; } catch (e) {}
 try { _shuffle = (localStorage.getItem(LS_SHUFFLE) === '1'); } catch (e) {}
 try { _shade = (localStorage.getItem('pth_music_shade') === '1'); } catch (e) {}
-try { var _mm = localStorage.getItem(LS_MODE); if (_mm === 'pl' || _mm === 'radio') _mode = _mm; } catch (e) {}
+try { var _mm = localStorage.getItem(LS_MODE); if (_mm === 'pl' || _mm === 'radio' || _mm === 'fav') _mode = _mm; } catch (e) {}
+// Favoris changés (étoile, ou fusion depuis le compte sur un autre appareil) :
+// onglets, compteurs et étoile redessinés.
+try { document.addEventListener('pth-music-favs', function () { _render(); }); } catch (e) {}
 
 // ── Rhythm for the dancing Ace (modules/mascot/groove.mjs) ──
 // Onset strength: rise of the log energy of the kick band (< 180 Hz, weight

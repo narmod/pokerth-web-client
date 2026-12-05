@@ -17,6 +17,19 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Music favourites** (`web.7`) — a ☆ beside the 👍/👎 of the player (full and compact) stars the current entry.
+  New `public/modules/music-favs.mjs`: `pth_music_favs` = `{ id: ms }`, a negative time is a dated removal, so the
+  account channel (`/prefs-web`, `_MUSICFAV_SYNC_KEYS`, merged id by id, latest action wins — never overwritten)
+  cannot bring back a star taken off elsewhere; bounded to 200 entries / 18 kB. New **Favourites** tab between
+  Playlist and Radios: starred tracks in starring order, no radio (a stream never ends and would stall the
+  playlist), no ↑/↓, a hint when empty; a starred radio is listed first in Radios (↑/↓ stay on their side of the
+  boundary). Playing an entry that is not starred leaves the tab; unstarring the current track while it plays lets
+  `next()` restart the tab. The star works offline / LAN (local list); the count does not. Proxy: `POST /__music-fav
+  { id, vid, fav }`, one star per device on a salted hash (`mf|`), beacon rate limit, cap 20 000 per entry,
+  `visitsStore.musicFavs` (cleared by a full stats reset); totals only (`musicFavs`, `/admin/music-list` `favs`).
+  Admin: ★ column beside the thumbs, « Most starred » ranking under Music, ★ badge in the Music library, ★ total in
+  the tiles. Privacy: new `pvSrvFavs` line (83 languages) + `privacy.html`, « Last updated » December 5, 2026.
+  4 strings + 1 help sentence × 83 languages. Tests: `test-music-fav` (47).
 - **Proxy log kept on disk, downloadable from the admin panel** (`web.3`) — the panel showed only the in-memory ring
   (400 lines, ~45 min): the 01/12 rejoin loops were gone when the log was copied. New `server/log-files.js`: every ring
   line is also appended to `logs/proxy-YYYY-MM-DD.log` (UTC day) beside `admin-config.json` (`/data/logs` in Docker),
