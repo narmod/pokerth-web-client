@@ -85,17 +85,23 @@ ok(Object.values(kept).every((t) => t > 0) || Object.values(kept).filter((t) => 
 
 // ── 2. The player ──────────────────────────────────────────────────────────
 ok(/import \* as Favs from '\.\/music-favs\.mjs'/.test(music), 'the player reads the store');
-const grp = body(music, '_group');
-ok(/m === 'fav'/.test(grp) && /!_isStream\(t\)/.test(grp), 'the Favourites tab never holds a radio');
-ok(/m === 'radio'/.test(grp) && /on\.concat/.test(grp), 'a starred radio moves to the top of the Radios tab');
-ok(/data-mtab="fav"/.test(music), 'the Favourites tab is drawn');
+const grp = body(music, '_group'), pls = body(music, '_playlists'), plt = body(music, '_plTracks');
+ok(/id: 'all'/.test(pls) && /id: 'fav'/.test(pls) && /Favs\.list\(\)/.test(pls), 'Favourites is a playlist beside All tracks, in one registry');
+ok((plt.match(/!_isStream\(t\)/g) || []).length === 2, 'no playlist ever holds a radio');
+ok(/_plTracks\(_plDef\(_plSel\)\)/.test(grp), 'the Playlists tab plays the chosen playlist');
+ok(/on\.concat/.test(grp), 'a starred radio moves to the top of the Radios tab');
+ok(!/data-mtab="fav"/.test(music) && /data-mtab="pl"/.test(music) && /'musicPlaylists'/.test(music), 'two tabs: Playlists and Radios, no Favourites tab');
+ok(/class="sel-wrap music-plsel"/.test(music) && /_playlists\(\)\.map/.test(music), 'the playlist is picked in a selector built from the registry');
+ok(/setPlaylist\(plSel\.value\)/.test(music), 'choosing it switches the playlist');
 ok(/data-mfav="1"/.test(body(music, '_favBtn')), 'the star is drawn');
 ok(/class="music-rate/.test(music) && (music.match(/_favBtn\(\)/g) || []).length === 2, 'beside the thumbs in both player layouts, outside their hidden row');
 ok(/_cfgSyncMark\(Favs\.KEY\)/.test(body(music, '_favClick')), 'a star marks the account for sync');
 const post = body(music, '_favPost');
 ok(/'\/__music-fav'/.test(post) && /method: 'POST'/.test(post) && !/\?vid=/.test(post), 'the count is a POST, the vid never in a URL');
-ok(/_mm === 'fav'/.test(music), 'the Favourites tab is remembered');
-ok(/_mode !== 'fav' && !_group\(\)\.length/.test(music), 'an empty Favourites tab keeps its hint instead of switching away');
+ok(/LS_PLSEL/.test(body(music, 'setPlaylist')) && /localStorage\.getItem\(LS_PLSEL\)/.test(music), 'the chosen playlist is remembered');
+ok(/_mm === 'fav'\) \{ _mode = 'pl'; _plSel = 'fav'; \}/.test(music), 'a device left on the old Favourites tab (web.7) opens the Favourites playlist');
+ok(/!\(_mode === 'pl' && _plSel !== 'all'\) && !_group\(\)\.length/.test(music), 'an empty playlist keeps its hint instead of switching to Radios');
+ok(/_plSel !== 'all' && _gIndex\(t\.id, _group\('pl'\)\) < 0/.test(body(music, 'play')), 'playing a track outside the chosen playlist goes back to All tracks');
 ok(/if \(i < 0\) return play\(g\[0\]\.id\)/.test(body(music, 'next')), 'a track unstarred while playing: next starts the tab over');
 ok(/'\/modules\/music-favs\.mjs'/.test(sw), 'the store is precached');
 

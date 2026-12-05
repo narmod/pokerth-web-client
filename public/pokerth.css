@@ -9086,6 +9086,11 @@ html[data-seat-edit="1"] #g-seats .seat.seat-ghost { outline: none; cursor: defa
 /* Playlist dépliable */
 .music-pl-head { display: flex; align-items: stretch; gap: var(--sp-1); }
 .music-pl-head .music-pl-toggle { width: auto; flex: 0 0 auto; }
+/* Sélecteur de playlist (onglet Playlists) : Toutes / Favoris / playlists de
+   l'admin. Composant sel-wrap des réglages ; suit l'ouverture de la liste. */
+.music-plsel { width: 100%; }
+.music-plsel[hidden] { display: none; }
+.music-plsel select { width: 100%; padding: 7px 30px 7px 10px; font-size: var(--fs-sm); font-family: inherit; color: var(--text); border-radius: var(--r-md); }
 .music-tab {
   flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
   background: var(--field-bg); color: var(--text);

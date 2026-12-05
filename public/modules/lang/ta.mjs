@@ -1317,7 +1317,7 @@ export const strings = {
     musicCompact: "சுருக்கம்",
     musicExpand: "விரிவாக்கு",
     musicMoveUp: "மேலே நகர்த்து",
-    musicMoveDown: "கீழே நகர்த்து", musicRadios: "வானொலிகள்", musicLike: "எனக்குப் பிடிக்கும்", musicDislike: "எனக்கானது அல்ல", musicFavs: "பிடித்தவை", musicFavAdd: "பிடித்தவையில் சேர்", musicFavRemove: "பிடித்தவையிலிருந்து நீக்கு", musicFavEmpty: "பாடல் ஒலிக்கும்போது அதை இங்கே சேர்க்க ☆ ஐத் தட்டவும்.", musicIosVolume: "ஆப்பிற்குள் ஒலியளவு (CarPlay / Bluetooth உடன் ஒலி தடைபடலாம்)",
+    musicMoveDown: "கீழே நகர்த்து", musicRadios: "வானொலிகள்", musicLike: "எனக்குப் பிடிக்கும்", musicDislike: "எனக்கானது அல்ல", musicFavs: "பிடித்தவை", musicPlaylists: "இயக்கப்பட்டியல்கள்", musicAllTracks: "அனைத்துப் பாடல்களும்", musicFavAdd: "பிடித்தவையில் சேர்", musicFavRemove: "பிடித்தவையிலிருந்து நீக்கு", musicFavEmpty: "பாடல் ஒலிக்கும்போது அதை இங்கே சேர்க்க ☆ ஐத் தட்டவும்.", musicIosVolume: "ஆப்பிற்குள் ஒலியளவு (CarPlay / Bluetooth உடன் ஒலி தடைபடலாம்)",
     betDisplayTitle:'பந்தயக் காட்சி:', betDisplayInset:'பந்தயம் வீரர் பெட்டிக்குள்', betDisplayClassic:'பந்தயம் வீரர் பெட்டிக்கு அருகில்', importSeat: "இருக்கைத் தொகுப்பை (.zip) இறக்குமதி செய்",
     plColumns: "நெடுவரிசைகள்",
     plColAvatar: "அவதாரம்",

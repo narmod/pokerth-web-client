@@ -961,7 +961,7 @@ export const strings = {
     musicCompact: "Kompakt",
     musicExpand: "Utvid",
     musicMoveUp: "Flytt opp",
-    musicMoveDown: "Flytt ned", musicRadios: "Radioer", musicLike: "Jeg liker den", musicDislike: "Ikke noe for meg", musicFavs: "Favoritter", musicFavAdd: "Legg til i favoritter", musicFavRemove: "Fjern fra favoritter", musicFavEmpty: "Trykk på ☆ mens et spor spilles for å legge det til her.", musicIosVolume: "Volum i appen (kan hakke med CarPlay / Bluetooth)",
+    musicMoveDown: "Flytt ned", musicRadios: "Radioer", musicLike: "Jeg liker den", musicDislike: "Ikke noe for meg", musicFavs: "Favoritter", musicPlaylists: "Spillelister", musicAllTracks: "Alle spor", musicFavAdd: "Legg til i favoritter", musicFavRemove: "Fjern fra favoritter", musicFavEmpty: "Trykk på ☆ mens et spor spilles for å legge det til her.", musicIosVolume: "Volum i appen (kan hakke med CarPlay / Bluetooth)",
     betDisplayTitle:'Visning av innsats:', betDisplayInset:'Innsats i spillerboksen', betDisplayClassic:'Innsats ved siden av spillerboksen', importSeat: "Importer en setepakke (.zip)",
     plColumns: "Kolonner",
     plColAvatar: "Avatar",

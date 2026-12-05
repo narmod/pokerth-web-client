@@ -1315,7 +1315,7 @@ export const strings = {
     musicCompact: "Thu gọn",
     musicExpand: "Mở rộng",
     musicMoveUp: "Chuyển lên",
-    musicMoveDown: "Chuyển xuống", musicRadios: "Đài radio", musicLike: "Tôi thích", musicDislike: "Không hợp gu tôi", musicFavs: "Yêu thích", musicFavAdd: "Thêm vào yêu thích", musicFavRemove: "Bỏ khỏi yêu thích", musicFavEmpty: "Chạm ☆ khi một bản nhạc đang phát để thêm vào đây.", musicIosVolume: "Âm lượng trong ứng dụng (có thể bị giật với CarPlay / Bluetooth)",
+    musicMoveDown: "Chuyển xuống", musicRadios: "Đài radio", musicLike: "Tôi thích", musicDislike: "Không hợp gu tôi", musicFavs: "Yêu thích", musicPlaylists: "Danh sách phát", musicAllTracks: "Tất cả bài", musicFavAdd: "Thêm vào yêu thích", musicFavRemove: "Bỏ khỏi yêu thích", musicFavEmpty: "Chạm ☆ khi một bản nhạc đang phát để thêm vào đây.", musicIosVolume: "Âm lượng trong ứng dụng (có thể bị giật với CarPlay / Bluetooth)",
     betDisplayTitle:'Hiển thị tiền cược:', betDisplayInset:'Tiền cược trong khung người chơi', betDisplayClassic:'Tiền cược bên cạnh khung người chơi', importSeat: "Nhập gói chỗ ngồi (.zip)",
     plColumns: "Cột",
     plColAvatar: "Ảnh đại diện",

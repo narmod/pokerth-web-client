@@ -65,6 +65,13 @@ highlights below.
   Reported on the forum (t=1223, p=17584).
 
 ### Changed
+- **Favourites become a playlist** (`web.8`) — no third tab: **Playlists | Radios**, and under Playlists a selector
+  (`sel-wrap`, shown with the list) picks the playlist. One registry, `_playlists()` in `music.mjs`:
+  `{ id, icon, key/fb, ids }` — « All tracks » (whole catalogue, custom order, ↑/↓) and « Favourites » (starring
+  order); admin-defined playlists will join it in the same shape. Choice kept in `pth_music_plsel`; a device left
+  on the web.7 Favourites tab opens the Favourites playlist. Playing a track outside the chosen playlist goes back
+  to All tracks. `Music.getPlaylist()` / `setPlaylist(id)`. New strings `musicPlaylists`, `musicAllTracks`, help
+  sentence reworded (83 languages). `test-music-fav` 53.
 - **Bigger logo and « Web Client » on the landscape login screen** (`web.6`) — phones held sideways
   (≤ 540 px high): the chip goes from `clamp(52px, 18vh, 96px)` to `clamp(72px, 30vh, 128px)` (≈ 70 → 115 px on a
   390 px iPhone) and the `≤ 400px` step no longer hides `.card-subtitle`. Right column and portrait unchanged.

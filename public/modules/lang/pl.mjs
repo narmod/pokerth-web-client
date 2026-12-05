@@ -966,7 +966,7 @@ export const strings = {
     musicCompact: "Kompaktowo",
     musicExpand: "Rozwiń",
     musicMoveUp: "W górę",
-    musicMoveDown: "W dół", musicRadios: "Stacje radiowe", musicLike: "Podoba mi się", musicDislike: "Nie dla mnie", musicFavs: "Ulubione", musicFavAdd: "Dodaj do ulubionych", musicFavRemove: "Usuń z ulubionych", musicFavEmpty: "Dotknij ☆, gdy gra utwór, aby dodać go tutaj.", musicIosVolume: "Głośność w aplikacji (może przerywać z CarPlay / Bluetooth)",
+    musicMoveDown: "W dół", musicRadios: "Stacje radiowe", musicLike: "Podoba mi się", musicDislike: "Nie dla mnie", musicFavs: "Ulubione", musicPlaylists: "Playlisty", musicAllTracks: "Wszystkie utwory", musicFavAdd: "Dodaj do ulubionych", musicFavRemove: "Usuń z ulubionych", musicFavEmpty: "Dotknij ☆, gdy gra utwór, aby dodać go tutaj.", musicIosVolume: "Głośność w aplikacji (może przerywać z CarPlay / Bluetooth)",
     betDisplayTitle:'Wyświetlanie stawki:', betDisplayInset:'Stawka w ramce gracza', betDisplayClassic:'Stawka obok ramki gracza', importSeat: "Importuj pakiet miejsc (.zip)",
     plColumns: "Kolumny",
     plColAvatar: "Awatar",

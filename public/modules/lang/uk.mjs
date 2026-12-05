@@ -1314,7 +1314,7 @@ export const strings = {
     musicCompact: "Компактно",
     musicExpand: "Розгорнути",
     musicMoveUp: "Угору",
-    musicMoveDown: "Униз", musicRadios: "Радіостанції", musicLike: "Подобається", musicDislike: "Не моє", musicFavs: "Улюблене", musicFavAdd: "Додати до улюбленого", musicFavRemove: "Прибрати з улюбленого", musicFavEmpty: "Торкнися ☆ під час відтворення треку, щоб додати його сюди.", musicIosVolume: "Гучність у застосунку (може перериватися з CarPlay / Bluetooth)",
+    musicMoveDown: "Униз", musicRadios: "Радіостанції", musicLike: "Подобається", musicDislike: "Не моє", musicFavs: "Улюблене", musicPlaylists: "Плейлисти", musicAllTracks: "Усі треки", musicFavAdd: "Додати до улюбленого", musicFavRemove: "Прибрати з улюбленого", musicFavEmpty: "Торкнися ☆ під час відтворення треку, щоб додати його сюди.", musicIosVolume: "Гучність у застосунку (може перериватися з CarPlay / Bluetooth)",
     betDisplayTitle:'Відображення ставки:', betDisplayInset:'Ставка всередині рамки гравця', betDisplayClassic:'Ставка поруч із рамкою гравця', importSeat: "Імпортувати пакет місць (.zip)",
     plColumns: "Стовпці",
     plColAvatar: "Аватар",

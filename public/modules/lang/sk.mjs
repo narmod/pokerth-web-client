@@ -964,7 +964,7 @@ export const strings = {
     musicCompact: "Kompaktné",
     musicExpand: "Rozbaliť",
     musicMoveUp: "Posunúť nahor",
-    musicMoveDown: "Posunúť nadol", musicRadios: "Rádiá", musicLike: "Páči sa mi", musicDislike: "Nie je to pre mňa", musicFavs: "Obľúbené", musicFavAdd: "Pridať do obľúbených", musicFavRemove: "Odobrať z obľúbených", musicFavEmpty: "Ťukni na ☆, keď hrá skladba, a pridáš ju sem.", musicIosVolume: "Hlasitosť v aplikácii (s CarPlay / Bluetooth sa môže zasekávať)",
+    musicMoveDown: "Posunúť nadol", musicRadios: "Rádiá", musicLike: "Páči sa mi", musicDislike: "Nie je to pre mňa", musicFavs: "Obľúbené", musicPlaylists: "Zoznamy skladieb", musicAllTracks: "Všetky skladby", musicFavAdd: "Pridať do obľúbených", musicFavRemove: "Odobrať z obľúbených", musicFavEmpty: "Ťukni na ☆, keď hrá skladba, a pridáš ju sem.", musicIosVolume: "Hlasitosť v aplikácii (s CarPlay / Bluetooth sa môže zasekávať)",
     betDisplayTitle:'Zobrazenie stávky:', betDisplayInset:'Stávka v rámčeku hráča', betDisplayClassic:'Stávka vedľa rámčeka hráča', importSeat: "Importovať balík miest (.zip)",
     plColumns: "Stĺpce",
     plColAvatar: "Avatar",

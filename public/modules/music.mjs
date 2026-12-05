@@ -47,6 +47,7 @@ const LS_REPEAT = 'pth_music_repeat';
 const LS_SHUFFLE = 'pth_music_shuffle';
 const LS_BALANCE = 'pth_music_balance';
 const LS_MODE    = 'pth_music_mode';
+const LS_PLSEL   = 'pth_music_plsel';   // playlist choisie dans l'onglet Playlists
 
 let _tracks = [];
 let _audio  = null;
@@ -107,7 +108,8 @@ let _shade = false;   // mode compact « windowshade »
 let _radioEl = null;    // élément de secours hors WebAudio
 let _bypass  = false;   // true = la lecture courante passe par _radioEl
 let _corsTried = false; // un flux vient d'être tenté en CORS (erreur ⇒ repli)
-let _mode  = 'pl';      // onglet actif de la liste : 'pl' (pistes) | 'fav' (favoris) | 'radio' (flux live)
+let _mode  = 'pl';      // onglet actif de la liste : 'pl' (playlists) | 'radio' (flux live)
+let _plSel = 'all';     // playlist choisie dans l'onglet Playlists (cf. _playlists)
 let _plOpen = false;    // liste dépliée (préservé à travers les re-rendus)
 // Suivi de la piste en cours dans la liste : la liste se centre sur la piste
 // jouée ; si l'utilisateur la fait défiler, on le laisse faire et on y revient
@@ -569,23 +571,49 @@ function _curIsStream() { return _isStream(_byId(_curId)); }
 function _active()      { return (_bypass && _radioEl) ? _radioEl : _audio; }
 // Groupes : la navigation (next/prev/shuffle/répétition) reste DANS l'onglet
 // courant — la playlist n'enchaîne jamais sur une radio et inversement.
-// Onglet Favoris : les pistes étoilées, dans l'ordre où elles ont été
-// étoilées — jamais de radio (un flux ne finit pas : il bloquerait
-// l'enchaînement). Une radio étoilée remonte en tête de l'onglet Radios.
+// ── Playlists (onglet Playlists, sélecteur) ──
+// Une entrée par playlist : { id, icon, key/fb (libellé i18n), ids }. `ids`
+// absent = tout le catalogue dans l'ordre perso (↑/↓ actifs) ; sinon une
+// fonction qui rend des ids, dans leur ordre. Les playlists définies par
+// l'admin (mêmes pour tous) viendront s'ajouter à cette liste, même forme.
+// Jamais de radio dans une playlist : un flux ne finit pas, il bloquerait
+// l'enchaînement. Favoris = les pistes étoilées, dans l'ordre d'étoilage ;
+// une radio étoilée remonte en tête de l'onglet Radios.
+function _playlists() {
+  return [
+    { id: 'all', icon: '\u266B', key: 'musicAllTracks', fb: 'All tracks' },
+    { id: 'fav', icon: '\u2605', key: 'musicFavs', fb: 'Favourites', ids: function () { return Favs.list(); } }
+  ];
+}
+function _plDef(id) {
+  var L = _playlists();
+  for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i];
+  return L[0];
+}
+function _plTracks(d) {
+  if (!d.ids) return _tracks.filter(function (t) { return !_isStream(t); });
+  return d.ids().map(_byId).filter(function (t) { return t && !_isStream(t); });
+}
 function _group(m) {
   m = m || _mode;
-  if (m === 'fav') return Favs.list().map(_byId).filter(function (t) { return t && !_isStream(t); });
-  var g = _tracks.filter(function (t) { return _isStream(t) === (m === 'radio'); });
-  if (m === 'radio') {
-    var on = g.filter(function (t) { return Favs.isFav(t.id); });
-    if (on.length) g = on.concat(g.filter(function (t) { return !Favs.isFav(t.id); }));
-  }
+  if (m !== 'radio') return _plTracks(_plDef(_plSel));
+  var g = _tracks.filter(function (t) { return _isStream(t); });
+  var on = g.filter(function (t) { return Favs.isFav(t.id); });
+  if (on.length) g = on.concat(g.filter(function (t) { return !Favs.isFav(t.id); }));
   return g;
+}
+function getPlaylist() { return _plDef(_plSel).id; }
+function setPlaylist(id) {
+  var d = _plDef(id);
+  if (_plSel !== d.id) { _plSel = d.id; try { localStorage.setItem(LS_PLSEL, d.id); } catch (e) {} }
+  if (_mode !== 'pl') { _mode = 'pl'; try { localStorage.setItem(LS_MODE, 'pl'); } catch (e) {} }
+  _render();
 }
 function _gIndex(id, g) { g = g || _group(); for (var i = 0; i < g.length; i++) if (g[i].id === id) return i; return -1; }
 function getMode()      { return _mode; }
 function setMode(m) {
-  if (m !== 'pl' && m !== 'radio' && m !== 'fav') return;
+  if (m === 'fav') { setPlaylist('fav'); return; }   // ancien onglet Favoris (web.7)
+  if (m !== 'pl' && m !== 'radio') return;
   if (_mode !== m) { _mode = m; try { localStorage.setItem(LS_MODE, m); } catch (e) {} }
   _render();
 }
@@ -715,9 +743,13 @@ async function play(id) {
   var t = id ? _byId(id) : (_byId(_curId) || _group()[0] || _tracks[0]);
   if (!t) { _render(); return; }
   var stream = _isStream(t);
-  if ((_mode === 'radio') !== stream || (_mode === 'fav' && !Favs.isFav(t.id))) {    // lecture hors onglet → suivre la piste
+  if ((_mode === 'radio') !== stream) {    // lecture hors onglet → suivre la piste
     _mode = stream ? 'radio' : 'pl';
     try { localStorage.setItem(LS_MODE, _mode); } catch (e) {}
+  }
+  if (!stream && _plSel !== 'all' && _gIndex(t.id, _group('pl')) < 0) {   // hors de la playlist choisie → toutes les pistes
+    _plSel = 'all';
+    try { localStorage.setItem(LS_PLSEL, 'all'); } catch (e) {}
   }
   var a = _el();
   var fresh = (_curId !== t.id) || !_active().src;   // nouvelle piste, ou source à (re)charger
@@ -932,8 +964,8 @@ async function refresh() {
   await loadManifest(true);
   if (!_curId) { try { _curId = localStorage.getItem(LS_TRACK) || null; } catch (e) {} }
   if (_curId && _index(_curId) < 0) _curId = null;          // saved track gone from manifest
-  if (_mode !== 'fav' && !_group().length && _group(_mode === 'pl' ? 'radio' : 'pl').length)
-    _mode = (_mode === 'pl' ? 'radio' : 'pl');              // onglet vide → basculer sur l'autre (Favoris vide garde son aide)
+  if (!(_mode === 'pl' && _plSel !== 'all') && !_group().length && _group(_mode === 'pl' ? 'radio' : 'pl').length)
+    _mode = (_mode === 'pl' ? 'radio' : 'pl');              // onglet vide → basculer sur l'autre (une playlist vide garde son aide)
   if (!_curId && _tracks.length) _curId = (_group()[0] || _tracks[0]).id;   // default (not persisted)
   _render();
 }
@@ -999,7 +1031,8 @@ function _render() {
   // Radios : les étoilées restent groupées en tête, donc ↑/↓ ne franchit pas
   // la frontière. Favoris : ordre d'étoilage, pas de ↑/↓.
   var _fv = function (t) { return !!(t && Favs.isFav(t.id)); };
-  var _canMove = multi && _mode !== 'fav';
+  var _ordered = _mode === 'pl' && !!_plDef(_plSel).ids;   // playlist à ordre propre (Favoris…) : pas de ↑/↓
+  var _canMove = multi && !_ordered;
   var plItems = grp.map(function (t, i) {
     var upOff = i === 0 || (_mode === 'radio' && _fv(t) !== _fv(grp[i - 1]));
     var dnOff = i === grp.length - 1 || (_mode === 'radio' && _fv(t) !== _fv(grp[i + 1]));
@@ -1007,7 +1040,7 @@ function _render() {
            ' aria-selected="' + (t.id === _curId) + '" data-track-id="' + _esc(t.id) + '">' +
            '<span class="music-pl-num">' + (i + 1) + '</span>' +
            '<span class="music-pl-ttl">' + _esc(t.title || t.id) + (t.artist ? ' \u2014 ' + _esc(t.artist) : '') + '</span>' +
-           (_mode !== 'fav' && _fv(t) ? '<span class="music-pl-fav" aria-hidden="true">\u2605</span>' : '') +
+           (!(_mode === 'pl' && _plSel === 'fav') && _fv(t) ? '<span class="music-pl-fav" aria-hidden="true">\u2605</span>' : '') +
            (_isStream(t) ? '<span class="music-pl-live">LIVE</span>' : '') +
            (t.id === _curId ? '<span class="music-pl-eq">' + (playing ? '\u25B8' : '\u2016') + '</span>' : '') +
            (_canMove ? '<span class="music-pl-move">' +
@@ -1016,7 +1049,7 @@ function _render() {
            '</span>' : '') +
            '</li>';
   }).join('');
-  if (!plItems) plItems = _mode === 'fav'
+  if (!plItems) plItems = (_mode === 'pl' && _plSel === 'fav')
     ? '<li class="music-pl-empty" data-i18n="musicFavEmpty">' + _esc(_t('musicFavEmpty', 'Tap \u2606 while a track is playing to add it here.')) + '</li>'
     : '<li class="music-pl-empty" data-i18n="musicNoTracks">' + _esc(_t('musicNoTracks', 'No tracks available')) + '</li>';
 
@@ -1105,18 +1138,24 @@ function _render() {
         '<span class="music-pl-caret">' + (_plOpen ? '\u25BE' : '\u25B8') + '</span>' +
       '</button>' +
       '<button type="button" class="music-tab' + (_mode === 'pl' ? ' is-active' : '') + '" data-mtab="pl" aria-pressed="' + (_mode === 'pl') + '">' +
-        '<span data-i18n="musicPlaylist">' + _esc(_t('musicPlaylist', 'Playlist')) + '</span>' +
+        '<span data-i18n="musicPlaylists">' + _esc(_t('musicPlaylists', 'Playlists')) + '</span>' +
         '<span class="music-pl-count">' + _group('pl').length + '</span>' +
-      '</button>' +
-      '<button type="button" class="music-tab' + (_mode === 'fav' ? ' is-active' : '') + '" data-mtab="fav" aria-pressed="' + (_mode === 'fav') + '">' +
-        '<span data-i18n="musicFavs">' + _esc(_t('musicFavs', 'Favourites')) + '</span>' +
-        '<span class="music-pl-count">' + _group('fav').length + '</span>' +
       '</button>' +
       '<button type="button" class="music-tab' + (_mode === 'radio' ? ' is-active' : '') + '" data-mtab="radio" aria-pressed="' + (_mode === 'radio') + '">' +
         '<span data-i18n="musicRadios">' + _esc(_t('musicRadios', 'Radios')) + '</span>' +
         '<span class="music-pl-count">' + _group('radio').length + '</span>' +
       '</button>' +
     '</div>' +
+    // ── sélecteur de playlist (onglet Playlists), visible avec la liste ──
+    (_mode === 'pl' ?
+      '<div class="sel-wrap music-plsel"' + (_plOpen ? '' : ' hidden') + '>' +
+        '<select class="music-plsel-sel" aria-label="' + _esc(_t('musicPlaylists', 'Playlists')) + '">' +
+          _playlists().map(function (d) {
+            return '<option value="' + _esc(d.id) + '"' + (d.id === _plDef(_plSel).id ? ' selected' : '') + '>' +
+              d.icon + ' ' + _esc(_t(d.key, d.fb)) + ' \u00b7 ' + _plTracks(d).length + '</option>';
+          }).join('') +
+        '</select><span class="sel-arr">\u25BE</span>' +
+      '</div>' : '') +
     '<ul class="music-pl" role="listbox"' + (_plOpen ? '' : ' hidden') + '>' + plItems + '</ul>' +
     credit +
     '</div>';
@@ -1155,6 +1194,8 @@ function _wire() {
   _bodyEl.querySelectorAll('[data-mfav]').forEach(function (btn) {
     btn.addEventListener('click', function (e) { e.stopPropagation(); _favClick(); });
   });
+  var plSel = _bodyEl.querySelector('.music-plsel-sel');
+  if (plSel) plSel.addEventListener('change', function () { _plOpen = true; setPlaylist(plSel.value); });
   _bodyEl.querySelectorAll('[data-mtab]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       _plOpen = true;
@@ -1265,6 +1306,8 @@ function _togglePlaylist() {
   if (!ul || !tg) return;
   _plOpen = ul.hasAttribute('hidden');
   if (_plOpen) ul.removeAttribute('hidden'); else ul.setAttribute('hidden', '');
+  var ps = _bodyEl.querySelector('.music-plsel');
+  if (ps) { if (_plOpen) ps.removeAttribute('hidden'); else ps.setAttribute('hidden', ''); }
   tg.setAttribute('aria-expanded', String(_plOpen));
   if (cr) cr.textContent = _plOpen ? '\u25BE' : '\u25B8';
   if (_plOpen) { _plUserAt = 0; _plFollow(false); }
@@ -1443,7 +1486,8 @@ try { _curId = localStorage.getItem(LS_TRACK) || null; } catch (e) {}
 try { var _rm = localStorage.getItem(LS_REPEAT); if (_rm === 'one' || _rm === 'all' || _rm === 'off') _repeat = _rm; } catch (e) {}
 try { _shuffle = (localStorage.getItem(LS_SHUFFLE) === '1'); } catch (e) {}
 try { _shade = (localStorage.getItem('pth_music_shade') === '1'); } catch (e) {}
-try { var _mm = localStorage.getItem(LS_MODE); if (_mm === 'pl' || _mm === 'radio' || _mm === 'fav') _mode = _mm; } catch (e) {}
+try { var _mm = localStorage.getItem(LS_MODE); if (_mm === 'pl' || _mm === 'radio') _mode = _mm; else if (_mm === 'fav') { _mode = 'pl'; _plSel = 'fav'; } } catch (e) {}
+try { var _ps = localStorage.getItem(LS_PLSEL); if (_ps && _mm !== 'fav') _plSel = _plDef(_ps).id; } catch (e) {}
 // Favoris changés (étoile, ou fusion depuis le compte sur un autre appareil) :
 // onglets, compteurs et étoile redessinés.
 try { document.addEventListener('pth-music-favs', function () { _render(); }); } catch (e) {}
@@ -1499,6 +1543,8 @@ const Music = {
   setRepeat: setRepeat,
   getMode: getMode,
   setMode: setMode,
+  getPlaylist: getPlaylist,
+  setPlaylist: setPlaylist,
   getShuffle: getShuffle,
   setShuffle: setShuffle,
   getBalance: getBalance,

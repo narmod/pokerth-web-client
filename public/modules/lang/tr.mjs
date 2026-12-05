@@ -964,7 +964,7 @@ export const strings = {
     musicCompact: "Sıkışık",
     musicExpand: "Genişlet",
     musicMoveUp: "Yukarı taşı",
-    musicMoveDown: "Aşağı taşı", musicRadios: "Radyolar", musicLike: "Beğendim", musicDislike: "Bana göre değil", musicFavs: "Favoriler", musicFavAdd: "Favorilere ekle", musicFavRemove: "Favorilerden çıkar", musicFavEmpty: "Bir parça çalarken buraya eklemek için ☆ simgesine dokun.", musicIosVolume: "Uygulama içi ses düzeyi (CarPlay / Bluetooth ile takılabilir)",
+    musicMoveDown: "Aşağı taşı", musicRadios: "Radyolar", musicLike: "Beğendim", musicDislike: "Bana göre değil", musicFavs: "Favoriler", musicPlaylists: "Çalma listeleri", musicAllTracks: "Tüm parçalar", musicFavAdd: "Favorilere ekle", musicFavRemove: "Favorilerden çıkar", musicFavEmpty: "Bir parça çalarken buraya eklemek için ☆ simgesine dokun.", musicIosVolume: "Uygulama içi ses düzeyi (CarPlay / Bluetooth ile takılabilir)",
     betDisplayTitle:'Bahis gösterimi:', betDisplayInset:'Bahis oyuncu kutusunun içinde', betDisplayClassic:'Bahis oyuncu kutusunun yanında', importSeat: "Koltuk paketi (.zip) içe aktar",
     plColumns: "Sütunlar",
     plColAvatar: "Avatar",

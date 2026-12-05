@@ -1318,7 +1318,7 @@ export const strings = {
     musicCompact: "Dlùth",
     musicExpand: "Leudaich",
     musicMoveUp: "Gluais suas",
-    musicMoveDown: "Gluais sìos", musicRadios: "Rèidiothan", musicLike: "Is toil leam seo", musicDislike: "Chan eil seo dhòmhsa", musicFavs: "Annsachdan", musicFavAdd: "Cuir ris na h-annsachdan", musicFavRemove: "Thoir air falbh o na h-annsachdan", musicFavEmpty: "Thoir gnogag air ☆ fhad ’s a tha traca a’ cluich gus a chur an-seo.", musicIosVolume: "Àirde-fuaime san aplacaid (faodaidh e stad-stad le CarPlay / Bluetooth)",
+    musicMoveDown: "Gluais sìos", musicRadios: "Rèidiothan", musicLike: "Is toil leam seo", musicDislike: "Chan eil seo dhòmhsa", musicFavs: "Annsachdan", musicPlaylists: "Liostaichean-cluich", musicAllTracks: "Gach traca", musicFavAdd: "Cuir ris na h-annsachdan", musicFavRemove: "Thoir air falbh o na h-annsachdan", musicFavEmpty: "Thoir gnogag air ☆ fhad ’s a tha traca a’ cluich gus a chur an-seo.", musicIosVolume: "Àirde-fuaime san aplacaid (faodaidh e stad-stad le CarPlay / Bluetooth)",
     betDisplayTitle:"Taisbeanadh a' gheall:", betDisplayInset:"Geall am broinn bogsa a' chluicheadair", betDisplayClassic:"Geall ri taobh bogsa a' chluicheadair", importSeat: "Ion-phortaich pasgan shuidheachan (.zip)",
     plColumns: "Colbhan",
     plColAvatar: "Avatar",

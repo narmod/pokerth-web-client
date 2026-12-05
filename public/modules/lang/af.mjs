@@ -1315,7 +1315,7 @@ export const strings = {
     musicCompact: "Kompak",
     musicExpand: "Vou uit",
     musicMoveUp: "Skuif op",
-    musicMoveDown: "Skuif af", musicRadios: "Radio's", musicLike: "Ek hou hiervan", musicDislike: "Nie vir my nie", musicFavs: "Gunstelinge", musicFavAdd: "Voeg by gunstelinge", musicFavRemove: "Verwyder uit gunstelinge", musicFavEmpty: "Tik ☆ terwyl 'n snit speel om dit hier by te voeg.", musicIosVolume: "Volume in die app (kan hakkel met CarPlay / Bluetooth)",
+    musicMoveDown: "Skuif af", musicRadios: "Radio's", musicLike: "Ek hou hiervan", musicDislike: "Nie vir my nie", musicFavs: "Gunstelinge", musicPlaylists: "Speellyste", musicAllTracks: "Alle snitte", musicFavAdd: "Voeg by gunstelinge", musicFavRemove: "Verwyder uit gunstelinge", musicFavEmpty: "Tik ☆ terwyl 'n snit speel om dit hier by te voeg.", musicIosVolume: "Volume in die app (kan hakkel met CarPlay / Bluetooth)",
     betDisplayTitle:'Weddenskapvertoning:', betDisplayInset:'Weddenskap binne die spelerkassie', betDisplayClassic:'Weddenskap langs die spelerkassie', importSeat: "Voer 'n sitplekpakket (.zip) in",
     plColumns: "Kolomme",
     plColAvatar: "Avatar",
