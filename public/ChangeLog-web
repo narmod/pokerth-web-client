@@ -1,4 +1,7 @@
-2026-12-04 version 2.1.12-web.5 (current series):
+2026-12-05 version 2.1.12-web.6 (current series):
+- improvement: on a phone held sideways, the login screen shows a bigger PokerTH logo and the « Web Client » label again
+
+2026-12-04 version 2.1.12-web.5:
 - bugfix: copying a chat message no longer copies the 🌐 translate button with it
 
 2026-12-01 version 2.1.12-web.3:

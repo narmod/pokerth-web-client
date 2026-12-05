@@ -52,6 +52,9 @@ highlights below.
   Reported on the forum (t=1223, p=17584).
 
 ### Changed
+- **Bigger logo and « Web Client » on the landscape login screen** (`web.6`) — phones held sideways
+  (≤ 540 px high): the chip goes from `clamp(52px, 18vh, 96px)` to `clamp(72px, 30vh, 128px)` (≈ 70 → 115 px on a
+  390 px iPhone) and the `≤ 400px` step no longer hides `.card-subtitle`. Right column and portrait unchanged.
 - **Upstream 2.1.12** (`web.0`) — version bumped to `2.1.12-web.0` in the three version files; `buildInit` derives
   the announced client version from `BUILD_VERSION`, so the web client now introduces itself as 2.1.12 (the server
   only accepts the current and the previous release, upstream `c3a2863`). No protocol change in this release.

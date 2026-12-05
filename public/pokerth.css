@@ -860,7 +860,9 @@ body {
 }
 /* Phones in landscape (any short landscape screen): the brand block and the
    Ace's Help button on the left, the list of modes on the right, under the
-   header bar — four modes fit in 360 px of height. #login-step1 lends its
+   header bar — four modes fit in 360 px of height. The left column has room
+   to spare: the chip grows to 30vh (≈115 px on a 390 px phone) and « Web
+   Client » stays visible, as in portrait. #login-step1 lends its
    children to the card's grid (display: contents). Step 2 (the form) keeps
    the column layout. */
 @media (orientation: landscape) and (max-height: 540px) {
@@ -879,7 +881,7 @@ body {
   #s-connect > .card:not(.login-in-mode) .login-lead-sub { grid-area: sub; margin: 0 0 8px; }
   #s-connect > .card:not(.login-in-mode) .login-cards { grid-area: cards; gap: 7px; }
   #s-connect > .card:not(.login-in-mode) .guide-login-btn { grid-area: help; justify-self: center; align-self: end; margin: 10px 0 0; }
-  #s-connect > .card:not(.login-in-mode) .card-chip { --login-brand-size: clamp(52px, 18vh, 96px); }
+  #s-connect > .card:not(.login-in-mode) .card-chip { --login-brand-size: clamp(72px, 30vh, 128px); }
   #s-connect > .card:not(.login-in-mode) .card-suits-row { display: block; }
   #s-connect > .card:not(.login-in-mode) .login-card { padding: 7px 12px; }
   #s-connect > .card:not(.login-in-mode) .lc-ic { font-size: 1.5rem; }
@@ -888,7 +890,6 @@ body {
   #s-connect > .card:not(.login-in-mode) .login-lead-sub { display: none; }
   #s-connect > .card:not(.login-in-mode) .login-lead { margin: 0 0 6px; }
   #s-connect > .card:not(.login-in-mode) .login-card { padding: 5px 12px; }
-  #s-connect > .card:not(.login-in-mode) .card-subtitle { display: none; }
 }
 @media (max-height: 640px) {
   .card-chip { --login-brand-size: 44px; }
