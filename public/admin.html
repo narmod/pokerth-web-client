@@ -1594,6 +1594,8 @@
         <h2>Music player</h2>
         <div class="defrow fld"><span>Available to players</span><select id="mzEnabled"><option value="1">On</option><option value="0">Off</option></select></div>
         <div class="defrow fld"><span>Show vote counts to players</span><select id="mzVotesPub"><option value="0">Off (blind)</option><option value="1">On</option></select></div>
+        <div class="defrow fld"><span>NEW badge on entries added in the last</span><select id="mzNewDays"><option value="0">Off</option><option value="1">1 day</option><option value="7">7 days</option><option value="15">15 days</option><option value="30">30 days</option><option value="60">2 months</option><option value="180">6 months</option></select></div>
+        <div id="mzNewHint" class="muted" style="font-size:.8rem;margin:2px 0 6px"></div>
         <div class="rowtop"><button id="mzSaveEnabled" class="use" data-save>Save</button></div>
         <div id="mzEnMsg" class="msg"></div>
         <p class="muted note">Players see two thumbs on the track they are listening to; counts appear next to each entry in the library below. Radios are votable too.</p>
@@ -3865,7 +3867,17 @@
   }
   if($('mzFilter')) $('mzFilter').addEventListener('input',function(){ mzRenderList(mzAll); });
   if($('mzEnabled')) $('mzEnabled').addEventListener('change',_mzTiles);
-  function mzRefresh(){ api('/admin/music-list?t='+Date.now()).then(function(r){return r.json();}).then(function(d){ if($('mzEnabled')&&d&&typeof d.enabled==='boolean')$('mzEnabled').value=d.enabled?'1':'0'; mzPlaysKnown=(d&&d.plays!==undefined); mzPlays=(d&&d.plays)||{}; mzVotesKnown=(d&&d.votes!==undefined); mzVotes=(d&&d.votes)||{}; mzFavsKnown=(d&&d.favs!==undefined); mzFavs=(d&&d.favs)||{}; if($('mzVotesPub')&&d&&typeof d.votesPublic==='boolean')$('mzVotesPub').value=d.votesPublic?'1':'0'; if(d.ok)mzRenderList(d.tracks); else mzRenderList([]); }).catch(function(){ var el=$('mzList'); if(el)el.innerHTML='<div class="empty">Could not load tracks.</div>'; }); }
+  // Badge NEW : reglage + combien d'entrees actives l'affichent maintenant
+  // (date d'ajout, ou date du MP3 pour les pistes d'avant le reglage).
+  function mzNewHint(d){
+    var sel=$('mzNewDays'), h=$('mzNewHint'); if(!sel||!h||!d) return;
+    if(typeof d.newDays==='number') sel.value=String(d.newDays);
+    var days=Number(sel.value)||0;
+    if(!days){ h.textContent='Players see no NEW badge.'; return; }
+    var now=Date.now(), n=(d.tracks||[]).filter(function(t){ return t&&t.active!==false&&t.added&&now-t.added<days*86400000; }).length;
+    h.textContent=n+(n===1?' entry shows':' entries show')+' the badge right now (date added, or the MP3 date for older tracks; radios added before this setting have no date).';
+  }
+  function mzRefresh(){ api('/admin/music-list?t='+Date.now()).then(function(r){return r.json();}).then(function(d){ if($('mzEnabled')&&d&&typeof d.enabled==='boolean')$('mzEnabled').value=d.enabled?'1':'0'; mzPlaysKnown=(d&&d.plays!==undefined); mzPlays=(d&&d.plays)||{}; mzVotesKnown=(d&&d.votes!==undefined); mzVotes=(d&&d.votes)||{}; mzFavsKnown=(d&&d.favs!==undefined); mzFavs=(d&&d.favs)||{}; if($('mzVotesPub')&&d&&typeof d.votesPublic==='boolean')$('mzVotesPub').value=d.votesPublic?'1':'0'; mzNewHint(d); if(d.ok)mzRenderList(d.tracks); else mzRenderList([]); }).catch(function(){ var el=$('mzList'); if(el)el.innerHTML='<div class="empty">Could not load tracks.</div>'; }); }
   (function(){ var d=$('mzDrop'), f=$('mzFile'); if(d&&f){ d.addEventListener('click',function(){f.click();}); d.addEventListener('dragover',function(e){e.preventDefault();d.classList.add('hot');}); d.addEventListener('dragleave',function(){d.classList.remove('hot');}); d.addEventListener('drop',function(e){e.preventDefault();d.classList.remove('hot');if(e.dataTransfer.files[0])mzUpload(e.dataTransfer.files[0]);}); f.addEventListener('change',function(){if(f.files[0])mzUpload(f.files[0]);}); } })();
 
   (function(){ // segmentés : formulaire d'ajout (Track|Radio) et bibliothèque (Tracks|Radios)
@@ -3916,6 +3928,8 @@
       .then(function(d){ if(!(d&&d.ok)) throw new Error((d&&d.error)||'error');
         return api('/admin/music-votes-public',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pub:pub,token:tok()})}).then(function(r){return r.json();}); })
       .then(function(d2){ if(!(d2&&d2.ok)) throw new Error((d2&&d2.error)||'error');
+        return api('/admin/music-new-days',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({days:Number(($('mzNewDays')||{}).value)||0,token:tok()})}).then(function(r){return r.json();}); })
+      .then(function(d3){ if(!(d3&&d3.ok)) throw new Error((d3&&d3.error)||'error');
         m.textContent=(on?'Saved. The music player is available to players.':'Saved. The music player is hidden and /music/* now answers 404.')+(pub?' Vote counts are visible to players.':' Voting stays blind.');
         m.className='msg ok'; mzRefresh(); })
       .catch(function(e){ m.textContent=(e&&e.message&&e.message!=='Failed to fetch')?('Failed: '+e.message):'Network error.'; m.className='msg err'; });

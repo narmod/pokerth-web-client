@@ -110,6 +110,7 @@ let _bypass  = false;   // true = la lecture courante passe par _radioEl
 let _corsTried = false; // un flux vient d'être tenté en CORS (erreur ⇒ repli)
 let _mode  = 'pl';      // onglet actif de la liste : 'pl' (playlists) | 'radio' (flux live)
 let _plSel = 'all';     // playlist choisie dans l'onglet Playlists (cf. _playlists)
+let _newDays = 0;       // badge NEW : durée en jours fixée par l'admin (manifeste), 0 = coupé
 let _plOpen = false;    // liste dépliée (préservé à travers les re-rendus)
 // Suivi de la piste en cours dans la liste : la liste se centre sur la piste
 // jouée ; si l'utilisateur la fait défiler, on le laisse faire et on y revient
@@ -549,6 +550,7 @@ async function loadManifest(force) {
     var r = await fetch(MANIFEST_URL, { cache: 'no-cache' });
     var j = await r.json();
     var arr = Array.isArray(j) ? j : (j && j.tracks) || [];
+    _newDays = (j && typeof j.newDays === 'number' && j.newDays > 0 && j.newDays <= 366) ? j.newDays : 0;
     _tracks = arr
       .filter(function (t) { return t && t.file && t.active !== false; })
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
@@ -563,6 +565,19 @@ async function loadManifest(force) {
 }
 
 function tracks()    { return _tracks.slice(); }
+// Badge NEW : entrée ajoutée depuis moins de `newDays` jours (date `added` du
+// manifeste : addedAt côté serveur, ou date du MP3 pour les anciennes pistes).
+// Une date dans le futur (horloge de l'appareil en retard) compte comme neuve.
+function _isNew(t) {
+  if (!_newDays || !t || typeof t.added !== 'number' || t.added <= 0) return false;
+  return Date.now() - t.added < _newDays * 86400000;
+}
+// Point sur le compteur d'onglet : du nouveau dans tout le catalogue de
+// l'onglet, quelle que soit la playlist choisie.
+function _anyNew(stream) { return _tracks.some(function (t) { return _isStream(t) === stream && _isNew(t); }); }
+function _newBadge() {
+  return '<span class="music-new" title="' + _esc(_t('musicNewTip', 'Added recently')) + '">' + _esc(_t('musicNew', 'New')) + '</span>';
+}
 function current()   { return _curId; }
 function isPlaying() { var el = _active(); return !!(el && !el.paused); }
 function _index(id)  { for (var i = 0; i < _tracks.length; i++) if (_tracks[i].id === id) return i; return -1; }
@@ -1040,6 +1055,7 @@ function _render() {
            ' aria-selected="' + (t.id === _curId) + '" data-track-id="' + _esc(t.id) + '">' +
            '<span class="music-pl-num">' + (i + 1) + '</span>' +
            '<span class="music-pl-ttl">' + _esc(t.title || t.id) + (t.artist ? ' \u2014 ' + _esc(t.artist) : '') + '</span>' +
+           (_isNew(t) ? _newBadge() : '') +
            (!(_mode === 'pl' && _plSel === 'fav') && _fv(t) ? '<span class="music-pl-fav" aria-hidden="true">\u2605</span>' : '') +
            (_isStream(t) ? '<span class="music-pl-live">LIVE</span>' : '') +
            (t.id === _curId ? '<span class="music-pl-eq">' + (playing ? '\u25B8' : '\u2016') + '</span>' : '') +
@@ -1062,6 +1078,7 @@ function _render() {
   _bodyEl.innerHTML =
     '<div class="music-shade-row">' +
       '<div class="music-marquee music-shade-mq"><span class="music-marquee-txt">' + (nowTxt || _esc(_t('musicNoTracks', 'No tracks available'))) + '</span></div>' +
+      (_isNew(cur) ? _newBadge() : '') +
       '<div class="music-shade-ctrl">' +
         '<button type="button" class="music-tbtn" data-mact="prev"' + (multi ? '' : ' disabled') + ' aria-label="' + _esc(_t('musicPrev', 'Previous')) + '">' + _icon('prev') + '</button>' +
         '<button type="button" class="music-tbtn music-tbtn-main" data-mact="toggle" aria-label="' + _esc(_t(ppKey, playing ? 'Pause' : 'Play')) + '">' + ppIcon + '</button>' +
@@ -1095,7 +1112,10 @@ function _render() {
         _favBtn() +
         '</div>' +
       '</div>' +
-      '<div class="music-marquee"><span class="music-marquee-txt">' + (nowTxt || _esc(_t('musicNoTracks', 'No tracks available'))) + '</span></div>' +
+      '<div class="music-title-row">' +
+        '<div class="music-marquee"><span class="music-marquee-txt">' + (nowTxt || _esc(_t('musicNoTracks', 'No tracks available'))) + '</span></div>' +
+        (_isNew(cur) ? _newBadge() : '') +
+      '</div>' +
     '</div>' +
     // ── barre de position ──
     '<div class="music-seek-row">' +
@@ -1139,11 +1159,11 @@ function _render() {
       '</button>' +
       '<button type="button" class="music-tab' + (_mode === 'pl' ? ' is-active' : '') + '" data-mtab="pl" aria-pressed="' + (_mode === 'pl') + '">' +
         '<span data-i18n="musicPlaylists">' + _esc(_t('musicPlaylists', 'Playlists')) + '</span>' +
-        '<span class="music-pl-count">' + _group('pl').length + '</span>' +
+        '<span class="music-pl-count">' + _group('pl').length + (_anyNew(false) ? '<span class="music-new-dot" title="' + _esc(_t('musicNewTip', 'Added recently')) + '"></span>' : '') + '</span>' +
       '</button>' +
       '<button type="button" class="music-tab' + (_mode === 'radio' ? ' is-active' : '') + '" data-mtab="radio" aria-pressed="' + (_mode === 'radio') + '">' +
         '<span data-i18n="musicRadios">' + _esc(_t('musicRadios', 'Radios')) + '</span>' +
-        '<span class="music-pl-count">' + _group('radio').length + '</span>' +
+        '<span class="music-pl-count">' + _group('radio').length + (_anyNew(true) ? '<span class="music-new-dot" title="' + _esc(_t('musicNewTip', 'Added recently')) + '"></span>' : '') + '</span>' +
       '</button>' +
     '</div>' +
     // ── sélecteur de playlist (onglet Playlists), visible avec la liste ──

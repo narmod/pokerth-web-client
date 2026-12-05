@@ -397,7 +397,7 @@ const ADMIN_CONFIG_KEYS = Object.freeze([
   'defaults', 'lookDefaults', 'loginDefaults', 'proxyCfg', 'tableDefaults', 'tableNames', 'serverName', 'serverTagline',
   'clockZones', 'clockRef', 'discordChatWebhookUrl', 'showLoginTitle', 'lobbyClockTz', 'featureOff', 'featureOn', 'liveStats',
   'communityEvents', 'bannedIps', 'pkgDisabled', 'pkgFull', 'pkgFullscreen', 'pkgAlign', 'musicTracks',
-  'musicEnabled', 'musicHidden', 'musicOrder', 'musicVotesPublic', 'seo', 'servers', 'activeServerId',
+  'musicEnabled', 'musicHidden', 'musicOrder', 'musicVotesPublic', 'musicNewDays', 'seo', 'servers', 'activeServerId',
   'pokerthnetSource', 'internetTransport', 'liveTransport', 'proxyProtocol', 'serverlistUrl', 'autoUpdate',
   'lanDirectory', 'arena', 'hofNames', 'hofWords', 'hofBans'
 ]);
@@ -12761,7 +12761,7 @@ function musicRegisterTrack(fields, buf) {
     license: musicStr(fields.license, 60), licenseUrl: musicUrl(fields.licenseUrl),
     source: musicStr(fields.source, 120), sourceUrl: musicUrl(fields.sourceUrl),
     credit: musicStr(fields.credit, 300) || (title + (artist ? ' by ' + artist : '')),
-    active: true
+    active: true, addedAt: Date.now()
   };
   _adminConfig.musicTracks = musicAdminTracks().concat([entry]);
   saveAdminConfig();
@@ -12843,14 +12843,39 @@ function musicListForAdmin() {
   var hidden = musicHiddenSet();
   var bi = musicBuiltins().map(function (t) { return Object.assign({}, t, { builtin: true, active: hidden.indexOf(t.id) < 0 }); });
   var ad = musicAdminTracks().map(function (t) { return Object.assign({}, t, { builtin: false, active: t.active !== false }); });
-  return musicSort(bi.concat(ad));
+  return musicSort(bi.concat(ad)).map(_musicWithAdded);
 }
+// ── Badge NEW ──────────────────────────────────────────────────────────
+// Date d'ajout d'une entrée : `addedAt` (posé à l'ajout depuis web.9) ; pour
+// une piste plus ancienne, la date du MP3 sur le disque (lue une fois, gardée
+// en mémoire). Une radio d'avant web.9 n'a pas de fichier : pas de date, pas
+// de badge. Le joueur reçoit `added` + `newDays` et décide lui-même ce qui est
+// « nouveau » : le manifeste reste juste même gardé en cache.
+const MUSIC_NEW_DAYS = Object.freeze([0, 1, 7, 15, 30, 60, 180]);   // 0 = badge coupé
+const MUSIC_NEW_DAYS_DEFAULT = 15;
+function musicNewDays() {
+  var d = _adminConfig && _adminConfig.musicNewDays;
+  return MUSIC_NEW_DAYS.indexOf(d) >= 0 ? d : MUSIC_NEW_DAYS_DEFAULT;
+}
+const _musicMtime = new Map();
+function musicAddedAt(t) {
+  if (!t) return 0;
+  if (typeof t.addedAt === 'number' && t.addedAt > 0) return t.addedAt;
+  var f = String(t.file || '');
+  if (t.stream || f.indexOf('/music/') !== 0) return 0;
+  if (_musicMtime.has(f)) return _musicMtime.get(f);
+  var ms = 0;
+  try { ms = Math.round(fs.statSync(path.join(MUSIC_DIR, path.basename(f))).mtimeMs) || 0; } catch (e) {}
+  _musicMtime.set(f, ms);
+  return ms;
+}
+function _musicWithAdded(t) { var a = musicAddedAt(t); return a ? Object.assign({}, t, { added: a }) : t; }
 // Composed list served to players: active built-ins + active admin tracks, re-ordered.
 function musicListForClient() {
   var hidden = musicHiddenSet();
   var bi = musicBuiltins().filter(function (t) { return t && t.id && hidden.indexOf(t.id) < 0; });
   var ad = musicAdminTracks().filter(function (t) { return t && t.active !== false; });
-  var _c = musicSort(bi.concat(ad)); return _c.map(function (t, i) { return Object.assign({}, t, { order: i + 1 }); });
+  var _c = musicSort(bi.concat(ad)); return _c.map(function (t, i) { return Object.assign({}, _musicWithAdded(t), { order: i + 1 }); });
 }
 
 function handleAdmin(req, res, reqPathOnly, query) {
@@ -13584,7 +13609,7 @@ function handleAdmin(req, res, reqPathOnly, query) {
     // bibliotheque. Les radios n'y figurent jamais (elles ne sont pas mesurees).
     // votes : pouces haut/bas, radios comprises (elles ne sont pas dans plays).
     // votesPublic dit si les joueurs voient les totaux ou votent a l'aveugle.
-    return adminJson(res, 200, { ok: true, enabled: musicEnabled(), tracks: musicListForAdmin(), plays: visitsStore.music || {}, votes: musicVoteTotals(), favs: musicFavTotals(), votesPublic: musicVotesPublic() });
+    return adminJson(res, 200, { ok: true, enabled: musicEnabled(), tracks: musicListForAdmin(), plays: visitsStore.music || {}, votes: musicVoteTotals(), favs: musicFavTotals(), votesPublic: musicVotesPublic(), newDays: musicNewDays() });
   }
   // Interrupteur global du lecteur. Portee 'music' : un token delegue a la musique
   // peut couper le lecteur sans avoir le token maitre.
@@ -13609,6 +13634,16 @@ function handleAdmin(req, res, reqPathOnly, query) {
       return adminJson(res, 200, { ok: true, votesPublic: musicVotesPublic() });
     });
   }
+  // Durée du badge NEW (jours) : 0 = coupé, sinon 1, 7, 15, 30, 60 ou 180.
+  if (reqPathOnly === '/admin/music-new-days' && req.method === 'POST') {
+    return readJsonBody(req, function (d) {
+      if (!hasScope('music', query, d && d.token)) return adminJson(res, 403, { ok: false, error: STATS_ADMIN_TOKEN ? 'forbidden' : 'admin disabled (no token set)' });
+      if (!d || MUSIC_NEW_DAYS.indexOf(d.days) < 0) return adminJson(res, 400, { ok: false, error: 'days must be one of ' + MUSIC_NEW_DAYS.join(', ') });
+      _adminConfig.musicNewDays = d.days;
+      saveAdminConfig();
+      return adminJson(res, 200, { ok: true, newDays: musicNewDays() });
+    });
+  }
   if (reqPathOnly === '/admin/music-upload' && req.method === 'POST') {
     if (!hasScope('music', query)) return adminJson(res, 403, { ok: false, error: STATS_ADMIN_TOKEN ? 'forbidden' : 'admin disabled (no token set)' });
     var _mTitle = musicStr(query.title, 120);
@@ -13625,7 +13660,7 @@ function handleAdmin(req, res, reqPathOnly, query) {
         license: musicStr(query.license, 60), licenseUrl: musicUrl(query.licenseUrl),
         source: musicStr(query.source, 120), sourceUrl: musicUrl(query.sourceUrl),
         credit: musicStr(query.credit, 300) || (_mTitle + (artist ? ' by ' + artist : '')),
-        active: true
+        active: true, addedAt: Date.now()
       };
       _adminConfig.musicTracks = musicAdminTracks().concat([entry]);
       saveAdminConfig();
@@ -13651,7 +13686,7 @@ function handleAdmin(req, res, reqPathOnly, query) {
         license: musicStr(d && d.license, 60), licenseUrl: musicUrl(d && d.licenseUrl),
         source: musicStr(d && d.source, 120), sourceUrl: musicUrl(d && d.sourceUrl),
         credit: musicStr(d && d.credit, 300) || (title + (artist ? ' \u2014 ' + artist : '')),
-        active: true
+        active: true, addedAt: Date.now()
       };
       _adminConfig.musicTracks = musicAdminTracks().concat([entry]);
       saveAdminConfig();
@@ -13685,7 +13720,7 @@ function handleAdmin(req, res, reqPathOnly, query) {
         if (!/^https:\/\/\S+$/i.test(L) || L.length > 500 || seen[L]) { skipped++; pend = ''; continue; }
         var title = musicStr(pend, 120) || L.replace(/^https:\/\//i, '').slice(0, 60);
         var id = uniqueMusicId(title);
-        arr.push({ id: id, title: title, artist: '', file: L, stream: true, credit: title, active: true });
+        arr.push({ id: id, title: title, artist: '', file: L, stream: true, credit: title, active: true, addedAt: Date.now() });
         seen[L] = 1; added.push({ id: id, title: title }); pend = '';
         if (added.length >= 200) break;              // garde-fou
       }
@@ -16519,7 +16554,7 @@ const httpServer = http.createServer((req, res) => {
   // composed server-side just like the deck/table galleries above.
   if (reqPathOnly === '/music/tracks.json') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-    res.end(JSON.stringify({ version: 1, tracks: musicListForClient() }));
+    res.end(JSON.stringify({ version: 1, tracks: musicListForClient(), newDays: musicNewDays() }));
     return;
   }
 

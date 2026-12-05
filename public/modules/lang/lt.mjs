@@ -1314,7 +1314,7 @@ export const strings = {
     musicCompact: "Kompaktiškas",
     musicExpand: "Išplėsti",
     musicMoveUp: "Aukštyn",
-    musicMoveDown: "Žemyn", musicRadios: "Radijo stotys", musicLike: "Man patinka", musicDislike: "Ne man", musicFavs: "Mėgstami", musicPlaylists: "Grojaraščiai", musicAllTracks: "Visi kūriniai", musicFavAdd: "Pridėti prie mėgstamų", musicFavRemove: "Pašalinti iš mėgstamų", musicFavEmpty: "Bakstelėk ☆, kol groja kūrinys, kad pridėtum jį čia.", musicIosVolume: "Garsumas programėlėje (su CarPlay / Bluetooth gali trūkinėti)",
+    musicMoveDown: "Žemyn", musicRadios: "Radijo stotys", musicLike: "Man patinka", musicDislike: "Ne man", musicFavs: "Mėgstami", musicPlaylists: "Grojaraščiai", musicAllTracks: "Visi kūriniai", musicNew: "Nauja", musicNewTip: "Neseniai pridėta", musicFavAdd: "Pridėti prie mėgstamų", musicFavRemove: "Pašalinti iš mėgstamų", musicFavEmpty: "Bakstelėk ☆, kol groja kūrinys, kad pridėtum jį čia.", musicIosVolume: "Garsumas programėlėje (su CarPlay / Bluetooth gali trūkinėti)",
     betDisplayTitle:'Statymo rodymas:', betDisplayInset:'Statymas žaidėjo langelyje', betDisplayClassic:'Statymas šalia žaidėjo langelio', importSeat: "Importuoti vietų paketą (.zip)",
     plColumns: "Stulpeliai",
     plColAvatar: "Avataras",

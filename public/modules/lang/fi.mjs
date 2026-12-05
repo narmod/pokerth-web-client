@@ -963,7 +963,7 @@ export const strings = {
     musicCompact: "Tiivis",
     musicExpand: "Laajenna",
     musicMoveUp: "Siirrä ylös",
-    musicMoveDown: "Siirrä alas", musicRadios: "Radiot", musicLike: "Pidän tästä", musicDislike: "Ei minun makuuni", musicFavs: "Suosikit", musicPlaylists: "Soittolistat", musicAllTracks: "Kaikki kappaleet", musicFavAdd: "Lisää suosikkeihin", musicFavRemove: "Poista suosikeista", musicFavEmpty: "Napauta ☆ kappaleen soidessa lisätäksesi sen tänne.", musicIosVolume: "Äänenvoimakkuus sovelluksessa (voi pätkiä CarPlayn / Bluetoothin kanssa)",
+    musicMoveDown: "Siirrä alas", musicRadios: "Radiot", musicLike: "Pidän tästä", musicDislike: "Ei minun makuuni", musicFavs: "Suosikit", musicPlaylists: "Soittolistat", musicAllTracks: "Kaikki kappaleet", musicNew: "Uusi", musicNewTip: "Lisätty äskettäin", musicFavAdd: "Lisää suosikkeihin", musicFavRemove: "Poista suosikeista", musicFavEmpty: "Napauta ☆ kappaleen soidessa lisätäksesi sen tänne.", musicIosVolume: "Äänenvoimakkuus sovelluksessa (voi pätkiä CarPlayn / Bluetoothin kanssa)",
     betDisplayTitle:'Panoksen näyttö:', betDisplayInset:'Panos pelaajan ruudussa', betDisplayClassic:'Panos pelaajan ruudun vieressä', importSeat: "Tuo paikkapaketti (.zip)",
     plColumns: "Sarakkeet",
     plColAvatar: "Avatar",

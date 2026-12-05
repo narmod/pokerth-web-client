@@ -1315,7 +1315,7 @@ export const strings = {
     musicCompact: "Συμπαγές",
     musicExpand: "Ανάπτυξη",
     musicMoveUp: "Μετακίνηση πάνω",
-    musicMoveDown: "Μετακίνηση κάτω", musicRadios: "Ραδιόφωνα", musicLike: "Μου αρέσει", musicDislike: "Δεν είναι για μένα", musicFavs: "Αγαπημένα", musicPlaylists: "Λίστες αναπαραγωγής", musicAllTracks: "Όλα τα κομμάτια", musicFavAdd: "Προσθήκη στα αγαπημένα", musicFavRemove: "Αφαίρεση από τα αγαπημένα", musicFavEmpty: "Πάτησε ☆ όσο παίζει ένα κομμάτι για να το προσθέσεις εδώ.", musicIosVolume: "Ένταση μέσα στην εφαρμογή (μπορεί να κόβει με CarPlay / Bluetooth)",
+    musicMoveDown: "Μετακίνηση κάτω", musicRadios: "Ραδιόφωνα", musicLike: "Μου αρέσει", musicDislike: "Δεν είναι για μένα", musicFavs: "Αγαπημένα", musicPlaylists: "Λίστες αναπαραγωγής", musicAllTracks: "Όλα τα κομμάτια", musicNew: "Νέο", musicNewTip: "Προστέθηκε πρόσφατα", musicFavAdd: "Προσθήκη στα αγαπημένα", musicFavRemove: "Αφαίρεση από τα αγαπημένα", musicFavEmpty: "Πάτησε ☆ όσο παίζει ένα κομμάτι για να το προσθέσεις εδώ.", musicIosVolume: "Ένταση μέσα στην εφαρμογή (μπορεί να κόβει με CarPlay / Bluetooth)",
     betDisplayTitle:'Εμφάνιση ποντάρισματος:', betDisplayInset:'Ποντάρισμα μέσα στο πλαίσιο του παίκτη', betDisplayClassic:'Ποντάρισμα δίπλα στο πλαίσιο του παίκτη', importSeat: "Εισαγωγή πακέτου θέσεων (.zip)",
     plColumns: "Στήλες",
     plColAvatar: "Άβαταρ",

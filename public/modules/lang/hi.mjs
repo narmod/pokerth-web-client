@@ -1121,7 +1121,7 @@ export const strings = {
     musicCompact: "संक्षिप्त",
     musicExpand: "विस्तृत करें",
     musicMoveUp: "ऊपर ले जाएँ",
-    musicMoveDown: "नीचे ले जाएँ", musicRadios: "रेडियो", musicLike: "मुझे पसंद है", musicDislike: "मेरे लिए नहीं", musicFavs: "पसंदीदा", musicPlaylists: "प्लेलिस्टें", musicAllTracks: "सभी ट्रैक", musicFavAdd: "पसंदीदा में जोड़ें", musicFavRemove: "पसंदीदा से हटाएँ", musicFavEmpty: "ट्रैक चलते समय उसे यहाँ जोड़ने के लिए ☆ दबाएँ।", musicIosVolume: "ऐप के अंदर वॉल्यूम (CarPlay / Bluetooth के साथ आवाज़ अटक सकती है)",
+    musicMoveDown: "नीचे ले जाएँ", musicRadios: "रेडियो", musicLike: "मुझे पसंद है", musicDislike: "मेरे लिए नहीं", musicFavs: "पसंदीदा", musicPlaylists: "प्लेलिस्टें", musicAllTracks: "सभी ट्रैक", musicNew: "नया", musicNewTip: "हाल ही में जोड़ा गया", musicFavAdd: "पसंदीदा में जोड़ें", musicFavRemove: "पसंदीदा से हटाएँ", musicFavEmpty: "ट्रैक चलते समय उसे यहाँ जोड़ने के लिए ☆ दबाएँ।", musicIosVolume: "ऐप के अंदर वॉल्यूम (CarPlay / Bluetooth के साथ आवाज़ अटक सकती है)",
     betDisplayTitle:'बेट प्रदर्शन:', betDisplayInset:'बेट खिलाड़ी के बॉक्स के अंदर', betDisplayClassic:'बेट खिलाड़ी के बॉक्स के बगल में', importSeat: "सीट पैक (.zip) आयात करें",
     plColumns: "स्तंभ",
     plColAvatar: "अवतार",

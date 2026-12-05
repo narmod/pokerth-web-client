@@ -1313,7 +1313,7 @@ export const strings = {
     musicCompact: "Kompaktno",
     musicExpand: "Proširi",
     musicMoveUp: "Pomakni gore",
-    musicMoveDown: "Pomakni dolje", musicRadios: "Radio postaje", musicLike: "Sviđa mi se", musicDislike: "Nije za mene", musicFavs: "Favoriti", musicPlaylists: "Popisi za reprodukciju", musicAllTracks: "Sve pjesme", musicFavAdd: "Dodaj u favorite", musicFavRemove: "Ukloni iz favorita", musicFavEmpty: "Dodirni ☆ dok svira pjesma da je dodaš ovdje.", musicIosVolume: "Glasnoća u aplikaciji (može zastajkivati uz CarPlay / Bluetooth)",
+    musicMoveDown: "Pomakni dolje", musicRadios: "Radio postaje", musicLike: "Sviđa mi se", musicDislike: "Nije za mene", musicFavs: "Favoriti", musicPlaylists: "Popisi za reprodukciju", musicAllTracks: "Sve pjesme", musicNew: "Novo", musicNewTip: "Nedavno dodano", musicFavAdd: "Dodaj u favorite", musicFavRemove: "Ukloni iz favorita", musicFavEmpty: "Dodirni ☆ dok svira pjesma da je dodaš ovdje.", musicIosVolume: "Glasnoća u aplikaciji (može zastajkivati uz CarPlay / Bluetooth)",
     betDisplayTitle:'Prikaz uloga:', betDisplayInset:'Ulog u okviru igrača', betDisplayClassic:'Ulog pored okvira igrača', importSeat: "Uvezi paket mjesta (.zip)",
     plColumns: "Stupci",
     plColAvatar: "Avatar",

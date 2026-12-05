@@ -964,7 +964,7 @@ export const strings = {
     musicCompact: "Компактно",
     musicExpand: "Развернуть",
     musicMoveUp: "Вверх",
-    musicMoveDown: "Вниз", musicRadios: "Радиостанции", musicLike: "Нравится", musicDislike: "Не моё", musicFavs: "Избранное", musicPlaylists: "Плейлисты", musicAllTracks: "Все треки", musicFavAdd: "Добавить в избранное", musicFavRemove: "Убрать из избранного", musicFavEmpty: "Нажми ☆ во время воспроизведения трека, чтобы добавить его сюда.", musicIosVolume: "Громкость в приложении (может прерываться с CarPlay / Bluetooth)",
+    musicMoveDown: "Вниз", musicRadios: "Радиостанции", musicLike: "Нравится", musicDislike: "Не моё", musicFavs: "Избранное", musicPlaylists: "Плейлисты", musicAllTracks: "Все треки", musicNew: "Новое", musicNewTip: "Недавно добавлено", musicFavAdd: "Добавить в избранное", musicFavRemove: "Убрать из избранного", musicFavEmpty: "Нажми ☆ во время воспроизведения трека, чтобы добавить его сюда.", musicIosVolume: "Громкость в приложении (может прерываться с CarPlay / Bluetooth)",
     betDisplayTitle:'Отображение ставки:', betDisplayInset:'Ставка внутри рамки игрока', betDisplayClassic:'Ставка рядом с рамкой игрока', importSeat: "Импортировать пакет мест (.zip)",
     plColumns: "Столбцы",
     plColAvatar: "Аватар",

@@ -1315,7 +1315,7 @@ export const strings = {
     musicCompact: "Компактно",
     musicExpand: "Прошири",
     musicMoveUp: "Нагоре",
-    musicMoveDown: "Надоле", musicRadios: "Радио-станице", musicLike: "Свиђа ми се", musicDislike: "Није за мене", musicFavs: "Омиљено", musicPlaylists: "Листе нумера", musicAllTracks: "Све песме", musicFavAdd: "Додај у омиљено", musicFavRemove: "Уклони из омиљеног", musicFavEmpty: "Додирни ☆ док свира песма да је додаш овде.", musicIosVolume: "Јачина звука у апликацији (може да сецка уз CarPlay / Bluetooth)",
+    musicMoveDown: "Надоле", musicRadios: "Радио-станице", musicLike: "Свиђа ми се", musicDislike: "Није за мене", musicFavs: "Омиљено", musicPlaylists: "Листе нумера", musicAllTracks: "Све песме", musicNew: "Ново", musicNewTip: "Недавно додато", musicFavAdd: "Додај у омиљено", musicFavRemove: "Уклони из омиљеног", musicFavEmpty: "Додирни ☆ док свира песма да је додаш овде.", musicIosVolume: "Јачина звука у апликацији (може да сецка уз CarPlay / Bluetooth)",
     betDisplayTitle:'Приказ улога:', betDisplayInset:'Улог у оквиру играча', betDisplayClassic:'Улог поред оквира играча', importSeat: "Увези пакет седишта (.zip)",
     plColumns: "Колоне",
     plColAvatar: "Аватар",

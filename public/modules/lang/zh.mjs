@@ -959,7 +959,7 @@ export const strings = {
     musicCompact: "紧凑",
     musicExpand: "展开",
     musicMoveUp: "上移",
-    musicMoveDown: "下移", musicRadios: "电台", musicLike: "喜欢", musicDislike: "不合我口味", musicFavs: "收藏", musicPlaylists: "播放列表", musicAllTracks: "全部曲目", musicFavAdd: "加入收藏", musicFavRemove: "取消收藏", musicFavEmpty: "播放曲目时点 ☆，即可把它加到这里。", musicIosVolume: "应用内音量（使用 CarPlay / 蓝牙时可能卡顿）",
+    musicMoveDown: "下移", musicRadios: "电台", musicLike: "喜欢", musicDislike: "不合我口味", musicFavs: "收藏", musicPlaylists: "播放列表", musicAllTracks: "全部曲目", musicNew: "新", musicNewTip: "最近添加", musicFavAdd: "加入收藏", musicFavRemove: "取消收藏", musicFavEmpty: "播放曲目时点 ☆，即可把它加到这里。", musicIosVolume: "应用内音量（使用 CarPlay / 蓝牙时可能卡顿）",
     betDisplayTitle:'下注显示：', betDisplayInset:'下注显示在玩家框内', betDisplayClassic:'下注显示在玩家框旁', importSeat: "导入座位包（.zip）",
     plColumns: "列",
     plColAvatar: "头像",

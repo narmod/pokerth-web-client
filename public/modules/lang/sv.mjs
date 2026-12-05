@@ -962,7 +962,7 @@ export const strings = {
     musicCompact: "Kompakt",
     musicExpand: "Expandera",
     musicMoveUp: "Flytta upp",
-    musicMoveDown: "Flytta ned", musicRadios: "Radiokanaler", musicLike: "Jag gillar den", musicDislike: "Inte min grej", musicFavs: "Favoriter", musicPlaylists: "Spellistor", musicAllTracks: "Alla spår", musicFavAdd: "Lägg till i favoriter", musicFavRemove: "Ta bort från favoriter", musicFavEmpty: "Tryck på ☆ medan ett spår spelas för att lägga till det här.", musicIosVolume: "Volym i appen (kan hacka med CarPlay / Bluetooth)",
+    musicMoveDown: "Flytta ned", musicRadios: "Radiokanaler", musicLike: "Jag gillar den", musicDislike: "Inte min grej", musicFavs: "Favoriter", musicPlaylists: "Spellistor", musicAllTracks: "Alla spår", musicNew: "Ny", musicNewTip: "Nyligen tillagd", musicFavAdd: "Lägg till i favoriter", musicFavRemove: "Ta bort från favoriter", musicFavEmpty: "Tryck på ☆ medan ett spår spelas för att lägga till det här.", musicIosVolume: "Volym i appen (kan hacka med CarPlay / Bluetooth)",
     betDisplayTitle:'Visning av insats:', betDisplayInset:'Insats i spelarrutan', betDisplayClassic:'Insats bredvid spelarrutan', importSeat: "Importera ett platspaket (.zip)",
     plColumns: "Kolumner",
     plColAvatar: "Avatar",

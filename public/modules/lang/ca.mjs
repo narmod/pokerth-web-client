@@ -1316,7 +1316,7 @@ export const strings = {
     musicCompact: "Compacte",
     musicExpand: "Amplia",
     musicMoveUp: "Mou amunt",
-    musicMoveDown: "Mou avall", musicRadios: "Ràdios", musicLike: "M’agrada", musicDislike: "No és per a mi", musicFavs: "Preferits", musicPlaylists: "Llistes", musicAllTracks: "Totes les pistes", musicFavAdd: "Afegeix als preferits", musicFavRemove: "Treu dels preferits", musicFavEmpty: "Toca ☆ mentre sona una pista per afegir-la aquí.", musicIosVolume: "Volum a l’app (pot entretallar-se amb CarPlay / Bluetooth)",
+    musicMoveDown: "Mou avall", musicRadios: "Ràdios", musicLike: "M’agrada", musicDislike: "No és per a mi", musicFavs: "Preferits", musicPlaylists: "Llistes", musicAllTracks: "Totes les pistes", musicNew: "Nou", musicNewTip: "Afegit fa poc", musicFavAdd: "Afegeix als preferits", musicFavRemove: "Treu dels preferits", musicFavEmpty: "Toca ☆ mentre sona una pista per afegir-la aquí.", musicIosVolume: "Volum a l’app (pot entretallar-se amb CarPlay / Bluetooth)",
     betDisplayTitle:"Visualització de l'aposta:", betDisplayInset:'Aposta dins del requadre del jugador', betDisplayClassic:'Aposta al costat del requadre del jugador', importSeat: "Importa un paquet de seients (.zip)",
     plColumns: "Columnes",
     plColAvatar: "Avatar",

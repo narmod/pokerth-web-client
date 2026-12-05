@@ -1315,7 +1315,7 @@ export const strings = {
     musicCompact: "Tömör",
     musicExpand: "Kibontás",
     musicMoveUp: "Fel",
-    musicMoveDown: "Le", musicRadios: "Rádiók", musicLike: "Tetszik", musicDislike: "Nem nekem való", musicFavs: "Kedvencek", musicPlaylists: "Lejátszási listák", musicAllTracks: "Összes szám", musicFavAdd: "Hozzáadás a kedvencekhez", musicFavRemove: "Eltávolítás a kedvencekből", musicFavEmpty: "Koppints a ☆-ra, amíg egy szám szól, hogy ide kerüljön.", musicIosVolume: "Hangerő az alkalmazásban (CarPlay / Bluetooth mellett akadozhat)",
+    musicMoveDown: "Le", musicRadios: "Rádiók", musicLike: "Tetszik", musicDislike: "Nem nekem való", musicFavs: "Kedvencek", musicPlaylists: "Lejátszási listák", musicAllTracks: "Összes szám", musicNew: "Új", musicNewTip: "Nemrég hozzáadva", musicFavAdd: "Hozzáadás a kedvencekhez", musicFavRemove: "Eltávolítás a kedvencekből", musicFavEmpty: "Koppints a ☆-ra, amíg egy szám szól, hogy ide kerüljön.", musicIosVolume: "Hangerő az alkalmazásban (CarPlay / Bluetooth mellett akadozhat)",
     betDisplayTitle:'Tét megjelenítése:', betDisplayInset:'Tét a játékos dobozában', betDisplayClassic:'Tét a játékos doboza mellett', importSeat: "Ülőhelycsomag (.zip) importálása",
     plColumns: "Oszlopok",
     plColAvatar: "Avatár",

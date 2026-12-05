@@ -964,7 +964,7 @@ export const strings = {
     musicCompact: "Compacto",
     musicExpand: "Expandir",
     musicMoveUp: "Subir",
-    musicMoveDown: "Descer", musicRadios: "Rádios", musicLike: "Gostei", musicDislike: "Não é pra mim", musicFavs: "Favoritos", musicPlaylists: "Playlists", musicAllTracks: "Todas as faixas", musicFavAdd: "Adicionar aos favoritos", musicFavRemove: "Remover dos favoritos", musicFavEmpty: "Toque em ☆ enquanto uma faixa toca para adicioná-la aqui.", musicIosVolume: "Volume no app (pode engasgar com CarPlay / Bluetooth)",
+    musicMoveDown: "Descer", musicRadios: "Rádios", musicLike: "Gostei", musicDislike: "Não é pra mim", musicFavs: "Favoritos", musicPlaylists: "Playlists", musicAllTracks: "Todas as faixas", musicNew: "Novo", musicNewTip: "Adicionado recentemente", musicFavAdd: "Adicionar aos favoritos", musicFavRemove: "Remover dos favoritos", musicFavEmpty: "Toque em ☆ enquanto uma faixa toca para adicioná-la aqui.", musicIosVolume: "Volume no app (pode engasgar com CarPlay / Bluetooth)",
     betDisplayTitle:'Exibição da aposta:', betDisplayInset:'Aposta dentro do quadro do jogador', betDisplayClassic:'Aposta ao lado do quadro do jogador', importSeat: "Importar um pacote de assentos (.zip)",
     plColumns: "Colunas",
     plColAvatar: "Avatar",

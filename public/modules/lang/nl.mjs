@@ -967,7 +967,7 @@ export const strings = {
     musicCompact: "Compact",
     musicExpand: "Uitklappen",
     musicMoveUp: "Omhoog",
-    musicMoveDown: "Omlaag", musicRadios: "Radio's", musicLike: "Ik vind dit leuk", musicDislike: "Niets voor mij", musicFavs: "Favorieten", musicPlaylists: "Afspeellijsten", musicAllTracks: "Alle nummers", musicFavAdd: "Toevoegen aan favorieten", musicFavRemove: "Verwijderen uit favorieten", musicFavEmpty: "Tik op ☆ terwijl een nummer speelt om het hier toe te voegen.", musicIosVolume: "Volume in de app (kan haperen met CarPlay / Bluetooth)",
+    musicMoveDown: "Omlaag", musicRadios: "Radio's", musicLike: "Ik vind dit leuk", musicDislike: "Niets voor mij", musicFavs: "Favorieten", musicPlaylists: "Afspeellijsten", musicAllTracks: "Alle nummers", musicNew: "Nieuw", musicNewTip: "Onlangs toegevoegd", musicFavAdd: "Toevoegen aan favorieten", musicFavRemove: "Verwijderen uit favorieten", musicFavEmpty: "Tik op ☆ terwijl een nummer speelt om het hier toe te voegen.", musicIosVolume: "Volume in de app (kan haperen met CarPlay / Bluetooth)",
     betDisplayTitle:'Weergave van de inzet:', betDisplayInset:'Inzet in het spelersvak', betDisplayClassic:'Inzet naast het spelersvak', importSeat: "Een zetelpakket (.zip) importeren",
     plColumns: "Kolommen",
     plColAvatar: "Avatar",

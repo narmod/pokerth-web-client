@@ -1,4 +1,7 @@
-2026-12-05 version 2.1.12-web.8 (current series):
+2026-12-05 version 2.1.12-web.9 (current series):
+- new: a NEW badge on recently added tracks and radios in the music player, with a red dot on the tab that holds them
+
+2026-12-05 version 2.1.12-web.8:
 - improvement: the music player has two tabs again, Playlists and Radios; under Playlists, a selector picks All tracks or Favourites, and more playlists can join it later
 
 2026-12-05 version 2.1.12-web.7:

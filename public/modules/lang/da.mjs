@@ -963,7 +963,7 @@ export const strings = {
     musicCompact: "Kompakt",
     musicExpand: "Udvid",
     musicMoveUp: "Flyt op",
-    musicMoveDown: "Flyt ned", musicRadios: "Radioer", musicLike: "Jeg kan lide den", musicDislike: "Ikke noget for mig", musicFavs: "Favoritter", musicPlaylists: "Afspilningslister", musicAllTracks: "Alle numre", musicFavAdd: "Føj til favoritter", musicFavRemove: "Fjern fra favoritter", musicFavEmpty: "Tryk på ☆, mens et nummer spiller, for at tilføje det her.", musicIosVolume: "Lydstyrke i appen (kan hakke med CarPlay / Bluetooth)",
+    musicMoveDown: "Flyt ned", musicRadios: "Radioer", musicLike: "Jeg kan lide den", musicDislike: "Ikke noget for mig", musicFavs: "Favoritter", musicPlaylists: "Afspilningslister", musicAllTracks: "Alle numre", musicNew: "Ny", musicNewTip: "Tilføjet for nylig", musicFavAdd: "Føj til favoritter", musicFavRemove: "Fjern fra favoritter", musicFavEmpty: "Tryk på ☆, mens et nummer spiller, for at tilføje det her.", musicIosVolume: "Lydstyrke i appen (kan hakke med CarPlay / Bluetooth)",
     betDisplayTitle:'Visning af indsats:', betDisplayInset:'Indsats i spillerboksen', betDisplayClassic:'Indsats ved siden af spillerboksen', importSeat: "Importér en sædepakke (.zip)",
     plColumns: "Kolonner",
     plColAvatar: "Avatar",

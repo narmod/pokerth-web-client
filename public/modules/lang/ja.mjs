@@ -959,7 +959,7 @@ export const strings = {
     musicCompact: "コンパクト",
     musicExpand: "展開",
     musicMoveUp: "上へ",
-    musicMoveDown: "下へ", musicRadios: "ラジオ", musicLike: "好き", musicDislike: "好みじゃない", musicFavs: "お気に入り", musicPlaylists: "プレイリスト", musicAllTracks: "すべての曲", musicFavAdd: "お気に入りに追加", musicFavRemove: "お気に入りから外す", musicFavEmpty: "曲の再生中に ☆ をタップすると、ここに追加されます。", musicIosVolume: "アプリ内音量（CarPlay / Bluetooth では音が途切れることがあります）",
+    musicMoveDown: "下へ", musicRadios: "ラジオ", musicLike: "好き", musicDislike: "好みじゃない", musicFavs: "お気に入り", musicPlaylists: "プレイリスト", musicAllTracks: "すべての曲", musicNew: "新着", musicNewTip: "最近追加", musicFavAdd: "お気に入りに追加", musicFavRemove: "お気に入りから外す", musicFavEmpty: "曲の再生中に ☆ をタップすると、ここに追加されます。", musicIosVolume: "アプリ内音量（CarPlay / Bluetooth では音が途切れることがあります）",
     betDisplayTitle:'ベット表示：', betDisplayInset:'ベットをプレイヤー枠の中に表示', betDisplayClassic:'ベットをプレイヤー枠の横に表示', importSeat: "座席パック（.zip）をインポート",
     plColumns: "列",
     plColAvatar: "アバター",

@@ -17,6 +17,13 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **NEW badge in the music player** (`web.9`) — automatic: every entry added from now on is dated (`addedAt`:
+  upload, URL import, radio, M3U import); older tracks take the date of their MP3 on disk (read once, cached), older
+  radios have no date. The manifest sends `added` per entry and `newDays`; the player shows the badge beside the
+  current title (both layouts), at the end of the row, and a red dot on the Playlists / Radios count. Admin › Music:
+  « NEW badge on entries added in the last » off / 1 / 7 / 15 / 30 days / 2 / 6 months (default 15, key
+  `musicNewDays`, kept by config export/import), with the number of entries wearing it.
+  `POST /admin/music-new-days { days }` (music scope). Strings `musicNew`, `musicNewTip` × 83. Test `test-music-new` (26).
 - **Music favourites** (`web.7`) — a ☆ beside the 👍/👎 of the player (full and compact) stars the current entry.
   New `public/modules/music-favs.mjs`: `pth_music_favs` = `{ id: ms }`, a negative time is a dated removal, so the
   account channel (`/prefs-web`, `_MUSICFAV_SYNC_KEYS`, merged id by id, latest action wins — never overwritten)
