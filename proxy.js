@@ -8831,6 +8831,29 @@ const _seoHtmlCache = new Map();
 let _seoHtmlGen = '';
 // live=true serves the same client in embedded spectator mode (/live): the
 // markup is identical, only the LIVE_BOOT flag and the framing headers differ.
+// Cache-busting of the shell's code URLs (2.1.12-web.11, narmod 2026-12-06):
+// pokerth.css / pokerth.js / chat-emotes.js are linked as `file?v=<mtime36>`
+// at serve time, so every deploy changes their URL. The origin already sends
+// `no-cache` with validators, but an edge cache in front of it (Cloudflare)
+// kept serving a pokerth.css from before web.7 while pokerth.js was web.10:
+// new markup rendered unstyled (NEW badge as plain text on its own line,
+// favourites star under the thumbs). A changed URL is a cache miss
+// everywhere. The file on disk keeps the plain names; the SW stores these
+// requests under the bare path (sw.js _codeKey), so offline is unchanged.
+const _BUST_FILES = ['pokerth.css', 'pokerth.js', 'chat-emotes.js'];
+function _bustTokens() {
+  return _BUST_FILES.map(function (f) {
+    const s = statCached(path.join(__dirname, 'public', f));
+    return s ? Math.floor(s.mtimeMs).toString(36) : '0';
+  });
+}
+function _bustHtml(html, tok) {
+  return html
+    .replace('<link rel="stylesheet" href="pokerth.css">', '<link rel="stylesheet" href="pokerth.css?v=' + tok[0] + '">')
+    .replace('<script type="module" src="pokerth.js">', '<script type="module" src="pokerth.js?v=' + tok[1] + '">')
+    .replace('<script src="chat-emotes.js" defer>', '<script src="chat-emotes.js?v=' + tok[2] + '" defer>');
+}
+
 function sendClientHtml(req, res, live) {
   const p = path.join(__dirname, 'public', 'pokerth-client.html');
   const st = statCached(p);
@@ -8849,7 +8872,10 @@ function sendClientHtml(req, res, live) {
   // (re)load after boot or after a static deploy must flush the variants built
   // without it.
   if (on) _seoSsr.refresh(path.join(__dirname, 'public'));
-  const gen = st.mtimeMs + '|' + (on ? '1' : '0') + '|' + (on ? JSON.stringify(_seoAdmin()) + '|' + _seoSsr.version() : '');
+  // The code files' stamps key the cache too: a CSS- or JS-only deploy must
+  // re-stamp the page even though pokerth-client.html itself did not change.
+  const bust = _bustTokens();
+  const gen = st.mtimeMs + '|' + bust.join('.') + '|' + (on ? '1' : '0') + '|' + (on ? JSON.stringify(_seoAdmin()) + '|' + _seoSsr.version() : '');
   if (_seoHtmlGen !== gen) { _seoHtmlCache.clear(); _seoHtmlGen = gen; }
   const key = (live ? 'live:' : '') + (lang || '_');
   let ent = _seoHtmlCache.get(key);
@@ -8864,6 +8890,7 @@ function sendClientHtml(req, res, live) {
         + '<script src="/live-storage.js"></script>'
         + '<script type="module" src="/modules/live/index.mjs"></script>'
       : '');
+    html = _bustHtml(html, bust);
     html = html.replace('<!--__SEO_HEAD__-->', on ? seoHeadBlock(base, lang) : '<meta name="robots" content="noindex, nofollow">');
     html = html.replace('<!--__SEO_BODY__-->', on ? seoBodyBlock(lang) : '');
     html = html.replace('<!--__SEO_FOOTER__-->', on ? seoFooterBlock(lang) : '');

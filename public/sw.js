@@ -23,7 +23,7 @@
  *                 Cross-origin requests and WS upgrades are left untouched.
  *                 (Fonts are now self-hosted and handled by SWR above.)
  */
-const CACHE_VERSION = 'pokerth-v2.1.12-web.10';
+const CACHE_VERSION = 'pokerth-v2.1.12-web.11';
 // Build id the page puts on the card back URL (deck.mjs _deckBack →
 // flipside.<ext>?v=<BUILD_VERSION>): CACHE_VERSION without its prefix.
 const BUILD_ID = CACHE_VERSION.replace(/^pokerth-v/, '');
@@ -552,6 +552,18 @@ function handleAsset(e) {
   });
 }
 
+// `/pokerth.css?v=…` (stamped by proxy.js at serve time, 2.1.12-web.11) is
+// stored and looked up under its bare path: one entry per file instead of one
+// per deploy, and the offline fallback still finds the precached '/pokerth.css'.
+// The network request itself keeps the stamp (that is what defeats edge caches).
+function _codeKey(req) {
+  try {
+    var u = new URL(req.url);
+    if (/^\?v=[0-9a-z]+$/.test(u.search)) return u.origin + u.pathname;
+  } catch (_e) {}
+  return req;
+}
+
 // True network-first for app CODE (.js/.mjs/.css): the network is always
 // tried FIRST (`cache:'no-cache'`: the origin is asked every time, so it
 // still decides which deploy is served), and only
@@ -578,7 +590,7 @@ function handleCode(e) {
     // (a failed fetch still falls back to this cache).
     return fetch(e.request, { cache: 'no-cache' }).then(function (response) {
       if (response && response.status === 200) {
-        cache.put(e.request, response.clone());
+        cache.put(_codeKey(e.request), response.clone());
         return response;
       }
       // A 5xx is an edge/origin hiccup (Cloudflare 52x bursts between the
@@ -592,13 +604,13 @@ function handleCode(e) {
       // detects the resulting link error and reloads once (pokerth-client.html,
       // "Module skew", web.260).
       if (response && response.status >= 500) {
-        return cache.match(e.request).then(function (cached) {
+        return cache.match(_codeKey(e.request)).then(function (cached) {
           return cached || response;
         });
       }
       return response;
     }).catch(function () {
-      return cache.match(e.request).then(function (cached) {
+      return cache.match(_codeKey(e.request)).then(function (cached) {
         return cached || new Response('Offline', {
           status: 503,
           headers: { 'Content-Type': 'text/plain; charset=utf-8' }

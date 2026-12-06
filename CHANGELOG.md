@@ -48,6 +48,12 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Stale stylesheet behind the edge cache** (`web.11`) — `pokerth.css`, `pokerth.js` and `chat-emotes.js` are now
+  linked as `file?v=<mtime base36>`, stamped at serve time by `sendClientHtml` (`_bustTokens` / `_bustHtml`; the
+  stamps key the HTML cache, so a CSS-only deploy re-stamps the page). Cloudflare had kept a pre-`web.7`
+  `pokerth.css` while `pokerth.js` was `web.10`: the NEW badge showed as plain text on its own line and the
+  favourites star sat under the thumbs. `sw.js` stores these requests under the bare path (`_codeKey`): one entry
+  per file, offline fallback unchanged. The file on disk keeps the plain names.
 - **Error log triage, 2026-12-06 export** (`web.10`) — `Blob.prototype.arrayBuffer` polyfill (FileReader) for Safari
   < 14 / UC Browser iOS 13 (avatar upload, themes, sounds, journal); a module cut short in transit (« Unexpected end
   of script / input », « got end of script », on a `.js`/`.mjs`) takes the once-per-session version-skew reload;
