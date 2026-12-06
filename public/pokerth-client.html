@@ -107,8 +107,16 @@
        adds to the page, not the client.
      - "Ad loaded,but response or ad data is empty": an in-app browser's ad
        SDK. None of these names exists in the client. */
-  function isExtNoise(msg, src, stack) {
+  function isExtNoise(msg, src, stack, line) {
     var s = String(msg || '') + '\n' + String(src || '') + '\n' + String(stack || '');
+    // web.10: userscript managers (Tampermonkey, iOS « Userscripts ») — the
+    // client never reads GM_* and has no « userscript document ».
+    if (/\bGM_(?:info|\w+)\b|Expired userscript document/.test(String(msg || ''))) return true;
+    // web.10: an error located on lines 1-4 of THIS page: <!DOCTYPE>, <html>,
+    // <head>, <meta charset> — no script there, so it is code the browser or
+    // an app injected (Quark, UC Browser, Safari « document.body » probes).
+    var ln = Number(line) || 0;
+    if (ln >= 1 && ln <= 4 && src && String(src).split(/[?#]/)[0] === location.origin + location.pathname) return true;
     if (s.indexOf('-extension://') !== -1) return true;
     if (s.indexOf('iabjs://') !== -1) return true;
     if (String(msg || '') === 'Script error.') return true;
@@ -335,7 +343,7 @@
       return;
     }
     var stk = (ev.error && ev.error.stack) ? String(ev.error.stack) : '';
-    if (isExtNoise(ev.message, ev.filename, stk)) return;
+    if (isExtNoise(ev.message, ev.filename, stk, ev.lineno)) return;
     push({ msg: String(ev.message || 'error'), src: String(ev.filename || ''),
            line: ev.lineno || 0, col: ev.colno || 0,
            stack: stk });
@@ -351,7 +359,11 @@
     // a live session or a game is never cut.
     try {
       var em = String(ev.message || ''), fn = String(ev.filename || '');
-      if (/(?:does not|doesn't) provide an export named|import not found|Importing binding name .* is not found/i.test(em) &&
+      // web.10: a module cut short on the way (« Unexpected end of script »
+      // Safari, « … end of input » Chrome, « … end of script » Firefox) is the
+      // same accident — a 200 with half a file — and heals the same way.
+      if ((/(?:does not|doesn't) provide an export named|import not found|Importing binding name .* is not found/i.test(em) ||
+           (/Unexpected end of (?:script|input)|got end of script/i.test(em) && /\.m?js(?:[?#]|$)/.test(fn))) &&
           (!fn || fn.indexOf(location.origin + '/') === 0) &&
           !window._swReadyOnce && !sessionStorage.getItem('pth_skewreload')) {
         sessionStorage.setItem('pth_skewreload', '1');
@@ -477,6 +489,25 @@
     push({ msg: 'Unhandled rejection: ' + String((r && r.message) || r || '?'),
            src: '', line: 0, col: 0, stack: stk });
   });
+})();
+</script>
+<script>/* Compat (web.10) : Blob/File.arrayBuffer() manque avant Safari 14 (iOS 13,
+   UC Browser iOS) — avatar importé, thèmes, sons, journal l'appellent. Même
+   résultat via FileReader. */
+(function () {
+  try {
+    if (typeof Blob !== 'undefined' && Blob.prototype && !Blob.prototype.arrayBuffer && typeof FileReader !== 'undefined') {
+      Blob.prototype.arrayBuffer = function () {
+        var b = this;
+        return new Promise(function (ok, ko) {
+          var r = new FileReader();
+          r.onload = function () { ok(r.result); };
+          r.onerror = function () { ko(r.error); };
+          r.readAsArrayBuffer(b);
+        });
+      };
+    }
+  } catch (e) {}
 })();
 </script>
 <script>

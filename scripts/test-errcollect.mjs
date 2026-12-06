@@ -59,7 +59,7 @@ function element(tag, props) {
 let reloads = 0;
 const session = {};
 let probe = () => Promise.resolve({ status: 200 });
-globalThis.location = { origin: ORIGIN, reload: () => { reloads++; } };
+globalThis.location = { origin: ORIGIN, pathname: '/', reload: () => { reloads++; } };
 globalThis.document = { createElement: (t) => element(String(t).toUpperCase()), head: { appendChild: (el) => { injected.push(el); } } };
 globalThis.fetch = (u, o) => probe(u, o);
 globalThis.sessionStorage = { getItem: (k) => (k in session ? session[k] : null), setItem: (k, v) => { session[k] = String(v); } };
@@ -266,8 +266,9 @@ q().length = 0; document.readyState = 'loading';
 // (those two names are dropped as noise since web.11: two unknown ones stand in)
 listeners.error(injectedErr('hostPageHelper'));
 listeners.error(injectedErr('hostPageInit'));
-ok(stalls === 4 && q().length === 2 && !q().some(e => /^Boot stall/.test(e.msg)),
-   'a name no on* attribute calls (browser-injected script): reported, no Boot stall, no overlay');
+// web.10: at line 1 of the page they are dropped as injected code altogether.
+ok(stalls === 4 && q().length === 0,
+   'a name no on* attribute calls (browser-injected script at line 1): not reported, no Boot stall, no overlay');
 listeners.error(injectedErr('setLang'));
 ok(stalls === 4, 'a name only reached as a member (App.setLang) is not a bare global of ours');
 listeners.error(appErr('Uncaught ReferenceError: toggleConnectOverflow is not defined'));
@@ -317,6 +318,40 @@ ok(reloads === 1 && banners === 2, 'offline: nothing (a reload would not help)')
 navigator.onLine = true;
 delete window.App; delete window.__pthReloadBanner; delete window._swReadyOnce; window.__pthGraphBanner = 0;
 await tick(); timers.length = 0;
+
+// ── web.10: userscripts, injected head code, truncated modules ────
+[
+  ['a userscript manager (GM_info)', { message: "ReferenceError: Can't find variable: GM_info", filename: ORIGIN + '/?lang=zh', lineno: 71, colno: 16, error: { stack: '@' + ORIGIN + '/:71:16' } }],
+  ['the iOS Userscripts app', { message: 'Error: Expired userscript document', filename: ORIGIN + '/?lang=zh', lineno: 1, colno: 154 }],
+  ['Quark injecting on line 2 of the page', { message: "TypeError: null is not an object (evaluating 'c.getAttribute')", filename: ORIGIN + '/', lineno: 2, colno: 169 }],
+  ['Safari probing document.body on line 1', { message: "TypeError: null is not an object (evaluating 'document.body.scrollHeight')", filename: ORIGIN + '/', lineno: 1, colno: 54 }],
+  ['UC Browser parsing a regex on line 3', { message: 'SyntaxError: Invalid regular expression: invalid group specifier name', filename: ORIGIN + '/?lang=zh', lineno: 3, colno: 0 }],
+].forEach(([label, ev]) => {
+  q().length = 0;
+  listeners.error(ev);
+  ok(q().length === 0, label + ' is ignored');
+});
+q().length = 0;
+listeners.error({ message: 'TypeError: x is null', filename: ORIGIN + '/', lineno: 640, colno: 3 });
+ok(q().length === 1, 'an error further down the page (our inline scripts) is still reported');
+q().length = 0;
+listeners.error({ message: 'TypeError: x is null', filename: ORIGIN + '/modules/ui/remote.mjs', lineno: 2, colno: 3 });
+ok(q().length === 1, 'line 2 of one of our modules is still reported');
+{
+  delete session.pth_skewreload; delete window._swReadyOnce; q().length = 0; timers.length = 0;
+  const before = reloads;
+  listeners.error({ message: 'SyntaxError: Unexpected end of script', filename: ORIGIN + '/modules/lang/en.mjs', lineno: 208, colno: 0 });
+  runTimers();
+  ok(reloads === before + 1 && session.pth_skewreload === '1', 'a module cut short on the way reloads once, like a version skew');
+  listeners.error({ message: 'SyntaxError: Unexpected end of script', filename: ORIGIN + '/modules/lang/en.mjs', lineno: 208, colno: 0 });
+  runTimers();
+  ok(reloads === before + 1, 'and only once per session');
+  delete session.pth_skewreload; timers.length = 0;
+  listeners.error({ message: 'SyntaxError: Unexpected end of input', filename: ORIGIN + '/', lineno: 900, colno: 0 });
+  runTimers();
+  ok(reloads === before + 1, 'not for the page itself');
+  q().length = 0; timers.length = 0;
+}
 
 // ── Queue ceiling ─────────────────────────────────────────────────
 // Une page qui part en boucle ne doit pas faire gonfler la file sans fin.

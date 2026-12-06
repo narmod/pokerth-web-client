@@ -16910,7 +16910,10 @@ const _CSP_EXT = /^(chrome|moz|safari|safari-web|ms-browser)-extension:/i;
 // Refused on purpose, so not worth a line in Admin › Errors (web.155): the
 // Cloudflare Web Analytics beacon (static.cloudflareinsights.com script and
 // its cloudflareinsights.com/cdn-cgi/rum posts) injected by the zone.
-const _CSP_IGNORE = /^https?:\/\/(?:[a-z0-9-]+\.)*cloudflareinsights\.com(?:[:/]|$)/i;
+// web.10: Google Fonts too — the client self-hosts every font (/fonts), so a
+// fonts.gstatic.com / fonts.googleapis.com request comes from an extension
+// restyling the page (seen: « Mulish » on /live, one Windows Chrome).
+const _CSP_IGNORE = /^https?:\/\/(?:(?:[a-z0-9-]+\.)*cloudflareinsights\.com|fonts\.(?:gstatic|googleapis)\.com)(?:[:/]|$)/i;
 function _cspUrl(u) {
   u = String(u == null ? '' : u).slice(0, 400);
   if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) return u.slice(0, 40);   // 'inline', 'eval', 'data', 'blob'…

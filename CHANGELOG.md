@@ -48,6 +48,14 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Error log triage, 2026-12-06 export** (`web.10`) — `Blob.prototype.arrayBuffer` polyfill (FileReader) for Safari
+  < 14 / UC Browser iOS 13 (avatar upload, themes, sounds, journal); a module cut short in transit (« Unexpected end
+  of script / input », « got end of script », on a `.js`/`.mjs`) takes the once-per-session version-skew reload;
+  collector noise: userscript managers (`GM_*`, « Expired userscript document ») and any error located on lines
+  1–4 of the page itself (doctype/html/head/meta — injected code: Quark, UC Browser, Safari probes); `/live` CSP
+  reports for Google Fonts are dropped (the client self-hosts its fonts — an extension). Crawler module-skew crashes
+  (OAI-SearchBot, Googlebot, robotsOnly) and legacy EdgeHTML left as they are. Tests: `test-errcollect`,
+  `test-live-csp`.
 - **Copying a chat line no longer copies the 🌐** (`web.5`) — lobby chat 02–04/12: a quote pasted by hand ended
   with the translate globe. `.chat-tr-btn` (lobby, table and private chat) is now `user-select: none`, so a
   selection skips it.

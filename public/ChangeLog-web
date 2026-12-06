@@ -1,4 +1,8 @@
-2026-12-05 version 2.1.12-web.9 (current series):
+2026-12-06 version 2.1.12-web.10 (current series):
+- bugfix: choosing an avatar picture works again on older iPhones (iOS 13)
+- bugfix: a page file cut short by the network now reloads once on its own instead of leaving the app broken
+
+2026-12-05 version 2.1.12-web.9:
 - new: a NEW badge on recently added tracks and radios in the music player, with a red dot on the tab that holds them
 
 2026-12-05 version 2.1.12-web.8:

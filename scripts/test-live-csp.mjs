@@ -48,6 +48,7 @@ try {
     { type: 'csp-violation', body: { effectiveDirective: 'script-src-elem', blockedURL: 'chrome-extension://abcdef/inject.js', disposition: 'report' } },
     { type: 'csp-violation', body: { effectiveDirective: 'script-src-elem', blockedURL: 'https://static.cloudflareinsights.com/beacon.min.js/vce7018', disposition: 'report' } },
     { type: 'csp-violation', body: { effectiveDirective: 'connect-src', blockedURL: 'https://cloudflareinsights.com/cdn-cgi/rum', disposition: 'report' } },
+    { type: 'csp-violation', body: { effectiveDirective: 'font-src', blockedURL: 'https://fonts.gstatic.com/s/mulish/v18/1Ptvg83HX_SGhgqk3wot.woff2', disposition: 'report' } },
     { type: 'deprecation', body: { id: 'x' } },
   ]);
   const s3 = await post('application/csp-report', { 'csp-report': { 'effective-directive': 'script-src', 'blocked-uri': 'inline', 'source-file': 'moz-extension://x/c.js' } });
@@ -63,6 +64,7 @@ try {
   ok(!JSON.stringify(er).includes('SECRETKEY') && !JSON.stringify(er).includes('x=1'), "the blocked URL's query string is never kept");
   ok(!JSON.stringify(er).includes('extension'), 'reports caused by a browser extension are dropped');
   ok(!JSON.stringify(er).includes('cloudflareinsights'), 'the Cloudflare Web Analytics beacon, refused on purpose, is not recorded (web.155)');
+  ok(!JSON.stringify(er).includes('fonts.gstatic'), 'a Google Fonts request (an extension: the client self-hosts its fonts) is not recorded (web.10)');
   ok(g.some((x) => x.src === 'https://webclient.pokerth.net/pokerth.js' && x.line === 12), 'the source file and line are kept');
   // Same rate limit as /clienterr: a flood is refused, not stored.
   let last = 0;
