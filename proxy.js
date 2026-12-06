@@ -17125,6 +17125,16 @@ const UPSTREAM_UNREACHABLE = new Set(['ECONNREFUSED', 'ETIMEDOUT', 'EHOSTUNREACH
                                       'EHOSTDOWN', 'ECONNRESET', 'ENOTFOUND', 'EAI_AGAIN']);
 // Close code sent to the browser in that case (4503 is already « at capacity »).
 const CLOSE_GAME_SERVER_UNREACHABLE = 4504;
+// The game server ended a logged-in session on its own: clean TCP close, no
+// socket error, not torn down by this proxy (2.1.12-web.12). Seen when the
+// same account logs in on another device while this one sits at a table:
+// the server removes it with ERR_NET_PLAYER_NAME_IN_USE, but no ErrorMessage
+// reaches us before the close (server + proxy logs 06/12,
+// claude/ANALYSE_LOGS_2026-12-06.md). A bare close looked like a network drop,
+// so the client reconnected and ended the other device, which did the same —
+// a ping-pong every 4–8 s. With this code the client allows one automatic
+// reconnection and stops at the second one within a minute.
+const CLOSE_UPSTREAM_ENDED = 4003;
 
 // Ouvre la connexion TCP/TLS amont vers PokerTH pour la session S.
 function _openUpstream(S) {
@@ -17266,11 +17276,16 @@ function _openUpstream(S) {
         _destroySession(S);
       });
 
-      S.sock.on('close', () => {
-        console.log('[-] Server closed (' + S.n + ' msg received)');
+      S.sock.on('close', (hadError) => {
+        // S.sock is already null when this proxy tore the socket down itself
+        // (_destroySession: error path, fresh connect, same-device re-login…).
+        const byServer = !hadError && !!S.sock && typeof S.playerId === 'number';
+        console.log('[-] Server closed (' + S.n + ' msg received)' + (byServer ? ' — ended by the server after login' : ''));
         const w = S.ws;
         _destroySession(S);
-        if (w) setTimeout(() => { try { w.close(); } catch (_) {} }, 300);
+        if (w) setTimeout(() => {
+          try { if (byServer) w.close(CLOSE_UPSTREAM_ENDED, 'upstream-closed'); else w.close(); } catch (_) {}
+        }, 300);
       });
     });
   }, S.host, S.port);

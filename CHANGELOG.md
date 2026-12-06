@@ -48,6 +48,13 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Two devices taking one account back from each other** (`web.12`) — when the same account logs in elsewhere while
+  this session sits at a table, the server removes it with `ERR_NET_PLAYER_NAME_IN_USE` but no ErrorMessage reaches
+  the proxy (logs 06/12: alwaysforthelow, Windows ⇄ iOS, a re-login every 4–8 s, stopped only when the replaced side
+  happened to be in the lobby). `proxy.js` now closes the browser socket with **4003 `upstream-closed`** when the game
+  server ends a logged-in session cleanly (no socket error, not torn down by the proxy; log suffix « ended by the
+  server after login »). `_closeIsTerminal` (`pokerth.js`) allows one automatic reconnection and stops at a second
+  4003 within 60 s with `connErrElsewhere`, like the lobby case. Older proxies keep the bare close: no change there.
 - **Stale stylesheet behind the edge cache** (`web.11`) — `pokerth.css`, `pokerth.js` and `chat-emotes.js` are now
   linked as `file?v=<mtime base36>`, stamped at serve time by `sendClientHtml` (`_bustTokens` / `_bustHtml`; the
   stamps key the HTML cache, so a CSS-only deploy re-stamps the page). Cloudflare had kept a pre-`web.7`

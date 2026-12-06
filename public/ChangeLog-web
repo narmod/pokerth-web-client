@@ -1,4 +1,7 @@
-2026-12-06 version 2.1.12-web.10 (current series):
+2026-12-06 version 2.1.12-web.12 (current series):
+- bugfix: logged in with the same account on two devices, they no longer keep taking the account back from each other every few seconds; one of them stops and says the account is in use elsewhere
+
+2026-12-06 version 2.1.12-web.10:
 - bugfix: choosing an avatar picture works again on older iPhones (iOS 13)
 - bugfix: a page file cut short by the network now reloads once on its own instead of leaving the app broken
 

@@ -5359,6 +5359,28 @@ const App = (() => {
       try { window._connLostShow && window._connLostShow(_capMsg); } catch (e4) {}
       return true;
     }
+    // The game server ended our logged-in session without a reason (proxy
+    // close 4003 « upstream-closed », 2.1.12-web.12): almost always the same
+    // account logging in on another device while this one is at a table — the
+    // server sends no ErrorMessage on that path, so it looked like a network
+    // drop and both devices took the account back from each other every few
+    // seconds (logs 06/12). One automatic reconnection is still allowed (a
+    // server restart ends sessions the same way); a second such close within
+    // a minute stops here, with the same reason as the lobby case
+    // (ErrorMessage 4 in msg-lobby.mjs).
+    if (e && e.code === 4003 && !S._intentionalDisconnect) {
+      var _ueNow = Date.now();
+      if (S._upEndedAt && _ueNow - S._upEndedAt < 60000) {
+        S._upEndedAt = 0;
+        S._intentionalDisconnect = true;
+        S._wasAuthenticated = false;
+        S._connLostReason = t('connErrElsewhere');
+        setStatus(t('connErrElsewhere'), 'err');
+        try { console.log('[net] server ended the session twice within a minute — no more automatic reconnection'); } catch (eUe) {}
+      } else {
+        S._upEndedAt = _ueNow;
+      }
+    }
     // User asked to leave (clicked ✕ / disconnect): do NOT auto-reconnect.
     // Without this guard, ws.close() from disconnect() falls through to the
     // reconnect scheduler below and drops the user back into the lobby a few
@@ -12851,7 +12873,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.11'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.12'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met
