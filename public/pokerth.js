@@ -6573,6 +6573,12 @@ const App = (() => {
       var _prevSrv = '';
       try { _prevSrv = localStorage.getItem('pth_server_mode') || ''; } catch (e) {}
       try { if (srvEl) localStorage.setItem('pth_server_mode', srvEl.value); } catch (e) {}
+      // Optional LAN / dedicated-server account password (#user-pass): it may
+      // differ from the pokerth.net one, so it never carries over from one
+      // server mode to another. Only the nickname (pth_nick) is shared.
+      if (srvEl && _prevSrv && srvEl.value !== _prevSrv) {
+        var _upw = document.getElementById('user-pass'); if (_upw) _upw.value = '';
+      }
       // Connection-detail fields that only make sense for a real network
       // connection. In offline mode none of them apply, so hide them all
       // (and the advanced gear) — the screen keeps just nickname + Connect.
@@ -12873,7 +12879,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.13'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.14'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

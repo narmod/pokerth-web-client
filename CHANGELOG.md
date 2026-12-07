@@ -48,6 +48,9 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **LAN account password no longer prefilled** (`web.14`) — the optional user password (`#user-pass`, gear menu in
+  LAN / dedicated mode) is now `autocomplete="new-password"`, so the browser keychain no longer drops the
+  pokerth.net password into it, and it is cleared whenever the server mode changes. The nickname stays shared.
 - **Local player always Seat 1 in the .pdb hand log** (`web.13`) — parity with the official clients:
   `ClientThread::MapPlayerDataList` renumbers the players so the local player is player 0, and `Log` writes
   `getMyID() + 1`. The web client used the server seat order, so the hero landed on any seat and the stored hole

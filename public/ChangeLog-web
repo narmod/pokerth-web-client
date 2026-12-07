@@ -1,4 +1,7 @@
-2026-12-07 version 2.1.12-web.13 (current series):
+2026-12-07 version 2.1.12-web.14 (current series):
+- bugfix: the password typed for pokerth.net no longer shows up in the LAN / dedicated server password field; only your nickname is kept from one mode to the other
+
+2026-12-07 version 2.1.12-web.13:
 - bugfix: in the hand history log (.pdb), you are now always Seat 1, as in the other PokerTH clients, so your own cards are always in the Seat 1 columns
 
 2026-12-06 version 2.1.12-web.12:
