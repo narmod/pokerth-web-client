@@ -48,6 +48,13 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Local player always Seat 1 in the .pdb hand log** (`web.13`) — parity with the official clients:
+  `ClientThread::MapPlayerDataList` renumbers the players so the local player is player 0, and `Log` writes
+  `getMyID() + 1`. The web client used the server seat order, so the hero landed on any seat and the stored hole
+  cards (always logged for the local player) were hard to find (forum report, 07/12). New pure
+  `public/modules/game/log-seats.mjs` (`logSeatOf`), used by `msg-hand.mjs` for the player list, dealer, SB/BB and
+  start-of-hand stacks; every other column already goes through the game-start map. Spectators keep the server order,
+  as upstream. Logs already saved are not renumbered. Test `test-log-seats`.
 - **Two devices taking one account back from each other** (`web.12`) — when the same account logs in elsewhere while
   this session sits at a table, the server removes it with `ERR_NET_PLAYER_NAME_IN_USE` but no ErrorMessage reaches
   the proxy (logs 06/12: alwaysforthelow, Windows ⇄ iOS, a re-login every 4–8 s, stopped only when the replaced side

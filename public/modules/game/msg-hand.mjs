@@ -17,6 +17,7 @@
 // module anim.mjs exposée par accesseur window get/set) ; $( réécrit.
 // ═══════════════════════════════════════════════════════════════════
 import { S } from './state.mjs';
+import { logSeatOf } from './log-seats.mjs';
 import { Proto } from '../net/proto.mjs';
 import { MSG } from '../net/messages.mjs';
 import { PTHCrypto } from '../net/crypto.mjs';
@@ -205,12 +206,13 @@ function onGameStartInitial(sub) {
     window._prevDealerPid = S.dealerPid;
     try {
       if (window._handlog && isFirstDeal) {
-        var _hlSeatMap = S.seats.map(function(pid, i){
-          return { pid: pid, seat: i + 1, name: window.getPlayerName(pid) };
+        // Local player = Seat 1, as the official clients (log-seats.mjs).
+        var _hlSeatMap = S.seats.map(function(pid){
+          return { pid: pid, seat: logSeatOf(S.seats, S.myId, pid), name: window.getPlayerName(pid) };
         });
         window._handlog.onGameStart({
           gameID: S.gId, startMoney: S.gameStartMoney || 0,
-          startSb: S.smallBlind || 0, dealerSeat: (S.seats.indexOf(S.dealerPid) + 1) || 0,
+          startSb: S.smallBlind || 0, dealerSeat: logSeatOf(S.seats, S.myId, S.dealerPid),
           seatMap: _hlSeatMap
         });
       }
@@ -377,9 +379,10 @@ function onHandStart(sub) {
     S._myStackAtHandStart = (S._seatStackAtHandStart[S.myId] != null) ? S._seatStackAtHandStart[S.myId] : null;
     try {
       if (window._handlog) {
-        // Sièges (base 1) via l'ordre figé seats[]. Dealer/SB/BB dérivés
-        // de la rotation des sièges ACTIFS, comme le client officiel.
-        var _hlSeatOf = function(pid){ var i = S.seats.indexOf(pid); return i >= 0 ? i + 1 : 0; };
+        // Sièges (base 1) via l'ordre figé seats[], tournés pour que le joueur
+        // local soit Seat 1 (parité clients officiels, log-seats.mjs).
+        // Dealer/SB/BB dérivés de la rotation des sièges ACTIFS.
+        var _hlSeatOf = function(pid){ return logSeatOf(S.seats, S.myId, pid); };
         var _hlActive = function(pid){ var d = S.seatData[pid]; return d && !d.gone && d.active !== false && !(d.money != null && d.money <= 0); };
         // Le donneur de CETTE main arrive dans le champ 6 du message ;
         // S.dealerPid n'est réaffecté que plus bas dans ce handler, donc le
@@ -401,7 +404,7 @@ function onHandStart(sub) {
         var _hlStacks = {};
         for (var _sp3 = 0; _sp3 < S.seats.length; _sp3++) {
           var _pid3 = S.seats[_sp3];
-          if (_hlActive(_pid3) && S._seatStackAtHandStart[_pid3] != null) _hlStacks[_sp3 + 1] = S._seatStackAtHandStart[_pid3];
+          if (_hlActive(_pid3) && S._seatStackAtHandStart[_pid3] != null) _hlStacks[_hlSeatOf(_pid3)] = S._seatStackAtHandStart[_pid3];
         }
         window._handlog.onHandStart({
           handID: S.handNum,
