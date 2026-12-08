@@ -11,6 +11,7 @@
 import { S } from '../game/state.mjs';
 import { t } from '../i18n.mjs';
 import { acquireWakeLock, releaseWakeLock, _waitingSeat } from '../ui/misc.mjs';
+import { defer as _deferHiddenLobby } from './hidden-lobby.mjs';
 
 // Track mode + name of last Init sent so we can detect 'rapid mode swap'
 // patterns that the PokerTH server's anti-brute-force flags as
@@ -159,6 +160,7 @@ function _maybeReconnectOnResume() {
   var inSession = (sg && sg.classList.contains('active'))
                || (sl && sl.classList.contains('active'));
   if (!inSession) return;
+  if (_deferHiddenLobby('resume')) return;   // hidden lobby page: wait until shown (web.15)
   try { console.log('[net] reconnecting on return to the page (socket not open)'); } catch (eL) {}
   _armRejoin();
   // Annuler tout backoff déjà programmé par un onclose.
@@ -211,6 +213,9 @@ function _forceReconnect(why) {
   var sg = document.getElementById('s-game');
   var sl = document.getElementById('s-lobby');
   if (!((sg && sg.classList.contains('active')) || (sl && sl.classList.contains('active')))) return;
+  // Hidden lobby page (e.g. a sleeping laptop waking for a moment): wait until
+  // it is shown again, the visibilitychange handler reconnects then (web.15).
+  if (_deferHiddenLobby((why && why.type) || why || 'forced')) return;
   // 'online' passes its Event; the watchdog and _sendJoin pass a string.
   try { console.log('[net] forced reconnect — ' + ((why && why.type === 'online') ? 'network back online' : (why || 'unknown'))); } catch (eL) {}
   _armRejoin();

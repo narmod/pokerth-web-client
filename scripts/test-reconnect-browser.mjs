@@ -23,6 +23,10 @@
 //       every 20 s ± 5 s past the 6 attempts, back with the server.
 //   G · the game server stays down 30 min: login screen + its own message.
 //   H · the device is offline: its own notice, rebind once the network is back.
+//   I · lobby, no seat, page hidden (a sleeping laptop that wakes for a moment,
+//       claude/ANALYSE_LOGS_2026-12-08.md): the link dies, the network comes
+//       back, nothing reconnects while hidden; shown again → ONE rebind.
+//       Hidden at a TABLE: the usual retry after 5 s, unchanged.
 //
 // Timers are driven with Playwright's clock (the real delays add up to ~110 s).
 // Run:  node scripts/test-reconnect-browser.mjs   (npm run test:reconnect-browser)
@@ -64,6 +68,23 @@ async function fresh(browser, descriptor) {
   await page.clock.install();
   return { context, page, errors };
 }
+async function freshLobby(browser, descriptor) {
+  const context = await browser.newContext({ ...descriptor, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e && e.message || e)));
+  page.on('dialog', (d) => d.dismiss().catch(() => {}));
+  await openTable(page, base, { seats: 6, stopAt: 'lobby' });
+  await page.locator('#s-lobby.active').waitFor();
+  await page.clock.install();
+  return { context, page, errors };
+}
+// Page visibility as the browser reports it (background tab, sleeping screen).
+const setHidden = (page, hidden) => page.evaluate((h) => {
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (h ? 'hidden' : 'visible') });
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => h });
+  document.dispatchEvent(new Event('visibilitychange'));
+}, hidden);
 const tick = async (page, ms) => { await page.clock.runFor(ms); await page.waitForTimeout(300); };   // fake time for the app's timers, a little real time for CSS fades
 
 async function runDevice(browser, name, descriptor) {
@@ -282,6 +303,48 @@ async function runDevice(browser, name, descriptor) {
       });
       await check('H: no JavaScript error', async () => assert.equal(errors.length, 0, errors.join(' | ')));
     } catch (error) { reporter.fail('H aborted', String(error && error.message || error).split('\n')[0]); }
+    finally { await context.close(); }
+  }
+  // ── I · hidden page: lobby waits, table unchanged ───────────────────────
+  {
+    const { context, page, errors } = await freshLobby(browser, descriptor);
+    try {
+      const before = await snap(page);
+      await setHidden(page, true);
+      await page.evaluate(() => window.WebSocket.instance.drop());
+      await tick(page, 6000);
+      await page.evaluate(() => { window.dispatchEvent(new Event('online')); window.dispatchEvent(new Event('focus')); window.dispatchEvent(new Event('pageshow')); });
+      await tick(page, 120000);
+      const hidden = await snap(page);
+      await check('I hidden lobby: no reconnection while hidden, even when the network comes back', async () => {
+        assert.equal(hidden.sockets, before.sockets, `${hidden.sockets - before.sockets} sockets opened while hidden`);
+        assert.equal(hidden.screen, 's-lobby');
+      });
+      await setHidden(page, false);
+      await tick(page, 3000);
+      const shown = await snap(page);
+      await check('I shown again: ONE rebind, not a fresh login', async () => {
+        assert.equal(shown.sockets, before.sockets + 1, `${shown.sockets - before.sockets} sockets opened`);
+        assert.ok(shown.url && !/[?&]fresh=1/.test(shown.url), 'fresh login: ' + shown.url);
+      });
+      await check('I: no JavaScript error', async () => assert.equal(errors.length, 0, errors.join(' | ')));
+    } catch (error) { reporter.fail('I aborted', String(error && error.message || error).split('\n')[0]); }
+    finally { await context.close(); }
+  }
+  {
+    const { context, page, errors } = await fresh(browser, descriptor);
+    try {
+      const before = await snap(page);
+      await setHidden(page, true);
+      await page.evaluate(() => window.WebSocket.instance.drop());
+      await tick(page, 5300);
+      const s = await snap(page);
+      await check('I hidden at the table: the usual retry after 5 s', async () => {
+        assert.equal(s.sockets, before.sockets + 1, `${s.sockets - before.sockets} sockets opened`);
+        assert.equal(s.screen, 's-game');
+      });
+      await check('I table: no JavaScript error', async () => assert.equal(errors.length, 0, errors.join(' | ')));
+    } catch (error) { reporter.fail('I table aborted', String(error && error.message || error).split('\n')[0]); }
     finally { await context.close(); }
   }
   // ── C · leaving on purpose ──────────────────────────────────────────────

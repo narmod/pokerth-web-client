@@ -1,4 +1,7 @@
-2026-12-07 version 2.1.12-web.14 (current series):
+2026-12-08 version 2.1.12-web.15 (current series):
+- bugfix: a page left in the background in the lobby (or a computer gone to sleep) no longer logs in again on its own every few minutes; it reconnects as soon as you come back to it
+
+2026-12-07 version 2.1.12-web.14:
 - bugfix: the password typed for pokerth.net no longer shows up in the LAN / dedicated server password field; only your nickname is kept from one mode to the other
 
 2026-12-07 version 2.1.12-web.13:

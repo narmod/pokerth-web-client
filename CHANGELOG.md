@@ -48,6 +48,14 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Reconnect loop from a hidden lobby page** (`web.15`) — server log 07–08/12: one Web/Mac account logged in every
+  ~16 min all day (73 sessions in 24 h, 12.5 % of the web sessions), each dead 20–75 s later on the proxy heartbeat:
+  a sleeping laptop waking for a moment (network back → `online` → reconnect), and the 6-attempt cap never fired
+  since any socket up 10 s resets the counter. New `public/modules/net/hidden-lobby.mjs`: in the lobby with no seat
+  and the page hidden, every automatic path (first close, retry timers, `_reconnectOpen`, `_forceReconnect`,
+  `_maybeReconnectOnResume`) waits; the `visibilitychange` handler rebinds once the page is shown. Unchanged at a
+  table, in the waiting room with a seat, as a spectator, on other screens and in training. Tests
+  `test-hidden-lobby` (13) and scenario I of `test-reconnect-browser` (fails without the fix).
 - **LAN account password no longer prefilled** (`web.14`) — the optional user password (`#user-pass`, gear menu in
   LAN / dedicated mode) is now `autocomplete="new-password"`, so the browser keychain no longer drops the
   pokerth.net password into it, and it is cleared whenever the server mode changes. The nickname stays shared.

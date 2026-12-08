@@ -4614,6 +4614,11 @@ const App = (() => {
       }
     }, RECONNECT_STABLE_MS);
   }
+  // Hidden page in the lobby, no seat (modules/net/hidden-lobby.mjs): the
+  // automatic reconnect waits until the page is shown again (session.mjs).
+  function _deferHiddenLobby(where) {
+    try { return !!(window.PthHiddenLobby && window.PthHiddenLobby.defer(where)); } catch (e) { return false; }
+  }
   // ── Game state ──
 
   // ── Blind-raise schedule (forum: "better notification of blind increases") ──
@@ -7169,6 +7174,9 @@ const App = (() => {
 
         if (_closeIsTerminal(e)) return;
 
+        // Hidden lobby page: reconnect when it is shown again (web.15).
+        if (_deferHiddenLobby('close')) return;
+
         // Mémoriser la table pour réclamer le siège à la reconnexion (sinon on
         // se ferait renommer au pseudo « déjà pris »).
         _armRejoin();
@@ -7198,6 +7206,7 @@ const App = (() => {
         _showBanner(t('reconnIn') + secs + 's… (' + S._reconnectAttempts + '/' + maxAttempts + ')');
         window._reconnectTimer = setTimeout(function() {
           if (S.ws) return; // déjà reconnecté
+          if (_deferHiddenLobby('retry')) { _hideBanner(); return; }
           _showBanner(t('reconnInProgress'));
           try {
             S.ws = new WebSocket(S._lastConnectParams.finalUrl);
@@ -7242,6 +7251,7 @@ const App = (() => {
     _reconnectContinue(ev) {
       // Relancer le processus de reconnexion — backoff exponentiel
       if (!S._lastConnectParams || S._intentionalDisconnect) return;
+      if (_deferHiddenLobby('retry')) { clearInterval(window._reconnectCountdown); _hideBanner(); return; }
       if (App._reconnectHold(ev)) return;
       S._reconnectAttempts++;
       var maxAttempts = 6;
@@ -7294,6 +7304,7 @@ const App = (() => {
         // normal (Init → rejoin) reprend — fresh=1 reste réservé au clic
         // manuel (PWA relancée, état de page vierge).
         if (S.ws || !S._lastConnectParams || S._intentionalDisconnect || window._offlineMode) return;
+        if (_deferHiddenLobby('retry')) { clearInterval(window._reconnectCountdown); _hideBanner(); return; }
         _showBanner(t('reconnInProgress'));
         try {
           S.ws = new WebSocket(S._lastConnectParams.finalUrl);
@@ -12879,7 +12890,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.14'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.15'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met
