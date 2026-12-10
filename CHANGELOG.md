@@ -48,6 +48,11 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Empty .pdb left behind** (`web.16`) — reported by Spitessbir (09/12): with the automatic .pdb option on, the
+  forced writes (`flush` on `pagehide` / `visibilitychange` and when the log interval is applied, `pick` on folder
+  choice) wrote the file even with no game recorded, so a session without play left an empty `pokerth-log-*.pdb`.
+  `pdb-autosave.mjs` `_writeNow` now never writes while the recorder holds no game; a started game still creates
+  the file before its first hand (Log::init parity). Test `test-pdb-autosave` (+3).
 - **Reconnect loop from a hidden lobby page** (`web.15`) — server log 07–08/12: one Web/Mac account logged in every
   ~16 min all day (73 sessions in 24 h, 12.5 % of the web sessions), each dead 20–75 s later on the proxy heartbeat:
   a sleeping laptop waking for a moment (network back → `online` → reconnect), and the 6-attempt cap never fired

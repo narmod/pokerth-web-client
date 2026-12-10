@@ -1,4 +1,7 @@
-2026-12-08 version 2.1.12-web.15 (current series):
+2026-12-10 version 2.1.12-web.16 (current series):
+- bugfix: with « Write the .pdb file automatically » on, opening the app without playing no longer leaves an empty .pdb file in your folder; the file is only created once a game starts, like in the other PokerTH clients
+
+2026-12-08 version 2.1.12-web.15:
 - bugfix: a page left in the background in the lobby (or a computer gone to sleep) no longer logs in again on its own every few minutes; it reconnects as soon as you come back to it
 
 2026-12-07 version 2.1.12-web.14:

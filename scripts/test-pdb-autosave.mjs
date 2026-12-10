@@ -179,5 +179,39 @@ await sleep(600);
 ok(built <= 2, 'throttle: a burst of 12 actions collapses into at most 2 writes (' + built + ')');
 ok(built >= 1, 'throttle: the burst is not dropped, at least one write happens');
 
+// 11) No game played -> no file, even on forced writes (empty .pdb left behind)
+const _fullToJSON = _handlog.toJSON;
+_handlog.toJSON = () => ({
+  session: { pokerthVersion: 'web', date: '2026-07-30', time: '12:00:00', logVersion: 1 },
+  games: [], players: [], hands: [], actions: [],
+});
+store.set('pth_log_interval', '1');
+await sleep(600);
+reset();
+await M.save('flush');
+await sleep(20);
+await M.save('pick');
+await sleep(20);
+await M.save('start');
+await sleep(20);
+await M.save('game');
+await sleep(20);
+ok(built === 0 && fs.created.length === 0 && fs.closes === 0,
+   'no game yet: flush/pick/start/game create no file (no empty .pdb left behind)');
+// A game started but no hand yet: the file IS created (Log::init parity)
+_handlog.toJSON = () => ({
+  session: { pokerthVersion: 'web', date: '2026-07-30', time: '12:00:00', logVersion: 1 },
+  games: [{ uniqueGameID: 1 }], players: [], hands: [], actions: [],
+});
+reset();
+await M.save('start');
+await sleep(20);
+ok(built === 1 && fs.created.length === 1, 'game started: the file is created before the first hand');
+reset();
+await M.save('hand');
+await sleep(20);
+ok(built === 0, 'game started, no hand: an unforced hand save still writes nothing');
+_handlog.toJSON = _fullToJSON;
+
 if (fails) { console.error(fails + ' test(s) failed'); process.exit(1); }
 console.log('All pdb-autosave tests passed.');

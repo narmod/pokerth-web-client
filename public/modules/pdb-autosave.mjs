@@ -14,8 +14,9 @@
 //
 // Rythme d'écriture : parité `LogInterval` (log.cpp) — 0 = après chaque action,
 // 1 = après chaque main (défaut officiel), 2 = après chaque partie. Le fichier
-// est créé dès le début d'une partie (équivalent Log::init) et un flush forcé
-// a lieu à la fermeture de l'onglet (équivalent Log::flushLog).
+// est créé dès le début d'une partie (équivalent Log::init) — jamais avant :
+// une session sans partie ne laisse aucun fichier — et un flush forcé a lieu
+// à la fermeture de l'onglet (équivalent Log::flushLog).
 //
 // Limite de plateforme : un navigateur ne sait pas modifier un fichier de
 // l'utilisateur en place. createWritable() écrit dans un fichier d'échange et
@@ -200,7 +201,8 @@ async function _openWritable(fh) {
 }
 
 // force : autorise l'écriture d'un fichier encore sans main (création en début
-// de partie, équivalent Log::init qui pose schéma + ligne Session).
+// de partie, équivalent Log::init qui pose schéma + ligne Session). Jamais
+// sans partie : aucun fichier n'est créé tant qu'aucune partie n'a commencé.
 async function _writeNow(force) {
   if (!_supported() || !_enabled()) return false;
   if (typeof window._buildPdb !== 'function') return false;
@@ -208,9 +210,12 @@ async function _writeNow(force) {
   const tables = _snapshot();
   if (!tables) return false;
   // Rien tant qu'aucune partie n'a commencé : pas de fichier pour un simple
-  // passage au lobby ou un spectateur.
+  // passage au lobby ou un spectateur. Vaut AUSSI pour les écritures forcées
+  // (flush à la mise en arrière-plan / fermeture, choix du dossier, changement
+  // d'intervalle) : sinon un .pdb vide restait dans le dossier après une
+  // session sans partie, ce que les autres clients ne font pas.
+  if (!tables.games.length) return false;
   if (!force && !tables.hands.length) return false;
-  if (!tables.hands.length && !tables.games.length && !force) return false;
 
   const dir = await _getHandle();
   if (!dir) return false;
@@ -291,7 +296,8 @@ async function pickFolder() {
     _state.err = null;
     try { await _saveHandle(h); } catch (_e) { /* le handle reste valable pour la session */ }
     _ui();
-    // Première écriture immédiate : le joueur voit le fichier apparaître.
+    // Première écriture immédiate si une partie a déjà été jouée dans cette
+    // session (sinon le fichier n'apparaîtra qu'au début de la première partie).
     save('pick');
     return true;
   } catch (e) {
