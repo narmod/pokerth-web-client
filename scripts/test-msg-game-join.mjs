@@ -165,6 +165,48 @@ ok(S.seats.filter((p) => p === 14).length === 1,
    'rejoin : le même pid n\'est jamais assis deux fois');
 S._gameStarted = false; S._amSpectator = false;
 
+// ── Fin de partie (rapport forum 14/12/2026) : bannière « vainqueur » fausse.
+// Après EndOfGame, les départs de la table terminée ne doivent plus déclencher
+// le repli « un seul joueur restant » ; un joueur éliminé resté assis n'est
+// jamais compté comme « encore en jeu ».
+const ego = document.getElementById('g-endgame-overlay');
+ego.offsetParent = null;         // overlay position:fixed → offsetParent toujours null en vrai
+S._gameCounted = true;           // pas de comptage de partie dans ce test
+S.gId = 12; S._gameStarted = true; S._amSpectator = false; S.myId = 5;
+S.players = { 5: 'Moi', 6: 'Ann', 7: 'Bob' };
+S.seats = [5, 6, 7];
+S.seatData = { 5: { money: 0 }, 6: { money: 9000 }, 7: { money: 0 } };
+S._seatStackAtHandStart = { 5: 0, 6: 4500, 7: 4500 };
+// 1. Moi (éliminé avant) reste assis ; 7 vient de perdre la dernière main,
+//    EndOfGame est passé (6 gagne), j'ai fermé la bannière, 6 puis 7 partent.
+S._gameEndedGid = 12; ego.style.display = 'none'; ego.innerHTML = '';
+M.onGamePlayerLeft(subOf([[1, 0, 12], [2, 0, 6]]));
+M.onGamePlayerLeft(subOf([[1, 0, 12], [2, 0, 7]]));
+ok(ego.style.display === 'none' && ego.innerHTML === '',
+   'fin de partie : les départs après EndOfGame n\'affichent pas de 2ᵉ bannière');
+// 2. Sans EndOfGame (serveur qui l'omet) : le gagnant réel part, il reste
+//    l'éliminé assis + le joueur encore en jeu → le joueur en jeu est couronné,
+//    jamais l'éliminé.
+S._gameEndedGid = 0; ego.style.display = 'none'; ego.innerHTML = '';
+S.seatData = { 5: { money: 0 }, 6: { money: 4000 }, 7: { money: 5000 } };
+S._seatStackAtHandStart = { 5: 0, 6: 4000, 7: 5000 };
+M.onGamePlayerLeft(subOf([[1, 0, 12], [2, 0, 7]]));
+ok(ego.style.display === '' && ego.innerHTML.indexOf('Ann') >= 0 && ego.innerHTML.indexOf('Moi') < 0,
+   'repli « un joueur restant » : l\'éliminé resté assis n\'est pas couronné');
+ok(S._gameEndedGid === 12, 'repli : la partie est marquée terminée (pas de 3ᵉ bannière)');
+// 3. Un joueur à tapis (stack 0 mais engagé dans la main) reste « en jeu ».
+S._gameEndedGid = 0; ego.style.display = 'none'; ego.innerHTML = '';
+S.seatData = { 5: { money: 0 }, 6: { money: 0 }, 7: { money: 5000 } };
+S._seatStackAtHandStart = { 5: 0, 6: 3000, 7: 5000 };
+M.onGamePlayerLeft(subOf([[1, 0, 12], [2, 0, 5]]));
+ok(ego.style.display === 'none', 'repli : un joueur à tapis compte encore comme en jeu');
+// 4. Spectateur : table vide → aucune bannière à son nom.
+S._amSpectator = true; S.seatData = { 6: { money: 100, gone: true }, 7: { money: 0 } };
+S._seatStackAtHandStart = { 6: 100, 7: 0 }; S.seats = [6, 7];
+M.onGamePlayerLeft(subOf([[1, 0, 12], [2, 0, 6]]));
+ok(ego.style.display === 'none', 'spectateur : pas de bannière quand il ne reste aucun joueur en jeu');
+S._gameStarted = false; S._amSpectator = false; S._gameEndedGid = 0;
+
 // Ponts window
 ok(window.onJoinGameAck === M.onJoinGameAck && window.onGamePlayerJoined === M.onGamePlayerJoined &&
    window.onStartEvent === M.onStartEvent, 'ponts window.* en place');

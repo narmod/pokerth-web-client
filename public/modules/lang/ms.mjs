@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ Masa: {s}s — main pantas!',
     chatRefusedReason:'⚠ Sembang ditolak: {r}',
     reactionsLanLocal:'Reaksi (tempatan — mod LAN)', reactionsLabel:'Reaksi', reactionsMuteTitle:'Dayakan / nyahdayakan reaksi', reactionsPinTitle:'Semat: biarkan tetingkap terbuka selepas reaksi',
-    gameOverMsg:'Permainan selesai!',
+    gameOverMsg:'Kejohanan tamat!',
     tableClosedMsg:'🔒 Meja ditutup.',
     noHandsPlayed:'Belum ada tangan dimainkan',
     gtypeNormal:'Normal', gtypeRegistered:'Pemain berdaftar sahaja', gtypeInvite:'Pemain yang dijemput sahaja', gtypeRanked:'Permainan kedudukan',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Reaksi tempatan sahaja (sembang ditolak oleh pelayan)',
     chatLanDisabled:'⚠ Mod LAN: sembang dalam permainan dinyahdayakan. Sambung dalam mod "Tetamu Internet" untuk mendayakan sembang dan reaksi.',
     chatServerRefused:'⚠ Sembang ditolak oleh pelayan. Pastikan ServerRestrictGuestLogin=0 dalam konfigurasi.',
-    onePlayerLeft:'Hanya tinggal seorang pemain — permainan ditamatkan.',
+    onePlayerLeft:'Hanya tinggal seorang pemain — kejohanan tamat.',
     // ── Action rejected ──
     rejInvalidState:'keadaan permainan tidak sah (tidak segerak)', rejNotYourTurn:'bukan lagi giliran anda', rejNotAllowed:'tindakan tidak dibenarkan',
     actionRejected:'Tindakan ditolak',

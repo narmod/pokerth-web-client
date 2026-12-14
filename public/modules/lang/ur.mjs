@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ وقت: {s} سیکنڈ — جلدی کھیلیں!',
     chatRefusedReason:'⚠ چیٹ مسترد: {r}',
     reactionsLanLocal:'ری ایکشنز (مقامی — LAN موڈ)', reactionsLabel:'ری ایکشنز', reactionsMuteTitle:'ری ایکشنز چالو / بند کریں', reactionsPinTitle:'پن: ری ایکشن کے بعد ونڈو کھلی رکھیں',
-    gameOverMsg:'گیم ختم!',
+    gameOverMsg:'ٹورنامنٹ ختم ہوا!',
     tableClosedMsg:'🔒 میز بند ہو گئی۔',
     noHandsPlayed:'ابھی کوئی ہاتھ نہیں کھیلا گیا',
     gtypeNormal:'عام', gtypeRegistered:'صرف رجسٹرڈ کھلاڑی', gtypeInvite:'صرف مدعو کھلاڑی', gtypeRanked:'درجہ بندی گیم',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ صرف مقامی ری ایکشنز (سرور نے چیٹ مسترد کی)',
     chatLanDisabled:'⚠ LAN موڈ: گیم چیٹ بند ہے۔ چیٹ اور ری ایکشنز کے لیے «انٹرنیٹ مہمان» موڈ میں جڑیں۔',
     chatServerRefused:'⚠ سرور نے چیٹ مسترد کی۔ چیک کریں کہ ترتیب میں ServerRestrictGuestLogin=0 ہو۔',
-    onePlayerLeft:'صرف ایک کھلاڑی رہ گیا — گیم ختم کی جا رہی ہے۔',
+    onePlayerLeft:'صرف ایک کھلاڑی رہ گیا — ٹورنامنٹ ختم ہوا۔',
     // ── Action rejected ──
     rejInvalidState:'غلط گیم حالت (ہم آہنگی سے باہر)', rejNotYourTurn:'اب آپ کی باری نہیں', rejNotAllowed:'حرکت کی اجازت نہیں',
     actionRejected:'حرکت مسترد',

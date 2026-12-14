@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ זמן: {s} שנ׳ — שחקו מהר!',
     chatRefusedReason:'⚠ הצ׳אט נדחה: {r}',
     reactionsLanLocal:'ריאקציות (מקומיות — מצב LAN)', reactionsLabel:'ריאקציות', reactionsMuteTitle:'הפעלה / ביטול של ריאקציות', reactionsPinTitle:'נעיצה: השארת החלון פתוח אחרי ריאקציה',
-    gameOverMsg:'המשחק נגמר!',
+    gameOverMsg:'הטורניר הסתיים!',
     tableClosedMsg:'🔒 השולחן נסגר.',
     noHandsPlayed:'עוד לא שוחקו ידיים',
     gtypeNormal:'רגיל', gtypeRegistered:'שחקנים רשומים בלבד', gtypeInvite:'שחקנים מוזמנים בלבד', gtypeRanked:'משחק דירוג',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ ריאקציות מקומיות בלבד (השרת דחה את הצ׳אט)',
     chatLanDisabled:'⚠ מצב LAN: צ׳אט המשחק מושבת. התחברו במצב "אורח אינטרנט" כדי לאפשר צ׳אט וריאקציות.',
     chatServerRefused:'⚠ השרת דחה את הצ׳אט. ודאו ש-ServerRestrictGuestLogin=0 בתצורה.',
-    onePlayerLeft:'נשאר רק שחקן אחד — המשחק מסתיים.',
+    onePlayerLeft:'נשאר רק שחקן אחד — הטורניר הסתיים.',
     // ── Action rejected ──
     rejInvalidState:'מצב משחק לא חוקי (חוסר סנכרון)', rejNotYourTurn:'כבר לא תורכם', rejNotAllowed:'פעולה אסורה',
     actionRejected:'הפעולה נדחתה',

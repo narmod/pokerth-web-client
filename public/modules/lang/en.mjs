@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Time: {s}s — play fast!',
     chatRefusedReason:'⚠ Chat refused: {r}',
     reactionsLanLocal:'Reactions (local — LAN mode)', reactionsLabel:'Reactions', reactionsMuteTitle:'Enable / disable reactions', reactionsPinTitle:'Pin: keep the window open after a reaction',
-    gameOverMsg:'Game over!',
+    gameOverMsg:'Tournament over!',
     tableClosedMsg:'🔒 Table closed.',
     noHandsPlayed:'No hands played yet',
     gtypeNormal:'Normal', gtypeRegistered:'Registered players only', gtypeInvite:'Invited players only', gtypeRanked:'Ranking game',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Local reactions only (chat refused by server)',
     chatLanDisabled:'⚠ LAN mode: in-game chat disabled. Connect in "Internet Guest" mode to enable chat and reactions.',
     chatServerRefused:'⚠ Chat refused by server. Check that ServerRestrictGuestLogin=0 in the config.',
-    onePlayerLeft:'Only one player left — ending the game.',
+    onePlayerLeft:'Only one player left — ending the tournament.',
     // ── Action rejected ──
     rejInvalidState:'invalid game state (out-of-sync)', rejNotYourTurn:'no longer your turn', rejNotAllowed:'action not allowed',
     actionRejected:'Action rejected',

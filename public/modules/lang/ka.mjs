@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ დრო: {s} წმ — იჩქარეთ!',
     chatRefusedReason:'⚠ ჩატი უარყოფილია: {r}',
     reactionsLanLocal:'რეაქციები (ლოკალური — LAN რეჟიმი)', reactionsLabel:'რეაქციები', reactionsMuteTitle:'რეაქციების ჩართვა / გამორთვა', reactionsPinTitle:'Pin: რეაქციის შემდეგ ფანჯარა ღია დარჩეს',
-    gameOverMsg:'თამაში დასრულდა!',
+    gameOverMsg:'ტურნირი დასრულდა!',
     tableClosedMsg:'🔒 მაგიდა დახურულია.',
     noHandsPlayed:'ჯერ არცერთი დარიგება არ უთამაშიათ',
     gtypeNormal:'Normal', gtypeRegistered:'მხოლოდ რეგისტრირებული მოთამაშეები', gtypeInvite:'მხოლოდ მოწვეული მოთამაშეები', gtypeRanked:'Ranking game',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ მხოლოდ ლოკალური რეაქციები (სერვერმა ჩატი უარყო)',
     chatLanDisabled:'⚠ LAN რეჟიმი: თამაშის ჩატი გამორთულია. ჩატისა და რეაქციების ჩასართავად დაუკავშირდით "Internet Guest" რეჟიმში.',
     chatServerRefused:'⚠ სერვერმა ჩატი უარყო. შეამოწმეთ, რომ კონფიგურაციაში ServerRestrictGuestLogin=0.',
-    onePlayerLeft:'დარჩა მხოლოდ ერთი მოთამაშე — თამაში სრულდება.',
+    onePlayerLeft:'დარჩა მხოლოდ ერთი მოთამაშე — ტურნირი დასრულდა.',
     // ── Action rejected ──
     rejInvalidState:'თამაშის არასწორი მდგომარეობა (სინქრონიზაცია დარღვეულია)', rejNotYourTurn:'თქვენი სვლა აღარ არის', rejNotAllowed:'მოქმედება დაუშვებელია',
     actionRejected:'მოქმედება უარყოფილია',

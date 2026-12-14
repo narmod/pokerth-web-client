@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ Koha: {s}s — luaj shpejt!',
     chatRefusedReason:'⚠ Biseda u refuzua: {r}',
     reactionsLanLocal:'Reagimet (lokale — modaliteti LAN)', reactionsLabel:'Reagimet', reactionsMuteTitle:'Aktivizo / çaktivizo reagimet', reactionsPinTitle:'Gozhdo: mbaje dritaren të hapur pas një reagimi',
-    gameOverMsg:'Loja mbaroi!',
+    gameOverMsg:'Turneu përfundoi!',
     tableClosedMsg:'🔒 Tavolina u mbyll.',
     noHandsPlayed:'Ende s\u2019ka duar të luajtura',
     gtypeNormal:'Normale', gtypeRegistered:'Vetëm lojtarë të regjistruar', gtypeInvite:'Vetëm lojtarë të ftuar', gtypeRanked:'Lojë me renditje',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Vetëm reagime lokale (biseda u refuzua nga serveri)',
     chatLanDisabled:'⚠ Modaliteti LAN: biseda gjatë lojës është e çaktivizuar. Lidhu si “vizitor interneti” për të aktivizuar bisedën dhe reagimet.',
     chatServerRefused:'⚠ Serveri e refuzoi bisedën. Kontrollo që ServerRestrictGuestLogin=0 në cilësimet.',
-    onePlayerLeft:'Ka mbetur vetëm një lojtar — loja po përfundon.',
+    onePlayerLeft:'Ka mbetur vetëm një lojtar — turneu përfundoi.',
     // ── Action rejected ──
     rejInvalidState:'gjendje e pavlefshme e lojës (jashtë sinkronizimit)', rejNotYourTurn:'nuk është më radha jote', rejNotAllowed:'veprimi nuk lejohet',
     actionRejected:'Veprimi u refuzua',

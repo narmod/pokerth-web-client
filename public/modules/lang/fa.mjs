@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ زمان: {s} ثانیه — سریع بازی کنید!',
     chatRefusedReason:'⚠ گفتگو رد شد: {r}',
     reactionsLanLocal:'واکنش‌ها (محلی — حالت LAN)', reactionsLabel:'واکنش‌ها', reactionsMuteTitle:'فعال/غیرفعال‌کردن واکنش‌ها', reactionsPinTitle:'سنجاق: بازماندن پنجره پس از واکنش',
-    gameOverMsg:'بازی تمام شد!',
+    gameOverMsg:'تورنمنت پایان یافت!',
     tableClosedMsg:'🔒 میز بسته شد.',
     noHandsPlayed:'هنوز دستی بازی نشده',
     gtypeNormal:'معمولی', gtypeRegistered:'فقط بازیکنان ثبت‌شده', gtypeInvite:'فقط بازیکنان دعوت‌شده', gtypeRanked:'بازی رتبه‌بندی',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ فقط واکنش‌های محلی (سرور گفتگو را رد کرد)',
     chatLanDisabled:'⚠ حالت LAN: گفتگوی درون بازی غیرفعال است. برای فعال‌شدن گفتگو و واکنش‌ها در حالت «مهمان اینترنت» وصل شوید.',
     chatServerRefused:'⚠ سرور گفتگو را رد کرد. مطمئن شوید ServerRestrictGuestLogin=0 در پیکربندی باشد.',
-    onePlayerLeft:'فقط یک بازیکن مانده — پایان بازی.',
+    onePlayerLeft:'فقط یک بازیکن مانده — تورنمنت پایان یافت.',
     // ── Action rejected ──
     rejInvalidState:'وضعیت بازی نامعتبر (ناهمگام)', rejNotYourTurn:'دیگر نوبت شما نیست', rejNotAllowed:'حرکت مجاز نیست',
     actionRejected:'حرکت رد شد',

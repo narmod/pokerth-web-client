@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Уақыт: {s} с — тезірек ойнаңыз!',
     chatRefusedReason:'⚠ Чат қабылданбады: {r}',
     reactionsLanLocal:'Реакциялар (жергілікті — LAN режимі)', reactionsLabel:'Реакциялар', reactionsMuteTitle:'Реакцияларды қосу / өшіру', reactionsPinTitle:'Бекіту: реакциядан кейін терезені ашық қалдыру',
-    gameOverMsg:'Ойын аяқталды!',
+    gameOverMsg:'Турнир аяқталды!',
     tableClosedMsg:'🔒 Үстел жабылды.',
     noHandsPlayed:'Әзірге бірде-бір тарату ойналған жоқ',
     gtypeNormal:'Қалыпты', gtypeRegistered:'Тек тіркелген ойыншылар', gtypeInvite:'Тек шақырылған ойыншылар', gtypeRanked:'Рейтингтік ойын',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Тек жергілікті реакциялар (сервер чатты қабылдамады)',
     chatLanDisabled:'⚠ LAN режимі: ойын ішіндегі чат өшірілген. Чат пен реакцияларды қосу үшін «Интернет қонағы» режимінде қосылыңыз.',
     chatServerRefused:'⚠ Сервер чатты қабылдамады. Конфигурацияда ServerRestrictGuestLogin=0 екенін тексеріңіз.',
-    onePlayerLeft:'Бір ғана ойыншы қалды — ойын аяқталуда.',
+    onePlayerLeft:'Бір ғана ойыншы қалды — турнир аяқталды.',
     // ── Action rejected ──
     rejInvalidState:'ойын күйі жарамсыз (синхрондалмаған)', rejNotYourTurn:'енді сіздің кезегіңіз емес', rejNotAllowed:'әрекетке рұқсат жоқ',
     actionRejected:'Әрекет қабылданбады',

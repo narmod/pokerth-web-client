@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ સમય: {s}સે — જલદી રમો!',
     chatRefusedReason:'⚠ ચેટ નકારાયું: {r}',
     reactionsLanLocal:'રિએક્શન્સ (લોકલ — LAN મોડ)', reactionsLabel:'રિએક્શન્સ', reactionsMuteTitle:'રિએક્શન્સ ચાલુ / બંધ કરો', reactionsPinTitle:'પિન: રિએક્શન પછી વિન્ડો ખુલ્લી રાખો',
-    gameOverMsg:'ગેમ પૂરી!',
+    gameOverMsg:'ટુર્નામેન્ટ પૂરી થઈ!',
     tableClosedMsg:'🔒 ટેબલ બંધ થયું.',
     noHandsPlayed:'હજી કોઈ હેન્ડ રમાયો નથી',
     gtypeNormal:'સામાન્ય', gtypeRegistered:'ફક્ત નોંધાયેલ ખેલાડીઓ', gtypeInvite:'ફક્ત આમંત્રિત ખેલાડીઓ', gtypeRanked:'રેન્કિંગ ગેમ',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ ફક્ત લોકલ રિએક્શન્સ (ચેટ સર્વરે નકાર્યું)',
     chatLanDisabled:'⚠ LAN મોડ: ગેમની અંદરનું ચેટ બંધ છે. ચેટ અને રિએક્શન્સ માટે "ઇન્ટરનેટ મહેમાન" મોડમાં કનેક્ટ કરો.',
     chatServerRefused:'⚠ ચેટ સર્વરે નકાર્યું. કન્ફિગમાં ServerRestrictGuestLogin=0 છે કે નહીં તે તપાસો.',
-    onePlayerLeft:'ફક્ત એક જ ખેલાડી બાકી છે — ગેમ પૂરી થઈ રહી છે.',
+    onePlayerLeft:'ફક્ત એક જ ખેલાડી બાકી છે — ટુર્નામેન્ટ પૂરી થઈ.',
     // ── Action rejected ──
     rejInvalidState:'અમાન્ય ગેમ સ્થિતિ (સિંક બગડ્યું)', rejNotYourTurn:'હવે તમારો વારો નથી', rejNotAllowed:'આ ક્રિયાની મંજૂરી નથી',
     actionRejected:'ક્રિયા નકારાઈ',

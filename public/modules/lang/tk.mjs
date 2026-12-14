@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Wagt: {s} s — häzir oýnaň!',
     chatRefusedReason:'⚠ Çat ret edildi: {r}',
     reactionsLanLocal:'Reaksiýalar (ýerli — LAN režimi)', reactionsLabel:'Reaksiýalar', reactionsMuteTitle:'Reaksiýalary aç / öçür', reactionsPinTitle:'Berkit: reaksiýadan soň penjiräni açyk sakla',
-    gameOverMsg:'Oýun gutardy!',
+    gameOverMsg:'Ýaryş tamamlandy!',
     tableClosedMsg:'🔒 Stol ýapyldy.',
     noHandsPlayed:'Entek hiç bir el oýnalmady',
     gtypeNormal:'Adaty', gtypeRegistered:'Diňe hasaba alnan oýunçylar', gtypeInvite:'Diňe çagyrylan oýunçylar', gtypeRanked:'Reýting oýny',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Reaksiýalar diňe ýerli (serwer çaty ret etdi)',
     chatLanDisabled:'⚠ LAN režimi: oýun çaty öçürildi. Çaty we reaksiýalary açmak üçin «Internet myhmany» režiminde birigiň.',
     chatServerRefused:'⚠ Serwer çaty ret etdi. Konfigurasiýada ServerRestrictGuestLogin=0 bardygyny barlaň.',
-    onePlayerLeft:'Diňe bir oýunçy galdy — oýun gutarýar.',
+    onePlayerLeft:'Diňe bir oýunçy galdy — ýaryş tamamlandy.',
     // ── Action rejected ──
     rejInvalidState:'oýnuň nädogry ýagdaýy (sinhronlanmadyk)', rejNotYourTurn:'häzir siziň nobatyňyz däl', rejNotAllowed:'hereket rugsat edilmeýär',
     actionRejected:'Hereket ret edildi',

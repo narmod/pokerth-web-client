@@ -207,7 +207,7 @@ export const strings = {
     timerHurry:'⏰ Tími: {s} sek. — drífðu þig!',
     chatRefusedReason:'⚠ Spjalli hafnað: {r}',
     reactionsLanLocal:'Viðbrögð (staðbundin — LAN-hamur)', reactionsLabel:'Viðbrögð', reactionsMuteTitle:'Kveikja / slökkva á viðbrögðum', reactionsPinTitle:'Festa: halda glugganum opnum eftir viðbragð',
-    gameOverMsg:'Leik lokið!',
+    gameOverMsg:'Móti lokið!',
     tableClosedMsg:'🔒 Borði lokað.',
     noHandsPlayed:'Engar hendur spilaðar enn',
     gtypeNormal:'Venjulegur', gtypeRegistered:'Aðeins skráðir leikmenn', gtypeInvite:'Aðeins boðnir leikmenn', gtypeRanked:'Stigaleikur',
@@ -236,7 +236,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Aðeins staðbundin viðbrögð (þjónninn hafnaði spjalli)',
     chatLanDisabled:'⚠ LAN-hamur: spjall í leik er óvirkt. Tengstu í hamnum „Internetgestur“ fyrir spjall og viðbrögð.',
     chatServerRefused:'⚠ Þjónninn hafnaði spjalli. Athugaðu að ServerRestrictGuestLogin=0 sé í uppsetningunni.',
-    onePlayerLeft:'Aðeins einn leikmaður eftir — leiknum er að ljúka.',
+    onePlayerLeft:'Aðeins einn leikmaður eftir — móti lokið.',
     // ── Action rejected ──
     rejInvalidState:'Ógild leikstaða (úr takti)', rejNotYourTurn:'Það er ekki lengur komið að þér', rejNotAllowed:'Þessi aðgerð er ekki leyfð',
     actionRejected:'Aðgerð hafnað',

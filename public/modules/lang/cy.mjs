@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Amser: {s} e — chwaraewch yn gyflym!',
     chatRefusedReason:'⚠ Sgwrs wedi\'i gwrthod: {r}',
     reactionsLanLocal:'Ymatebion (lleol — modd LAN)', reactionsLabel:'Ymatebion', reactionsMuteTitle:'Galluogi / analluogi ymatebion', reactionsPinTitle:'Pinio: cadw\'r ffenestr ar agor ar ôl ymateb',
-    gameOverMsg:'Mae\'r gêm ar ben!',
+    gameOverMsg:'Mae\'r twrnamaint ar ben!',
     tableClosedMsg:'🔒 Mae\'r bwrdd wedi cau.',
     noHandsPlayed:'Dim dwylo wedi\'u chwarae eto',
     gtypeNormal:'Arferol', gtypeRegistered:'Chwaraewyr cofrestredig yn unig', gtypeInvite:'Chwaraewyr wedi\'u gwahodd yn unig', gtypeRanked:'Gêm gyda safle',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Ymatebion lleol yn unig (gwrthododd y gweinydd y sgwrs)',
     chatLanDisabled:'⚠ Modd LAN: mae sgwrs y gêm wedi\'i hanalluogi. Cysylltwch yn y modd "Gwestai rhyngrwyd" i alluogi sgwrsio ac ymatebion.',
     chatServerRefused:'⚠ Gwrthododd y gweinydd y sgwrs. Gwiriwch fod ServerRestrictGuestLogin=0 yn y ffurfweddiad.',
-    onePlayerLeft:'Dim ond un chwaraewr ar ôl — mae\'r gêm yn dod i ben.',
+    onePlayerLeft:'Dim ond un chwaraewr ar ôl — mae\'r twrnamaint ar ben.',
     // ── Action rejected ──
     rejInvalidState:'cyflwr gêm annilys (allan o gydamseriad)', rejNotYourTurn:'nid eich tro chi ydy hi bellach', rejNotAllowed:'nid yw\'r symudiad yn cael ei ganiatáu',
     actionRejected:'Symudiad wedi\'i wrthod',

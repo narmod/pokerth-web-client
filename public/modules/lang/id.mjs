@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ Waktu: {s}d — main cepat!',
     chatRefusedReason:'⚠ Obrolan ditolak: {r}',
     reactionsLanLocal:'Reaksi (lokal — mode LAN)', reactionsLabel:'Reaksi', reactionsMuteTitle:'Aktifkan / nonaktifkan reaksi', reactionsPinTitle:'Sematkan: biarkan jendela terbuka setelah reaksi',
-    gameOverMsg:'Permainan selesai!',
+    gameOverMsg:'Turnamen berakhir!',
     tableClosedMsg:'🔒 Meja ditutup.',
     noHandsPlayed:'Belum ada tangan dimainkan',
     gtypeNormal:'Normal', gtypeRegistered:'Hanya pemain terdaftar', gtypeInvite:'Hanya pemain yang diundang', gtypeRanked:'Permainan berperingkat',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Reaksi hanya lokal (obrolan ditolak server)',
     chatLanDisabled:'⚠ Mode LAN: obrolan dalam permainan dinonaktifkan. Sambungkan dalam mode "Tamu Internet" untuk mengaktifkan obrolan dan reaksi.',
     chatServerRefused:'⚠ Obrolan ditolak server. Pastikan ServerRestrictGuestLogin=0 dalam konfigurasi.',
-    onePlayerLeft:'Tersisa satu pemain — permainan berakhir.',
+    onePlayerLeft:'Tersisa satu pemain — turnamen berakhir.',
     // ── Action rejected ──
     rejInvalidState:'status permainan tidak valid (tidak sinkron)', rejNotYourTurn:'bukan lagi giliran Anda', rejNotAllowed:'aksi tidak diizinkan',
     actionRejected:'Aksi ditolak',

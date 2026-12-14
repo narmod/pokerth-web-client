@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Вақт: {s} с — ҳозир бозӣ кунед!',
     chatRefusedReason:'⚠ Чат рад карда шуд: {r}',
     reactionsLanLocal:'Вокунишҳо (маҳаллӣ — реҷаи LAN)', reactionsLabel:'Вокунишҳо', reactionsMuteTitle:'Фаъол / хомӯш кардани вокунишҳо', reactionsPinTitle:'Часпондан: равзанаро пас аз вокуниш кушода нигоҳ доштан',
-    gameOverMsg:'Бозӣ ба охир расид!',
+    gameOverMsg:'Турнир анҷом ёфт!',
     tableClosedMsg:'🔒 Миз баста шуд.',
     noHandsPlayed:'Ҳанӯз ягон даст бозӣ нашудааст',
     gtypeNormal:'Муқаррарӣ', gtypeRegistered:'Танҳо бозингарони бақайдгирифта', gtypeInvite:'Танҳо бозингарони даъватшуда', gtypeRanked:'Бозии рейтингӣ',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Вокунишҳо танҳо маҳаллӣ (сервер чатро рад кард)',
     chatLanDisabled:'⚠ Реҷаи LAN: чати бозӣ хомӯш аст. Барои фаъол кардани чат ва вокунишҳо дар реҷаи «Меҳмони интернетӣ» пайваст шавед.',
     chatServerRefused:'⚠ Сервер чатро рад кард. Санҷед, ки дар конфигуратсия ServerRestrictGuestLogin=0 бошад.',
-    onePlayerLeft:'Танҳо як бозингар монд — бозӣ ба охир мерасад.',
+    onePlayerLeft:'Танҳо як бозингар монд — турнир анҷом ёфт.',
     // ── Action rejected ──
     rejInvalidState:'ҳолати нодурусти бозӣ (ҳамоҳанг нест)', rejNotYourTurn:'ҳоло навбати шумо нест', rejNotAllowed:'амал иҷозат дода нашудааст',
     actionRejected:'Амал рад карда шуд',

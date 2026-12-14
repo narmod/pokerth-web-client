@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ वेळ: {s}से — लवकर खेळा!',
     chatRefusedReason:'⚠ चॅट नाकारलं: {r}',
     reactionsLanLocal:'रिअ‍ॅक्शन्स (लोकल — LAN मोड)', reactionsLabel:'रिअ‍ॅक्शन्स', reactionsMuteTitle:'रिअ‍ॅक्शन्स चालू / बंद करा', reactionsPinTitle:'पिन: रिअ‍ॅक्शननंतर विंडो उघडी ठेवा',
-    gameOverMsg:'गेम संपला!',
+    gameOverMsg:'टूर्नामेंट संपली!',
     tableClosedMsg:'🔒 टेबल बंद झालं.',
     noHandsPlayed:'अजून हँड्स खेळले नाहीत',
     gtypeNormal:'सामान्य', gtypeRegistered:'फक्त नोंदणीकृत खेळाडू', gtypeInvite:'फक्त आमंत्रित खेळाडू', gtypeRanked:'रँकिंग गेम',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ फक्त लोकल रिअ‍ॅक्शन्स (चॅट सर्व्हरने नाकारलं)',
     chatLanDisabled:'⚠ LAN मोड: गेममधलं चॅट बंद आहे. चॅट आणि रिअ‍ॅक्शन्ससाठी "इंटरनेट पाहुणा" मोडमध्ये कनेक्ट करा.',
     chatServerRefused:'⚠ चॅट सर्व्हरने नाकारलं. कॉन्फिगमध्ये ServerRestrictGuestLogin=0 आहे का ते तपासा.',
-    onePlayerLeft:'फक्त एकच खेळाडू उरला — गेम संपत आहे.',
+    onePlayerLeft:'फक्त एकच खेळाडू उरला — टूर्नामेंट संपली.',
     // ── Action rejected ──
     rejInvalidState:'अवैध गेम स्थिती (सिंक बिघडला)', rejNotYourTurn:'आता तुमची पाळी नाही', rejNotAllowed:'ही कृती अनुमत नाही',
     actionRejected:'कृती नाकारली',

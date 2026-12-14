@@ -55,6 +55,19 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Wrong winner on the end-of-game banner** (`web.19`) — forum report 14/12: a 2nd-place finisher, a 4th-place player
+  still seated, or (as a spectator) a player knocked out earlier was shown « You won the tournament! » / as the winner,
+  sometimes as a second banner right after the correct one. Cause: the « only one player left » fallback of
+  `onGamePlayerLeft` (for servers that skip `EndOfGame` on a voluntary leave) also ran after the real `EndOfGame`, as
+  players left the finished table, and counted busted players who stayed seated as « still in »; its « banner already
+  up » check read `offsetParent`, always `null` for the `position:fixed` overlay. Now: the game is marked over
+  (`S._gameEndedGid`, set by `EndOfGame` and by the fallback, cleared on the next first deal), the fallback skips
+  players with no chips since the start of the hand (an all-in player still counts), never shows a spectator as the
+  winner, and reads the overlay's inline `display`. Test `test-msg-game-join` (+5, 34).
+  Same report (« isn't Game and Tournament the same thing? »): the chat lines `gameOverMsg` / `onePlayerLeft` said
+  « game » while the banner says « tournament »; in all 82 non-French catalogues they now reuse the banner's own
+  `endGameTitleEnd` wording (en: « Tournament over! », « Only one player left — ending the tournament. »). French
+  unchanged (« Partie terminée » on both already).
 - **Stale code cache after a long absence** (`web.17`) — error export 14/12: `misc.mjs` « does not provide an export
   named '_waitingSeat' » (Chrome) / « Importing binding name '_waitingSeat' is not found » (Safari), 4 players. The
   export exists since `web.150`: a returning player's old service worker served its stale `misc.mjs` while

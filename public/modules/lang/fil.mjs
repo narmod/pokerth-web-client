@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ Oras: {s}s — bilisan mo!',
     chatRefusedReason:'⚠ Tinanggihan ang chat: {r}',
     reactionsLanLocal:'Mga reaksyon (lokal — LAN mode)', reactionsLabel:'Mga reaksyon', reactionsMuteTitle:'I-enable / i-disable ang mga reaksyon', reactionsPinTitle:'I-pin: panatilihing bukas ang window pagkatapos ng reaksyon',
-    gameOverMsg:'Tapos na ang laro!',
+    gameOverMsg:'Tapos na ang tournament!',
     tableClosedMsg:'🔒 Sarado na ang mesa.',
     noHandsPlayed:'Wala pang kamay na nilaro',
     gtypeNormal:'Normal', gtypeRegistered:'Mga rehistradong manlalaro lang', gtypeInvite:'Mga inimbitahang manlalaro lang', gtypeRanked:'Ranking game',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Lokal lang ang mga reaksyon (tinanggihan ng server ang chat)',
     chatLanDisabled:'⚠ LAN mode: naka-disable ang in-game chat. Kumonekta sa "Internet Guest" mode para paganahin ang chat at mga reaksyon.',
     chatServerRefused:'⚠ Tinanggihan ng server ang chat. Siguraduhing ServerRestrictGuestLogin=0 sa config.',
-    onePlayerLeft:'Isang manlalaro na lang ang natitira — tinatapos ang laro.',
+    onePlayerLeft:'Isang manlalaro na lang ang natitira — tapos na ang tournament.',
     // ── Action rejected ──
     rejInvalidState:'hindi valid na estado ng laro (out-of-sync)', rejNotYourTurn:'hindi mo na turn', rejNotAllowed:'hindi pinapayagan ang aksyon',
     actionRejected:'Tinanggihan ang aksyon',

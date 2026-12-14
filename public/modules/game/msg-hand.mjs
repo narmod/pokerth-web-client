@@ -137,6 +137,7 @@ function onGameStartInitial(sub) {
       S._stats.bigLoss = 0; S._stats.history = [];
       S._statsInited = false;
       S._gameCounted = false;
+      S._gameEndedGid = 0;   // new game: the « one player left » fallback is armed again
       S._myStackAtHandStart = null; S._seatStackAtHandStart = {};
       if (S._statsOpen) renderStats();
       const scEl = document.getElementById('g-myseat-cards');
@@ -1305,6 +1306,9 @@ function onEndOfGame(sub) {
     const winnerPid = Proto.u32(sub, 2);
     const _egPlace = Proto.u32(sub, 3);    // offline: classement à l'élimination (0 si absent)
     const _egElim  = !!Proto.u32(sub, 4);  // offline: joueur humain éliminé
+    // Game over for this table: players leaving afterwards must not fire the
+    // « only one player left » fallback (msg-game-join.mjs, forum 14/12/2026).
+    S._gameEndedGid = S.gId || -1;
     addChat(null, t('gameOverMsg'), 'sys', { key: 'gameOverMsg' });
     // Keep amInGame true until the user dismisses the overlay, so the
     // table screen stays visible behind it. Stop the turn timer and

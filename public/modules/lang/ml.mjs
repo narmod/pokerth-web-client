@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ സമയം: {s}സെ — വേഗം കളിക്കൂ!',
     chatRefusedReason:'⚠ ചാറ്റ് നിരസിച്ചു: {r}',
     reactionsLanLocal:'റിയാക്ഷനുകൾ (ലോക്കൽ — LAN മോഡ്)', reactionsLabel:'റിയാക്ഷനുകൾ', reactionsMuteTitle:'റിയാക്ഷനുകൾ പ്രവർത്തനക്ഷമമാക്കുക / പ്രവർത്തനരഹിതമാക്കുക', reactionsPinTitle:'പിൻ: റിയാക്ഷന് ശേഷം വിൻഡോ തുറന്നുവെക്കുക',
-    gameOverMsg:'ഗെയിം കഴിഞ്ഞു!',
+    gameOverMsg:'ടൂർണമെന്റ് അവസാനിച്ചു!',
     tableClosedMsg:'🔒 ടേബിൾ അടച്ചു.',
     noHandsPlayed:'ഇതുവരെ ഹാൻഡുകൾ കളിച്ചിട്ടില്ല',
     gtypeNormal:'സാധാരണ', gtypeRegistered:'രജിസ്റ്റർ ചെയ്ത കളിക്കാർ മാത്രം', gtypeInvite:'ക്ഷണിക്കപ്പെട്ട കളിക്കാർ മാത്രം', gtypeRanked:'റാങ്കിംഗ് ഗെയിം',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ ലോക്കൽ റിയാക്ഷനുകൾ മാത്രം (ചാറ്റ് സെർവർ നിരസിച്ചു)',
     chatLanDisabled:'⚠ LAN മോഡ്: ഗെയിമിലെ ചാറ്റ് പ്രവർത്തനരഹിതം. ചാറ്റിനും റിയാക്ഷനുകൾക്കുമായി "ഇന്റർനെറ്റ് അതിഥി" മോഡിൽ ബന്ധിപ്പിക്കുക.',
     chatServerRefused:'⚠ ചാറ്റ് സെർവർ നിരസിച്ചു. കോൺഫിഗിൽ ServerRestrictGuestLogin=0 ആണോ എന്ന് പരിശോധിക്കുക.',
-    onePlayerLeft:'ഒരു കളിക്കാരൻ മാത്രം ബാക്കി — ഗെയിം അവസാനിക്കുന്നു.',
+    onePlayerLeft:'ഒരു കളിക്കാരൻ മാത്രം ബാക്കി — ടൂർണമെന്റ് അവസാനിച്ചു.',
     // ── Action rejected ──
     rejInvalidState:'അസാധുവായ ഗെയിം നില (സിങ്ക് തെറ്റി)', rejNotYourTurn:'ഇനി നിങ്ങളുടെ ഊഴമല്ല', rejNotAllowed:'ഈ പ്രവൃത്തി അനുവദനീയമല്ല',
     actionRejected:'പ്രവൃത്തി നിരസിച്ചു',

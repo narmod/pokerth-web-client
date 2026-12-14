@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Vaxt: {s} s — tez oynayın!',
     chatRefusedReason:'⚠ Çat rədd edildi: {r}',
     reactionsLanLocal:'Reaksiyalar (lokal — LAN rejimi)', reactionsLabel:'Reaksiyalar', reactionsMuteTitle:'Reaksiyaları aktiv / deaktiv et', reactionsPinTitle:'Bərkit: reaksiyadan sonra pəncərəni açıq saxla',
-    gameOverMsg:'Oyun bitdi!',
+    gameOverMsg:'Turnir bitdi!',
     tableClosedMsg:'🔒 Masa bağlandı.',
     noHandsPlayed:'Hələ heç bir əl oynanılmayıb',
     gtypeNormal:'Normal', gtypeRegistered:'Yalnız qeydiyyatlı oyunçular', gtypeInvite:'Yalnız dəvət olunmuş oyunçular', gtypeRanked:'Reytinq oyunu',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Yalnız lokal reaksiyalar (çat server tərəfindən rədd edildi)',
     chatLanDisabled:'⚠ LAN rejimi: oyundaxili çat deaktivdir. Çatı və reaksiyaları aktivləşdirmək üçün "İnternet qonağı" rejimində qoşulun.',
     chatServerRefused:'⚠ Çat server tərəfindən rədd edildi. Konfiqurasiyada ServerRestrictGuestLogin=0 olduğunu yoxlayın.',
-    onePlayerLeft:'Yalnız bir oyunçu qaldı — oyun bitirilir.',
+    onePlayerLeft:'Yalnız bir oyunçu qaldı — turnir bitdi.',
     // ── Action rejected ──
     rejInvalidState:'yanlış oyun vəziyyəti (sinxron deyil)', rejNotYourTurn:'artıq sizin növbəniz deyil', rejNotAllowed:'hərəkətə icazə verilmir',
     actionRejected:'Hərəkət rədd edildi',

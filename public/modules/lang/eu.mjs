@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Denbora: {s} s — jokatu azkar!',
     chatRefusedReason:'⚠ Txata ukatua: {r}',
     reactionsLanLocal:'Erreakzioak (lokalak — LAN modua)', reactionsLabel:'Erreakzioak', reactionsMuteTitle:'Gaitu / desgaitu erreakzioak', reactionsPinTitle:'Finkatu: mantendu leihoa irekita erreakzio baten ondoren',
-    gameOverMsg:'Partida amaitu da!',
+    gameOverMsg:'Txapelketa amaitu da!',
     tableClosedMsg:'🔒 Mahaia itxi da.',
     noHandsPlayed:'Oraindik ez da eskurik jokatu',
     gtypeNormal:'Arrunta', gtypeRegistered:'Erregistratutako jokalariak soilik', gtypeInvite:'Gonbidatutako jokalariak soilik', gtypeRanked:'Sailkapeneko partida',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Erreakzio lokalak soilik (zerbitzariak txata ukatu du)',
     chatLanDisabled:'⚠ LAN modua: partidako txata desgaituta dago. Konektatu «Interneteko gonbidatu» moduan txata eta erreakzioak gaitzeko.',
     chatServerRefused:'⚠ Zerbitzariak txata ukatu du. Egiaztatu konfigurazioan ServerRestrictGuestLogin=0 dagoela.',
-    onePlayerLeft:'Jokalari bakarra geratzen da — partida amaitzen.',
+    onePlayerLeft:'Jokalari bakarra geratzen da — txapelketa amaitu da.',
     // ── Action rejected ──
     rejInvalidState:'partidaren egoera baliogabea (sinkronizaziorik gabe)', rejNotYourTurn:'jada ez da zure txanda', rejNotAllowed:'jokaldia ez dago baimenduta',
     actionRejected:'Jokaldia ukatua',

@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Isikhathi: {s} s — dlala manje!',
     chatRefusedReason:'⚠ Ingxoxo yenqatshiwe: {r}',
     reactionsLanLocal:'Ukusabela (kwendawo — imodi ye-LAN)', reactionsLabel:'Ukusabela', reactionsMuteTitle:'Vula / vala ukusabela', reactionsPinTitle:'Phina: gcina iwindi livulekile ngemuva kokusabela',
-    gameOverMsg:'Umdlalo uphelile!',
+    gameOverMsg:'Umqhudelwano uphelile!',
     tableClosedMsg:'🔒 Itafula livaliwe.',
     noHandsPlayed:'Asikabi khona isandla esidlaliwe',
     gtypeNormal:'Okujwayelekile', gtypeRegistered:'Abadlali ababhalisiwe kuphela', gtypeInvite:'Abadlali abamenyiwe kuphela', gtypeRanked:'Umdlalo wezinga',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Ukusabela kwendawo kuphela (iseva yenqabe ingxoxo)',
     chatLanDisabled:'⚠ Imodi ye-LAN: ingxoxo yomdlalo ivaliwe. Xhuma ngemodi ethi "Isivakashi se-inthanethi" ukuze uvule ingxoxo nokusabela.',
     chatServerRefused:'⚠ Iseva yenqabe ingxoxo. Hlola ukuthi ServerRestrictGuestLogin=0 ekuhlelweni.',
-    onePlayerLeft:'Kusele umdlali oyedwa kuphela — umdlalo uyaphela.',
+    onePlayerLeft:'Kusele umdlali oyedwa kuphela — umqhudelwano uphelile.',
     // ── Action rejected ──
     rejInvalidState:'isimo somdlalo esingavumelekile (asivumelanisiwe)', rejNotYourTurn:'akusilo ithuba lakho manje', rejNotAllowed:'isenzo asivunyelwe',
     actionRejected:'Isenzo senqatshiwe',

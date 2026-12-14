@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ ਸਮਾਂ: {s}ਸ — ਜਲਦੀ ਖੇਡੋ!',
     chatRefusedReason:'⚠ ਗੱਲਬਾਤ ਰੱਦ: {r}',
     reactionsLanLocal:'ਪ੍ਰਤੀਕਿਰਿਆਵਾਂ (ਲੋਕਲ — LAN ਮੋਡ)', reactionsLabel:'ਪ੍ਰਤੀਕਿਰਿਆਵਾਂ', reactionsMuteTitle:'ਪ੍ਰਤੀਕਿਰਿਆਵਾਂ ਚਾਲੂ / ਬੰਦ ਕਰੋ', reactionsPinTitle:'ਪਿੰਨ: ਪ੍ਰਤੀਕਿਰਿਆ ਬਾਅਦ ਵਿੰਡੋ ਖੁੱਲ੍ਹੀ ਰੱਖੋ',
-    gameOverMsg:'ਖੇਡ ਖ਼ਤਮ!',
+    gameOverMsg:'ਟੂਰਨਾਮੈਂਟ ਖ਼ਤਮ ਹੋਇਆ!',
     tableClosedMsg:'🔒 ਟੇਬਲ ਬੰਦ।',
     noHandsPlayed:'ਹਾਲੇ ਕੋਈ ਹੱਥ ਨਹੀਂ ਖੇਡਿਆ',
     gtypeNormal:'ਸਧਾਰਨ', gtypeRegistered:'ਸਿਰਫ਼ ਰਜਿਸਟਰਡ ਖਿਡਾਰੀ', gtypeInvite:'ਸਿਰਫ਼ ਸੱਦੇ ਗਏ ਖਿਡਾਰੀ', gtypeRanked:'ਰੈਂਕਿੰਗ ਖੇਡ',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ ਸਿਰਫ਼ ਲੋਕਲ ਪ੍ਰਤੀਕਿਰਿਆਵਾਂ (ਗੱਲਬਾਤ ਸਰਵਰ ਦੁਆਰਾ ਰੱਦ)',
     chatLanDisabled:'⚠ LAN ਮੋਡ: ਖੇਡ ਵਿੱਚ ਗੱਲਬਾਤ ਬੰਦ। ਗੱਲਬਾਤ ਅਤੇ ਪ੍ਰਤੀਕਿਰਿਆਵਾਂ ਲਈ "ਇੰਟਰਨੈੱਟ ਮਹਿਮਾਨ" ਮੋਡ ਵਿੱਚ ਜੁੜੋ।',
     chatServerRefused:'⚠ ਗੱਲਬਾਤ ਸਰਵਰ ਦੁਆਰਾ ਰੱਦ। ਵੇਖੋ ਕਿ ਸੰਰਚਨਾ ਵਿੱਚ ServerRestrictGuestLogin=0 ਹੈ।',
-    onePlayerLeft:'ਸਿਰਫ਼ ਇੱਕ ਖਿਡਾਰੀ ਬਾਕੀ — ਖੇਡ ਖ਼ਤਮ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ।',
+    onePlayerLeft:'ਸਿਰਫ਼ ਇੱਕ ਖਿਡਾਰੀ ਬਾਕੀ — ਟੂਰਨਾਮੈਂਟ ਖ਼ਤਮ ਹੋਇਆ।',
     // ── Action rejected ──
     rejInvalidState:'ਗ਼ਲਤ ਖੇਡ ਸਥਿਤੀ (ਬੇ-ਸਮਕਾਲ)', rejNotYourTurn:'ਹੁਣ ਤੁਹਾਡੀ ਵਾਰੀ ਨਹੀਂ', rejNotAllowed:'ਕਾਰਵਾਈ ਦੀ ਆਗਿਆ ਨਹੀਂ',
     actionRejected:'ਕਾਰਵਾਈ ਰੱਦ',

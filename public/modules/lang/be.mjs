@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Час: {s} с — гуляйце хутчэй!',
     chatRefusedReason:'⚠ Чат адхілены: {r}',
     reactionsLanLocal:'Рэакцыі (лакальныя — рэжым LAN)', reactionsLabel:'Рэакцыі', reactionsMuteTitle:'Уключыць / адключыць рэакцыі', reactionsPinTitle:'Замацаваць: пакідаць акно адкрытым пасля рэакцыі',
-    gameOverMsg:'Гульня скончана!',
+    gameOverMsg:'Турнір скончаны!',
     tableClosedMsg:'🔒 Стол закрыты.',
     noHandsPlayed:'Раздач яшчэ не было',
     gtypeNormal:'Звычайная', gtypeRegistered:'Толькі зарэгістраваныя гульцы', gtypeInvite:'Толькі запрошаныя гульцы', gtypeRanked:'Рэйтынгавая гульня',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Толькі лакальныя рэакцыі (чат адхілены серверам)',
     chatLanDisabled:'⚠ Рэжым LAN: чат у гульні адключаны. Падключыцеся ў рэжыме «Інтэрнэт-госць», каб уключыць чат і рэакцыі.',
     chatServerRefused:'⚠ Чат адхілены серверам. Праверце, што ў канфігурацыі ServerRestrictGuestLogin=0.',
-    onePlayerLeft:'Застаўся толькі адзін гулец — гульня завяршаецца.',
+    onePlayerLeft:'Застаўся толькі адзін гулец — турнір скончаны.',
     // ── Action rejected ──
     rejInvalidState:'няправільны стан гульні (рассінхранізацыя)', rejNotYourTurn:'ужо не ваш ход', rejNotAllowed:'дзеянне не дазволена',
     actionRejected:'Дзеянне адхілена',

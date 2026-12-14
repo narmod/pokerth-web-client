@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Ժամանակ՝ {s} վ — խաղացեք արագ։',
     chatRefusedReason:'⚠ Չատը մերժվեց՝ {r}',
     reactionsLanLocal:'Ռեակցիաներ (տեղային — LAN ռեժիմ)', reactionsLabel:'Ռեակցիաներ', reactionsMuteTitle:'Միացնել / անջատել ռեակցիաները', reactionsPinTitle:'Ամրացնել՝ պատուհանը բաց պահել ռեակցիայից հետո',
-    gameOverMsg:'Խաղն ավարտվեց։',
+    gameOverMsg:'Մրցաշարն ավարտվեց։',
     tableClosedMsg:'🔒 Սեղանը փակվեց։',
     noHandsPlayed:'Դեռ ոչ մի ձեռք չի խաղացվել',
     gtypeNormal:'Սովորական', gtypeRegistered:'Միայն գրանցված խաղացողներ', gtypeInvite:'Միայն հրավիրված խաղացողներ', gtypeRanked:'Վարկանիշային խաղ',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Միայն տեղային ռեակցիաներ (չատը մերժվել է սերվերի կողմից)',
     chatLanDisabled:'⚠ LAN ռեժիմ՝ խաղի չատն անջատված է։ Միացեք «Ինտերնետ հյուր» ռեժիմով՝ չատն ու ռեակցիաները միացնելու համար։',
     chatServerRefused:'⚠ Չատը մերժվել է սերվերի կողմից։ Ստուգեք, որ կազմաձևում ServerRestrictGuestLogin=0 է։',
-    onePlayerLeft:'Մնաց միայն մեկ խաղացող — խաղն ավարտվում է։',
+    onePlayerLeft:'Մնաց միայն մեկ խաղացող — մրցաշարն ավարտվեց։',
     // ── Action rejected ──
     rejInvalidState:'խաղի անվավեր վիճակ (համաժամեցված չէ)', rejNotYourTurn:'այլևս ձեր հերթը չէ', rejNotAllowed:'քայլը թույլատրված չէ',
     actionRejected:'Քայլը մերժվեց',

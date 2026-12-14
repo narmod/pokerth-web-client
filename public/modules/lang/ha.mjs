@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Lokaci: {s} daƙ — yi wasa da sauri!',
     chatRefusedReason:'⚠ An ƙi hira: {r}',
     reactionsLanLocal:'Martani (na gida — yanayin LAN)', reactionsLabel:'Martani', reactionsMuteTitle:'Kunna / kashe martani', reactionsPinTitle:'Maƙala: bar taga a buɗe bayan martani',
-    gameOverMsg:'Wasa ya ƙare!',
+    gameOverMsg:'Gasar ta ƙare!',
     tableClosedMsg:'🔒 An rufe tebur.',
     noHandsPlayed:'Ba a buga hannu ba tukuna',
     gtypeNormal:'Na al\'ada', gtypeRegistered:'\'Yan wasa masu rajista kawai', gtypeInvite:'\'Yan wasan da aka gayyata kawai', gtypeRanked:'Wasan matsayi',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Martani na gida kawai (sabar ta ƙi hira)',
     chatLanDisabled:'⚠ Yanayin LAN: an kashe hirar wasa. Haɗa a yanayin "Baƙon intanet" don kunna hira da martani.',
     chatServerRefused:'⚠ Sabar ta ƙi hira. Duba cewa ServerRestrictGuestLogin=0 yana cikin tsari.',
-    onePlayerLeft:'Ɗan wasa ɗaya kawai ya rage — wasa yana ƙarewa.',
+    onePlayerLeft:'Ɗan wasa ɗaya kawai ya rage — gasar ta ƙare.',
     // ── Action rejected ──
     rejInvalidState:'yanayin wasa mara inganci (ba a daidaita ba)', rejNotYourTurn:'ba lokacinka ba ne yanzu', rejNotAllowed:'ba a yarda da motsin ba',
     actionRejected:'An ƙi motsi',

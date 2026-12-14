@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ ಸಮಯ: {s}ಸೆ — ಬೇಗ ಆಡಿ!',
     chatRefusedReason:'⚠ ಚಾಟ್ ನಿರಾಕರಿಸಲಾಗಿದೆ: {r}',
     reactionsLanLocal:'ರಿಯಾಕ್ಷನ್‌ಗಳು (ಲೋಕಲ್ — LAN ಮೋಡ್)', reactionsLabel:'ರಿಯಾಕ್ಷನ್‌ಗಳು', reactionsMuteTitle:'ರಿಯಾಕ್ಷನ್‌ಗಳನ್ನು ಸಕ್ರಿಯ / ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ', reactionsPinTitle:'ಪಿನ್: ರಿಯಾಕ್ಷನ್ ನಂತರ ವಿಂಡೋವನ್ನು ತೆರೆದಿಡಿ',
-    gameOverMsg:'ಗೇಮ್ ಮುಗಿಯಿತು!',
+    gameOverMsg:'ಟೂರ್ನಮೆಂಟ್ ಮುಗಿಯಿತು!',
     tableClosedMsg:'🔒 ಟೇಬಲ್ ಮುಚ್ಚಲಾಗಿದೆ.',
     noHandsPlayed:'ಇನ್ನೂ ಹ್ಯಾಂಡ್‌ಗಳನ್ನು ಆಡಿಲ್ಲ',
     gtypeNormal:'ಸಾಮಾನ್ಯ', gtypeRegistered:'ನೋಂದಾಯಿತ ಆಟಗಾರರು ಮಾತ್ರ', gtypeInvite:'ಆಹ್ವಾನಿತ ಆಟಗಾರರು ಮಾತ್ರ', gtypeRanked:'ರ‍್ಯಾಂಕಿಂಗ್ ಗೇಮ್',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ ಲೋಕಲ್ ರಿಯಾಕ್ಷನ್‌ಗಳು ಮಾತ್ರ (ಚಾಟ್ ಅನ್ನು ಸರ್ವರ್ ನಿರಾಕರಿಸಿದೆ)',
     chatLanDisabled:'⚠ LAN ಮೋಡ್: ಗೇಮ್‌ನೊಳಗಿನ ಚಾಟ್ ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ. ಚಾಟ್ ಮತ್ತು ರಿಯಾಕ್ಷನ್‌ಗಳಿಗಾಗಿ "ಇಂಟರ್ನೆಟ್ ಅತಿಥಿ" ಮೋಡ್‌ನಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.',
     chatServerRefused:'⚠ ಚಾಟ್ ಅನ್ನು ಸರ್ವರ್ ನಿರಾಕರಿಸಿದೆ. ಕಾನ್ಫಿಗ್‌ನಲ್ಲಿ ServerRestrictGuestLogin=0 ಇದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.',
-    onePlayerLeft:'ಒಬ್ಬ ಆಟಗಾರ ಮಾತ್ರ ಉಳಿದಿದ್ದಾರೆ — ಗೇಮ್ ಮುಗಿಯುತ್ತಿದೆ.',
+    onePlayerLeft:'ಒಬ್ಬ ಆಟಗಾರ ಮಾತ್ರ ಉಳಿದಿದ್ದಾರೆ — ಟೂರ್ನಮೆಂಟ್ ಮುಗಿಯಿತು.',
     // ── Action rejected ──
     rejInvalidState:'ಅಮಾನ್ಯ ಗೇಮ್ ಸ್ಥಿತಿ (ಸಿಂಕ್ ತಪ್ಪಿದೆ)', rejNotYourTurn:'ಇನ್ನು ನಿಮ್ಮ ಸರದಿ ಅಲ್ಲ', rejNotAllowed:'ಈ ಕ್ರಿಯೆಗೆ ಅನುಮತಿ ಇಲ್ಲ',
     actionRejected:'ಕ್ರಿಯೆ ನಿರಾಕರಿಸಲಾಗಿದೆ',

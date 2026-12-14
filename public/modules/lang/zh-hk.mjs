@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ 時間：{s} 秒 — 請儘快行動！',
     chatRefusedReason:'⚠ 聊天被拒絕：{r}',
     reactionsLanLocal:'表情（本地 — 區域網模式）', reactionsLabel:'表情', reactionsMuteTitle:'開啟／關閉表情', reactionsPinTitle:'釘選：傳送表情後保持視窗開啟',
-    gameOverMsg:'遊戲結束！',
+    gameOverMsg:'錦標賽結束！',
     tableClosedMsg:'🔒 牌桌已關閉。',
     noHandsPlayed:'還沒有玩過任何一手',
     gtypeNormal:'一般', gtypeRegistered:'僅限註冊玩家', gtypeInvite:'僅限受邀玩家', gtypeRanked:'排名遊戲',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ 僅本地表情（伺服器拒絕了聊天）',
     chatLanDisabled:'⚠ 區域網模式：遊戲內聊天已禁用。請以「網際網絡訪客」模式連線以啟用聊天和表情。',
     chatServerRefused:'⚠ 伺服器拒絕了聊天。請檢查配置中 ServerRestrictGuestLogin=0。',
-    onePlayerLeft:'只剩一名玩家 — 遊戲結束。',
+    onePlayerLeft:'只剩一名玩家 — 錦標賽結束。',
     // ── Action rejected ──
     rejInvalidState:'遊戲狀態無效（不同步）', rejNotYourTurn:'已不是你的回合', rejNotAllowed:'不允許的操作',
     actionRejected:'操作被拒絕',

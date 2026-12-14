@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ အချိန်: {s} စက္ကန့် — မြန်မြန်ကစားပါ!',
     chatRefusedReason:'⚠ ချတ်ကို ငြင်းပယ်သည်: {r}',
     reactionsLanLocal:'တုံ့ပြန်မှုများ (ဒေသတွင်း — LAN မုဒ်)', reactionsLabel:'တုံ့ပြန်မှုများ', reactionsMuteTitle:'တုံ့ပြန်မှုများကို ဖွင့် / ပိတ်ရန်', reactionsPinTitle:'ပင်ထိုးရန်: တုံ့ပြန်မှုအပြီးတွင် ဝင်းဒိုးကို ဖွင့်ထားရန်',
-    gameOverMsg:'ဂိမ်းပြီးပါပြီ!',
+    gameOverMsg:'ပြိုင်ပွဲ ပြီးဆုံးပြီ!',
     tableClosedMsg:'🔒 စားပွဲ ပိတ်လိုက်ပြီ။',
     noHandsPlayed:'လက်တစ်ခုမှ မကစားရသေးပါ',
     gtypeNormal:'ပုံမှန်', gtypeRegistered:'မှတ်ပုံတင်ထားသော ကစားသမားများသာ', gtypeInvite:'ဖိတ်ထားသော ကစားသမားများသာ', gtypeRanked:'အဆင့်သတ်မှတ်ဂိမ်း',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ ဒေသတွင်း တုံ့ပြန်မှုများသာ (ချတ်ကို ဆာဗာက ငြင်းပယ်သည်)',
     chatLanDisabled:'⚠ LAN မုဒ်: ဂိမ်းတွင်းချတ် ပိတ်ထားသည်။ ချတ်နှင့် တုံ့ပြန်မှုများ ဖွင့်ရန် "အင်တာနက် ဧည့်သည်" မုဒ်ဖြင့် ချိတ်ဆက်ပါ။',
     chatServerRefused:'⚠ ချတ်ကို ဆာဗာက ငြင်းပယ်သည်။ config ထဲတွင် ServerRestrictGuestLogin=0 ဖြစ်ကြောင်း စစ်ဆေးပါ။',
-    onePlayerLeft:'ကစားသမား တစ်ဦးသာ ကျန်တော့သည် — ဂိမ်းကို အဆုံးသတ်နေသည်။',
+    onePlayerLeft:'ကစားသမား တစ်ဦးသာ ကျန်တော့သည် — ပြိုင်ပွဲ ပြီးဆုံးပြီ',
     // ── Action rejected ──
     rejInvalidState:'ဂိမ်းအခြေအနေ မမှန်ကန်ပါ (ထပ်တူမကျ)', rejNotYourTurn:'သင့်အလှည့် မဟုတ်တော့ပါ', rejNotAllowed:'လှုပ်ရှားမှုကို ခွင့်မပြုပါ',
     actionRejected:'လှုပ်ရှားမှုကို ငြင်းပယ်သည်',

@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ Laiks: {s} s — spēlē ātri!',
     chatRefusedReason:'⚠ Tērzēšana atteikta: {r}',
     reactionsLanLocal:'Reakcijas (lokāli — LAN režīms)', reactionsLabel:'Reakcijas', reactionsMuteTitle:'Ieslēgt / izslēgt reakcijas', reactionsPinTitle:'Piespraust: paturēt logu atvērtu pēc reakcijas',
-    gameOverMsg:'Spēle beigusies!',
+    gameOverMsg:'Turnīrs beidzies!',
     tableClosedMsg:'🔒 Galds slēgts.',
     noHandsPlayed:'Vēl nav nospēlēta neviena partija',
     gtypeNormal:'Parasta', gtypeRegistered:'Tikai reģistrētiem spēlētājiem', gtypeInvite:'Tikai uzaicinātiem spēlētājiem', gtypeRanked:'Reitinga spēle',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Tikai lokālas reakcijas (serveris atteica tērzēšanu)',
     chatLanDisabled:'⚠ LAN režīms: tērzēšana spēlē ir atspējota. Lai ieslēgtu tērzēšanu un reakcijas, savienojies "interneta viesa" režīmā.',
     chatServerRefused:'⚠ Serveris atteica tērzēšanu. Pārbaudi, vai konfigurācijā ir ServerRestrictGuestLogin=0.',
-    onePlayerLeft:'Palicis tikai viens spēlētājs — spēle beidzas.',
+    onePlayerLeft:'Palicis tikai viens spēlētājs — turnīrs beidzies.',
     // ── Action rejected ──
     rejInvalidState:'nederīgs spēles stāvoklis (nesinhronizēts)', rejNotYourTurn:'vairs nav tavs gājiens', rejNotAllowed:'darbība nav atļauta',
     actionRejected:'Darbība noraidīta',

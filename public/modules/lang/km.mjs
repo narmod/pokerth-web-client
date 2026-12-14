@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ ពេលវេលា៖ {s}វិ — លេងឱ្យលឿន!',
     chatRefusedReason:'⚠ ការជជែកត្រូវបានបដិសេធ៖ {r}',
     reactionsLanLocal:'ប្រតិកម្ម (ក្នុងម៉ាស៊ីន — របៀប LAN)', reactionsLabel:'ប្រតិកម្ម', reactionsMuteTitle:'បើក / បិទប្រតិកម្ម', reactionsPinTitle:'ខ្ទាស់៖ ទុកបង្អួចបើកបន្ទាប់ពីប្រតិកម្ម',
-    gameOverMsg:'ហ្គេមចប់!',
+    gameOverMsg:'ការប្រកួតបានបញ្ចប់!',
     tableClosedMsg:'🔒 តុបានបិទ។',
     noHandsPlayed:'មិនទាន់បានលេងដៃណាមួយទេ',
     gtypeNormal:'ធម្មតា', gtypeRegistered:'តែអ្នកលេងដែលបានចុះឈ្មោះ', gtypeInvite:'តែអ្នកលេងដែលបានអញ្ជើញ', gtypeRanked:'ហ្គេមចំណាត់ថ្នាក់',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ តែប្រតិកម្មក្នុងម៉ាស៊ីន (ការជជែកត្រូវបានបដិសេធដោយម៉ាស៊ីនមេ)',
     chatLanDisabled:'⚠ របៀប LAN៖ ការជជែកក្នុងហ្គេមត្រូវបានបិទ។ ភ្ជាប់ក្នុងរបៀប "ភ្ញៀវអ៊ីនធឺណិត" ដើម្បីបើកការជជែក និងប្រតិកម្ម។',
     chatServerRefused:'⚠ ការជជែកត្រូវបានបដិសេធដោយម៉ាស៊ីនមេ។ ពិនិត្យថា ServerRestrictGuestLogin=0 ក្នុងការកំណត់។',
-    onePlayerLeft:'នៅសល់តែអ្នកលេងម្នាក់ — កំពុងបញ្ចប់ហ្គេម។',
+    onePlayerLeft:'នៅសល់តែអ្នកលេងម្នាក់ — ការប្រកួតបានបញ្ចប់',
     // ── Action rejected ──
     rejInvalidState:'ស្ថានភាពហ្គេមមិនត្រឹមត្រូវ (មិនស៊ីសង្វាក់)', rejNotYourTurn:'លែងជាវេនរបស់អ្នក', rejNotAllowed:'សកម្មភាពមិនត្រូវបានអនុញ្ញាត',
     actionRejected:'សកម្មភាពត្រូវបានបដិសេធ',

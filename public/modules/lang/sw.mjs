@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ Muda: sekunde {s} — cheza haraka!',
     chatRefusedReason:'⚠ Chati imekataliwa: {r}',
     reactionsLanLocal:'Miitikio (ya ndani — hali ya LAN)', reactionsLabel:'Miitikio', reactionsMuteTitle:'Washa / zima miitikio', reactionsPinTitle:'Bandika: acha dirisha wazi baada ya mwitikio',
-    gameOverMsg:'Mchezo umekwisha!',
+    gameOverMsg:'Mashindano yamekwisha!',
     tableClosedMsg:'🔒 Meza imefungwa.',
     noHandsPlayed:'Hakuna mikono iliyochezwa bado',
     gtypeNormal:'Kawaida', gtypeRegistered:'Wachezaji waliosajiliwa pekee', gtypeInvite:'Wachezaji walioalikwa pekee', gtypeRanked:'Mchezo wa viwango',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Miitikio ni ya ndani tu (seva imekataa chati)',
     chatLanDisabled:'⚠ Hali ya LAN: chati ya mchezoni imezimwa. Unganisha kwa hali ya "Mgeni wa Intaneti" ili kuwezesha chati na miitikio.',
     chatServerRefused:'⚠ Seva imekataa chati. Hakikisha ServerRestrictGuestLogin=0 kwenye usanidi.',
-    onePlayerLeft:'Mchezaji mmoja tu amebaki — mchezo unakwisha.',
+    onePlayerLeft:'Mchezaji mmoja tu amebaki — mashindano yamekwisha.',
     // ── Action rejected ──
     rejInvalidState:'hali batili ya mchezo (haijasawazishwa)', rejNotYourTurn:'si zamu yako tena', rejNotAllowed:'hatua hairuhusiwi',
     actionRejected:'Hatua imekataliwa',

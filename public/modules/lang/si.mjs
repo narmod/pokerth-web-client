@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ කාලය: තත්. {s} — ඉක්මනින් ක්‍රීඩා කරන්න!',
     chatRefusedReason:'⚠ චැට් ප්‍රතික්ෂේප විය: {r}',
     reactionsLanLocal:'ප්‍රතිචාර (දේශීය — LAN ප්‍රකාරය)', reactionsLabel:'ප්‍රතිචාර', reactionsMuteTitle:'ප්‍රතිචාර සක්‍රිය / අක්‍රිය කරන්න', reactionsPinTitle:'අමුණන්න: ප්‍රතිචාරයකින් පසුව කවුළුව විවෘතව තබන්න',
-    gameOverMsg:'ක්‍රීඩාව අවසන්!',
+    gameOverMsg:'තරඟාවලිය අවසන් විය!',
     tableClosedMsg:'🔒 මේසය වසා ඇත.',
     noHandsPlayed:'තවම අත් ක්‍රීඩා කර නැත',
     gtypeNormal:'සාමාන්‍ය', gtypeRegistered:'ලියාපදිංචි ක්‍රීඩකයන් පමණි', gtypeInvite:'ආරාධිත ක්‍රීඩකයන් පමණි', gtypeRanked:'ශ්‍රේණිගත ක්‍රීඩාව',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ දේශීය ප්‍රතිචාර පමණි (සේවාදායකය චැට් ප්‍රතික්ෂේප කළේය)',
     chatLanDisabled:'⚠ LAN ප්‍රකාරය: ක්‍රීඩාව තුළ චැට් අක්‍රියයි. චැට් සහ ප්‍රතිචාර සක්‍රිය කිරීමට "අන්තර්ජාල අමුත්තා" ප්‍රකාරයෙන් සම්බන්ධ වන්න.',
     chatServerRefused:'⚠ සේවාදායකය චැට් ප්‍රතික්ෂේප කළේය. වින්‍යාසයේ ServerRestrictGuestLogin=0 බව පරීක්ෂා කරන්න.',
-    onePlayerLeft:'එක් ක්‍රීඩකයෙකු පමණක් ඉතිරිව ඇත — ක්‍රීඩාව අවසන් කෙරේ.',
+    onePlayerLeft:'එක් ක්‍රීඩකයෙකු පමණක් ඉතිරිව ඇත — තරඟාවලිය අවසන් විය.',
     // ── Action rejected ──
     rejInvalidState:'වලංගු නොවන ක්‍රීඩා තත්ත්වය (සමමුහුර්ත නොවේ)', rejNotYourTurn:'තවදුරටත් ඔබේ වාරය නොවේ', rejNotAllowed:'ක්‍රියාවට අවසර නැත',
     actionRejected:'ක්‍රියාව ප්‍රතික්ෂේප විය',

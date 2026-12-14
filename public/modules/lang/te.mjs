@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ సమయం: {s}సె — త్వరగా ఆడండి!',
     chatRefusedReason:'⚠ చాట్ తిరస్కరించబడింది: {r}',
     reactionsLanLocal:'రియాక్షన్‌లు (లోకల్ — LAN మోడ్)', reactionsLabel:'రియాక్షన్‌లు', reactionsMuteTitle:'రియాక్షన్‌లను ప్రారంభించు / నిలిపివేయి', reactionsPinTitle:'పిన్: రియాక్షన్ తర్వాత విండోను తెరిచే ఉంచు',
-    gameOverMsg:'గేమ్ ముగిసింది!',
+    gameOverMsg:'టోర్నమెంట్ ముగిసింది!',
     tableClosedMsg:'🔒 టేబుల్ మూసివేయబడింది.',
     noHandsPlayed:'ఇంకా హ్యాండ్‌లు ఆడలేదు',
     gtypeNormal:'సాధారణం', gtypeRegistered:'నమోదిత ఆటగాళ్లు మాత్రమే', gtypeInvite:'ఆహ్వానిత ఆటగాళ్లు మాత్రమే', gtypeRanked:'ర్యాంకింగ్ గేమ్',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ లోకల్ రియాక్షన్‌లు మాత్రమే (చాట్‌ను సర్వర్ తిరస్కరించింది)',
     chatLanDisabled:'⚠ LAN మోడ్: గేమ్‌లో చాట్ నిలిపివేయబడింది. చాట్ మరియు రియాక్షన్‌ల కోసం "ఇంటర్నెట్ అతిథి" మోడ్‌లో కనెక్ట్ అవ్వండి.',
     chatServerRefused:'⚠ చాట్‌ను సర్వర్ తిరస్కరించింది. కాన్ఫిగ్‌లో ServerRestrictGuestLogin=0 ఉందో లేదో తనిఖీ చేయండి.',
-    onePlayerLeft:'ఒక్క ఆటగాడే మిగిలారు — గేమ్ ముగుస్తోంది.',
+    onePlayerLeft:'ఒక్క ఆటగాడే మిగిలారు — టోర్నమెంట్ ముగిసింది.',
     // ── Action rejected ──
     rejInvalidState:'చెల్లని గేమ్ స్థితి (సింక్ తప్పింది)', rejNotYourTurn:'ఇక మీ వంతు కాదు', rejNotAllowed:'చర్యకు అనుమతి లేదు',
     actionRejected:'చర్య తిరస్కరించబడింది',

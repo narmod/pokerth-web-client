@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Am: {s} s — imir go tapa!',
     chatRefusedReason:'⚠ Diúltaíodh don chomhrá: {r}',
     reactionsLanLocal:'Frithghníomhartha (áitiúil — mód LAN)', reactionsLabel:'Frithghníomhartha', reactionsMuteTitle:'Cumasaigh / díchumasaigh frithghníomhartha', reactionsPinTitle:'Pionnáil: coinnigh an fhuinneog oscailte tar éis frithghnímh',
-    gameOverMsg:'Tá an cluiche thart!',
+    gameOverMsg:'Tá an comórtas thart!',
     tableClosedMsg:'🔒 Dúnadh an bord.',
     noHandsPlayed:'Níor imríodh aon lámh fós',
     gtypeNormal:'Gnáth', gtypeRegistered:'Imreoirí cláraithe amháin', gtypeInvite:'Imreoirí le cuireadh amháin', gtypeRanked:'Cluiche rangaithe',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Frithghníomhartha áitiúla amháin (dhiúltaigh an freastalaí don chomhrá)',
     chatLanDisabled:'⚠ Mód LAN: tá comhrá an chluiche díchumasaithe. Ceangail sa mhód "Aoi idirlín" chun comhrá agus frithghníomhartha a chumasú.',
     chatServerRefused:'⚠ Dhiúltaigh an freastalaí don chomhrá. Seiceáil go bhfuil ServerRestrictGuestLogin=0 sa chumraíocht.',
-    onePlayerLeft:'Níl ach imreoir amháin fágtha — tá an cluiche ag críochnú.',
+    onePlayerLeft:'Níl ach imreoir amháin fágtha — tá an comórtas thart.',
     // ── Action rejected ──
     rejInvalidState:'staid chluiche neamhbhailí (as sioncrónú)', rejNotYourTurn:'ní hé do shealsa é a thuilleadh', rejNotAllowed:'níl an beart ceadaithe',
     actionRejected:'Diúltaíodh don bheart',

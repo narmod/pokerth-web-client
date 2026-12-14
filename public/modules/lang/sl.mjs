@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ Čas: {s}s — igraj hitro!',
     chatRefusedReason:'⚠ Klepet zavrnjen: {r}',
     reactionsLanLocal:'Reakcije (lokalno — način LAN)', reactionsLabel:'Reakcije', reactionsMuteTitle:'Vklopi / izklopi reakcije', reactionsPinTitle:'Pripni: okno ostane odprto po reakciji',
-    gameOverMsg:'Igra končana!',
+    gameOverMsg:'Turnir končan!',
     tableClosedMsg:'🔒 Miza zaprta.',
     noHandsPlayed:'Še ni odigranih rok',
     gtypeNormal:'Navadna', gtypeRegistered:'Samo registrirani igralci', gtypeInvite:'Samo povabljeni igralci', gtypeRanked:'Igra z uvrstitvijo',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Samo lokalne reakcije (klepet zavrnil strežnik)',
     chatLanDisabled:'⚠ Način LAN: klepet med igro onemogočen. Poveži se v načinu »Spletni gost«, da omogočiš klepet in reakcije.',
     chatServerRefused:'⚠ Strežnik je zavrnil klepet. Preveri, da je ServerRestrictGuestLogin=0 v nastavitvah.',
-    onePlayerLeft:'Ostal je le en igralec — igra se zaključuje.',
+    onePlayerLeft:'Ostal je le en igralec — turnir končan.',
     // ── Action rejected ──
     rejInvalidState:'neveljavno stanje igre (neusklajeno)', rejNotYourTurn:'ni več na vrsti', rejNotAllowed:'poteza ni dovoljena',
     actionRejected:'Poteza zavrnjena',

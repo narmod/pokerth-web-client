@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ الوقت: {s} ث — العب بسرعة!',
     chatRefusedReason:'⚠ رُفضت الدردشة: {r}',
     reactionsLanLocal:'التفاعلات (محلية — وضع LAN)', reactionsLabel:'التفاعلات', reactionsMuteTitle:'تفعيل / تعطيل التفاعلات', reactionsPinTitle:'تثبيت: إبقاء النافذة مفتوحة بعد التفاعل',
-    gameOverMsg:'انتهت اللعبة!',
+    gameOverMsg:'انتهت البطولة!',
     tableClosedMsg:'🔒 أُغلقت الطاولة.',
     noHandsPlayed:'لم تُلعب أي يد بعد',
     gtypeNormal:'عادية', gtypeRegistered:'للاعبين المسجّلين فقط', gtypeInvite:'للاعبين المدعوّين فقط', gtypeRanked:'لعبة تصنيف',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ تفاعلات محلية فقط (رفض الخادم الدردشة)',
     chatLanDisabled:'⚠ وضع LAN: دردشة اللعبة معطّلة. اتصل في وضع «ضيف إنترنت» لتفعيل الدردشة والتفاعلات.',
     chatServerRefused:'⚠ رفض الخادم الدردشة. تحقق من أن ServerRestrictGuestLogin=0 في الإعدادات.',
-    onePlayerLeft:'لم يبقَ سوى لاعب واحد — إنهاء اللعبة.',
+    onePlayerLeft:'لم يبقَ سوى لاعب واحد — انتهت البطولة.',
     // ── Action rejected ──
     rejInvalidState:'حالة لعبة غير صالحة (خارج التزامن)', rejNotYourTurn:'لم يعد دورك', rejNotAllowed:'حركة غير مسموح بها',
     actionRejected:'رُفضت الحركة',

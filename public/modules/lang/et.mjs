@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ Aeg: {s} s — mängi kiiresti!',
     chatRefusedReason:'⚠ Vestlus keelduti: {r}',
     reactionsLanLocal:'Reaktsioonid (kohalikud — LAN-režiim)', reactionsLabel:'Reaktsioonid', reactionsMuteTitle:'Luba / keela reaktsioonid', reactionsPinTitle:'Kinnita: hoia aken pärast reaktsiooni avatuna',
-    gameOverMsg:'Mäng läbi!',
+    gameOverMsg:'Turniir lõppes!',
     tableClosedMsg:'🔒 Laud on suletud.',
     noHandsPlayed:'Ühtegi kätt pole veel mängitud',
     gtypeNormal:'Tavaline', gtypeRegistered:'Ainult registreeritud mängijad', gtypeInvite:'Ainult kutsutud mängijad', gtypeRanked:'Edetabelimäng',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Ainult kohalikud reaktsioonid (server keeldus vestlusest)',
     chatLanDisabled:'⚠ LAN-režiim: mängusisene vestlus on keelatud. Vestluse ja reaktsioonide lubamiseks ühenda režiimis „internetikülaline“.',
     chatServerRefused:'⚠ Server keeldus vestlusest. Kontrolli, et seadistuses oleks ServerRestrictGuestLogin=0.',
-    onePlayerLeft:'Alles on ainult üks mängija — mäng lõpetatakse.',
+    onePlayerLeft:'Alles on ainult üks mängija — turniir lõppes.',
     // ── Action rejected ──
     rejInvalidState:'vigane mängu olek (sünkroonist väljas)', rejNotYourTurn:'ei ole enam sinu kord', rejNotAllowed:'käik ei ole lubatud',
     actionRejected:'Käik lükati tagasi',

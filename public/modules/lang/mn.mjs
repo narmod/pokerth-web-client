@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Хугацаа: {s} с — одоо тоглоорой!',
     chatRefusedReason:'⚠ Чатаас татгалзлаа: {r}',
     reactionsLanLocal:'Хариу үйлдэл (дотоод — LAN горим)', reactionsLabel:'Хариу үйлдэл', reactionsMuteTitle:'Хариу үйлдлийг асаах / унтраах', reactionsPinTitle:'Бэхлэх: хариу үйлдлийн дараа цонхыг нээлттэй байлгах',
-    gameOverMsg:'Тоглолт дууслаа!',
+    gameOverMsg:'Тэмцээн дууслаа!',
     tableClosedMsg:'🔒 Ширээ хаагдлаа.',
     noHandsPlayed:'Одоогоор нэг ч гар тоглогдоогүй',
     gtypeNormal:'Энгийн', gtypeRegistered:'Зөвхөн бүртгэлтэй тоглогчид', gtypeInvite:'Зөвхөн урьсан тоглогчид', gtypeRanked:'Эрэмбийн тоглолт',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Хариу үйлдэл зөвхөн дотоод (сервер чатаас татгалзсан)',
     chatLanDisabled:'⚠ LAN горим: тоглолтын чат унтраалттай. Чат болон хариу үйлдлийг идэвхжүүлэхийн тулд «Интернэт зочин» горимоор холбогдоно уу.',
     chatServerRefused:'⚠ Сервер чатаас татгалзлаа. Тохиргоонд ServerRestrictGuestLogin=0 байгаа эсэхийг шалгана уу.',
-    onePlayerLeft:'Ганц тоглогч үлдлээ — тоглолт дуусч байна.',
+    onePlayerLeft:'Ганц тоглогч үлдлээ — тэмцээн дууслаа.',
     // ── Action rejected ──
     rejInvalidState:'тоглолтын буруу төлөв (синхрончлогдоогүй)', rejNotYourTurn:'одоо таны ээлж биш', rejNotAllowed:'үйлдлийг зөвшөөрөхгүй',
     actionRejected:'Үйлдлээс татгалзлаа',

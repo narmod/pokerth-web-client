@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Àkókò: {s} àá — ṣeré kíákíá!',
     chatRefusedReason:'⚠ A kọ ìjíròrò: {r}',
     reactionsLanLocal:'Ìhùwàsí (agbègbè — ọ̀nà LAN)', reactionsLabel:'Ìhùwàsí', reactionsMuteTitle:'Tan / pa ìhùwàsí', reactionsPinTitle:'Kàn án mọ́: jẹ́ kí fèrèsé ṣí lẹ́yìn ìhùwàsí',
-    gameOverMsg:'Eré ti parí!',
+    gameOverMsg:'Ìdíje ti parí!',
     tableClosedMsg:'🔒 A ti ti tábìlì.',
     noHandsPlayed:'A kò tíì ṣe ọwọ́ kankan',
     gtypeNormal:'Déédéé', gtypeRegistered:'Àwọn òṣèré tí a forúkọ wọn sílẹ̀ nìkan', gtypeInvite:'Àwọn òṣèré tí a pè nìkan', gtypeRanked:'Eré ipò',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Ìhùwàsí agbègbè nìkan (olùpín kọ ìjíròrò)',
     chatLanDisabled:'⚠ Ọ̀nà LAN: a ti pa ìjíròrò eré. Sopọ̀ ní ọ̀nà "Àlejò ayélujára" láti tan ìjíròrò àti ìhùwàsí.',
     chatServerRefused:'⚠ Olùpín kọ ìjíròrò. Ṣàyẹ̀wò pé ServerRestrictGuestLogin=0 wà nínú ìṣètò.',
-    onePlayerLeft:'Òṣèré kan ṣoṣo ló kù — eré ń parí.',
+    onePlayerLeft:'Òṣèré kan ṣoṣo ló kù — ìdíje ti parí.',
     // ── Action rejected ──
     rejInvalidState:'ipò eré tí kò bófin mu (kò ṣọ̀kan)', rejNotYourTurn:'kì í ṣe àkókò rẹ mọ́', rejNotAllowed:'a kò gba ìgbésẹ̀ náà láàyè',
     actionRejected:'A kọ ìgbésẹ̀ náà',

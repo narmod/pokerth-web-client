@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ เวลา: {s} วิ — เล่นเร็ว ๆ!',
     chatRefusedReason:'⚠ แชทถูกปฏิเสธ: {r}',
     reactionsLanLocal:'รีแอ็กชัน (ในเครื่อง — โหมด LAN)', reactionsLabel:'รีแอ็กชัน', reactionsMuteTitle:'เปิด / ปิดรีแอ็กชัน', reactionsPinTitle:'ปักหมุด: เปิดหน้าต่างค้างไว้หลังส่งรีแอ็กชัน',
-    gameOverMsg:'จบเกม!',
+    gameOverMsg:'ทัวร์นาเมนต์จบแล้ว!',
     tableClosedMsg:'🔒 โต๊ะปิดแล้ว',
     noHandsPlayed:'ยังไม่มีมือที่เล่น',
     gtypeNormal:'ปกติ', gtypeRegistered:'เฉพาะผู้เล่นลงทะเบียน', gtypeInvite:'เฉพาะผู้เล่นที่ได้รับเชิญ', gtypeRanked:'เกมจัดอันดับ',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ รีแอ็กชันในเครื่องเท่านั้น (เซิร์ฟเวอร์ปฏิเสธแชท)',
     chatLanDisabled:'⚠ โหมด LAN: แชทในเกมถูกปิด เชื่อมต่อในโหมด "ผู้เยี่ยมชมอินเทอร์เน็ต" เพื่อเปิดแชทและรีแอ็กชัน',
     chatServerRefused:'⚠ เซิร์ฟเวอร์ปฏิเสธแชท ตรวจสอบว่า ServerRestrictGuestLogin=0 ในการตั้งค่า',
-    onePlayerLeft:'เหลือผู้เล่นคนเดียว — จบเกม',
+    onePlayerLeft:'เหลือผู้เล่นคนเดียว — ทัวร์นาเมนต์จบแล้ว',
     // ── Action rejected ──
     rejInvalidState:'สถานะเกมไม่ถูกต้อง (ไม่ซิงก์)', rejNotYourTurn:'ไม่ใช่ตาของคุณแล้ว', rejNotAllowed:'ไม่อนุญาตการกระทำนี้',
     actionRejected:'การกระทำถูกปฏิเสธ',

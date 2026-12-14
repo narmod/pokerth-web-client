@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ समय: {s} से — छिटो खेल्नुहोस्!',
     chatRefusedReason:'⚠ च्याट अस्वीकृत: {r}',
     reactionsLanLocal:'प्रतिक्रियाहरू (स्थानीय — LAN मोड)', reactionsLabel:'प्रतिक्रियाहरू', reactionsMuteTitle:'प्रतिक्रियाहरू सक्रिय / निष्क्रिय गर्नुहोस्', reactionsPinTitle:'पिन: प्रतिक्रियापछि झ्याल खुला राख्नुहोस्',
-    gameOverMsg:'खेल सकियो!',
+    gameOverMsg:'प्रतियोगिता सकियो!',
     tableClosedMsg:'🔒 टेबल बन्द भयो।',
     noHandsPlayed:'अहिलेसम्म कुनै ह्यान्ड खेलिएको छैन',
     gtypeNormal:'सामान्य', gtypeRegistered:'दर्ता भएका खेलाडी मात्र', gtypeInvite:'निम्तो पाएका खेलाडी मात्र', gtypeRanked:'र्‍याङ्किङ खेल',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ स्थानीय प्रतिक्रियाहरू मात्र (सर्भरले च्याट अस्वीकार गर्‍यो)',
     chatLanDisabled:'⚠ LAN मोड: खेलभित्रको च्याट निष्क्रिय छ। च्याट र प्रतिक्रियाहरू सक्रिय गर्न "इन्टरनेट अतिथि" मोडमा जडान गर्नुहोस्।',
     chatServerRefused:'⚠ सर्भरले च्याट अस्वीकार गर्‍यो। कन्फिगरेसनमा ServerRestrictGuestLogin=0 छ कि जाँच्नुहोस्।',
-    onePlayerLeft:'एउटा मात्र खेलाडी बाँकी — खेल सकिँदैछ।',
+    onePlayerLeft:'एउटा मात्र खेलाडी बाँकी — प्रतियोगिता सकियो।',
     // ── Action rejected ──
     rejInvalidState:'अमान्य खेल अवस्था (सिङ्क नमिलेको)', rejNotYourTurn:'अब तपाईंको पालो होइन', rejNotAllowed:'चाललाई अनुमति छैन',
     actionRejected:'चाल अस्वीकृत',

@@ -1,4 +1,8 @@
-2026-12-14 version 2.1.12-web.18 (current series):
+2026-12-14 version 2.1.12-web.19 (current series):
+- bugfix: the end-of-game banner now always names the real winner; a player knocked out earlier who stays at the table (or watches as a spectator) no longer sees a second banner saying they won the tournament
+- improvement: the chat now says « Tournament over! » at the end of a game, the same word as the end-of-game banner
+
+2026-12-14 version 2.1.12-web.18:
 - improvement: on a computer or a large tablet, the table chat and the History / Odds window now open at the start of a game if you left them open, even after closing the app (as in the official client); on a phone they still start closed
 
 2026-12-14 version 2.1.12-web.17:

@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Tempo: {s} s — ludu rapide!',
     chatRefusedReason:'⚠ Babilado rifuzita: {r}',
     reactionsLanLocal:'Reagoj (lokaj — LAN-reĝimo)', reactionsLabel:'Reagoj', reactionsMuteTitle:'Ŝalti / malŝalti reagojn', reactionsPinTitle:'Fiksi: teni la fenestron malfermita post reago',
-    gameOverMsg:'La ludo finiĝis!',
+    gameOverMsg:'La turniro finiĝis!',
     tableClosedMsg:'🔒 La tablo estas fermita.',
     noHandsPlayed:'Ankoraŭ neniu mano ludita',
     gtypeNormal:'Normala', gtypeRegistered:'Nur registritaj ludantoj', gtypeInvite:'Nur invititaj ludantoj', gtypeRanked:'Rangiga ludo',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Nur lokaj reagoj (la servilo rifuzis la babiladon)',
     chatLanDisabled:'⚠ LAN-reĝimo: la ludbabilejo estas malŝaltita. Konektu en la reĝimo "Interreta gasto" por ŝalti babiladon kaj reagojn.',
     chatServerRefused:'⚠ La servilo rifuzis la babiladon. Kontrolu, ke ServerRestrictGuestLogin=0 estas en la agordo.',
-    onePlayerLeft:'Restas nur unu ludanto — la ludo finiĝas.',
+    onePlayerLeft:'Restas nur unu ludanto — la turniro finiĝis.',
     // ── Action rejected ──
     rejInvalidState:'nevalida ludstato (malsinkronigita)', rejNotYourTurn:'jam ne estas via vico', rejNotAllowed:'ago ne permesita',
     actionRejected:'Ago rifuzita',

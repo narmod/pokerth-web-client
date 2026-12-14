@@ -386,19 +386,28 @@ function onGamePlayerLeft(sub) {
     // remaining pid as the winner. The eg-overlay handler itself
     // is idempotent — calling it again if EndOfGame eventually
     // arrives from the server is harmless.
-    if (S._gameStarted) {
+    // Forum report 14/12/2026: once the game is over (EndOfGame received),
+    // players leaving the finished table must NOT trigger this fallback —
+    // it used to crown whoever stayed seated, even a player knocked out
+    // earlier (second banner « You won the tournament! » for a 2nd/4th place,
+    // or a wrong winner while spectating). Players busted in an earlier hand
+    // (stack 0 at the start of this hand) no longer count as « still in ».
+    if (S._gameStarted && S._gameEndedGid !== (S.gId || -1)) {
       var stillIn = S.seats.filter(function(p) {
-        return S.seatData[p] && !S.seatData[p].gone;
+        var sd = S.seatData[p];
+        if (!sd || sd.gone) return false;
+        var st = S._seatStackAtHandStart ? S._seatStackAtHandStart[p] : null;
+        return !(sd.money === 0 && st === 0);
       });
-      if (stillIn.length <= 1) {
-        // Don't re-trigger if an end-game overlay is already up.
+      if (stillIn.length === 1 || (stillIn.length === 0 && !S._amSpectator)) {
+        // Don't re-trigger if an end-game overlay is already up. The overlay
+        // is position:fixed, so offsetParent is always null — read the
+        // inline display that showEndGameOverlay / endGameClose set instead.
         var _egoEl = document.getElementById('g-endgame-overlay');
-        var alreadyShown = _egoEl && _egoEl.style.display !== 'none' && _egoEl.style.display !== '';
-        // (empty string defaults to block via CSS; treat that as visible)
-        // Stricter check: simply look at the offsetParent.
-        var visible = _egoEl && _egoEl.offsetParent !== null;
+        var visible = !!_egoEl && _egoEl.style.display !== 'none';
         if (!visible) {
           var winnerPid = stillIn[0] || S.myId;
+          S._gameEndedGid = S.gId || -1;
           addChat(null, '⚠ ' + t('onePlayerLeft'), 'sys', { prefix: '⚠ ', key: 'onePlayerLeft' });
           stopTurnTimer();
           dismissWinner();

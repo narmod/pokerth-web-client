@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ সময়: {s} সে — দ্রুত খেলুন!',
     chatRefusedReason:'⚠ চ্যাট প্রত্যাখ্যাত: {r}',
     reactionsLanLocal:'প্রতিক্রিয়া (স্থানীয় — LAN মোড)', reactionsLabel:'প্রতিক্রিয়া', reactionsMuteTitle:'প্রতিক্রিয়া চালু / বন্ধ করুন', reactionsPinTitle:'পিন: প্রতিক্রিয়ার পরে উইন্ডো খোলা রাখুন',
-    gameOverMsg:'গেম শেষ!',
+    gameOverMsg:'টুর্নামেন্ট শেষ!',
     tableClosedMsg:'🔒 টেবিল বন্ধ।',
     noHandsPlayed:'এখনও কোনো হাত খেলা হয়নি',
     gtypeNormal:'সাধারণ', gtypeRegistered:'শুধুমাত্র নিবন্ধিত খেলোয়াড়', gtypeInvite:'শুধুমাত্র আমন্ত্রিত খেলোয়াড়', gtypeRanked:'র‍্যাংকিং গেম',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ প্রতিক্রিয়া শুধু স্থানীয় (সার্ভার চ্যাট প্রত্যাখ্যান করেছে)',
     chatLanDisabled:'⚠ LAN মোড: গেমের চ্যাট বন্ধ। চ্যাট ও প্রতিক্রিয়া চালু করতে "ইন্টারনেট অতিথি" মোডে সংযোগ করুন।',
     chatServerRefused:'⚠ সার্ভার চ্যাট প্রত্যাখ্যান করেছে। কনফিগে ServerRestrictGuestLogin=0 নিশ্চিত করুন।',
-    onePlayerLeft:'শুধু একজন খেলোয়াড় বাকি — গেম শেষ হচ্ছে।',
+    onePlayerLeft:'শুধু একজন খেলোয়াড় বাকি — টুর্নামেন্ট শেষ।',
     // ── Action rejected ──
     rejInvalidState:'অবৈধ গেম অবস্থা (সিংকের বাইরে)', rejNotYourTurn:'আর আপনার পালা নয়', rejNotAllowed:'অ্যাকশন অনুমোদিত নয়',
     actionRejected:'অ্যাকশন প্রত্যাখ্যাত',

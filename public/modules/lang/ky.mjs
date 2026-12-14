@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Убакыт: {s} с — азыр ойноңуз!',
     chatRefusedReason:'⚠ Чат четке кагылды: {r}',
     reactionsLanLocal:'Реакциялар (локалдык — LAN режими)', reactionsLabel:'Реакциялар', reactionsMuteTitle:'Реакцияларды күйгүзүү / өчүрүү', reactionsPinTitle:'Бекитүү: реакциядан кийин терезени ачык калтыруу',
-    gameOverMsg:'Оюн бүттү!',
+    gameOverMsg:'Турнир бүттү!',
     tableClosedMsg:'🔒 Үстөл жабылды.',
     noHandsPlayed:'Азырынча бир да кол ойнолгон жок',
     gtypeNormal:'Кадимки', gtypeRegistered:'Катталган оюнчулар гана', gtypeInvite:'Чакырылган оюнчулар гана', gtypeRanked:'Рейтингдик оюн',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Реакциялар локалдык гана (сервер чатты четке какты)',
     chatLanDisabled:'⚠ LAN режими: оюн чаты өчүрүлгөн. Чат менен реакцияларды иштетүү үчүн «Интернет конок» режиминде туташыңыз.',
     chatServerRefused:'⚠ Сервер чатты четке какты. Конфигурацияда ServerRestrictGuestLogin=0 экенин текшериңиз.',
-    onePlayerLeft:'Бир гана оюнчу калды — оюн бүтүүдө.',
+    onePlayerLeft:'Бир гана оюнчу калды — турнир бүттү.',
     // ── Action rejected ──
     rejInvalidState:'жараксыз оюн абалы (шайкештештирилген эмес)', rejNotYourTurn:'азыр сиздин кезегиңиз эмес', rejNotAllowed:'аракетке уруксат жок',
     actionRejected:'Аракет четке кагылды',

@@ -208,7 +208,7 @@ export const strings = {
     timerHurry:'⏰ ጊዜ፦ {s}ሰ — በፍጥነት ይጫወቱ!',
     chatRefusedReason:'⚠ ውይይት ተከልክሏል፦ {r}',
     reactionsLanLocal:'ምላሾች (አካባቢያዊ — LAN ሁነታ)', reactionsLabel:'ምላሾች', reactionsMuteTitle:'ምላሾችን አንቃ / አሰናክል', reactionsPinTitle:'ፒን፦ ከምላሽ በኋላ መስኮቱን ክፍት አቆይ',
-    gameOverMsg:'ጨዋታው አብቅቷል!',
+    gameOverMsg:'ውድድሩ አብቅቷል!',
     tableClosedMsg:'🔒 ጠረጴዛው ተዘግቷል።',
     noHandsPlayed:'እስካሁን ምንም እጅ አልተጫወተም',
     gtypeNormal:'መደበኛ', gtypeRegistered:'የተመዘገቡ ተጫዋቾች ብቻ', gtypeInvite:'የተጋበዙ ተጫዋቾች ብቻ', gtypeRanked:'የደረጃ ጨዋታ',
@@ -237,7 +237,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ አካባቢያዊ ምላሾች ብቻ (ውይይት በአገልጋዩ ተከልክሏል)',
     chatLanDisabled:'⚠ LAN ሁነታ፦ በጨዋታ ውስጥ ውይይት ተሰናክሏል። ውይይትን እና ምላሾችን ለማንቃት በ "የኢንተርኔት እንግዳ" ሁነታ ይገናኙ።',
     chatServerRefused:'⚠ ውይይት በአገልጋዩ ተከልክሏል። በውቅሩ ውስጥ ServerRestrictGuestLogin=0 መሆኑን ያረጋግጡ።',
-    onePlayerLeft:'አንድ ተጫዋች ብቻ ቀርቷል — ጨዋታው እየተጠናቀቀ ነው።',
+    onePlayerLeft:'አንድ ተጫዋች ብቻ ቀርቷል — ውድድሩ አብቅቷል።',
     // ── Action rejected ──
     rejInvalidState:'ልክ ያልሆነ የጨዋታ ሁኔታ (ከማመሳሰል ውጪ)', rejNotYourTurn:'ከአሁን በኋላ ተራዎ አይደለም', rejNotAllowed:'እርምጃው አልተፈቀደም',
     actionRejected:'እርምጃው ተከልክሏል',

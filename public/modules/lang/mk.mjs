@@ -210,7 +210,7 @@ export const strings = {
     timerHurry:'⏰ Време: {s}с — играј брзо!',
     chatRefusedReason:'⚠ Разговорот е одбиен: {r}',
     reactionsLanLocal:'Реакции (локално — LAN режим)', reactionsLabel:'Реакции', reactionsMuteTitle:'Вклучи / исклучи реакции', reactionsPinTitle:'Закачи: остави го прозорецот отворен по реакцијата',
-    gameOverMsg:'Играта заврши!',
+    gameOverMsg:'Турнирот заврши!',
     tableClosedMsg:'🔒 Масата е затворена.',
     noHandsPlayed:'Сè уште нема одиграни раце',
     gtypeNormal:'Нормална', gtypeRegistered:'Само регистрирани играчи', gtypeInvite:'Само поканети играчи', gtypeRanked:'Игра со рангирање',
@@ -239,7 +239,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Само локални реакции (разговорот е одбиен од серверот)',
     chatLanDisabled:'⚠ LAN режим: разговорот во играта е оневозможен. Поврзи се во режим „Интернет гостин“ за да го овозможиш разговорот и реакциите.',
     chatServerRefused:'⚠ Серверот го одби разговорот. Провери дали ServerRestrictGuestLogin=0 во поставките.',
-    onePlayerLeft:'Остана само еден играч — играта завршува.',
+    onePlayerLeft:'Остана само еден играч — турнирот заврши.',
     // ── Action rejected ──
     rejInvalidState:'невалидна состојба на играта (надвор од синхронизација)', rejNotYourTurn:'веќе не е твој ред', rejNotAllowed:'потегот не е дозволен',
     actionRejected:'Потегот е одбиен',

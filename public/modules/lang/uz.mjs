@@ -211,7 +211,7 @@ export const strings = {
     timerHurry:'⏰ Vaqt: {s}s — tezroq oʻynang!',
     chatRefusedReason:'⚠ Chat rad etildi: {r}',
     reactionsLanLocal:'Reaksiyalar (lokal — LAN rejimi)', reactionsLabel:'Reaksiyalar', reactionsMuteTitle:'Reaksiyalarni yoqish / oʻchirish', reactionsPinTitle:'Qadash: reaksiyadan keyin oynani ochiq qoldirish',
-    gameOverMsg:'Oʻyin tugadi!',
+    gameOverMsg:'Turnir tugadi!',
     tableClosedMsg:'🔒 Stol yopildi.',
     noHandsPlayed:'Hali birorta qoʻl oʻynalmagan',
     gtypeNormal:'Oddiy', gtypeRegistered:'Faqat roʻyxatdan oʻtgan oʻyinchilar', gtypeInvite:'Faqat taklif qilingan oʻyinchilar', gtypeRanked:'Reyting oʻyini',
@@ -240,7 +240,7 @@ export const strings = {
     reactLocalOnlyNote:'⚠ Faqat lokal reaksiyalar (server chatni rad etdi)',
     chatLanDisabled:'⚠ LAN rejimi: oʻyin ichidagi chat oʻchirilgan. Chat va reaksiyalarni yoqish uchun "Internet mehmoni" rejimida ulaning.',
     chatServerRefused:'⚠ Server chatni rad etdi. Konfiguratsiyada ServerRestrictGuestLogin=0 ekanini tekshiring.',
-    onePlayerLeft:'Faqat bitta oʻyinchi qoldi — oʻyin tugatilmoqda.',
+    onePlayerLeft:'Faqat bitta oʻyinchi qoldi — turnir tugadi.',
     // ── Action rejected ──
     rejInvalidState:'oʻyin holati yaroqsiz (sinxronlik buzilgan)', rejNotYourTurn:'endi navbat sizda emas', rejNotAllowed:'harakatga ruxsat yoʻq',
     actionRejected:'Harakat rad etildi',
