@@ -375,6 +375,24 @@
             }).catch(function () {});
           }
         } catch (_) {}
+        // web.17: drop the stale code caches first. Error export 14/12: a
+        // player back after weeks kept a misc.mjs older than web.150 while
+        // hidden-lobby.mjs (web.15, not in that cache) came from the network;
+        // the old worker, still in control after the reload, served the same
+        // stale copy again (stale-while-revalidate). Without its cache entry
+        // it goes to the network. Only « pokerth-v… » caches (never the share
+        // park « pokerth-share »); the current build's cache is kept when the
+        // build is already known (pokerth.js may not have run yet).
+        try {
+          if (window.caches && caches.keys) {
+            var keep = window.BUILD_VERSION ? 'pokerth-v' + window.BUILD_VERSION : '';
+            caches.keys().then(function (ks) {
+              ks.forEach(function (k) {
+                if (/^pokerth-v/.test(k) && k !== keep) caches['delete'](k).catch(function () {});
+              });
+            }).catch(function () {});
+          }
+        } catch (_) {}
         setTimeout(function () {
           try { if (!window._swReadyOnce) location.reload(); } catch (_) {}
         }, 1800);

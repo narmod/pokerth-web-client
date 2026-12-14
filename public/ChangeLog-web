@@ -1,4 +1,7 @@
-2026-12-10 version 2.1.12-web.16 (current series):
+2026-12-14 version 2.1.12-web.17 (current series):
+- bugfix: coming back after a few weeks, the app no longer stays stuck on an error at startup; the old saved copy is cleared and the page reloads once on its own
+
+2026-12-10 version 2.1.12-web.16:
 - bugfix: with « Write the .pdb file automatically » on, opening the app without playing no longer leaves an empty .pdb file in your folder; the file is only created once a game starts, like in the other PokerTH clients
 
 2026-12-08 version 2.1.12-web.15:

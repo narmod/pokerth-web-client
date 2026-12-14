@@ -30,9 +30,9 @@ try {
   const ro = live.headers.get('content-security-policy-report-only') || '';
   ok(live.status === 200 && /^frame-ancestors 'self' https:\/\/pokerth\.net https:\/\/www\.pokerth\.net$/.test(live.headers.get('content-security-policy') || ''),
     '/live: the enforced policy is still frame-ancestors only');
-  ok(/connect-src 'self' wss:\/\/www\.pokerth\.net(;|$)/.test(ro) && /object-src 'none'/.test(ro) && /base-uri 'self'/.test(ro)
+  ok(/connect-src 'self' wss:\/\/www\.pokerth\.net https:\/\/translate\.googleapis\.com(;|$)/.test(ro) && /object-src 'none'/.test(ro) && /base-uri 'self'/.test(ro)
     && /form-action 'self'/.test(ro) && /img-src 'self' data: blob: https:\/\/www\.pokerth\.net(;|$)/.test(ro) && /default-src 'self'/.test(ro),
-    '/live: report-only policy — own origin + the pokerth.net WebSocket, no plugin, no <base>');
+    '/live: report-only policy — own origin + the pokerth.net WebSocket + the chat translate endpoint, no plugin, no <base>');
   ok(/script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'(;|$)/.test(ro) && !/'unsafe-eval'/.test(ro), '/live: no external script, no eval (WebAssembly only, for sql.js)');
   ok(/report-uri \/__csp-report/.test(ro) && /report-to live-csp/.test(ro) && live.headers.get('reporting-endpoints') === 'live-csp="/__csp-report"',
     '/live: both report channels point at /__csp-report');

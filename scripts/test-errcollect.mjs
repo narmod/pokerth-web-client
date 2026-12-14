@@ -353,6 +353,34 @@ ok(q().length === 1, 'line 2 of one of our modules is still reported');
   q().length = 0; timers.length = 0;
 }
 
+// ── web.17: a version skew drops the stale code caches before reloading ──
+{
+  const names = ['pokerth-v2.1.11-web.140', 'pokerth-v2.1.12-web.17', 'pokerth-share', 'other-cache'];
+  const deleted = [];
+  const mock = { keys: () => Promise.resolve(names.slice()), delete: (k) => { deleted.push(k); return Promise.resolve(true); } };
+  window.caches = mock; globalThis.caches = mock;
+  delete session.pth_skewreload; delete window._swReadyOnce; q().length = 0; timers.length = 0;
+  const before = reloads;
+  listeners.error({ message: "SyntaxError: The requested module '../ui/misc.mjs' does not provide an export named '_waitingSeat'", filename: ORIGIN + '/modules/net/hidden-lobby.mjs', lineno: 17, colno: 10 });
+  await tick(); await tick();
+  ok(deleted.length === 4 - 2 && deleted.includes('pokerth-v2.1.11-web.140') && deleted.includes('pokerth-v2.1.12-web.17'),
+     'build unknown yet: every pokerth-v cache is dropped');
+  ok(!deleted.includes('pokerth-share') && !deleted.includes('other-cache'), 'the share park and foreign caches are kept');
+  runTimers();
+  ok(reloads === before + 1 && q().some(e => e.msg === 'Module skew: reloading'), 'then the page reloads once');
+  deleted.length = 0; delete session.pth_skewreload; timers.length = 0;
+  window.BUILD_VERSION = '2.1.12-web.17';
+  listeners.error({ message: "SyntaxError: Importing binding name '_waitingSeat' is not found.", filename: '', lineno: 0, colno: 0 });
+  await tick(); await tick();
+  ok(deleted.length === 1 && deleted[0] === 'pokerth-v2.1.11-web.140', 'build known: its own cache is kept');
+  deleted.length = 0; delete session.pth_skewreload; timers.length = 0; window._swReadyOnce = true;
+  listeners.error({ message: "SyntaxError: Importing binding name '_waitingSeat' is not found.", filename: '', lineno: 0, colno: 0 });
+  await tick(); await tick();
+  ok(deleted.length === 0, 'once connected: no purge');
+  delete window.caches; delete globalThis.caches; delete window.BUILD_VERSION; delete window._swReadyOnce;
+  delete session.pth_skewreload; q().length = 0; timers.length = 0;
+}
+
 // ── Queue ceiling ─────────────────────────────────────────────────
 // Une page qui part en boucle ne doit pas faire gonfler la file sans fin.
 q().length = 0;

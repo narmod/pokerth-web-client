@@ -48,6 +48,15 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Stale code cache after a long absence** (`web.17`) — error export 14/12: `misc.mjs` « does not provide an export
+  named '_waitingSeat' » (Chrome) / « Importing binding name '_waitingSeat' is not found » (Safari), 4 players. The
+  export exists since `web.150`: a returning player's old service worker served its stale `misc.mjs` while
+  `net/hidden-lobby.mjs` (`web.15`, not in that cache) came from the network, and served it again after the one
+  skew reload (`web.260`). The skew recovery (`pokerth-client.html`) now deletes every `pokerth-v*` cache except the
+  current build's (kept only when `BUILD_VERSION` is already known; the share park is untouched) before reloading, so
+  the old worker goes to the network. Still once per tab session and only before the first connect. Live CSP
+  (report-only): `https://translate.googleapis.com` added to `connect-src` (chat translate, direct `gtx` route).
+  Tests `test-errcollect` (+5), `test-live-csp` updated.
 - **Empty .pdb left behind** (`web.16`) — reported by Spitessbir (09/12): with the automatic .pdb option on, the
   forced writes (`flush` on `pagehide` / `visibilitychange` and when the log interval is applied, `pick` on folder
   choice) wrote the file even with no game recorded, so a session without play left an empty `pokerth-log-*.pdb`.

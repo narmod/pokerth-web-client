@@ -11333,6 +11333,9 @@ const LIVE_FRAME_ANCESTORS = "frame-ancestors 'self' https://pokerth.net https:/
 // favicon of the « PokerTH.net » menu link. The Cloudflare Web Analytics
 // beacon the pokerth.net zone injects stays refused, and its reports are not
 // recorded (_CSP_IGNORE).
+// web.17 (error export 14/12): https://translate.googleapis.com in connect-src
+// — the chat translate tries Google's public endpoint directly first
+// (pokerth.js _trFetch, route « gtx ») before the same-origin relay.
 const LIVE_CSP_REPORT_ONLY = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
@@ -11340,7 +11343,7 @@ const LIVE_CSP_REPORT_ONLY = [
   "img-src 'self' data: blob: https://www.pokerth.net",
   "font-src 'self' data:",
   "media-src 'self' data: blob:",
-  "connect-src 'self' wss://www.pokerth.net",
+  "connect-src 'self' wss://www.pokerth.net https://translate.googleapis.com",
   "worker-src 'self'",
   "manifest-src 'self'",
   "frame-src 'self'",
