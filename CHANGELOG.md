@@ -17,6 +17,13 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Game chat and info panel kept for the next game** (`web.18`) — parity with upstream QML `39c59d4` (12/12): the
+  docked game chat and info panel start each game the way the last one was left, also after a restart. The web
+  client already kept the info tab (`pth_gip_tab`) and the window size and place (`pth_winpos_*`); the shown state
+  now too: new `public/modules/ui/panel-keep.mjs`, stored by `toggleGameChat` / `toggleLog` (`pth_gchat_shown`,
+  `pth_ginfo_shown`, per device, not synced), restored by `net/session.mjs` `show('s-game')` without taking the
+  keyboard focus. Large screens only (`_winGate`, ≥ 900 × 600, outside the adaptive extra-large layout): on a phone
+  the panels cover the table, so they keep starting folded in. Test `test-panel-keep` (20).
 - **NEW badge in the music player** (`web.9`) — automatic: every entry added from now on is dated (`addedAt`:
   upload, URL import, radio, M3U import); older tracks take the date of their MP3 on disk (read once, cached), older
   radios have no date. The manifest sends `added` per entry and `newDays`; the player shows the badge beside the

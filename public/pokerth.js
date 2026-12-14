@@ -11655,12 +11655,15 @@ function toggleGameChat(invoker) {
     trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   var adaptive = _configureGameDrawer(panel, open, btn);
+  // web.18: kept for the next game (modules/ui/panel-keep.mjs, QML 39c59d4).
+  try { if (typeof window._gpkRemember === 'function') window._gpkRemember('chat', open); } catch (e) {}
   if (open) {
     if (typeof clearUnreadChat === 'function') clearUnreadChat();
     var m = document.getElementById('g-chat-msgs');
     if (m) { if (typeof window._liveReset === 'function') window._liveReset(m); else m.scrollTop = m.scrollHeight; }
     var inp = document.getElementById('g-chat-in');
-    if (inp) setTimeout(function(){ inp.focus(); }, 80);
+    // Reopened by panel-keep at the start of a game: the keyboard stays on the table.
+    if (inp && !window.__gpkRestoring) setTimeout(function(){ inp.focus(); }, 80);
   } else if (btn && window.matchMedia('(max-width: 740px) and (orientation: portrait)').matches
       && document.documentElement.getAttribute('data-interface-size') === 'extra-large') {
     setTimeout(function(){ btn.focus(); }, 0);
@@ -11928,6 +11931,8 @@ function toggleLog(invoker) {
     trigger.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
   });
   _configureGameDrawer(panel, isHidden, btn);
+  // web.18: kept for the next game (modules/ui/panel-keep.mjs, QML 39c59d4).
+  try { if (typeof window._gpkRemember === 'function') window._gpkRemember('info', isHidden); } catch (e) {}
   if (isHidden) {
     var lb = document.getElementById('g-log-body');
     // Le plus récent est en haut (liste inversée) : rouvrir le panneau
@@ -12890,7 +12895,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.17'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.18'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

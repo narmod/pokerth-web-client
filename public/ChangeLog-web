@@ -1,4 +1,7 @@
-2026-12-14 version 2.1.12-web.17 (current series):
+2026-12-14 version 2.1.12-web.18 (current series):
+- improvement: on a computer or a large tablet, the table chat and the History / Odds window now open at the start of a game if you left them open, even after closing the app (as in the official client); on a phone they still start closed
+
+2026-12-14 version 2.1.12-web.17:
 - bugfix: coming back after a few weeks, the app no longer stays stuck on an error at startup; the old saved copy is cleared and the page reloads once on its own
 
 2026-12-10 version 2.1.12-web.16:

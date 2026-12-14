@@ -12,6 +12,7 @@ import { S } from '../game/state.mjs';
 import { t } from '../i18n.mjs';
 import { acquireWakeLock, releaseWakeLock, _waitingSeat } from '../ui/misc.mjs';
 import { defer as _deferHiddenLobby } from './hidden-lobby.mjs';
+import { restore as _restoreGamePanels } from '../ui/panel-keep.mjs';
 
 // Track mode + name of last Init sent so we can detect 'rapid mode swap'
 // patterns that the PokerTH server's anti-brute-force flags as
@@ -98,6 +99,10 @@ function show(id) {
   // late or missing start ACKs came from web pages, mostly iPhones whose
   // screen had locked while waiting; the whole table waits up to 20 s.
   if (id === 's-game' || (id === 's-lobby' && _waitingSeat())) acquireWakeLock(); else releaseWakeLock();
+  // web.18: the game chat and info panel start the way the last game left
+  // them, on a large screen only (ui/panel-keep.mjs, QML 39c59d4). After the
+  // screen switch so the toggle buttons have their place for the windows.
+  if (id === 's-game') setTimeout(function () { try { _restoreGamePanels(); } catch (e) {} }, 0);
   // PWA shortcut intent (?go=play|create): fire ONCE when the lobby first
   // appears (i.e. right after a successful connect). Cleared immediately so
   // later returns to the lobby (e.g. leaving a game) don't re-trigger it.
