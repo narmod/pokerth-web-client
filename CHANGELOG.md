@@ -17,6 +17,14 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Admin › Music: « Replace file » and « MP3 missing »** (`web.21`) — after the server move of 15/12 the music
+  catalogue came along but the MP3s did not (they live outside git, `/public/music/*.mp3`): every play failed, plays
+  fell from ~400/day to 0. The admin upload could only create a NEW entry (new id, plays/votes/favourites left on the
+  dead one). Now `/admin/music-list` flags `missing` for a track with no file on disk (row badge + Tracks tile), and
+  every track (built-in or added, never a radio) has « Replace file »: the chunked upload with `replace: <id>` writes
+  the MP3 under the entry's own file name (title, plays, votes, favourites kept, admin config untouched). The MP3
+  date stays the old file's, else the uploaded file's own date (`File.lastModified`), so an entry without `addedAt`
+  does not wear the NEW badge for weeks. Test `test-music-replace` (16, against the real proxy).
 - **Game chat and info panel kept for the next game** (`web.18`) — parity with upstream QML `39c59d4` (12/12): the
   docked game chat and info panel start each game the way the last one was left, also after a restart. The web
   client already kept the info tab (`pth_gip_tab`) and the window size and place (`pth_winpos_*`); the shown state

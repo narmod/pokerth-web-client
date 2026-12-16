@@ -12873,7 +12873,33 @@ function musicListForAdmin() {
   var hidden = musicHiddenSet();
   var bi = musicBuiltins().map(function (t) { return Object.assign({}, t, { builtin: true, active: hidden.indexOf(t.id) < 0 }); });
   var ad = musicAdminTracks().map(function (t) { return Object.assign({}, t, { builtin: false, active: t.active !== false }); });
-  return musicSort(bi.concat(ad)).map(_musicWithAdded);
+  return musicSort(bi.concat(ad)).map(_musicWithAdded).map(function (t) {
+    return musicFileMissing(t) ? Object.assign({}, t, { missing: true }) : t;
+  });
+}
+// web.21: a track whose MP3 is not on this host's disk (the files live outside
+// git, /public/music/*.mp3 — after the move of 15/12 the catalogue came along
+// but the files did not, and every play failed). Shown in the admin list;
+// players are not told, the entry simply fails to play as before.
+function musicFilePath(t) {
+  var f = String((t && t.file) || '');
+  if (!t || t.stream || f.indexOf('/music/') !== 0) return '';
+  var b = path.basename(f);
+  return /^[A-Za-z0-9_.-]+\.mp3$/i.test(b) ? path.join(MUSIC_DIR, b) : '';
+}
+function musicFileMissing(t) {
+  var p = musicFilePath(t);
+  if (!p) return false;
+  try { return !fs.statSync(p).isFile(); } catch (e) { return true; }
+}
+// The existing entry (built-in or admin) whose file a replace upload targets:
+// a track with a file under /music/, never a radio.
+function musicReplaceTarget(id) {
+  id = String(id || '');
+  if (!id) return null;
+  var all = musicBuiltins().concat(musicAdminTracks());
+  for (var i = 0; i < all.length; i++) if (all[i] && all[i].id === id && musicFilePath(all[i])) return all[i];
+  return null;
 }
 // ── Badge NEW ──────────────────────────────────────────────────────────
 // Date d'ajout d'une entrée : `addedAt` (posé à l'ajout depuis web.9) ; pour
@@ -13845,7 +13871,12 @@ function handleAdmin(req, res, reqPathOnly, query) {
   if (reqPathOnly === '/admin/music-upload-begin' && req.method === 'POST') {
     return readJsonBody(req, function (d) {
       if (!hasScope('music', query, d && d.token)) return adminJson(res, 403, { ok: false, error: STATS_ADMIN_TOKEN ? 'forbidden' : 'admin disabled (no token set)' });
-      var title = musicStr(d && d.title, 120);
+      // web.21: { replace: <id> } puts a new MP3 under an existing entry's file
+      // name (title, plays, votes, favourites kept) — no new entry, no title.
+      var replaceId = d && d.replace ? String(d.replace) : '';
+      var target = replaceId ? musicReplaceTarget(replaceId) : null;
+      if (replaceId && !target) return adminJson(res, 404, { ok: false, error: 'unknown track (or a radio): ' + replaceId.slice(0, 64) });
+      var title = target ? (target.title || target.id) : musicStr(d && d.title, 120);
       if (!title) return adminJson(res, 400, { ok: false, error: 'title required' });
       var size = parseInt(d && d.size, 10);
       if (!(Number.isInteger(size) && size > 0 && size <= MAX_UPLOAD)) return adminJson(res, 400, { ok: false, error: 'bad size (max 25 MB)' });
@@ -13856,7 +13887,13 @@ function handleAdmin(req, res, reqPathOnly, query) {
       try { fs.writeFileSync(tmp, Buffer.alloc(0)); } catch (e) { return adminJson(res, 500, { ok: false, error: 'temp write failed' }); }
       _mzSessions[uid] = {
         tmp: tmp, size: size, got: 0, next: 0, touched: Date.now(),
-        fields: { title: title, artist: d && d.artist, credit: d && d.credit, licenseUrl: d && d.licenseUrl, license: d && d.license, source: d && d.source, sourceUrl: d && d.sourceUrl }
+        fields: { title: title, artist: d && d.artist, credit: d && d.credit, licenseUrl: d && d.licenseUrl, license: d && d.license, source: d && d.source, sourceUrl: d && d.sourceUrl },
+        replace: target ? target.id : '',
+        // The local file's own date (File.lastModified), used as the MP3 date
+        // when the replaced file is gone: an entry with no `addedAt` takes its
+        // NEW badge date from the MP3, and « now » would flag every re-uploaded
+        // old track as new for weeks.
+        mtime: (function (m) { m = Number(m); return (m > 946684800000 && m <= Date.now()) ? m : 0; })(d && d.mtime)
       };
       return adminJson(res, 200, { ok: true, uid: uid, chunkMax: MZ_CHUNK_MAX });
     });
@@ -13889,6 +13926,20 @@ function handleAdmin(req, res, reqPathOnly, query) {
       try { fs.rmSync(ss.tmp, { force: true }); } catch (e) {}
       if (!buf || buf.length !== ss.size) return adminJson(res, 400, { ok: false, error: 'incomplete upload (' + (buf ? buf.length : 0) + '/' + ss.size + ' bytes)' });
       if (!isMp3(buf)) return adminJson(res, 400, { ok: false, error: 'not an MP3 file' });
+      if (ss.replace) {
+        // Resolved again: the entry may have been removed during the upload.
+        var rt = musicReplaceTarget(ss.replace), rp = musicFilePath(rt);
+        if (!rt || !rp) return adminJson(res, 404, { ok: false, error: 'track removed during the upload' });
+        var keepMs = 0;
+        try { keepMs = Math.round(fs.statSync(rp).mtimeMs) || 0; } catch (e) {}   // file still there: keep its date
+        if (!keepMs) keepMs = ss.mtime || 0;
+        try { fs.mkdirSync(MUSIC_DIR, { recursive: true }); fs.writeFileSync(rp + '.part', buf); fs.renameSync(rp + '.part', rp); }
+        catch (e) { return adminJson(res, 500, { ok: false, error: 'write failed' }); }
+        if (keepMs) { try { fs.utimesSync(rp, keepMs / 1000, keepMs / 1000); } catch (e) {} }
+        _musicMtime.delete(String(rt.file || ''));
+        console.log('[admin] music file replaced: ' + rt.id + ' (' + buf.length + ' bytes)');
+        return adminJson(res, 200, { ok: true, id: rt.id, title: rt.title || rt.id, replaced: true });
+      }
       var r = musicRegisterTrack(ss.fields, buf);
       if (r.error) return adminJson(res, 500, { ok: false, error: r.error });
       return adminJson(res, 200, { ok: true, id: r.id, title: r.title });

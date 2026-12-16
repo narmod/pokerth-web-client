@@ -3680,9 +3680,9 @@
   var MZ_CHUNK=700*1024;
   function mzMeta(title){ return { title:title, artist:($('mzArtist').value||'').trim(), credit:($('mzCredit').value||'').trim(), licenseUrl:($('mzLicenseUrl').value||'').trim(), token:tok() }; }
   function mzDoneOk(d){ mzProgHide(); mzSay('Added: '+d.title+' \u2014 it now appears in the players\u2019 music panel.','ok'); $('mzTitle').value='';$('mzArtist').value='';$('mzCredit').value='';$('mzLicenseUrl').value=''; if($('mzUrl'))$('mzUrl').value=''; mzRefresh(); }
-  function mzUploadChunked(f,title){
+  function mzUploadChunked(f,title,metaIn,onOk){
     mzSay('Uploading \u201c'+f.name+'\u201d in chunks\u2026'); mzProg(0);
-    var meta=mzMeta(title); meta.size=f.size;
+    var meta=metaIn||mzMeta(title); meta.size=f.size;
     api('/admin/music-upload-begin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(meta)})
       .then(function(r){return r.json();}).then(function(d){
         if(!d||!d.ok){ mzProgHide(); mzSay('Failed: '+((d&&d.error)||'begin error'),'err'); return; }
@@ -3690,7 +3690,7 @@
         function next(){
           if(off>=f.size){
             api('/admin/music-upload-finish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,token:tok()})})
-              .then(function(r){return r.json();}).then(function(d2){ if(d2&&d2.ok)mzDoneOk(d2); else { mzProgHide(); mzSay('Failed: '+((d2&&d2.error)||'finish error'),'err'); } })
+              .then(function(r){return r.json();}).then(function(d2){ if(d2&&d2.ok)(onOk||mzDoneOk)(d2); else { mzProgHide(); mzSay('Failed: '+((d2&&d2.error)||'finish error'),'err'); } })
               .catch(function(){ mzProgHide(); mzSay('Upload failed \u2014 network error at finish.','err'); });
             return;
           }
@@ -3705,6 +3705,20 @@
         next();
       })
       .catch(function(){ mzProgHide(); mzSay('Upload failed \u2014 network error.','err'); });
+  }
+  // web.21: put a new MP3 under an EXISTING track (built-in or added): same id,
+  // title, plays, votes and favourites. For a file lost on the way (server move
+  // of 15/12: the list came along, the MP3s did not) or a better encoding.
+  // Always the chunked path; the file's own date goes along for the NEW badge.
+  function mzReplace(p){
+    var fi=document.createElement('input'); fi.type='file'; fi.accept='.mp3,audio/mpeg';
+    fi.addEventListener('change',function(){
+      var f=fi.files&&fi.files[0]; if(!f) return;
+      if(!/\.mp3$/i.test(f.name) && f.type!=='audio/mpeg'){ mzSay('Choose an .mp3 file.','err'); return; }
+      mzUploadChunked(f,p.title||p.id,{replace:p.id,mtime:f.lastModified||0,token:tok()},function(d){
+        mzProgHide(); mzSay('File replaced: '+(d.title||p.id)+' \u2014 players get it on the next play.','ok'); mzRefresh(); });
+    });
+    fi.click();
   }
   function mzImport(){
     var u=($('mzUrl').value||'').trim();
@@ -3830,6 +3844,7 @@
       if(!on)row.classList.add('off');
       row.innerHTML='<div class="nm"><b></b><span></span></div>';
       row.querySelector('b').textContent=p.title||p.id; row.querySelector('span').textContent=(p.artist||'')+(p.artist?' \u00b7 ':'')+p.id+(p.stream?' \u00b7 \ud83d\udcfb LIVE':'')+(p.builtin?' \u00b7 built-in':'');
+      if(p.missing){ var mb=document.createElement('span'); mb.className='mzmiss'; mb.textContent='\u26a0 MP3 missing'; mb.title='No file on this server: players cannot play it. Use \u201cReplace file\u201d to upload it again.'; mb.style.cssText='color:var(--err-text,#e5484d);font-weight:600;margin-left:6px'; row.querySelector('.nm').appendChild(mb); }
       if(arr.length>1){
         var np=document.createElement('input');
         np.type='number'; np.min='1'; np.max=String(arr.length); np.step='1';
@@ -3847,6 +3862,7 @@
       var up=document.createElement('button'); up.className='use'; up.textContent='\u25B2'; up.title='Move up'; up.style.cssText='padding:6px 9px'; if(pi===0)up.disabled=true; up.addEventListener('click',function(){ mzMove(p.id,-1,arr); }); row.appendChild(up);
       var dn=document.createElement('button'); dn.className='use'; dn.textContent='\u25BC'; dn.title='Move down'; dn.style.cssText='padding:6px 9px'; if(pi===arr.length-1)dn.disabled=true; dn.addEventListener('click',function(){ mzMove(p.id,1,arr); }); row.appendChild(dn);
       // (les déplacements restent DANS l'onglet affiché ; l'ordre global est préservé)
+      if(!p.stream){ var rf=document.createElement('button'); rf.className='use'; rf.textContent='Replace file'; rf.title='Upload a new MP3 for this track \u2014 title, plays, votes and favourites are kept'; rf.addEventListener('click',function(){ mzReplace(p); }); row.appendChild(rf); }
       if(!p.builtin){ var ed=document.createElement('button'); ed.className='use'; ed.textContent='Edit'; ed.addEventListener('click',function(){ mzEditId=p.id; mzRenderList(mzAll); }); row.appendChild(ed); var del=document.createElement('button'); del.className='del'; del.textContent='Remove'; del.addEventListener('click',function(){mzRemove(p.id,p.title||p.id);}); row.appendChild(del); }
       el.appendChild(row); });
     if(!_mShown) el.innerHTML='<div class="empty">No entry matches the filter.</div>'; }
@@ -3855,12 +3871,13 @@
     var box=$('mzTiles'); if(!box) return;
     var T=mzAll.filter(function(p){ return !p.stream; }), R=mzAll.filter(function(p){ return !!p.stream; });
     var tOn=T.filter(function(p){ return p.active!==false; }).length, rOn=R.filter(function(p){ return p.active!==false; }).length;
+    var tMiss=T.filter(function(p){ return p.missing; }).length;
     var plays=0, up=0, dn=0;
     T.forEach(function(p){ plays+=mzPlays[p.id]||0; });
     var fv=0; mzAll.forEach(function(p){ var v=mzVotes[p.id]||{}; up+=v.up||0; dn+=v.down||0; fv+=mzFavs[p.id]||0; });
     var en=$('mzEnabled')&&$('mzEnabled').value==='1';
     var X=[['Player',en?'On':'Off',en?'in every player menu':'hidden, /music/* answers 404',en?'var(--ok-text)':'var(--muted)'],
-           ['Tracks',tOn+'<small class="ovof"> / '+T.length+'</small>',(T.length-tOn)+' hidden','var(--accent)'],
+           ['Tracks',tOn+'<small class="ovof"> / '+T.length+'</small>',(T.length-tOn)+' hidden'+(tMiss?' \u00b7 \u26a0 '+tMiss+' MP3 missing':''),'var(--accent)'],
            ['Radios',rOn+'<small class="ovof"> / '+R.length+'</small>',(R.length-rOn)+' hidden','var(--m-lan)'],
            ['Plays',mzPlaysKnown?plays.toLocaleString():'\u2014',mzVotesKnown?('votes \u25B2 '+up+' \u00b7 \u25BC '+dn+(mzFavsKnown?' \u00b7 \u2605 '+fv:'')):'tracks started by players','var(--warn-text)']];
     box.innerHTML=X.map(function(t){ return '<div class="ovmode" style="--mc:'+t[3]+'"><span class="ovmh"><span>'+t[0]+'</span></span><b class="ovmn">'+t[1]+'</b><span class="ovms">'+t[2]+'</span></div>'; }).join('');
