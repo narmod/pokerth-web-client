@@ -5208,8 +5208,20 @@ const App = (() => {
   // peut pas l'atteindre. On ouvre un second WebSocket minimal vers le proxy
   // (?notify=1) qui ne transporte QUE les trames texte NOTICE:/INFO:.
   // Reconnexion silencieuse (15 s) tant que le canal est demandé.
+  // web.20: delay before redialling the notify channel. A socket that dies
+  // young (< 60 s, e.g. a network that drops the heartbeat ping/pong: the
+  // proxy then kills it after ~24 s) doubles the wait, up to 10 min; one that
+  // lived 2 min or more brings it back to 15 s. Logs of 16/12: three training
+  // tabs redialled every 40 s all night (~280 attaches/h).
+  function _notifyNextDelay(prev, livedMs) {
+    var base = 15000, cap = 600000;
+    if (livedMs >= 120000) return base;
+    if (livedMs < 60000) return Math.min(Math.max(prev || base, base) * 2, cap);
+    return Math.max(prev || base, base);
+  }
   function _closeNotifyWS() {
     S._notifyUrl = '';
+    S._notifyDelay = 0;
     if (S._notifyTimer) { clearTimeout(S._notifyTimer); S._notifyTimer = null; }
     if (S._notifyWS) { try { S._notifyWS.onclose = null; S._notifyWS.close(); } catch (e) {} S._notifyWS = null; }
   }
@@ -5231,6 +5243,8 @@ const App = (() => {
       try { sck = new WebSocket(S._notifyUrl); } catch (e) {}
       if (!sck) { S._notifyTimer = setTimeout(dial, 30000); return; }
       S._notifyWS = sck;
+      var openedAt = 0;
+      sck.onopen = function () { openedAt = Date.now(); };
       sck.onmessage = function (e) {
         if (typeof e.data !== 'string') return;
         if (window._pthMusicLive && window._pthMusicLive.ctl(sck, e.data)) return;
@@ -5240,7 +5254,9 @@ const App = (() => {
       sck.onclose = function () {
         if (sck !== S._notifyWS) return;
         S._notifyWS = null;
-        if (S._notifyUrl) S._notifyTimer = setTimeout(dial, 15000);
+        // First wait 15 s, as before; then _notifyNextDelay (never opened = died young).
+        S._notifyDelay = S._notifyDelay ? _notifyNextDelay(S._notifyDelay, openedAt ? Date.now() - openedAt : 0) : 15000;
+        if (S._notifyUrl) S._notifyTimer = setTimeout(dial, S._notifyDelay);
       };
     })();
   }
@@ -12895,7 +12911,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.19'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.20'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

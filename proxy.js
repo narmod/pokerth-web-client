@@ -17587,7 +17587,11 @@ wss.on('connection', (ws, req) => {
     ws._bcMode = _nMode === 'offline' ? 'offline' : (_nMode === 'arcade' ? 'arcade' : 'pthnet');
     ws._notify = true; ws._nid = ++_sessSeq;
     ws._game = '';
-    console.log('[i] Notify-only client attached (' + ws._bcMode + ', ' + wss.clients.size + ' ws total)');
+    // web.20: masked address + browser + client version, so a socket that
+    // keeps dying on the heartbeat can be told apart in the log (16/12: three
+    // training tabs redialling every 40 s, all night, none identifiable).
+    console.log('[i] Notify-only client attached (' + ws._bcMode + ', ' + wss.clients.size + ' ws total) — '
+      + _maskIp(ws._ip) + ' ' + _uaPick(UA_BROWSER, ws._ua || '') + (ws._ver ? ' ' + ws._ver : ''));
     if (_restartAt > Date.now() && _restartNotice) { try { ws.send(_restartNotice); } catch (e) {} }
     try { ws.send(MLIVE_FRAME); } catch (e) {}
     // Entrant : « M:<tab>:<id> », ce que joue le lecteur de musique (tous
@@ -17719,7 +17723,9 @@ const _heartbeatTimer = setInterval(() => {
       // bien en deçà de la grâce de session et des timeouts amont.
       ws._hbMisses = (ws._hbMisses || 0) + 1;
       if (ws._hbMisses >= HEARTBEAT_MAX_MISSES) {
-        console.log('[-] Heartbeat timeout (' + ws._hbMisses + ' missed) → terminating dead client');
+        console.log('[-] Heartbeat timeout (' + ws._hbMisses + ' missed) → terminating dead client'
+          + ' (' + (ws._notify ? 'notify ' + (ws._bcMode || '') : 'bridge') + ', ' + _maskIp(ws._ip)
+          + ', ' + Math.round((Date.now() - (ws._startedAt || Date.now())) / 1000) + 's)');
         try { ws.terminate(); } catch (_) {}  // → ws.on('close') → grâce (session) ou destroy
         return;
       }

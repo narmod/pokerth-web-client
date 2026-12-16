@@ -68,6 +68,13 @@ highlights below.
   « game » while the banner says « tournament »; in all 82 non-French catalogues they now reuse the banner's own
   `endGameTitleEnd` wording (en: « Tournament over! », « Only one player left — ending the tournament. »). French
   unchanged (« Partie terminée » on both already).
+- **Notify-only channel no longer redials every 40 s** (`web.20`) — logs of 16/12: 2 991 notify attaches and 2 135
+  heartbeat kills in 10.6 h (588 attaches on 08/12), flat all night: about three training tabs whose ping/pong never
+  reached the proxy (a middlebox dropping control frames), killed ~24 s after each attach and redialled 15 s later.
+  `_openNotifyWS` (pokerth.js) now backs off: first wait 15 s, then doubled while sockets die young (< 60 s), up to
+  10 min, back to 15 s after one that lived 2 min (≈ 6 attaches/h instead of 90 for such a tab). proxy.js: the attach
+  line names the masked address, browser and client version; the heartbeat line says notify or bridge, with masked
+  address and socket age. Test `test-notify-backoff` (12).
 - **Stale code cache after a long absence** (`web.17`) — error export 14/12: `misc.mjs` « does not provide an export
   named '_waitingSeat' » (Chrome) / « Importing binding name '_waitingSeat' is not found » (Safari), 4 players. The
   export exists since `web.150`: a returning player's old service worker served its stale `misc.mjs` while
