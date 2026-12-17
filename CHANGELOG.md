@@ -70,6 +70,11 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Home-page search snippet showed the privacy policy again** (`web.23`) — Google (17/12, English and French
+  results) ignored the meta description and quoted the « Who runs this » paragraph of the in-app privacy page,
+  which is in the served HTML of `/` (hidden until opened) and is by far its longest text. The web.157 fix (headings
+  `<h3>`) only took it out of the outline. `#privacy-page` now carries `data-nosnippet`: still indexed and readable,
+  never quoted as the snippet. Nothing visible changes; `/privacy` keeps its own snippet. `test-seo-geo` +2.
 - **Wrong winner on the end-of-game banner** (`web.19`) — forum report 14/12: a 2nd-place finisher, a 4th-place player
   still seated, or (as a spectator) a player knocked out earlier was shown « You won the tournament! » / as the winner,
   sometimes as a second banner right after the correct one. Cause: the « only one player left » fallback of

@@ -2,7 +2,8 @@
 // What assistants and AI crawlers read (GEO, web.157). Most AI fetchers run no
 // JavaScript, so the raw HTML has to say what the site is:
 //   1. the home page summary is a <noscript> fallback, never off-viewport text,
-//      and the in-app privacy overlay no longer supplies the page's <h2> outline;
+//      and the in-app privacy overlay no longer supplies the page's <h2> outline
+//      nor, being data-nosnippet (web.23), the home page's search snippet;
 //   2. /llms-full.txt carries every guide page in Markdown, behind the same
 //      gate as /llms.txt (SEO on and AI crawlers allowed), and /llms.txt links it;
 //   3. the app entity's sameAs names the PokerTH Wikidata item and Wikipedia;
@@ -46,6 +47,7 @@ try {
     ok(h.indexOf('left:-9999px') === -1, `/${q}: no off-viewport text`);
     ok(!/<h2 data-i18n="pv/.test(h) && (h.match(/<h3 data-i18n="pv\w+H">/g) || []).length === 7, `/${q}: privacy overlay headings are <h3>, not the page outline`);
     ok((h.match(/<h1[\s>]/g) || []).length === 1, `/${q}: still exactly one <h1>`);
+    ok(/<div id="privacy-page"[^>]*\bdata-nosnippet\b/.test(h), `/${q}: in-app privacy text is data-nosnippet (never the home-page search snippet)`);
   }
   // 2. llms-full.txt
   const full = await on.get('/llms-full.txt');
