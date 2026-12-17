@@ -172,6 +172,10 @@ highlights below.
   Reported on the forum (t=1223, p=17584).
 
 ### Changed
+- **Snugger hood in the avatar studio** (`web.24`) — the `hood` hat (`avatar-parts/extras.mjs`) is redrawn as a hoodie
+  hood: it hugs the skull, narrows at the cheeks and rests on the shoulders instead of draping wide like a veil. The
+  face opening is tighter (`hoodHole` ×1.08/1.07, was ×1.17/1.15); id unchanged, so saved recipes keep working and
+  simply get the new look. Test `test-avatar-studio.mjs` follows the new outline.
 - **Favourites become a playlist** (`web.8`) — no third tab: **Playlists | Radios**, and under Playlists a selector
   (`sel-wrap`, shown with the list) picks the playlist. One registry, `_playlists()` in `music.mjs`:
   `{ id, icon, key/fb, ids }` — « All tracks » (whole catalogue, custom order, ↑/↓) and « Favourites » (starring

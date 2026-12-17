@@ -1,4 +1,7 @@
-2026-12-17 version 2.1.12-web.22 (current series):
+2026-12-17 version 2.1.12-web.24 (current series):
+- improvement: avatar studio: the hood is now a real hoodie hood, snug around the head and resting on the shoulders (it used to look like a veil)
+
+2026-12-17 version 2.1.12-web.22:
 - new: « New cards notification » in Advanced options → Sound, as in the official client: the sound of your two new cards at the start of a hand has its own switch
 - improvement: that sound now plays only when you are dealt in, no longer while you watch a table or after you are knocked out, and only once per hand
 

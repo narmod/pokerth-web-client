@@ -80,7 +80,7 @@ const EARS = [
 ];
 
 // ── Hats (drawn over the hair, fitted to the ear-level width) ────────────
-function hoodHole(L) { return _headScaled(L.k || 0, 1.17, 1.15, 100, 108); }
+function hoodHole(L) { return _headScaled(L.k || 0, 1.08, 1.07, 100, 104); } // 2.1.12-web.24: snugger opening
 const HATS = [
   { id: 'none', draw: function () { return ''; } },
   { id: 'cap', covers: true, draw: function (ctx) {
@@ -128,11 +128,12 @@ const HATS = [
     back: function (ctx, r, L) { return '<path d="' + hoodHole(L) + '" fill="#1c1e23"/>'; }, // the hood's dark inside, behind the hair and the head
     draw: function (ctx, r, L) {
       var hole = hoodHole(L);
-      return '<g data-fit="1"><path d="M18 200 Q14 116 38 58 Q56 12 100 8 Q144 12 162 58 Q186 116 182 200 L154 200 Q146 176 100 170 Q54 176 46 200z ' + hole + '" fill-rule="evenodd" fill="' + ctx.v('#2a2d33') + '"/>'
-        + '<path d="' + hole + '" fill="none" stroke="#1c1e23" stroke-width="5" opacity=".55"/>'
-        + '<path d="' + hole + '" fill="none" stroke="#3d414a" stroke-width="2.4"/>'
-        + '<path d="M46 60 Q40 100 44 150 M154 60 Q160 100 156 150" stroke="#1c1e23" stroke-width="1.6" fill="none" opacity=".5"/>'
-        + '<path d="M88 176 L84 198 M112 176 L116 198" stroke="#eef1f4" stroke-width="2.2" stroke-linecap="round"/></g>';
+      // 2.1.12-web.24: snug hoodie hood — hugs the skull, narrows at the cheeks, then rests on the shoulders (the old wide drape read as a veil)
+      return '<g data-fit="1"><path d="M100 16 Q164 18 166 88 Q168 132 150 160 Q166 176 176 200 L24 200 Q34 176 50 160 Q32 132 34 88 Q36 18 100 16z ' + hole + '" fill-rule="evenodd" fill="' + ctx.v('#2a2d33') + '"/>'
+        + '<path d="' + hole + '" fill="none" stroke="#1c1e23" stroke-width="4" opacity=".5"/>'
+        + '<path d="' + hole + '" fill="none" stroke="#3d414a" stroke-width="2.2"/>'
+        + '<path d="M100 18 Q100 30 100 34" stroke="#1c1e23" stroke-width="1.6" opacity=".5"/>'
+        + '<path d="M90 170 L87 196 M110 170 L113 196" stroke="#eef1f4" stroke-width="2.2" stroke-linecap="round"/></g>';
     } },
   { id: 'stetson', covers: true, draw: function (ctx) { // black, outlaw
     return '<path d="M20 78 Q100 100 180 78 Q166 66 140 64 L60 64 Q34 66 20 78z" fill="' + ctx.v('#1e1e22') + '"/>'
