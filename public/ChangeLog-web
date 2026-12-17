@@ -1,4 +1,8 @@
-2026-12-14 version 2.1.12-web.19 (current series):
+2026-12-17 version 2.1.12-web.22 (current series):
+- new: « New cards notification » in Advanced options → Sound, as in the official client: the sound of your two new cards at the start of a hand has its own switch
+- improvement: that sound now plays only when you are dealt in, no longer while you watch a table or after you are knocked out, and only once per hand
+
+2026-12-14 version 2.1.12-web.19:
 - bugfix: the end-of-game banner now always names the real winner; a player knocked out earlier who stays at the table (or watches as a spectator) no longer sees a second banner saying they won the tournament
 - improvement: the chat now says « Tournament over! » at the end of a game, the same word as the end-of-game banner
 

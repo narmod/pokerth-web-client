@@ -507,6 +507,7 @@ function openAdvancedOptions() {
   try { var _li = document.getElementById('adv-loginterval'); if (_li) _li.value = String(_getLogIntervalIdx()); } catch (e) {}
   sync('adv-zoomfollow', 'zoom_follow', true); // défaut QML : suivi actif quand le zoom l'est
   sync('adv-snd-actions', 'snd_actions', true);
+  sync('adv-snd-deal', 'snd_deal', true);
   sync('adv-snd-lobby', 'snd_lobby', true);
   sync('adv-snd-net', 'snd_net', true);
   sync('adv-snd-blinds', 'snd_blinds', true);
@@ -976,10 +977,11 @@ function _cfgCollectWebSettings(withNotes) {
   out.DisableSplashScreenOnStartup = B('splash', true) ? 0 : 1;  // clé officielle inversée (1 = pas de splash)
   // Sons (catégories officielles)
   out.PlayGameActions             = B('snd_actions', true);
+  out.PlayDealCardsNotification   = B('snd_deal', true);
   out.PlayLobbyChatNotification   = B('snd_lobby', true);
   out.PlayNetworkGameNotification = B('snd_net', true);
   out.PlayBlindRaiseNotification  = B('snd_blinds', true);
-  out.PlaySoundEffects = (out.PlayGameActions || out.PlayLobbyChatNotification || out.PlayNetworkGameNotification || out.PlayBlindRaiseNotification) ? 1 : 0;
+  out.PlaySoundEffects = (out.PlayGameActions || out.PlayDealCardsNotification || out.PlayLobbyChatNotification || out.PlayNetworkGameNotification || out.PlayBlindRaiseNotification) ? 1 : 0;
   // Styles (noms transportés tels quels — pas forcément identiques entre clients)
   var tbl = _cfgLs('pth_table');    if (tbl) out.QmlGameTableStyle = tbl;
   var dck = _cfgLs('pth_deck');     if (dck) out.QmlCardDeckStyle  = dck;
@@ -1255,6 +1257,7 @@ function _cfgApplyImported(cfg) {
   setB('poker_en', 'DontTranslateInternationalPokerStringsFromStyle');
   if (S.DisableSplashScreenOnStartup != null) setAdvOpt('splash', num('DisableSplashScreenOnStartup') === 0);  // inversée
   setB('snd_actions', 'PlayGameActions');
+  setB('snd_deal', 'PlayDealCardsNotification');
   setB('snd_lobby', 'PlayLobbyChatNotification');
   setB('snd_net', 'PlayNetworkGameNotification');
   setB('snd_blinds', 'PlayBlindRaiseNotification');
@@ -1867,7 +1870,8 @@ var PTH_CFG_ADV_KEYS = {
   auto_leave: 'NetAutoLeaveGameAfterFinish', pause_hands: 'PauseBetweenHands',
   poker_en: 'DontTranslateInternationalPokerStringsFromStyle',
   splash: 'DisableSplashScreenOnStartup',
-  snd_actions: 'PlayGameActions', snd_lobby: 'PlayLobbyChatNotification',
+  snd_actions: 'PlayGameActions', snd_deal: 'PlayDealCardsNotification',
+  snd_lobby: 'PlayLobbyChatNotification',
   snd_net: 'PlayNetworkGameNotification', snd_blinds: 'PlayBlindRaiseNotification'
 };
 // The table preferences deserve the same protection as the toggles above: a
@@ -12911,7 +12915,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.21'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.22'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

@@ -17,6 +17,13 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **New cards notification** (`web.22`) — parity with upstream QML/widget `134265d` (16/12): the hole-card sound
+  (`dealtwocards`) gets its own switch in Advanced options › Sound (`pth_snd_deal`, on by default), exported/imported
+  as `PlayDealCardsNotification` in config.xml and counted in `PlaySoundEffects`. It no longer follows the
+  game-actions switch (flop/turn/river clicks still do), plays only when I am dealt in (not as a spectator, not once
+  bust — same rule as QML `onDealHoleCards`), and once per hand: the sample already holds two cards, it used to be
+  played twice 120 ms apart. New `notifyHoleCards()` in `sounds.mjs`; label in all 83 languages (upstream `.ts`
+  wording where it exists), one help sentence in the 56 help languages; `test-sounds` +2.
 - **Admin › Music: « Replace file » and « MP3 missing »** (`web.21`) — after the server move of 15/12 the music
   catalogue came along but the MP3s did not (they live outside git, `/public/music/*.mp3`): every play failed, plays
   fell from ~400/day to 0. The admin upload could only create a NEW entry (new id, plays/votes/favourites left on the

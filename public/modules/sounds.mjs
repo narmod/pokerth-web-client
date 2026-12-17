@@ -70,8 +70,10 @@ function setSoundVolume(v) {
 }
 
 // ─── Catégories de sons (parité réglages Sound du client QML, bible §14) ──
-// 4 interrupteurs indépendants, ACTIFS par défaut (valeur absente = on) :
-//   pth_snd_actions — actions de jeu (fold…all-in, deal, yourturn)
+// 5 interrupteurs indépendants, ACTIFS par défaut (valeur absente = on) :
+//   pth_snd_actions — actions de jeu (fold…all-in, flop/turn/river, yourturn)
+//   pth_snd_deal    — nouvelles cartes fermées (PlayDealCardsNotification,
+//                     upstream 134265d) : seulement si je suis servi
 //   pth_snd_blinds  — hausse des blinds (level 1/2/3)
 //   pth_snd_lobby   — notification du chat lobby
 //   pth_snd_net     — partie réseau (joueur connecté, partie prête)
@@ -368,6 +370,16 @@ function notifyCard() {
   if (!sndCat('actions')) return;
   if (_playSample('deal')) return;
   playTone(1200, 0.04, 0.12);
+}
+// New hole cards dealt to me (QML onDealHoleCards, upstream 134265d): its own
+// switch « New cards notification » (pth_snd_deal / PlayDealCardsNotification),
+// not the game-actions one. The caller checks that I am dealt in. The sample
+// already holds two cards, so it plays once; the synth fallback clicks twice.
+function notifyHoleCards() {
+  if (!sndCat('deal')) return;
+  if (_playSample('deal')) return;
+  playTone(1200, 0.04, 0.12);
+  setTimeout(function() { playTone(1200, 0.04, 0.12); }, 120);
 }
 function notifyAction(kind) {
   // Action d'un joueur (Check, Call, Bet) : un « toc » bref et discret. Monté
@@ -847,7 +859,7 @@ _loadCustomSamples();
 // ─── Modern ES module exports ───────────────────────────────────────────
 export {
   getAudioCtx, playTone, playActionSound, resetBlindRaises,
-  notifyCard, notifyAction, notifyFold, notifyRaise, notifyAllIn,
+  notifyCard, notifyHoleCards, notifyAction, notifyFold, notifyRaise, notifyAllIn,
   notifyMyTurn, notifyWinner, notifyBigWin, notifyChat, notifyBlindsUp,
   notifyPlayerConnected, notifyGameReady, notifyLobbyChat,
   notifyTick, notifyTickFinal,
@@ -860,6 +872,7 @@ export {
 window.getAudioCtx   = getAudioCtx;
 window.playTone      = playTone;
 window.notifyCard    = notifyCard;
+window.notifyHoleCards = notifyHoleCards;
 window.notifyAction  = notifyAction;
 window.notifyFold    = notifyFold;
 window.notifyRaise   = notifyRaise;
@@ -903,7 +916,7 @@ window.SOUNDS = {
   sampleNames, hasCustomSample, customSampleInfo,
   setCustomSample, clearCustomSample, clearAllCustomSamples, previewSample,
   getAudioCtx, playTone, playActionSound, resetBlindRaises,
-  notifyCard, notifyAction, notifyFold, notifyRaise, notifyAllIn,
+  notifyCard, notifyHoleCards, notifyAction, notifyFold, notifyRaise, notifyAllIn,
   notifyMyTurn, notifyWinner, notifyBigWin, notifyChat, notifyBlindsUp,
   notifyPlayerConnected, notifyGameReady, notifyLobbyChat,
   notifyTick, notifyTickFinal,

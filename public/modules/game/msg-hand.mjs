@@ -634,12 +634,12 @@ function onHandStart(sub) {
     var startMon = (S.seatData[S.myId]||{}).money || 0;
     if (!S._statsInited && startMon > 0) initStats(startMon);
     // Sons + animations deal
+    // New-cards sound only when I am dealt in (QML onDealHoleCards): no cards
+    // for a spectator, cleared above once I am bust.
+    var _dealtIn = !S._amSpectator && S.myCards[0] != null && S.myCards[1] != null;
     setTimeout(function(){
       // Guarded: sounds.mjs may have failed to load (transient network cut)
-      if (typeof window.notifyCard === 'function') {
-        window.notifyCard();
-        setTimeout(window.notifyCard, 120);
-      }
+      if (_dealtIn && typeof window.notifyHoleCards === 'function') window.notifyHoleCards();
       window.animateDealMyCards();
     }, 250);
     var hs = document.getElementById('hand-strength');

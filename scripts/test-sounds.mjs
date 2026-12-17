@@ -116,6 +116,18 @@ oscCount = 0;
 S.notifyCard();
 eq(oscCount, 1, 'actions category back on restores it');
 
+// ── 7. New cards notification: its own switch (upstream 134265d) ──────────
+localStorage.setItem('pth_snd_actions', '0');
+oscCount = 0;
+S.notifyHoleCards();
+eq(oscCount, 1, 'new-cards sound does not follow the actions switch');
+localStorage.setItem('pth_snd_actions', '1');
+localStorage.setItem('pth_snd_deal', '0');
+oscCount = 0;
+S.notifyHoleCards();
+eq(oscCount, 0, 'new-cards switch off silences it');
+localStorage.removeItem('pth_snd_deal');
+
 // ── Blinds sounds fetched at the start of a game, not at boot (2.1.11-web.4) ──
 {
   const blinds = (list) => list.filter((u) => /blinds_raises_level[123]\.mp3$/.test(u));
