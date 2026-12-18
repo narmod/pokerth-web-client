@@ -9,7 +9,8 @@
  * collection under Characters › Rivals.
  *
  * Storage: localStorage 'pth_rivals' = JSON array of bot names (unknown names
- * are ignored, so a renamed or removed bot never breaks the list).
+ * are ignored, so a renamed or removed bot never breaks the list). It follows
+ * the account (union merge, pokerth.js _rivalsMergeIn) and the backup file.
  * Event: 'pth-rival-unlocked' { name, boss } on window, with the toast.
  */
 import { BOT_RIVAL } from './bot-faces.mjs';
@@ -54,6 +55,8 @@ export function rivalUnlock(name, delay) {
   if (s.has(name)) return false;
   s.add(name);
   try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch (e) { return false; }
+  // Saved now → account sync / backup pick it up at once (pokerth.js, web.27).
+  try { if (typeof window !== 'undefined' && window.dispatchEvent) window.dispatchEvent(new CustomEvent('pth-rivals-changed')); } catch (e) {}
   _toast(name, !!BOT_RIVAL[name].boss, delay);
   return true;
 }

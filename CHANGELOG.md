@@ -17,6 +17,11 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Won bot faces follow the account** (`web.27`) — `pth_rivals` joins the account settings sync (`/prefs-web`) and is
+  merged as a union like the trophies (`_rivalsMergeIn`: a face won anywhere is won everywhere; an older, empty or
+  corrupt value never removes one). Restoring a backup file merges it too instead of replacing it; the file already
+  carried the key. `rivals.mjs` fires `pth-rivals-changed` as soon as a face is saved, which marks the settings to
+  push. Help « Rivals » section updated in all 83 languages; `scripts/test-rivals.mjs` covers the merge.
 - **Win the rivals' faces — « Les Rivaux », step 2** (`web.26`) — the 25 new bot characters are locked in the avatar
   studio until won in training mode: a rival by knocking it out yourself (it busts in a hand where you win a share), a
   boss (one per play style) by winning a table it sits at. New `offline/rivals.mjs` (localStorage `pth_rivals`,

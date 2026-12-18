@@ -1157,10 +1157,12 @@ function _applyWebBackupRec(rec) {
   // Succès : FUSION cumulative — importer une vieille sauvegarde ne doit
   // jamais faire reculer la progression déjà acquise sur cet appareil.
   try { _achMergeIn(rec.keys); } catch (e) {}
+  try { _rivalsMergeIn(rec.keys); } catch (e) {}   // won bot faces: union too (web.27)
   try {
     Object.keys(rec.keys).forEach(function (k) {
       if (!/^pth_[A-Za-z0-9_]{1,60}$/.test(k) || _BACKUP_SKIP[k] || _BACKUP_NEVER.test(k)) return;
       if (_ACH_SYNC_KEYS.indexOf(k) >= 0) return;            // déjà fusionné
+      if (k === 'pth_rivals') return;                         // déjà fusionné (web.27)
       var v = rec.keys[k];
       if (typeof v !== 'string' || !_backupValueOk(k, v)) return;
       try { localStorage.setItem(k, v); n++; } catch (e) {}
@@ -1697,6 +1699,28 @@ function _musicFavMergeIn(o) {
     return !!st.mergeIn(o);
   } catch (e) { return false; }
 }
+// « Les Rivaux » (2.1.12-web.27): the bot faces won in training mode
+// (offline/rivals.mjs) follow the account like the trophies — merged as a
+// UNION, never overwritten: a face won anywhere is won everywhere.
+var _RIVALS_SYNC_KEYS = ['pth_rivals'];
+function _rivalsList(raw) {
+  var a = null;
+  try { a = (typeof raw === 'string') ? JSON.parse(raw) : raw; } catch (e) { return null; }
+  if (!Array.isArray(a)) return null;
+  return a.filter(function (x) { return typeof x === 'string' && x.length > 0 && x.length <= 40; }).slice(0, 200);
+}
+// Merges a remote / backup value into the local list. Returns true when the
+// local list holds names the remote one lacks (⇒ push so the account catches up).
+function _rivalsMergeIn(o) {
+  var raw = o ? o.pth_rivals : null;
+  if (typeof raw !== 'string' || raw.length > 20000) return false;
+  var theirs = _rivalsList(raw); if (!theirs) return false;
+  var mine = _rivalsList(_cfgLs('pth_rivals') || '[]') || [];
+  var set = {}, out = [];
+  mine.concat(theirs).forEach(function (n) { if (!set[n]) { set[n] = 1; out.push(n); } });
+  if (out.length !== mine.length) { try { localStorage.setItem('pth_rivals', JSON.stringify(out)); } catch (e) {} }
+  return out.length !== theirs.length;
+}
 var _cfgWebForcePush = false;   // le local était plus riche : repousser après fusion
 function _achNorm(k, v) {       // sérialisation stable (comparaisons fiables)
   try {
@@ -1775,6 +1799,10 @@ function _cfgWebCollect() {
     var v = _cfgLs(k);
     if (v != null && v.length <= 20000) o[k] = v;
   });
+  _RIVALS_SYNC_KEYS.forEach(function (k) {
+    var v = _cfgLs(k);
+    if (v != null && v.length <= 20000) o[k] = v;
+  });
   return o;
 }
 function _cfgWebDirty() {
@@ -1823,6 +1851,9 @@ function _cfgWebApply(o) {
   } catch (e) {}
   try {
     if (_musicFavMergeIn(o)) { _cfgWebForcePush = true; _cfgSyncPushSoon(1500); }
+  } catch (e) {}
+  try {
+    if (_rivalsMergeIn(o)) { _cfgWebForcePush = true; _cfgSyncPushSoon(1500); }
   } catch (e) {}
   // Même fusion que pour le config.xml : une clé modifiée ici depuis le dernier
   // envoi (elle diffère de l'instantané poussé) n'est PAS écrasée par le
@@ -2051,6 +2082,11 @@ window.cfgSyncToggle = function (el) {
 // Un succès vient d'être débloqué : programmer une remontée vers le compte
 // (no-op hors ligne — la progression partira à la prochaine connexion).
 window.addEventListener('pth-achievement', function () {
+  try { localStorage.setItem('pth_cfg_sync_dirty', '1'); } catch (e) {}
+  try { _cfgSyncPushSoon(3000); } catch (e) {}
+});
+// A bot face won in training (offline/rivals.mjs, web.27): same path as a trophy.
+window.addEventListener('pth-rivals-changed', function () {
   try { localStorage.setItem('pth_cfg_sync_dirty', '1'); } catch (e) {}
   try { _cfgSyncPushSoon(3000); } catch (e) {}
 });
@@ -12915,7 +12951,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.26'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.27'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

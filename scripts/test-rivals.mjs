@@ -84,5 +84,34 @@ function rig(bots) {
   ok(!threw && !rivalIsUnlocked('Fold Freddy'), 'no table / no winner: no throw, nothing unlocked');
 }
 
+// ── account sync + backup file (pokerth.js, web.27): union merge ──
+{
+  const fs = await import('fs');
+  const pjs = fs.readFileSync(path.join(root, 'public/pokerth.js'), 'utf8');
+  const body = (name) => { const h = pjs.indexOf('function ' + name + '('); if (h < 0) return ''; let i = pjs.indexOf('{', h), d = 0; for (let j = i; j < pjs.length; j++) { if (pjs[j] === '{') d++; else if (pjs[j] === '}') { d--; if (!d) return pjs.slice(h, j + 1); } } return ''; };
+  const ls = {}; const _cfgLs = k => (k in ls ? ls[k] : null);
+  const localStorage = { setItem: (k, v) => { ls[k] = String(v); }, getItem: _cfgLs };
+  const merge = Function('_cfgLs', 'localStorage', body('_rivalsList') + '\n' + body('_rivalsMergeIn') + '\nreturn _rivalsMergeIn;')(_cfgLs, localStorage);
+  ls.pth_rivals = JSON.stringify(['Nit Nelson', 'Big Slick']);
+  const push = merge({ pth_rivals: JSON.stringify(['Big Slick', 'Lucky Luna']) });
+  ok(JSON.parse(ls.pth_rivals).sort().join() === 'Big Slick,Lucky Luna,Nit Nelson', 'remote faces are added, local ones kept (union)');
+  ok(push === true, 'local had a face the account lacked → push back');
+  ok(merge({ pth_rivals: ls.pth_rivals }) === false, 'same list → nothing to push');
+  const before = ls.pth_rivals;
+  merge({ pth_rivals: '[]' }); merge({ pth_rivals: '{bad' }); merge({ pth_rivals: JSON.stringify([42, '<x>'.repeat(20)]) }); merge({});
+  ok(ls.pth_rivals === before, 'an older, empty or corrupt value never removes a face');
+  ok(/_RIVALS_SYNC_KEYS\.forEach/.test(body('_cfgWebCollect')), 'pth_rivals is sent with the account settings');
+  ok(/_rivalsMergeIn\(o\)/.test(body('_cfgWebApply')), 'and merged on arrival, not overwritten');
+  const rest = body('_applyWebBackupRec');
+  ok(/_rivalsMergeIn\(rec\.keys\)/.test(rest) && /k === 'pth_rivals'\) return/.test(rest), 'restoring a backup file merges the won faces instead of replacing them');
+  ok(!/pth_rivals/.test(pjs.slice(pjs.indexOf('var _BACKUP_SKIP'), pjs.indexOf('};', pjs.indexOf('var _BACKUP_SKIP')))), 'the backup file carries pth_rivals');
+  ok(/addEventListener\('pth-rivals-changed'/.test(pjs), 'a new face marks the settings to push');
+}
+{
+  let got = 0; dom.window.addEventListener('pth-rivals-changed', () => got++);
+  localStorage.clear(); rivalUnlock('Sticky Steve', 99999);
+  ok(got === 1, 'pth-rivals-changed fires as soon as a face is saved (before its toast)');
+}
+
 console.log(`${n - fail}/${n} passed`);
 process.exit(fail ? 1 : 0);
