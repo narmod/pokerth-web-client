@@ -1,4 +1,7 @@
-2026-12-18 version 2.1.12-web.27 (current series):
+2026-12-18 version 2.1.12-web.28 (current series):
+- bugfix: Chrome no longer offers to « save a password » named after your table while you play: the table password fields are no longer taken for a login form
+
+2026-12-18 version 2.1.12-web.27:
 - improvement: training mode: the bot faces you win now follow your account on every device, like the trophies, and travel in the backup file
 
 2026-12-18 version 2.1.12-web.26:

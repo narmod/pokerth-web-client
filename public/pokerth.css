@@ -5289,6 +5289,8 @@ body.spectator-nosend #g-actions .waiting-msg {
 .pp-label { font-size: var(--fs-2xs); color: var(--gold-dim); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 4px; }
 .pp-input { background: var(--field-bg); border: 1px solid var(--border); border-radius: 2px; color: var(--cream); padding: 9px 11px; font-family: var(--ff-mono); font-size: var(--fs-md); outline: none; width: 100%; }
 .pp-input:focus { border-color: var(--gold); }
+/* Masked table-password fields (type="text", see pokerth-client.html). */
+.pw-mask { -webkit-text-security: disc; }
 .pp-btns { display: flex; gap: var(--sp-3); }
 .pp-btns .btn-primary { flex: 1; padding: 9px; font-size: var(--fs-sm); }
 .pp-cancel { flex: 0 0 auto; background: transparent; border: 1px solid var(--border); color: var(--text); padding: 9px 16px; border-radius: 2px; cursor: pointer; font-family: var(--ff-mono); font-size: var(--fs-sm); }

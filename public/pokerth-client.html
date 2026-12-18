@@ -2585,7 +2585,7 @@ function _processAvatarFile(file) {
         </div>
         <div id="cf-password-row" class="cf-row cf-row-col" style="display:none">
           <label class="cf-lbl" data-i18n="tablePassword">Password:</label>
-          <input id="cf-password" class="cf-input" type="password" maxlength="64" placeholder="••••••">
+          <input id="cf-password" class="cf-input pw-mask" type="text" maxlength="64" placeholder="••••••" autocomplete="off" spellcheck="false" autocapitalize="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         </div>
 
         <!-- Spectateurs autorisés (toggle) -->
@@ -3306,13 +3306,18 @@ function _processAvatarFile(file) {
   </section>
 </div>
 
+<!-- Table passwords (create form + join prompt) are masked text fields, not
+     type="password": Chrome took the create-table form for a login form
+     (table name = "user name") and offered to save a password when the panel
+     closed. Browsers without -webkit-text-security fall back to password. -->
+<script>document.addEventListener('DOMContentLoaded',function(){try{if(!(window.CSS&&CSS.supports&&CSS.supports('-webkit-text-security','disc'))){var l=document.querySelectorAll('input.pw-mask');for(var i=0;i<l.length;i++)l[i].type='password';}}catch(e){}});</script>
 <!-- Password prompt modal -->
 <div id="password-prompt" style="display:none">
   <div class="pp-card">
     <div class="pp-title" id="pp-table-name">🔒</div>
     <div>
       <div class="pp-label" data-i18n="password">Password</div>
-      <input class="pp-input" id="pp-pass" type="password" placeholder="••••••••"
+      <input class="pp-input pw-mask" id="pp-pass" type="text" placeholder="••••••••" autocomplete="off" spellcheck="false" autocapitalize="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
              onkeydown="if(event.key==='Enter') joinWithPassword()">
     </div>
     <div class="pp-btns">

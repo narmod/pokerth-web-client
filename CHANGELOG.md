@@ -89,6 +89,11 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Chrome « Save password? » during games** (`web.28`) — reported by ollika (ranked games, Chrome): the bubble showed
+  the table name (« Table de ollika ») as user name. Chrome read the create-table form as a login form (`cf-name` text
+  field + `cf-password`) and fired its save prompt when the panel closed. `cf-password` and the join prompt `pp-pass`
+  are now `type="text"` masked with `-webkit-text-security: disc` (class `.pw-mask`), `autocomplete="off"` plus the
+  usual password-manager ignore attributes; browsers without that CSS property fall back to `type="password"`.
 - **Home-page search snippet showed the privacy policy again** (`web.23`) — Google (17/12, English and French
   results) ignored the meta description and quoted the « Who runs this » paragraph of the in-app privacy page,
   which is in the served HTML of `/` (hidden until opened) and is by far its longest text. The web.157 fix (headings
