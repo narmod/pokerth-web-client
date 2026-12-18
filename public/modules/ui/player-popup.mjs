@@ -92,6 +92,8 @@ function _avatarChipHtml(pid, nick, chipClass) {
     }
     if (!pthUrl && myChoice2 === '__pth__') pthUrl = '/favicon.svg';
   }
+  // training bot portrait (« Les Rivaux », 2.1.12-web.25)
+  if (!pthUrl && !isMe && window._offlineMode) { try { pthUrl = (window._offlineBotFace && window._offlineBotFace[pid]) || null; } catch (e) {} }
   if (pthUrl) {
     return '<span class="' + chipClass + ' has-pth-avatar">'
          + '<img class="chip-pth-img" src="' + pthUrl + '" alt="" draggable="false">'
@@ -208,6 +210,7 @@ function openPlayerInfoPopup(pid, autoStats) {
       }
     } else {
       url = (typeof _pthAvatarFor === 'function') ? _pthAvatarFor(targetPid) : null;
+      if (!url && window._offlineMode) url = (window._offlineBotFace && window._offlineBotFace[targetPid]) || null;   // training bot portrait (« Les Rivaux »)
       if (!url) emoji = (window._offlineBotAv && window._offlineBotAv[targetPid])   // emoji des bots offline (mode entraînement), comme les sièges
                         || (window.isBot(targetPid) ? '🤖' : '');
     }

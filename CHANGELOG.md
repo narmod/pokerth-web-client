@@ -17,6 +17,13 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Bot portraits in training mode — « Les Rivaux », step 1** (`web.25`) — every bot of `BOT_POOL` (55) gets an avatar-studio
+  portrait instead of its emoji, on the seat, in the player card and in avatar chips. New `offline/bot-faces.mjs`:
+  30 bots wear the studio's existing characters (6 per play style), 25 wear new characters built from existing parts
+  (5 per style, one boss each — unlockable in the studio in a later step: a rival by knocking it out yourself, a boss
+  by winning a table it sits at). The portrait is a cached SVG `data:` URL published per player id in
+  `window._offlineBotFace` by the fake server; `_offlineBotAv` (emoji) still identifies training bots and stays the
+  fallback. Precached in `sw.js`; test `scripts/test-bot-faces.mjs`.
 - **New cards notification** (`web.22`) — parity with upstream QML/widget `134265d` (16/12): the hole-card sound
   (`dealtwocards`) gets its own switch in Advanced options › Sound (`pth_snd_deal`, on by default), exported/imported
   as `PlayDealCardsNotification` in config.xml and counted in `PlaySoundEffects`. It no longer follows the

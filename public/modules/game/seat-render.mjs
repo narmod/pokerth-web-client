@@ -874,6 +874,8 @@ function renderSeatsImmediate() {
         pthAvUrl = _myAvImg() || pthAvUrl;
       }
     }
+    // Training bots (« Les Rivaux », 2.1.12-web.25): their studio portrait, like an image avatar.
+    if (!isMe && !pthAvUrl && _offBotAv) { try { pthAvUrl = (window._offlineBotFace && window._offlineBotFace[pid]) || null; } catch (e) {} }
     if (_ignHide) pthAvUrl = null;
     // ── Avatar par défaut = jeton PokerTH (fidélité client officiel) ──
     // Aucun avatar perso (image) NI emoji choisi → on affiche le

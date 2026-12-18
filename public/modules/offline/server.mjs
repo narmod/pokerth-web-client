@@ -13,6 +13,7 @@ import { decide, pickArchetype } from './bots.mjs';
 import { buildMessage, parseClientFrame, encode, packed, readFields, TYPE } from './proto.mjs';
 import { createAchievements } from '../achievements/index.mjs';
 import { t } from '../i18n.mjs';
+import { botFaceUrl } from './bot-faces.mjs';
 
 const GS  = { preflop:0, flop:1, turn:2, river:3 };
 const NPA = { fold:1, check:2, call:3, bet:4, raise:5, allin:6 };
@@ -266,6 +267,9 @@ export class FakeServer {
     // pour donner un visage distinct à chaque bot (narmod 19/07).
     if (p.isBot && p.avatar && typeof window !== 'undefined') {
       try { (window._offlineBotAv || (window._offlineBotAv = {}))[id] = p.avatar; } catch(e){}
+      // « Les Rivaux » (2.1.12-web.25): studio portrait shown instead of the emoji
+      // (the emoji map above still tells a training bot apart and is the fallback).
+      try { const u = botFaceUrl(p.name); const m = window._offlineBotFace || (window._offlineBotFace = {}); if (u) m[id] = u; else delete m[id]; } catch(e){}
     }
     const data = encode([[1,2,p.name],[2,0,p.isBot?0:1],[3,0,p.isBot?2:1]]);
     this._send('PlayerInfoReply',[[1,0,id],[2,2,data]]);
