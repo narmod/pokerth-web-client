@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Yíyan tẹ́tẹ́ rẹ",
           b: [
-            "Ṣètò iye raise pẹ̀lú àyè nọ́ńbà, ọ̀pá ìfàsẹ́yìn, tàbí bọ́tìnì kíákíá 1/3 · 1/2 · Pot (ìpín pot lọ́wọ́lọ́wọ́). A ń yí iye sí nọ́ńbà yíká fúnra rẹ̀, a sì ń pa á mọ́ láàárín raise tó kéré jù àti tó pọ̀ jù tí òfin gbà. Bí o bá fẹ́ràn láti ronú ní blind ńlá, àṣàyàn kan ń fi gbogbo iye hàn ní BB dípò chips."] },
+            "Ṣètò iye raise pẹ̀lú àyè nọ́ńbà, ọ̀pá ìfàsẹ́yìn, tàbí bọ́tìnì kíákíá 1/3 · 1/2 · Pot (ìpín pot lọ́wọ́lọ́wọ́). A ń yí iye sí nọ́ńbà yíká fúnra rẹ̀, a sì ń pa á mọ́ láàárín raise tó kéré jù àti tó pọ̀ jù tí òfin gbà. Bí o bá fẹ́ràn láti ronú ní blind ńlá, àṣàyàn kan ń fi gbogbo iye hàn ní BB dípò chips.",
+              'Nígbà tí a bá ń fi iye owó hàn ní big blind, ìwọ náà máa ń tẹ ìtẹ́tẹ́ rẹ ní BB (a gba ìdá-mẹ́wàá, fún àpẹẹrẹ 2,5). Títẹ èyíkéyìí stack máa ń yí padà láàárín BB àti àwọn chip. Kẹ̀kẹ́ eku máa ń gbé slider: ààbọ̀ BB fún ìgbésẹ̀ kọ̀ọ̀kan ní BB, ìgbésẹ̀ kan ti slider ní chip.'] },
         { id: "preselect",
           t: "Yíyan ìgbésẹ̀ ṣáájú",
           b: [

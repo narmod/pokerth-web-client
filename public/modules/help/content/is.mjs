@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Að velja veðmálið",
           b: [
-            "Stilltu Raise-upphæðina með talnareitnum, sleðanum eða hraðhnöppunum 1/3 · 1/2 · pottur (hlutar af núverandi potti). Upphæðir eru námundaðar sjálfkrafa og haldið á milli leyfilegs lágmarks- og hámarks-Raise. Ef þú hugsar frekar í stórum blindum sýnir valkostur allar upphæðir í BB í stað spilapeninga."] },
+            "Stilltu Raise-upphæðina með talnareitnum, sleðanum eða hraðhnöppunum 1/3 · 1/2 · pottur (hlutar af núverandi potti). Upphæðir eru námundaðar sjálfkrafa og haldið á milli leyfilegs lágmarks- og hámarks-Raise. Ef þú hugsar frekar í stórum blindum sýnir valkostur allar upphæðir í BB í stað spilapeninga.",
+              'Þegar upphæðir eru sýndar í stórum blindum slærðu líka inn veðmálið í BB (aukastafir leyfðir, t.d. 2,5). Smellur á hvaða stafla sem er skiptir á milli BB og spilapeninga. Músarhjólið færir sleðann: hálft BB á hvert hak í BB, eitt skref sleðans í spilapeningum.'] },
         { id: "preselect",
           t: "Að velja aðgerð fyrirfram",
           b: [

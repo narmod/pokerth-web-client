@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Zaɓar cacarka",
           b: [
-            "Saita adadin raise da filin lamba, madaidaicin ja ko maɓallai masu sauri 1/3 · 1/2 · Pot (rabon pot na yanzu). Ana zagaye adadi kai tsaye kuma ana riƙe su tsakanin mafi ƙanƙanci da mafi girman raise da aka yarda. Idan ka fi son tunani cikin manyan blinds, wani zaɓi yana nuna duk adadi cikin BB maimakon chips."] },
+            "Saita adadin raise da filin lamba, madaidaicin ja ko maɓallai masu sauri 1/3 · 1/2 · Pot (rabon pot na yanzu). Ana zagaye adadi kai tsaye kuma ana riƙe su tsakanin mafi ƙanƙanci da mafi girman raise da aka yarda. Idan ka fi son tunani cikin manyan blinds, wani zaɓi yana nuna duk adadi cikin BB maimakon chips.",
+              'Idan an nuna adadi a big blind, kai ma kana shigar da cacarka a BB (an yarda da goma-goma, misali 2,5). Danna kowane stack yana sauyawa tsakanin BB da chips. Ƙafar linzamin kwamfuta tana motsa slider: rabin BB a kowane mataki a BB, mataki ɗaya na slider a chips.'] },
         { id: "preselect",
           t: "Zaɓar motsi tun kafin lokaci",
           b: [

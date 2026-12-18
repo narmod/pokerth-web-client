@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Mərcinizi seçmək",
           b: [
-            "Raise məbləğini rəqəm sahəsi, sürüşdürücü və ya sürətli 1/3 · 1/2 · Bank düymələri (cari bankın hissələri) ilə təyin edin. Məbləğlər avtomatik yuvarlaqlaşdırılır və minimum ilə maksimum qanuni raise arasında saxlanılır. Böyük blaindlərlə düşünməyi üstün tutursunuzsa, bir seçim bütün məbləğləri fişkalar əvəzinə BB ilə göstərir."] },
+            "Raise məbləğini rəqəm sahəsi, sürüşdürücü və ya sürətli 1/3 · 1/2 · Bank düymələri (cari bankın hissələri) ilə təyin edin. Məbləğlər avtomatik yuvarlaqlaşdırılır və minimum ilə maksimum qanuni raise arasında saxlanılır. Böyük blaindlərlə düşünməyi üstün tutursunuzsa, bir seçim bütün məbləğləri fişkalar əvəzinə BB ilə göstərir.",
+              'Məbləğlər big blind ilə göstəriləndə mərcini də BB ilə daxil edirsən (onluq kəsrlər olar, məs. 2,5). İstənilən stack-ə klik BB ilə fişlər arasında keçid edir. Siçanın təkəri sürgünü hərəkət etdirir: BB-də hər addımda yarım BB, fişlərdə sürgünün bir addımı.'] },
         { id: "preselect",
           t: "Hərəkəti əvvəlcədən seçmək",
           b: [

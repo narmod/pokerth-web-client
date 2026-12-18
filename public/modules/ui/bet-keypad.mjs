@@ -20,7 +20,7 @@
 // ═══════════════════════════════════════════════════════════════════
 import { S } from '../game/state.mjs';
 import { t } from '../i18n.mjs';
-import { fmtChips } from './fmt.mjs';
+import { fmtChips, fmtBetExact, betBB, betChipsToText, betTextToChips, setBetField, readBetField } from './fmt.mjs';
 
 // ─── QML parity helpers (GameActionBar.qml) ────────────────────────
 // Slider granularity by stack size. Without it the web slider ran on
@@ -36,10 +36,20 @@ function raiseStepFor(maximum) {
 // Floor to the step, with the maximum kept exact so the top of the
 // slider is always a true all-in. Applied to the SLIDER only — typing in
 // the field or on the keypad stays accurate to the chip.
-function roundedRaiseAmount(amount, min, max) {
+// In BB entry mode the step is half a big blind (= the small blind), passed
+// in by the caller; otherwise the QML step for the stack.
+function roundedRaiseAmount(amount, min, max, step) {
   if (!Number.isFinite(amount)) return min;
   if (amount >= max) return max;
-  return Math.max(min, Math.floor(amount / raiseStepFor(max)) * raiseStepFor(max));
+  const st = (step > 0) ? step : raiseStepFor(max);
+  return Math.max(min, Math.floor(amount / st) * st);
+}
+
+// Slider step for the current bar: half a BB when bets are entered in BB,
+// the QML step otherwise.
+function betStepFor(maximum) {
+  const bb = betBB();
+  return bb ? bb / 2 : raiseStepFor(maximum);
 }
 
 // ─── State ─────────────────────────────────────────────────────────
@@ -98,6 +108,7 @@ function _esc(s) {
 // ─── Rendering ─────────────────────────────────────────────────────
 function _html(min, max) {
   const picks = _quickPicks(min, max);
+  const _bb   = betBB();
   const rows  = [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']];
   let g = '';
   for (let r = 0; r < 3; r++) {
@@ -106,13 +117,15 @@ function _html(min, max) {
   }
   g += '<button type="button" class="kp-k kp-del" data-del="1" aria-label="' + _esc(t('delete')) + '">\u232b</button>'
      + '<button type="button" class="kp-k" data-k="0">0</button>'
-     + '<button type="button" class="kp-k" data-k="00">00</button>'
+     + (_bb
+        ? '<button type="button" class="kp-k kp-dec" data-k=".">' + _decSep() + '</button>'
+        : '<button type="button" class="kp-k" data-k="00">00</button>')
      + _pickBtn(picks[3]);
   const raiseWord = window.pkTerm ? window.pkTerm(S.highestBet > 0 ? 'raise' : 'bet') : 'Raise';
   return '<div class="bet-keypad" id="bet-keypad" role="group" aria-label="' + _esc(t('betKeypad')) + '">'
     + '<div class="kp-head">'
     +   '<span class="kp-amt" id="kp-amt"></span>'
-    +   '<span class="kp-range">\u2265 ' + fmtChips(min) + ' \u00b7 \u2264 ' + fmtChips(max) + '</span>'
+    +   '<span class="kp-range">\u2265 ' + _fmtExact(min) + ' \u00b7 \u2264 ' + _fmtExact(max) + '</span>'
     + '</div>'
     + '<div class="kp-grid" id="kp-grid">' + g + '</div>'
     + '<div class="kp-foot">'
@@ -126,15 +139,30 @@ function _html(min, max) {
     + '</div>';
 }
 
+// Decimal separator shown on the keypad (BB mode): comma except in English.
+function _decSep() {
+  try { return (window._lang === 'en') ? '.' : ','; } catch (e) { return ','; }
+}
+
+// Exact amount for the keypad (fmt.mjs fmtBetExact).
+const _fmtExact = fmtBetExact;
+
 function _pickBtn(p) {
   if (!p) return '<span></span>';
   return '<button type="button" class="kp-s' + (p.cls ? ' ' + p.cls : '') + '" data-set="' + p.value + '">'
     + _esc(p.label) + '</button>';
 }
 
+// The buffer holds what was typed: chips, or BB with a « . » decimal point
+// in BB mode. _value() is always in chips.
 function _value() {
-  const n = parseInt(_buf || '', 10);
+  const n = betBB() ? betTextToChips(_buf, _min, _max) : parseInt(_buf || '', 10);
   return Number.isFinite(n) ? n : 0;
+}
+
+// Buffer text for an amount in chips (BB mode: two decimals, « . »).
+function _bufFor(chips) {
+  return betBB() ? betChipsToText(chips).replace(',', '.') : String(chips);
 }
 
 // An amount is valid exactly when the action bar would accept it: something
@@ -151,7 +179,9 @@ function _paint() {
   const okA  = document.getElementById('kp-ok-amt');
   const okB  = document.getElementById('kp-ok');
   if (amt) {
-    amt.textContent = fmtChips(n);
+    // BB mode: show the digits as typed (« 2, » while typing 2,5), not a
+    // rounded reading of them.
+    amt.textContent = betBB() ? ((_buf || '0').replace('.', _decSep()) + ' BB') : fmtChips(n);
     // Out of range is SHOWN, never silently corrected.
     if (good) amt.classList.remove('kp-bad');
     else      amt.classList.add('kp-bad');
@@ -160,7 +190,7 @@ function _paint() {
   // while that amount is unplayable — same guard as the bar, where Bet/Raise
   // is disabled whenever a raise is not available. Showing a clamped amount
   // here would contradict the greyed-out state and hide the real problem.
-  if (okA) okA.textContent = fmtChips(n);
+  if (okA) okA.textContent = _fmtExact(n);
   if (okB) okB.disabled = !good;
 }
 
@@ -183,7 +213,8 @@ function openBetKeypad() {
   _min = parseInt(fld.getAttribute('min'), 10) || 0;
   _max = parseInt(fld.getAttribute('max'), 10) || 0;
   if (_max <= 0) return;
-  _buf = String(parseInt(fld.value, 10) || _min);
+  const _cur = readBetField(fld, _min, _max);
+  _buf = _bufFor(Number.isFinite(_cur) && _cur > 0 ? _cur : _min);
   _fresh = true;
   const row = grid.querySelector('.bet-row');
   if (!row) return;
@@ -256,7 +287,17 @@ function closeBetKeypad() {
 // ─── Input ─────────────────────────────────────────────────────────
 function _push(d) {
   if (_fresh) { _buf = ''; _fresh = false; }
+  if (d === '.') {
+    // Decimal point: BB mode only, once, and « 0. » when nothing typed yet.
+    if (!betBB() || _buf.indexOf('.') >= 0) return;
+    _buf = (_buf === '' ? '0' : _buf) + '.';
+    _paint();
+    return;
+  }
   if (_buf.length >= 9) return;
+  // Two decimals at most (a hundredth of a BB).
+  const _dp = _buf.indexOf('.');
+  if (_dp >= 0 && _buf.length - _dp > 2) return;
   if (_buf === '0') _buf = '';
   _buf += d;
   _paint();
@@ -270,7 +311,7 @@ function _del() {
 
 function _set(v) {
   _fresh = false;
-  _buf = String(v);
+  _buf = _bufFor(parseInt(v, 10) || 0);
   _paint();
 }
 
@@ -290,6 +331,7 @@ function _onKeyDown(e) {
   if (!document.getElementById('bet-keypad')) { closeBetKeypad(); return; }
   const k = e.key || '';
   if (/^[0-9]$/.test(k))       { e.preventDefault(); e.stopPropagation(); _push(k); }
+  else if ((k === ',' || k === '.' || k === 'Decimal') && betBB()) { e.preventDefault(); e.stopPropagation(); _push('.'); }
   else if (k === 'Backspace')  { e.preventDefault(); e.stopPropagation(); _del(); }
   else if (k === 'Enter')      { e.preventDefault(); e.stopPropagation(); _commit(); }
   else if (k === 'Escape')     { e.preventDefault(); e.stopPropagation(); closeBetKeypad(); }
@@ -309,7 +351,7 @@ function _commit() {
   // to prevent. doRaise() re-reads the live minimum and stack at send time,
   // so a raise that arrived while the keypad was open is still caught.
   const v = _value();
-  fld.value = String(v);
+  setBetField(fld, v);
   const sl = document.getElementById('raise-slider');
   if (sl) sl.value = String(Math.max(_min, Math.min(v, _max)));
   if (window._syncRaiseBtnAmt) window._syncRaiseBtnAmt();
@@ -322,7 +364,7 @@ function _commit() {
   } catch (e) {}
 }
 
-export { raiseStepFor, roundedRaiseAmount, isCoarsePointer, keypadAvailable,
+export { raiseStepFor, roundedRaiseAmount, betStepFor, isCoarsePointer, keypadAvailable,
          openBetKeypad, closeBetKeypad };
 
 for (const [k, v] of Object.entries({ openBetKeypad, closeBetKeypad }))

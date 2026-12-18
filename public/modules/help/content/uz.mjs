@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Stavkangizni tanlash",
           b: [
-            "Raise miqdorini raqam maydoni, slayder yoki 1/3 · 1/2 · Pot tezkor tugmalari (joriy bankning ulushlari) bilan belgilang. Miqdorlar avtomatik yaxlitlanadi va ruxsat etilgan minimal hamda maksimal raise oraligʻida ushlab turiladi. Agar katta blayndlarda oʻylashni afzal koʻrsangiz, barcha miqdorlarni fishkalar oʻrniga BB’da koʻrsatadigan sozlama bor."] },
+            "Raise miqdorini raqam maydoni, slayder yoki 1/3 · 1/2 · Pot tezkor tugmalari (joriy bankning ulushlari) bilan belgilang. Miqdorlar avtomatik yaxlitlanadi va ruxsat etilgan minimal hamda maksimal raise oraligʻida ushlab turiladi. Agar katta blayndlarda oʻylashni afzal koʻrsangiz, barcha miqdorlarni fishkalar oʻrniga BB’da koʻrsatadigan sozlama bor.",
+              'Summalar big blindlarda ko‘rsatilganda, tikishni ham BB da kiritasan (o‘nli kasrlar mumkin, masalan 2,5). Istalgan stackni bosish BB va fishkalar o‘rtasida almashtiradi. Sichqoncha g‘ildiragi slayderni suradi: BB rejimida har chertishda yarim BB, fishkalarda slayderning bir qadami.'] },
         { id: "preselect",
           t: "Harakatni oldindan tanlash",
           b: [

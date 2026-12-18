@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Elekti vian veton",
           b: [
-            "Agordu la sumon de la raise per la nombra kampo, la ŝovilo aŭ la rapidaj butonoj 1/3 · 1/2 · Poto (frakcioj de la nuna poto). Sumoj estas aŭtomate rondigitaj kaj tenataj inter la minimuma kaj maksimuma laŭleĝa raise. Se vi preferas pensi en grandaj blindoj, opcio montras ĉiujn sumojn en BB anstataŭ ĵetonoj."] },
+            "Agordu la sumon de la raise per la nombra kampo, la ŝovilo aŭ la rapidaj butonoj 1/3 · 1/2 · Poto (frakcioj de la nuna poto). Sumoj estas aŭtomate rondigitaj kaj tenataj inter la minimuma kaj maksimuma laŭleĝa raise. Se vi preferas pensi en grandaj blindoj, opcio montras ĉiujn sumojn en BB anstataŭ ĵetonoj.",
+              'Kiam la sumoj montriĝas en grandaj blindoj, vi ankaŭ entajpas vian veton en BB (decimaloj permesataj, ekz. 2,5). Klako sur iu ajn stako ŝanĝas inter BB kaj ĵetonoj. La musrado movas la ŝovilon: duona BB po klako en BB, unu paŝo de la ŝovilo en ĵetonoj.'] },
         { id: "preselect",
           t: "Antaŭelekti agon",
           b: [

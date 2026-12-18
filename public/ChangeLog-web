@@ -1,4 +1,10 @@
-2026-12-18 version 2.1.12-web.28 (current series):
+2026-12-18 version 2.1.12-web.29 (current series):
+- new: when amounts are shown in big blinds, you now also enter your bet in BB — in the bet field, with the slider and on the bet keypad (decimal key, e.g. 2,5)
+- new: click any stack on the table to switch between BB and chips
+- new: the mouse wheel moves the bet slider: half a BB per notch in BB, one slider step in chips
+- bugfix: the bet keypad no longer reads your digits as chips while it shows BB
+
+2026-12-18 version 2.1.12-web.28:
 - bugfix: Chrome no longer offers to « save a password » named after your table while you play: the table password fields are no longer taken for a login form
 
 2026-12-18 version 2.1.12-web.27:

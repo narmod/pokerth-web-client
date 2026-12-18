@@ -4790,6 +4790,8 @@ body:not(.adv-no-chatnick) #g-chat-msgs .msg .who { cursor: pointer; -webkit-use
   font-size: var(--fs-xs); color: var(--gold);
   font-family: var(--ff-mono);
 }
+/* A click on a stack switches the BB / chips display (seat-render.mjs). */
+.seat-money { cursor: pointer; }
 .seat-bet {
   font-size: var(--fs-3xs);
   background: rgba(0,0,0,0.6); border: 1px solid var(--border);

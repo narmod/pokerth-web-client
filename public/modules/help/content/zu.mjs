@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Ukukhetha ukubheja kwakho",
           b: [
-            "Setha inani le-raise ngenkambu yezinombolo, isilayida, noma izinkinobho ezisheshayo 1/3 · 1/2 · Pot (izingxenye ze-pot yamanje). Amanani ayahlanganiswa ngokuzenzakalelayo futhi agcinwe phakathi kwe-raise encane nenkulu evumelekile. Uma ukhetha ukucabanga ngama-blind amakhulu, inketho ibonisa wonke amanani nge-BB esikhundleni sama-chip."] },
+            "Setha inani le-raise ngenkambu yezinombolo, isilayida, noma izinkinobho ezisheshayo 1/3 · 1/2 · Pot (izingxenye ze-pot yamanje). Amanani ayahlanganiswa ngokuzenzakalelayo futhi agcinwe phakathi kwe-raise encane nenkulu evumelekile. Uma ukhetha ukucabanga ngama-blind amakhulu, inketho ibonisa wonke amanani nge-BB esikhundleni sama-chip.",
+              'Uma amanani eboniswa ngama-big blind, ufaka nokubheja kwakho nge-BB (amadesimali avunyelwe, isb. 2,5). Ukuchofoza kunoma iyiphi i-stack kushintsha phakathi kwe-BB namachips. Isondo legundane lihambisa isilayida: uhhafu we-BB ngesigaba ngasinye ku-BB, isinyathelo esisodwa sesilayida kumachips.'] },
         { id: "preselect",
           t: "Ukukhetha isenzo kusengaphambili",
           b: [

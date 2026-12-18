@@ -152,7 +152,8 @@ function _handleCtrlFrame(data) {
 function setPct(v) {
   const el = document.getElementById('raise-amt');
   if (!el) return;
-  el.value = v;
+  // v est en jetons ; le champ l'affiche dans l'unité de saisie (BB ou jetons).
+  if (window.setBetField) window.setBetField(el, v); else el.value = v;
   if (window.innerWidth < 640) {
     // Mobile : synchroniser slider + display, l'utilisateur valide avec le bouton Raise
     var slider  = document.getElementById('raise-slider');

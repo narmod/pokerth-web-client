@@ -198,6 +198,15 @@ function renderSeatsImmediate() {
     el.addEventListener('click', function(ev) {
       if (_lpFired) { _lpFired = false; ev.preventDefault(); ev.stopPropagation(); return; }
       closeSeatMenu();
+      // Clic sur le MONTANT d'un tapis : bascule l'affichage BB / jetons
+      // (et donc la saisie des mises), comme sur les autres logiciels de
+      // poker. Le reste du siège ouvre toujours la fiche du joueur.
+      if (ev.target && ev.target.closest && ev.target.closest('.seat-money')
+          && typeof window.toggleDisplayBB === 'function') {
+        window.toggleDisplayBB();
+        try { var _cb = document.getElementById('adv-displaybb'); if (_cb) _cb.checked = !!S._displayBB; } catch (e) {}
+        return;
+      }
       var sp = _seatPidAt(ev);
       if (sp === null) return;
       // PAS d'autoStats depuis la table (revirement narmod 26/07) : les coupes

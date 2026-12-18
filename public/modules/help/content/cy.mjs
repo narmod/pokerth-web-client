@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Dewis eich bet",
           b: [
-            "Gosodwch swm y raise gyda'r maes rhif, y llithrydd neu'r botymau cyflym 1/3 · 1/2 · Pot (ffracsiynau o'r pot presennol). Mae'r symiau'n cael eu talgrynnu'n awtomatig a'u cadw rhwng y raise cyfreithlon lleiaf a mwyaf. Os yw'n well gennych feddwl mewn blinds mawr, mae dewis yn dangos pob swm mewn BB yn lle sglodion."] },
+            "Gosodwch swm y raise gyda'r maes rhif, y llithrydd neu'r botymau cyflym 1/3 · 1/2 · Pot (ffracsiynau o'r pot presennol). Mae'r symiau'n cael eu talgrynnu'n awtomatig a'u cadw rhwng y raise cyfreithlon lleiaf a mwyaf. Os yw'n well gennych feddwl mewn blinds mawr, mae dewis yn dangos pob swm mewn BB yn lle sglodion.",
+              'Pan ddangosir symiau mewn big blinds, rwyt ti hefyd yn rhoi dy fet mewn BB (degolion yn iawn, e.e. 2,5). Mae clicio ar unrhyw stac yn newid rhwng BB a sglodion. Mae olwyn y llygoden yn symud y llithrydd: hanner BB fesul clic yn y modd BB, un cam o’r llithrydd mewn sglodion.'] },
         { id: "preselect",
           t: "Dewis symudiad ymlaen llaw",
           b: [

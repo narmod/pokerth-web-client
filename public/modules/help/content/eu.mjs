@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Zure apustua aukeratzea",
           b: [
-            "Ezarri raise-aren kopurua zenbaki-eremuarekin, graduatzailearekin edo 1/3 · 1/2 · Potea botoi azkarrekin (uneko potearen zatiak). Kopuruak automatikoki biribiltzen dira eta gutxieneko eta gehienezko raise legalen artean mantentzen dira. Blind handitan pentsatzea nahiago baduzu, aukera batek kopuru guztiak BBtan erakusten ditu txipen ordez."] },
+            "Ezarri raise-aren kopurua zenbaki-eremuarekin, graduatzailearekin edo 1/3 · 1/2 · Potea botoi azkarrekin (uneko potearen zatiak). Kopuruak automatikoki biribiltzen dira eta gutxieneko eta gehienezko raise legalen artean mantentzen dira. Blind handitan pentsatzea nahiago baduzu, aukera batek kopuru guztiak BBtan erakusten ditu txipen ordez.",
+              'Zenbatekoak big blind-etan erakusten direnean, apustua ere BBtan idazten duzu (hamartarrak onartzen dira, adib. 2,5). Edozein stack-en klik eginez BB eta fitxen artean aldatzen da. Saguaren gurpilak graduatzailea mugitzen du: BB erdi koska bakoitzeko BBtan, graduatzailearen urrats bat fitxetan.'] },
         { id: "preselect",
           t: "Jokaldia aurrez hautatzea",
           b: [

@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Stawkaňyzy saýlamak",
           b: [
-            "Raise mukdaryny san meýdançasy, süýşüriji ýa-da 1/3 · 1/2 · Pot çalt düwmeleri (häzirki bankyň paýlary) bilen belläň. Mukdarlar awtomatik tegelekleşdirilýär we kanuny iň kiçi we iň uly raise aralygynda saklanýar. Uly blaýndlar bilen pikirlenmegi halaýan bolsaňyz, bir opsiýa ähli mukdarlary çipleriň deregine BB-de görkezýär."] },
+            "Raise mukdaryny san meýdançasy, süýşüriji ýa-da 1/3 · 1/2 · Pot çalt düwmeleri (häzirki bankyň paýlary) bilen belläň. Mukdarlar awtomatik tegelekleşdirilýär we kanuny iň kiçi we iň uly raise aralygynda saklanýar. Uly blaýndlar bilen pikirlenmegi halaýan bolsaňyz, bir opsiýa ähli mukdarlary çipleriň deregine BB-de görkezýär.",
+              'Möçberler big blind görnüşinde görkezilende, stawkaňy hem BB bilen girizýärsiň (onluk sanlar bolýar, mysal üçin 2,5). Islendik stack-a basmak BB bilen fişkalaryň arasynda geçirýär. Syçanyň tigirjigi süýşgüjini hereketlendirýär: BB-de her basganda ýarym BB, fişkalarda süýşgüjiň bir ädimi.'] },
         { id: "preselect",
           t: "Hereketi öňünden saýlamak",
           b: [

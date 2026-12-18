@@ -20,14 +20,14 @@
 import { S } from '../game/state.mjs';
 import { t } from '../i18n.mjs';
 import { esc } from './misc.mjs';
-import { fmtChips } from './fmt.mjs';
+import { fmtChips, fmtBetExact, betBB, betChipsToText, setBetField, readBetField } from './fmt.mjs';
 import { hapticBuzz } from './media.mjs';
 import { announce } from './announcer.mjs';
 import { stopTurnTimer } from '../game/turn-timer.mjs';
 import { MSG } from '../net/messages.mjs';
 import { send } from '../net/session.mjs';
 import { _hsHide, renderHandStrength, renderPreFlopStrength } from './odds-panel.mjs';
-import { raiseStepFor, roundedRaiseAmount, isCoarsePointer, keypadAvailable,
+import { raiseStepFor, roundedRaiseAmount, betStepFor, isCoarsePointer, keypadAvailable,
          openBetKeypad, closeBetKeypad } from './bet-keypad.mjs';
 
 // Joue l'action du mode auto courant a NOTRE tour (sans afficher les boutons).
@@ -540,7 +540,11 @@ function renderMyTurnActions(preview) {
   // le rend visable au doigt. La sortie passe par roundedRaiseAmount, le
   // maximum restant exact pour que le haut du slider soit un vrai all-in. La
   // SAISIE (champ et pave) reste, elle, precise au jeton.
-  const _step = raiseStepFor(myMoney);
+  // Saisie en BB (affichage BB actif) : le champ parle BB (texte decimal),
+  // le slider avance par demi-BB (= la petite blinde). Le serveur recoit
+  // toujours des jetons : readBetField() reconvertit.
+  const _bbIn = betBB() > 0;
+  const _step = betStepFor(myMoney);
   // Pointeur grossier : le champ passe en lecture seule avec inputmode="none"
   // — le clavier systeme n'est jamais convoque (il masquait la table et
   // repoussait toute la mise en page sur iOS), un tap ouvre le pave integre.
@@ -553,10 +557,12 @@ function renderMyTurnActions(preview) {
   const _kpAvail = keypadAvailable() && !_coarse;
   const _fldAttrs = _coarse
     ? ' readonly inputmode="none" onclick="App.openBetKeypad()"'
-    : ' inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" onfocus="this.select()"';
+    : (_bbIn ? ' inputmode="decimal"' : ' inputmode="numeric" pattern="[0-9]*"') + ' enterkeyhint="done" autocomplete="off" onfocus="this.select()"';
   const betRowHtml = '<div class="bet-row">'
-    + '<input class="raise-amt-field" id="raise-amt" type="number" min="' + minBet + '" max="' + myMoney + '" value="' + minBet + '"' + da + _fldAttrs
-    + ' oninput="var s=document.getElementById(\'raise-slider\');if(s)s.value=this.value">'
+    + '<input class="raise-amt-field' + (_bbIn ? ' raise-amt-bb' : '') + '" id="raise-amt" type="' + (_bbIn ? 'text' : 'number') + '" min="' + minBet + '" max="' + myMoney + '"'
+    + ' value="' + esc(betChipsToText(minBet)) + '"'
+    + ' data-chips="' + minBet + '" data-txt="' + esc(betChipsToText(minBet)) + '"' + da + _fldAttrs
+    + ' oninput="var s=document.getElementById(\'raise-slider\'),c=window.readBetField?window.readBetField(this,' + minBet + ',' + myMoney + '):parseInt(this.value,10);if(s&&isFinite(c))s.value=c">'
     + (_kpAvail
         ? '<button type="button" class="kp-open-btn"' + da + ' onclick="App.openBetKeypad()" title="' + esc(t('betKeypad')) + '" aria-label="' + esc(t('betKeypad')) + '">'
           + '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor">'
@@ -565,7 +571,7 @@ function renderMyTurnActions(preview) {
           + '<rect x="4" y="17" width="16" height="2.6" rx="1.3"/></svg></button>'
         : '')
     + '<input class="raise-slider" id="raise-slider" type="range" min="' + minBet + '" max="' + myMoney + '" value="' + minBet + '" step="' + _step + '"' + da
-    + ' oninput="var a=document.getElementById(\'raise-amt\');if(a)a.value=App._roundRaise(this.value,' + minBet + ',' + myMoney + ')">'
+    + ' oninput="var a=document.getElementById(\'raise-amt\');if(a)window.setBetField(a,App._roundRaise(this.value,' + minBet + ',' + myMoney + '))">'
     + '</div>';
 
   // Sélecteur de mode PERSISTANT (remplace l'ancien bouton AUTO, même emplacement) :
@@ -604,7 +610,7 @@ function renderMyTurnActions(preview) {
     + '<div class="act-buttons-row">'
     +   '<button class="btn-action btn-fold' + _preCls('fold') + '" onclick="' + _preClk('fold', 'App.doAction(1,0)') + '" title="Fold (F)">' + window.pkTerm('fold') + '<span class="act-key">' + KB.fold.toUpperCase() + '</span></button>'
     +   '<button class="btn-action ' + callClass + _preCls('call') + (_callBlocked ? ' call-blocked' : '') + '" onclick="if(window._callBlockedNow&&window._callBlockedNow())return;' + _preClk('call', callAction) + '" title="Call/Check (C)">' + callLabel + '<span class="act-key">' + KB.call.toUpperCase() + '</span></button>'
-    +   '<button class="btn-action btn-raise raise-btn' + _preCls('raise') + '"' + da + ' onclick="' + _preClk('raise', 'App.doRaise()') + '" title="Raise (R)">' + raiseLabel + (canRaise ? ' <b class="raise-btn-amt">' + fmtChips(minBet) + '</b>' : '') + '<span class="act-key">' + KB.raise.toUpperCase() + '</span></button>'
+    +   '<button class="btn-action btn-raise raise-btn' + _preCls('raise') + '"' + da + ' onclick="' + _preClk('raise', 'App.doRaise()') + '" title="Raise (R)">' + raiseLabel + (canRaise ? ' <b class="raise-btn-amt">' + fmtBetExact(minBet) + '</b>' : '') + '<span class="act-key">' + KB.raise.toUpperCase() + '</span></button>'
     + '</div>'
     + '</div>';
 
@@ -615,13 +621,42 @@ function renderMyTurnActions(preview) {
     var _amt = document.getElementById('raise-amt');
     var _sld = document.getElementById('raise-slider');
     function _sync() {
-      var v = parseInt((_amt || {}).value, 10);
+      var v = readBetField(_amt, minBet, myMoney);
       if (!Number.isFinite(v)) v = minBet;
       var els = document.querySelectorAll('#g-actions .raise-btn-amt');
-      for (var i = 0; i < els.length; i++) els[i].textContent = fmtChips(v);
+      for (var i = 0; i < els.length; i++) els[i].textContent = fmtBetExact(v);
+    }
+    // Molette (souris) sur le slider ou le champ : un cran = un pas du
+    // slider — demi-BB en saisie BB, sinon le pas QML du tapis (le client
+    // QML n'a pas de molette : ajout web). Les pavés tactiles envoient des
+    // petits deltas en rafale : on les cumule jusqu'à l'équivalent d'un cran.
+    var _wAcc = 0;
+    function _wheel(e) {
+      if (!_sld || _sld.disabled || !_amt) return;
+      if (_sld.closest('.actions-preview')) return;   // aperçu hors-tour : inerte
+      var dy = e.deltaY || 0;
+      if (!dy) return;
+      e.preventDefault();
+      var n = 0;
+      if (e.deltaMode === 1 || e.deltaMode === 2 || Math.abs(dy) >= 50) { n = dy < 0 ? 1 : -1; _wAcc = 0; }
+      else {
+        _wAcc += dy;
+        if (Math.abs(_wAcc) < 100) return;
+        n = _wAcc < 0 ? 1 : -1; _wAcc = 0;
+      }
+      var st = parseFloat(_sld.step) || 1;
+      var cur = readBetField(_amt, minBet, myMoney);
+      if (!Number.isFinite(cur)) cur = parseFloat(_sld.value) || minBet;
+      var v = Math.max(minBet, Math.min(myMoney, cur + n * st));
+      if (v === cur) return;
+      setBetField(_amt, v);
+      _sld.value = String(v);
+      _sync();
     }
     if (_amt) _amt.addEventListener('input', _sync);
     if (_sld) _sld.addEventListener('input', _sync);
+    if (_sld) _sld.addEventListener('wheel', _wheel, { passive: false });
+    if (_amt) _amt.addEventListener('wheel', _wheel, { passive: false });
     window._syncRaiseBtnAmt = _sync;
     _sync();
   }
@@ -762,7 +797,7 @@ function doRaise() {
   const myBet   = (S.seatData[S.myId] || {}).bet   || 0;
   const minBet  = _minRaiseRel();
   const _fld = document.getElementById('raise-amt');
-  let amt = parseInt((_fld || {}).value, 10);
+  let amt = readBetField(_fld, minBet, myMoney);   // jetons, même en saisie BB
   const _typed = amt;                       // ce que le champ contient VRAIMENT
   if (!Number.isFinite(amt) || amt <= 0) amt = minBet;   // champ vide → mise min
   // Clamp dans [minBet, myMoney]. Si le résultat atteint le stack,
@@ -779,7 +814,7 @@ function doRaise() {
   if (Number.isFinite(_typed) && _typed > 0 && _typed !== _clamped
       && (!window._advGet || window._advGet('guard_raise', true))) {
     if (_fld) {
-      _fld.value = String(_clamped);
+      setBetField(_fld, _clamped);
       try { _fld.focus(); _fld.select(); } catch (e) {}
     }
     const _sl = document.getElementById('raise-slider');
@@ -796,7 +831,7 @@ function doRaise() {
 }
 
 // Pont pour les handlers inline du slider (App._roundRaise).
-function _roundRaise(v, min, max) { return roundedRaiseAmount(parseInt(v, 10), min, max); }
+function _roundRaise(v, min, max) { return roundedRaiseAmount(parseInt(v, 10), min, max, betBB() ? betStepFor(max) : 0); }
 
 export { _playAutoMode, _updatePinBtn, _renderPreActionPanel,
          _closePreActionPanel, notifyMyTurnVisuals, clearTurnNotif,

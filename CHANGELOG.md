@@ -17,6 +17,19 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Bets entered in big blinds** (`web.29`) — player request (forum/Discord, 18/12): with « Show amounts in big blinds »
+  on, the bet field, the slider and the bet keypad now work in BB; the server still receives chips. New helpers in
+  `fmt.mjs` (`betBB`, `betChipsToText`, `betTextToChips`, `setBetField`, `readBetField`, `fmtBetExact`): the field
+  shows BB with up to two decimals (`type="text" inputmode="decimal"`), the exact chip value rides in `data-chips`
+  while the text is untouched, and an amount within 0.01 BB of the min-raise or the stack snaps to it. Slider step
+  in BB = half a BB (the small blind). The keypad swaps « 00 » for a decimal key and accepts « , » / « . » from the
+  keyboard. Every writer of `#raise-amt` (slider, quick bets, keypad, raise guard) and reader (raise button,
+  `doRaise`) goes through the helpers. Fixes the keypad reading digits as chips while showing BB.
+- **Stack click switches BB / chips** (`web.29`) — a click on `.seat-money` calls `toggleDisplayBB()` (and syncs the
+  advanced-options checkbox); the rest of the seat still opens the player card.
+- **Mouse wheel on the bet slider and field** (`web.29`) — one notch = one slider step: half a BB in BB entry, the
+  QML `raiseStepFor` step in chips (the QML client has no wheel on its slider: web addition). Touchpad deltas are
+  accumulated to a notch. Help « Choosing your bet » updated in all 83 languages; `scripts/test-bet-bb.mjs` (23 checks).
 - **Won bot faces follow the account** (`web.27`) — `pth_rivals` joins the account settings sync (`/prefs-web`) and is
   merged as a union like the trophies (`_rivalsMergeIn`: a face won anywhere is won everywhere; an older, empty or
   corrupt value never removes one). Restoring a backup file merges it too instead of replacing it; the file already

@@ -124,7 +124,8 @@ export const help = {
         { id: "betctl",
           t: "Do gheall a roghnú",
           b: [
-            "Socraigh méid an raise leis an réimse uimhreach, an sleamhnán nó na cnaipí tapa 1/3 · 1/2 · Pota (codáin den phota reatha). Slánaítear na méideanna go huathoibríoch agus coinnítear idir an raise dlíthiúil is lú agus is mó iad. Más fearr leat smaoineamh i mblinds móra, taispeánann rogha gach méid i BB in áit sceallóg."] },
+            "Socraigh méid an raise leis an réimse uimhreach, an sleamhnán nó na cnaipí tapa 1/3 · 1/2 · Pota (codáin den phota reatha). Slánaítear na méideanna go huathoibríoch agus coinnítear idir an raise dlíthiúil is lú agus is mó iad. Más fearr leat smaoineamh i mblinds móra, taispeánann rogha gach méid i BB in áit sceallóg.",
+              'Nuair a thaispeántar suimeanna i mór-dhallanna, cuireann tú do gheall isteach i BB freisin (deachúlacha ceadaithe, m.sh. 2,5). Athraíonn cliceáil ar aon chruach idir BB agus sliseanna. Bogann roth na luiche an sleamhnán: leath BB in aghaidh an chliceáil i BB, céim amháin den sleamhnán i sliseanna.'] },
         { id: "preselect",
           t: "Beart a réamhroghnú",
           b: [
