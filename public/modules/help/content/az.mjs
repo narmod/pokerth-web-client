@@ -367,6 +367,8 @@ export const help = {
           t: "Kuboklar",
           b: [
             "Məşq rejiminin öz irəliləyişi var: altı kateqoriya (irəliləyiş, bacarıq, üslub, formatlar, əyləncə və bir gizli) üzrə 28 kubok oynadıqca açılır — oynanılan əllər, qazanılan oyunlar, böyük bleflər, xüsusi kombinasiyalar və s. Kubok irəliləyişiniz toplanır və hesab parametrlərinin sinxronlaşdırılması aktiv olduqda cihazlar arasında birləşir.", "Kifayət qədər qazansan, giriş ekranında dördüncü rejim görünəcək: Mini oyunlar. Onun oyunları daha çox kubok qazandıqca bir-bir açılır — növbətinin hansı olacağı açılana qədər sirr olaraq qalır.", "Server mini oyunların Şöhrət zalı bölməsini (🏆) açıbsa, ən yaxşı xalların orada bütün oyunçulara görünə bilər — yalnız sən razı olsan. Əlavə seçimlər › İcma bölməsində Məndən soruş, Həmişə və ya Heç vaxt seç; 🏆 cədvəlindəki « Xallarımı sil » hamısını geri götürür.", "Bütün cədvəllər, oyun-oyun, həm də Reytinq › Mini oyunlar bölməsindədir."] },
+        { id: 'rivals', t: 'Rəqiblər',
+          b: ['Hər məşq botunun öz portreti var. Otuzu avatar studiyasının personajlarını daşıyır; qalan 25-i üzünü qazana biləcəyin rəqiblərdir. Rəqibi qazanmaq üçün onu özün oyundan çıxar; hər oyun üslubunun həm də bossu (👑) var, onun oturduğu masanı qazanmaqla əldə edilir. Qazanılan üzlər avatar studiyasında Yarat › Personajlar › Rəqiblər bölməsində, istifadəyə və fərdiləşdirməyə hazır görünür.'] },
         { id: "learn",
           t: "Öyrənmək üçün yaxşı yer",
           b: [

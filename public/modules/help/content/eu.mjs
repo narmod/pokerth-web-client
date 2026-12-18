@@ -367,6 +367,8 @@ export const help = {
           t: "Garaikurrak",
           b: [
             "Entrenamendu-moduak bere aurrerapena du: sei kategoriatako 28 garaikur (aurrerapena, trebetasuna, estiloa, formatuak, dibertsioa eta bat sekretua) desblokeatzen dira jokatu ahala — jokatutako eskuak, irabazitako partidak, farol handiak, esku bereziak eta gehiago. Zure garaikurren aurrerapena metatu egiten da eta gailuen artean batzen da kontuaren ezarpenen sinkronizazioa aktibo dagoenean.", "Nahikoa irabazten badituzu, laugarren modu bat agertuko da saioa hasteko pantailan: Minijokoak. Haren jokoak banan-banan irekiko dira trofeo gehiago irabazi ahala; hurrengoa zein den misterio bat da ireki arte.", "Zerbitzariak minijokoen Ospearen aretoa (🏆) aktibatu badu, zure puntuazio onenak bertan ager daitezke, jokalari guztientzat ikusgai, baiezkoa ematen baduzu bakarrik. Aukeratu Galdetu, Beti edo Inoiz ez hemen: Aukera aurreratuak › Komunitatea; 🏆 taulako « Kendu nire puntuazioak » aukerak denak kentzen ditu.", "Taula guztiak, jokoz joko, Sailkapena › Minijokoak atalean ere badaude."] },
+        { id: 'rivals', t: 'Arerioak',
+          b: ['Entrenamenduko bot bakoitzak bere erretratua du. Hogeita hamarrek abatar-estudioko pertsonaiak daramatzate; beste 25ak aurpegia irabaz diezaiekezun arerioak dira. Kanporatu arerio bat zuk zeuk hura irabazteko; joko-estilo bakoitzak buruzagi bat ere badu (👑), eserita dagoen mahaia irabaziz lortzen dena. Irabazitako aurpegiak abatar-estudioan agertzen dira, Sortu › Pertsonaiak › Arerioak atalean, erabiltzeko eta pertsonalizatzeko prest.'] },
         { id: "learn",
           t: "Ikasteko toki ona",
           b: [

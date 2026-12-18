@@ -13,7 +13,8 @@ import { decide, pickArchetype } from './bots.mjs';
 import { buildMessage, parseClientFrame, encode, packed, readFields, TYPE } from './proto.mjs';
 import { createAchievements } from '../achievements/index.mjs';
 import { t } from '../i18n.mjs';
-import { botFaceUrl } from './bot-faces.mjs';
+import { botFaceUrl, botFaceKind } from './bot-faces.mjs';
+import { rivalUnlock } from './rivals.mjs';
 
 const GS  = { preflop:0, flop:1, turn:2, river:3 };
 const NPA = { fold:1, check:2, call:3, bet:4, raise:5, allin:6 };
@@ -316,6 +317,24 @@ export class FakeServer {
     const tb = this.table;
     this.pace(()=>{ if(tb && this.table===tb && !this.stopped) tb.start(); }, 300);
   }
+  // « Les Rivaux » (2.1.12-web.26): a rival is won by knocking it out yourself —
+  // it busts in a hand where the player wins a share — and a boss by winning a
+  // table it sits at. Saved at once, announced once the hand is shown.
+  // Reads only engine state: no rng draw, no effect on the game.
+  _rivalKo(botId){
+    try {
+      const h=this.table && this.table.h, res=h && h.results;
+      if(!res || !res.some(r=>r.playerId===this.meId && (r.won||0)>0)) return;
+      const p=this.players.find(q=>q.id===botId);
+      if(p && p.isBot && botFaceKind(p.name)==='rival') rivalUnlock(p.name, this._roAcc + 2500);
+    } catch(e){}
+  }
+  _rivalBosses(winnerId, delay){
+    try {
+      if(winnerId!==this.meId) return;
+      this.players.forEach(p=>{ if(p.isBot && botFaceKind(p.name)==='boss') rivalUnlock(p.name, (delay||0) + 3000); });
+    } catch(e){}
+  }
   _clearHumanTimer(){ if(this._humanTimer){ clearTimeout(this._humanTimer); this._humanTimer=null; } }
   // Reprise après une pause entre les mains. Idempotent : sans continuation
   // en attente, ne fait rien (appelé aussi par le Continuer du popup gagnant
@@ -588,7 +607,7 @@ export class FakeServer {
       }
       case 'eliminated':
         if(ev.playerId===this.meId) this._meBusted = true;
-        else this._react(ev.playerId, 'bad', 0.55, this._roAcc);
+        else { this._react(ev.playerId, 'bad', 0.55, this._roAcc); this._rivalKo(ev.playerId); }
         break;
       case 'endOfHandHide': {
         this._send('EndOfHandHide',[[1,0,G],[2,0,ev.playerId],[3,0,ev.moneyWon],[4,0,ev.playerMoney]]);
@@ -624,6 +643,7 @@ export class FakeServer {
         // modules/ui/login-arcade.mjs). Additive, no effect on the game.
         try { if (typeof window !== 'undefined' && window.dispatchEvent) window.dispatchEvent(new CustomEvent('pth-training-over')); } catch (e) {}
         var _go=this._roAcc; this._roAcc = 0;
+        this._rivalBosses(ev.winnerId, _go);
         if(this._meBusted){
           var _pl2=(this.table?this.table.players.filter(p=>p.in).length:0)+1;
           this.pace(()=>{ if(!this.stopped) this._send('EndOfGame',[[1,0,G],[2,0,ev.winnerId||this.meId],[3,0,_pl2],[4,0,1]]); }, _go + 200);

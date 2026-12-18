@@ -367,6 +367,8 @@ export const help = {
           t: "Trofeoj",
           b: [
             "La trejna reĝimo havas sian propran progreson: 28 trofeoj en ses kategorioj (progreso, lerteco, stilo, formatoj, amuzo kaj unu sekreta) malŝlosiĝas dum vi ludas — luditaj manoj, gajnitaj ludoj, grandaj blufoj, specialaj manoj kaj pli. Via trofea progreso akumuliĝas kaj kunfandiĝas inter aparatoj kiam la sinkronigo de kontaj agordoj estas aktiva.", "Gajnu sufiĉe da ili, kaj kvara reĝimo aperos sur la ensaluta ekrano: la Minilúdoj. Ĝiaj ludoj poste malfermiĝas unu post la alia, dum vi gajnas pliajn trofeojn — kiu venos poste restas mistero ĝis ĝi malfermiĝos.", "Se la servilo ŝaltis la Halo de Famo de la miniludoj (🏆), viaj plej bonaj poentaroj povas aperi tie videblaj por ĉiuj ludantoj — nur se vi konsentas. Elektu Demandi min, Ĉiam aŭ Neniam en Altnivelaj opcioj › Komunumo; « Forigi miajn poentarojn » en la 🏆-tabelo reprenas ĉiujn.", "Ĉiuj tabeloj, ludo post ludo, troviĝas ankaŭ en Rangigo › Minilúdoj."] },
+        { id: 'rivals', t: 'Rivaloj',
+          b: ['Ĉiu trejna roboto havas sian propran portreton. Tridek portas la rolulojn de la avatara studio; la aliaj 25 estas rivaloj, kies vizaĝon vi povas gajni. Elĵetu rivalon mem por gajni ĝin; ĉiu ludstilo havas ankaŭ estron (👑), gajnatan per venko ĉe tablo, kie ĝi sidas. Gajnitaj vizaĝoj aperas en la avatara studio sub Krei › Roluloj › Rivaloj, pretaj por uzo kaj adapto.'] },
         { id: "learn",
           t: "Bona loko por lerni",
           b: [

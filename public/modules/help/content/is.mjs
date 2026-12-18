@@ -367,6 +367,8 @@ export const help = {
           t: "Verðlaun",
           b: [
             "Æfingahamurinn hefur sína eigin framvindu: 28 verðlaun í sex flokkum (Framvinda, Færni, Stíll, Snið, Skemmtun og leynilegur flokkur) opnast eftir því sem þú spilar — spilaðar hendur, unnir leikir, stór blöff, sérstakar hendur og fleira. Verðlaunaframvindan safnast upp og sameinast milli tækja þegar samstilling stillinga aðgangsins er virk.", "Vinndu nógu marga og fjórði hamurinn birtist á innskráningarskjánum: Smáleikir. Leikirnir opnast svo einn af öðrum eftir því sem þú vinnur fleiri bikara — hver kemur næst er leyndarmál þar til hann opnast.", "Ef þjónninn hefur kveikt á Frægðarhöll smáleikjanna (🏆) geta bestu stigin þín birst þar, sýnileg öllum spilurum — aðeins ef þú segir já. Veldu Spyrja mig, Alltaf eða Aldrei í Ítarlegir valkostir › Samfélag; « Fjarlægja stigin mín » í 🏆-töflunni tekur þau öll til baka.", "Allar töflurnar, leik fyrir leik, eru líka í Stigatafla › Smáleikir."] },
+        { id: 'rivals', t: 'Keppinautar',
+          b: ['Hver æfingaþjarki hefur sína eigin mynd. Þrjátíu bera persónur avatar-stúdíósins; hinir 25 eru keppinautar sem þú getur unnið andlitið af. Slepptu keppinaut sjálf(ur) út til að vinna hann; hver leikstíll hefur líka yfirmann (👑), sem vinnst með því að vinna borð þar sem hann situr. Unnin andlit birtast í avatar-stúdíóinu undir Búa til › Persónur › Keppinautar, tilbúin til notkunar og aðlögunar.'] },
         { id: "learn",
           t: "Góður staður til að læra",
           b: [

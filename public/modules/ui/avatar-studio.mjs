@@ -27,6 +27,8 @@
 import { AV_AXES, AV_PRESETS, AV_DEFAULT, avSvg, avPartSvg, avSwatch, avNormalize, avRandom, avVisible, avSanitize, avLocked, avPresetLocked, avSexIcon } from './avatar-vector.mjs';
 import { avPhotoRecipe } from './avatar-photo.mjs';
 import { avCaptureOpen } from './avatar-capture.mjs';
+import { BOT_RIVAL } from '../offline/bot-faces.mjs';
+import { rivalsUnlocked, RIVAL_NAMES, RIVAL_TOTAL } from '../offline/rivals.mjs';
 
 // Axis groups shown as chip tabs (gallery-category pattern): only the
 // active group's rows are rendered, keeping the pane short and tidy.
@@ -240,6 +242,43 @@ function _avmRenderPresets(rows) {
     b.addEventListener('click', function () {
       if (locked) { _avmToast('avmLocked'); return; }
       _avmState = avNormalize(Object.assign({ v: 3 }, p.recipe));
+      _avmSanitize();
+      _avmPersist(); _avmRender();
+      _avmScrollTop();
+    });
+    line.appendChild(b);
+  });
+  d.appendChild(line);
+  rows.appendChild(d);
+  _avmRenderRivals(rows);
+}
+// « Les Rivaux » (2.1.12-web.26): the 25 training-bot characters, won in
+// training mode (a rival by knocking it out yourself, a boss by winning a
+// table it sits at — offline/rivals.mjs). Locked ones show as a dark
+// silhouette without a name; a tap tells how to win it.
+function _avmRenderRivals(rows) {
+  var won = rivalsUnlocked();
+  var d = document.createElement('div');
+  d.className = 'avm-axis avm-rivals';
+  var lab = document.createElement('div');
+  lab.className = 'avm-axis-label';
+  lab.textContent = t('avmRivals') + ' \u00B7 ' + won.size + '/' + RIVAL_TOTAL;
+  d.appendChild(lab);
+  var line = document.createElement('div');
+  line.className = 'avm-axis-opts avm-presets';
+  RIVAL_NAMES.forEach(function (name) {
+    var rv = BOT_RIVAL[name];
+    var open = won.has(name);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'avm-preset' + (rv.boss ? ' avm-rival-boss' : '') + (open ? '' : ' avm-rival-locked');
+    var label = open ? name : '???';
+    b.setAttribute('aria-label', open ? name : t(rv.boss ? 'avmBossHint' : 'avmRivalHint'));
+    b.innerHTML = avSvg(Object.assign({ v: 3 }, rv.r), 72) + '<span class="avm-preset-name">' + (rv.boss ? '\uD83D\uDC51 ' : '') + label.replace(/[<>&]/g, '') + '</span>';
+    if (!open) b.title = t(rv.boss ? 'avmBossHint' : 'avmRivalHint');
+    b.addEventListener('click', function () {
+      if (!open) { _avmToast(rv.boss ? 'avmBossHint' : 'avmRivalHint'); return; }
+      _avmState = avNormalize(Object.assign({ v: 3 }, rv.r));
       _avmSanitize();
       _avmPersist(); _avmRender();
       _avmScrollTop();

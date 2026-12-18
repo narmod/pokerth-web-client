@@ -12283,6 +12283,16 @@ body.adv-no-avcreate #avp-tab-create { display: none !important; }
   content: '\1F512'; position: absolute; right: 2px; bottom: 2px; font-size: 12px; line-height: 1;
   opacity: 1; filter: none;
 }
+/* « Les Rivaux » (2.1.12-web.26): training-bot characters to win */
+.avm-rivals { margin-top: var(--sp-4); }
+.avm-rival-boss { border-color: rgba(var(--gold-rgb), 0.55); }
+.avm-rival-locked { position: relative; cursor: help; }
+.avm-rival-locked svg { filter: grayscale(1) brightness(0.3) blur(1.2px); }
+.avm-rival-locked .avm-preset-name { opacity: 0.6; }
+.avm-rival-locked::after {
+  content: '\1F512'; position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 16px; line-height: 1;
+}
 /* ── Framing panel (camera / photo under the face template) ── */
 .avm-cam {
   position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 10050;

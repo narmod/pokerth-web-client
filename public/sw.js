@@ -23,7 +23,7 @@
  *                 Cross-origin requests and WS upgrades are left untouched.
  *                 (Fonts are now self-hosted and handled by SWR above.)
  */
-const CACHE_VERSION = 'pokerth-v2.1.12-web.25';
+const CACHE_VERSION = 'pokerth-v2.1.12-web.26';
 // Build id the page puts on the card back URL (deck.mjs _deckBack →
 // flipside.<ext>?v=<BUILD_VERSION>): CACHE_VERSION without its prefix.
 const BUILD_ID = CACHE_VERSION.replace(/^pokerth-v/, '');
@@ -282,6 +282,7 @@ const ASSETS = [
   '/modules/offline/index.mjs',
   '/modules/offline/rand.mjs',
   '/modules/offline/bot-faces.mjs',
+  '/modules/offline/rivals.mjs',
   // « Play nearby » local server (lan/): must load without network too.
   '/modules/lan/local-server.mjs',
   '/modules/lan/scoreboard.mjs',

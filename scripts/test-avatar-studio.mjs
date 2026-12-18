@@ -44,6 +44,10 @@ load('modules/ui/avatar-capture.mjs');
 // avatar-studio consumes the engines' window._-prefixed exports in the harness.
 let studio = fs.readFileSync(path.join(PUB, 'modules/ui/avatar-studio.mjs'), 'utf8');
 studio = studio.replace(/^import .*$/mg, '');
+// « Les Rivaux » (web.26): the studio lists the training-bot characters to win.
+const _rv = await import(path.join(PUB, 'modules/offline/rivals.mjs'));
+const _bf = await import(path.join(PUB, 'modules/offline/bot-faces.mjs'));
+Object.assign(globalThis, { BOT_RIVAL: _bf.BOT_RIVAL, rivalsUnlocked: _rv.rivalsUnlocked, RIVAL_NAMES: _rv.RIVAL_NAMES, RIVAL_TOTAL: _rv.RIVAL_TOTAL });
 studio = 'const AV_AXES = window._AV_AXES, AV_PRESETS = window._AV_PRESETS, avLocked = window._avLocked, avPresetLocked = window._avPresetLocked, avSvg = window._avSvg, avSwatch = window._avSwatch, avNormalize = window._avNormalize, avRandom = window._avRandom, avVisible = window._avVisible, avSanitize = window._avSanitize, AV_DEFAULT = window._AV_DEFAULT, AV_CROP = window._AV_CROP, avPartSvg = window._avPartSvg, avPhotoRecipe = window._avPhotoRecipe, avCaptureOpen = window._avCaptureOpen, avSexIcon = window._avSexIcon;\n' + studio;
 studio = studio.replace(/export \{[^}]*\};?/, '');
 (0, eval)(studio.replace(/^'use strict';/m, ''));
@@ -252,8 +256,23 @@ ok(neutralN > 120, 'the dice mostly leaves the expression neutral (' + neutralN 
 window.avStudioTab('create');
 ok(document.getElementById('avp-pane-create').style.display === '', 'create pane visible');
 ok(!!document.getElementById('avm-step-label') && document.getElementById('avm-step-label').textContent.indexOf('1/6') !== -1, 'step header shows category 1/6 (starter characters first)');
-const preCards = document.querySelectorAll('#avm-rows .avm-preset');
+const preCards = document.querySelectorAll('#avm-rows .avm-axis:not(.avm-rivals) .avm-preset');
 ok(preCards.length === 30 && preCards[0].querySelector('svg') && preCards[0].querySelector('.avm-preset-name').textContent === 'avmPreGodfather' && preCards[19].querySelector('.avm-preset-name').textContent === 'avmPreStreamer' && preCards[29].querySelector('.avm-preset-name').textContent === 'avmPreKing', 'the first step shows the 30 starter characters as portrait cards with their names');
+{ // « Les Rivaux » (web.26): the 25 training-bot characters follow, locked until won
+  const rv = document.querySelector('#avm-rows .avm-rivals');
+  const cards = rv ? rv.querySelectorAll('.avm-preset') : [];
+  ok(rv && cards.length === 25 && /avmRivals · 0\/25/.test(rv.querySelector('.avm-axis-label').textContent), 'the Rivals section lists the 25 characters to win (0/25)');
+  ok([...cards].every(c => c.classList.contains('avm-rival-locked') && c.querySelector('.avm-preset-name').textContent.indexOf('???') !== -1), 'locked rivals: dark silhouette, no name');
+  ok(rv.querySelectorAll('.avm-rival-boss').length === 5, 'five bosses, one per play style');
+  localStorage.setItem('pth_rivals', JSON.stringify(['Nit Nelson']));
+  window.avStudioTab('create');
+  const rv2 = document.querySelector('#avm-rows .avm-rivals');
+  const nit = [...rv2.querySelectorAll('.avm-preset')].find(c => c.textContent.indexOf('Nit Nelson') !== -1);
+  ok(nit && !nit.classList.contains('avm-rival-locked') && /1\/25/.test(rv2.querySelector('.avm-axis-label').textContent), 'a won rival shows its face and name (1/25)');
+  nit.click();
+  ok(JSON.parse(localStorage.getItem('pth_avatar_vec')).hat === 'bowler', 'tapping a won rival loads its recipe (Nit Nelson: bowler hat)');
+  localStorage.removeItem('pth_rivals');
+}
 preCards[2].click(); // the Diva
 const afterPreset = JSON.parse(localStorage.getItem('pth_avatar_vec'));
 ok(afterPreset.sex === 1 && afterPreset.hair === 'hollywood' && afterPreset.glasses === 'cat-eye' && afterPreset.v === 3, 'tapping a character loads its whole recipe (the Diva: feminine, hollywood waves, cat-eye glasses)');

@@ -17,6 +17,13 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Win the rivals' faces — « Les Rivaux », step 2** (`web.26`) — the 25 new bot characters are locked in the avatar
+  studio until won in training mode: a rival by knocking it out yourself (it busts in a hand where you win a share), a
+  boss (one per play style) by winning a table it sits at. New `offline/rivals.mjs` (localStorage `pth_rivals`,
+  queued toasts shown once the hand is dealt, event `pth-rival-unlocked`); hooks `_rivalKo` / `_rivalBosses` in the
+  fake server read engine state only (no rng draw). The studio's Characters step lists them under « Rivals · n/25 »:
+  dark silhouettes without a name until won, a tap tells how to win one. 5 new i18n keys and a « Rivals » help section
+  (Training mode chapter) in all 83 languages; tests `scripts/test-rivals.mjs` and `test-avatar-studio.mjs`.
 - **Bot portraits in training mode — « Les Rivaux », step 1** (`web.25`) — every bot of `BOT_POOL` (55) gets an avatar-studio
   portrait instead of its emoji, on the seat, in the player card and in avatar chips. New `offline/bot-faces.mjs`:
   30 bots wear the studio's existing characters (6 per play style), 25 wear new characters built from existing parts

@@ -367,6 +367,8 @@ export const help = {
           t: "Baýraklar",
           b: [
             "Türgenleşik režiminiň öz öňegidişligi bar: alty kategoriýadaky 28 baýrak (öňegidişlik, ussatlyk, stil, formatlar, güýmenje we bir syr) oýnadygyňyzça açylýar — oýnalan eller, utulan oýunlar, uly bleflar, ýörite kombinasiýalar we başgalar. Baýraklardaky öňegidişligiňiz toplanýar we hasap sazlamalaryny sinhronlamak işjeň bolanda enjamlaryň arasynda birleşdirilýär.", "Ýeterlik kubok gazansaň, giriş ekranynda dördünji režim peýda bolar: Mini oýunlar. Soňra has köp kubok gazandygyňça onuň oýunlary birin-birin açylar — indikisiniň haýsydygy açylýança syr bolup galar.", "Serwer mini oýunlaryň Şöhrat zaly (🏆) bölümini açan bolsa, iň gowy ballaryň ol ýerde ähli oýunçylara görnüp biler — diňe sen razy bolsaň. Giňişleýin sazlamalar › Jemgyýet bölüminde Menden sora, Hemişe ýa-da Hiç haçan saýla; 🏆 tablisasyndaky « Ballarymy aýyr » olaryň hemmesini yzyna alýar.", "Ähli tablisalar, oýun-oýun boýunça, Reýting › Mini oýunlar bölüminde-de bar."] },
+        { id: 'rivals', t: 'Bäsdeşler',
+          b: ['Her türgenleşik botunyň öz portreti bar. Otuzysy awatar studiýasynyň keşplerini geýýär; galan 25-si ýüzüni gazanyp boljak bäsdeşler. Bäsdeşi gazanmak üçin ony özüň oýundan çykar; her oýun usulynyň başlygy hem (👑) bar, ol oturan stolda ýeňmek bilen gazanylýar. Gazanylan ýüzler awatar studiýasynda Döret › Gahrymanlar › Bäsdeşler bölüminde, ulanmaga we sazlamaga taýýar görnüşde peýda bolýar.'] },
         { id: "learn",
           t: "Öwrenmek üçin gowy ýer",
           b: [

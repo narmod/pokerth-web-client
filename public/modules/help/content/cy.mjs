@@ -367,6 +367,8 @@ export const help = {
           t: "Tlysau",
           b: [
             "Mae gan y modd ymarfer ei gynnydd ei hun: mae 28 tlws mewn chwe chategori (cynnydd, sgil, arddull, fformatau, hwyl ac un cyfrinachol) yn datgloi wrth i chi chwarae — dwylo a chwaraewyd, gemau a enillwyd, blyffiau mawr, dwylo arbennig a mwy. Mae eich cynnydd tlysau'n cronni ac yn cael ei uno rhwng dyfeisiau pan fydd cysoni gosodiadau'r cyfrif yn weithredol.", "Enilla ddigon ohonyn nhw ac fe ymddangosa bedwerydd modd ar y sgrin mewngofnodi: Gemau bach. Mae ei gemau wedyn yn agor un ar ôl y llall wrth i ti ennill mwy o dlysau — mae'r un nesaf yn ddirgelwch nes iddo agor.", "Os yw'r gweinydd wedi troi Oriel yr Anfarwolion y gemau bach ymlaen (🏆), gall dy sgoriau gorau ymddangos yno i bob chwaraewr eu gweld — dim ond os wyt ti'n cytuno. Dewisa Gofyn i mi, Bob amser neu Byth yn Dewisiadau uwch › Cymuned; mae « Tynnu fy sgoriau » yn nhabl 🏆 yn eu tynnu i gyd yn ôl.", "Mae'r holl fyrddau, gêm wrth gêm, hefyd yn Safleoedd › Gemau bach."] },
+        { id: 'rivals', t: 'Gwrthwynebwyr',
+          b: ['Mae gan bob bot hyfforddi ei bortread ei hun. Mae deg ar hugain yn gwisgo cymeriadau\'r stiwdio afatarau; mae\'r 25 arall yn wrthwynebwyr y gallwch ennill eu hwyneb. Bwriwch wrthwynebydd allan eich hun i\'w ennill; mae gan bob arddull chwarae fòs hefyd (👑), a enillir drwy ennill bwrdd lle mae\'n eistedd. Mae\'r wynebau a enillwyd yn ymddangos yn y stiwdio afatarau o dan Creu › Cymeriadau › Gwrthwynebwyr, yn barod i\'w defnyddio a\'u haddasu.'] },
         { id: "learn",
           t: "Lle da i ddysgu",
           b: [

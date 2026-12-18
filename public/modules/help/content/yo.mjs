@@ -367,6 +367,8 @@ export const help = {
           t: "Àwọn ife ẹ̀yẹ",
           b: [
             "Ọ̀nà ìdánrawò ní ìlọsíwájú tirẹ̀: ife ẹ̀yẹ 28 ní ẹ̀ka mẹ́fà (ìlọsíwájú, ọgbọ́n, ọ̀nà eré, àwọn ọ̀nà, ìgbádùn àti àṣírí kan) ń ṣí bí o ṣe ń ṣeré — àwọn ọwọ́ tí a ṣe, eré tí a borí, bluff ńlá, ọwọ́ àrà àti bẹ́ẹ̀ bẹ́ẹ̀ lọ. Ìlọsíwájú ife ẹ̀yẹ rẹ ń kójọ pọ̀, ó sì ń dapọ̀ láàárín ẹ̀rọ nígbà tí ìmúṣọ̀kan ètò àkáǹtì bá ń ṣiṣẹ́.", "Gba ife ẹ̀yẹ tó pọ̀ tó, ipò kẹrin yóò sì fara hàn lórí ojú ìwọlé: Àwọn eré kékeré. Àwọn eré rẹ̀ yóò ṣí lọ́kọ̀ọ̀kan bí o ṣe ń gba ife ẹ̀yẹ sí i — èwo ló kàn yóò jẹ́ àṣírí títí yóò fi ṣí.", "Bí olupin bá ti tan Gbọ̀ngàn Òkìkí àwọn eré kékeré (🏆), àwọn àmì tó dára jù rẹ lè hàn níbẹ̀ fún gbogbo òṣèré — tí o bá gbà nìkan. Yan Bi mí léèrè, Nígbà gbogbo tàbí Láéláé nínú Àṣàyàn ìlọsíwájú › Àwùjọ; « Yọ àwọn àmì mi kúrò » nínú tábìlì 🏆 ń yọ gbogbo wọn kúrò.", "Gbogbo pátákó, eré kọ̀ọ̀kan, tún wà nínú Ipò › Àwọn eré kékeré."] },
+        { id: 'rivals', t: 'Àwọn alátakò',
+          b: ['Bọ́ọ̀tì ìdánrawò kọ̀ọ̀kan ní àwòrán tirẹ̀. Ọgbọ̀n wọ àwọn ẹ̀dá ìtàn ilé-iṣẹ́ avatar; 25 yòókù jẹ́ alátakò tí o lè gba ojú wọn. Lé alátakò jáde fúnra rẹ láti gbà á; gbogbo ọ̀nà ìṣeré tún ní ọ̀gá (👑), tí a ń gbà nípa bíborí tábìlì tí ó jókòó sí. Àwọn ojú tí o gbà máa hàn ní ilé-iṣẹ́ avatar lábẹ́ Ṣẹ̀dá › Àwọn ẹ̀dá ìtàn › Àwọn alátakò, ó ṣetán láti lò àti láti ṣàtúnṣe.'] },
         { id: "learn",
           t: "Ibi tó dára láti kẹ́kọ̀ọ́",
           b: [
