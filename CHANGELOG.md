@@ -102,6 +102,13 @@ highlights below.
   Tests: `test-log-files` (21).
 
 ### Fixed
+- **Zombie `git` processes in the Docker container** (`web.30`) — reported by sp0ck (589 after 6 days on pokerth.net):
+  recent git detaches its automatic maintenance after every `fetch`; in the container the orphan went to PID 1
+  (`npm start`), which never reaps it — one zombie per update check. Every fetch / merge of `proxy.js` (`GIT_FG`) and
+  of `docker-entrypoint.sh` now keeps gc / maintenance in the foreground, so existing installs are fixed by the update
+  itself. `init: true` added to `docker-compose.yml` and `docker-compose.pokerth-net.yml` (`--init` in the README's
+  `docker run`) as a safety net for any other orphan. Reproduced with git 2.49.1 and node as PID 1: 10 fetches left
+  10 zombies before, 0 after. Guard in `scripts/test-autoupdate.mjs`.
 - **Chrome « Save password? » during games** (`web.28`) — reported by ollika (ranked games, Chrome): the bubble showed
   the table name (« Table de ollika ») as user name. Chrome read the create-table form as a login form (`cf-name` text
   field + `cf-password`) and fired its save prompt when the panel closed. `cf-password` and the join prompt `pp-pass`

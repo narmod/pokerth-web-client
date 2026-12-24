@@ -12,9 +12,12 @@ function grab(name){
   let d=0,j=src.indexOf('{',i);
   for(let k=j;k<src.length;k++){ if(src[k]==='{')d++; else if(src[k]==='}'){d--; if(!d) return src.slice(i,k+1);} }
 }
+// No fetch / merge may leave a detached git behind (zombies under PID 1 in Docker).
+const bareFetch = src.split('\n').filter(l=>!/^\s*\/\//.test(l) && /\bgit (fetch|merge|pull) /.test(l));
 const EventEmitter = (await import('events')).EventEmitter;
 let fakeOut='', fakeCode=0;
 const harness = `
+${src.match(/^const GIT_FG = .*$/m)[0]}
 const GIT_UPDATABLE=true, GIT_SHALLOW=true, GIT_BRANCH='main', SAFE_PATH='/usr/bin';
 const __dirname='/app';
 function installKind(){return 'docker-git';}
@@ -27,7 +30,9 @@ ${grab('_filesNeedRestart')}
 ${grab('updateCheck')}
 return {updateCheck, _pathNeedsRestart, _filesNeedRestart, get:()=>_upd};
 `;
+let lastCmd='';
 const spawn = (cmd,args,opts)=>{
+  lastCmd = args[1];
   const ch=new EventEmitter(); ch.stdout=new EventEmitter(); ch.stderr=new EventEmitter(); ch.kill=()=>{};
   setTimeout(()=>{ ch.stdout.emit('data',Buffer.from(fakeOut)); ch.emit('close',fakeCode); },5);
   return ch;
@@ -36,6 +41,7 @@ const mod = new Function('spawn','process','setTimeout','clearTimeout','Date',ha
 let fail=0;
 const ok=(c,m)=>{ if(!c){ console.log('FAIL '+m); fail++; } else console.log('ok   '+m); };
 
+ok(bareFetch.length===0,'proxy.js: every fetch / merge goes through GIT_FG');
 ok(mod._pathNeedsRestart('proxy.js')===true,'proxy.js needs restart');
 ok(mod._pathNeedsRestart('public/pokerth.js')===false,'served file: no restart');
 ok(mod._pathNeedsRestart('public/modules/lang/fr.mjs')===false,'lang file: no restart');
@@ -57,6 +63,7 @@ const A='a'.repeat(40), B='b'.repeat(40);
 await new Promise(r=>{
   fakeOut=[A,B,'feat: new deck','--','public/decks/x.png','public/pokerth.js',''].join('\n');
   mod.updateCheck(u=>{ ok(u.available===true,'update detected'); ok(u.needsRestart===false,'static only'); ok(u.files===2,'2 files'); ok(u.subject==='feat: new deck','subject'); r(); });
+  ok(/git -c gc\.autoDetach=false -c maintenance\.autoDetach=false fetch /.test(lastCmd),'update check: git maintenance stays in the foreground');
 });
 await new Promise(r=>{
   fakeOut=[A,B,'fix: proxy','--','proxy.js',''].join('\n');

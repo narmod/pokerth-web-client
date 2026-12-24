@@ -67,6 +67,9 @@ services:
       #
       # Without either, the image stays immutable and updates are done from the
       # host: docker compose pull && docker compose up -d.
+    # Small init as PID 1 (docker-init): reaps orphaned child processes, which
+    # npm / node do not.
+    init: true
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]

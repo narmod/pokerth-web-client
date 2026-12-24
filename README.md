@@ -677,7 +677,7 @@ The proxy will be available on `http://<host>:8080/` (or whatever `PORT` you set
 **Without Compose** (e.g. a quick run on a Pi):
 
 ```bash
-docker run -d --name pokerth-web -p 8080:8080 \
+docker run -d --init --name pokerth-web -p 8080:8080 \
   -e ALLOWED_HOSTS=pokerth.net,www.pokerth.net,mybox.ddns.net \
   -v pokerth-stats:/data \
   ghcr.io/narmod/pokerth-web-client:latest

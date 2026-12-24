@@ -88,7 +88,10 @@ fi
 # manifests themselves are rebuilt by proxy.js on every boot.
 # Note: options stay BEFORE the revision — `git checkout -B b REV --quiet`
 # would be parsed as a pathspec.
-if git -C "$LIVE_DIR" fetch --quiet --depth 1 origin "$GIT_BRANCH"; then
+# gc / maintenance stay in the foreground: detached, they would end up as
+# zombies under PID 1 when the container runs without an init.
+if git -C "$LIVE_DIR" -c gc.autoDetach=false -c maintenance.autoDetach=false \
+     fetch --quiet --depth 1 origin "$GIT_BRANCH"; then
   git -C "$LIVE_DIR" checkout -q -f -B "$GIT_BRANCH" FETCH_HEAD \
     || warn "resync to FETCH_HEAD failed — keeping the current checkout"
 else

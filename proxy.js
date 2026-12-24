@@ -11590,6 +11590,11 @@ const IS_DOCKER = (function () {
 })();
 const IS_PM2 = process.env.pm_id !== undefined || !!process.env.PM2_HOME;
 const GIT_BRANCH = (process.env.GIT_BRANCH || 'main').replace(/[^A-Za-z0-9._\/-]/g, '');
+// After a fetch or a merge git runs `maintenance run --auto` / `gc --auto`, which
+// detach by default (git 2.47+ on every single fetch). In a container the
+// orphan is re-parented to PID 1 (npm), which never reaps it: one zombie per
+// update check. Kept in the foreground, git waits for it itself.
+const GIT_FG = 'git -c gc.autoDetach=false -c maintenance.autoDetach=false';
 const GIT_UPDATABLE = (function () {
   try {
     if (!fs.existsSync(path.join(__dirname, '.git'))) return false;
@@ -11646,9 +11651,9 @@ function restartSegment() {
 function gitPullSegment() {
   const clean = "git checkout -- public/seats/seats.json 2>/dev/null || true";
   if (GIT_SHALLOW) {
-    return clean + "; git fetch --depth 1 origin '" + GIT_BRANCH + "' && git checkout -q -f -B '" + GIT_BRANCH + "' FETCH_HEAD";
+    return clean + "; " + GIT_FG + " fetch --depth 1 origin '" + GIT_BRANCH + "' && git checkout -q -f -B '" + GIT_BRANCH + "' FETCH_HEAD";
   }
-  return clean + "; git fetch origin '" + GIT_BRANCH + "' && git merge --ff-only FETCH_HEAD";
+  return clean + "; " + GIT_FG + " fetch origin '" + GIT_BRANCH + "' && " + GIT_FG + " merge --ff-only FETCH_HEAD";
 }
 // Run a fixed shell command detached from this process, logging to `logPath`.
 // Used for self-update / restart: the spawned shell outlives the proxy when PM2
@@ -11760,7 +11765,7 @@ function _deployRecord(reason) {
 function rollbackCmd(sha, restart) {
   const dir = __dirname.replace(/'/g, "'\\''");
   const clean = "git checkout -- public/seats/seats.json 2>/dev/null || true";
-  const get = "git cat-file -e " + sha + "^{commit} 2>/dev/null || git fetch --depth 1 origin " + sha;
+  const get = "git cat-file -e " + sha + "^{commit} 2>/dev/null || " + GIT_FG + " fetch --depth 1 origin " + sha;
   const go = "git checkout -q -f -B '" + GIT_BRANCH + "' " + sha;
   const head = restart ? "sleep 1; cd '" + dir + "'" : "cd '" + dir + "'";
   const tail = restart ? (" && npm install --omit=dev --no-audit --no-fund && " + restartSegment()) : "";
@@ -11927,7 +11932,7 @@ function updateCheck(cb) {
   _upd.checking = true;
   const dir = __dirname.replace(/'/g, "'\\''");
   const depth = GIT_SHALLOW ? '--depth 1 ' : '';   // ne jamais tronquer un clone complet
-  const cmd = "cd '" + dir + "' && git fetch -q " + depth + "origin '" + GIT_BRANCH + "'" +
+  const cmd = "cd '" + dir + "' && " + GIT_FG + " fetch -q " + depth + "origin '" + GIT_BRANCH + "'" +
               " && git rev-parse HEAD && git rev-parse FETCH_HEAD" +
               " && git log -1 --format=%s FETCH_HEAD && echo '--'" +
               " && git diff --name-only HEAD FETCH_HEAD && echo '--pkg'" +
