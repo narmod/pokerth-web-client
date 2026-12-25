@@ -321,6 +321,17 @@ function _chatLocalCmd(text, echo) {
 }
 
 // ── CHAT ──
+// Is my nickname quoted in this message? Same rule as the QML client
+// (LobbyHandler::onLobbyChatMessage): anywhere in the text, case-insensitive,
+// the « /me » prefix left out. Drives both the highlight and the lobby sound.
+function mentionsMe(text) {
+  const me = (S.myName || '').trim().toLowerCase();
+  if (!me) return false;
+  let s = String(text || '');
+  if (s.slice(0, 4) === '/me ') s = s.slice(4);
+  return s.toLowerCase().indexOf(me) !== -1;
+}
+
 function addChat(sender, text, cls='', spec) {
   // Messages système retirés du chat (demande narmod) — SAUF ceux marqués
   // spec.force (ex. raison d'éjection de table) : on veut absolument que le
@@ -355,7 +366,7 @@ function addChat(sender, text, cls='', spec) {
       const _t = String(text);
       if (sender === '(chat bot)' && _t.startsWith(_mn))
         d.className += ' botwarn';
-      else if (_t.toLowerCase().indexOf(_mn.toLowerCase()) !== -1)
+      else if (mentionsMe(_t))
         d.className += ' mention';
     }
   } catch (_em) {}
@@ -446,6 +457,7 @@ _bindChatTrReveal();
 
 export {
   _chatLocalCmd, addChat,
+  mentionsMe,
   setGameChatSoundMuted, isGameChatSoundMuted, _applyGameChatMuteUI,
   setLobbyChatSoundMuted, isLobbyChatSoundMuted, _applyLobbyChatMuteUI
 };

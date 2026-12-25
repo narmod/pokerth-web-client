@@ -145,7 +145,7 @@ export const help = {
       id: 'chat', icon: '\uD83D\uDCAC', title: 'Chat og sosialt',
       sections: [
         { id: 'panels', t: 'Lobbychat og bordchat',
-          b: ['Det er en chat i lobbyen og en ved bordet. På telefonen svever bordchatten over spillet; på større skjermer er det et flyttbart vindu som kan endre størrelse. Et merke på chatknappen teller uleste meldinger.', 'Trykk på et kallenavn i chatten for å åpne spillerkortet; høyreklikk eller langt trykk åpner en meny: privat melding, siter (skriver «Navn: » i feltet), ignorer, notat… Kan slås av i Avanserte innstillinger → Chat.'] },
+          b: ['Det er en chat i lobbyen og en ved bordet. På telefonen svever bordchatten over spillet; på større skjermer er det et flyttbart vindu som kan endre størrelse. Et merke på chatknappen teller uleste meldinger.', 'Trykk på et kallenavn i chatten for å åpne spillerkortet; høyreklikk eller langt trykk åpner en meny: privat melding, siter (skriver «Navn: » i feltet), ignorer, notat… Kan slås av i Avanserte innstillinger → Chat.', "I lobbyen spilles det bare en lyd når en melding inneholder kallenavnet ditt, eller ved en privat melding. Bjellen 🔔 øverst i chatten slår den av."] },
         { id: 'typing', t: 'Skrivehjelp',
           list: [
             'Tab fullfører et kallenavn — trykk Tab igjen for å bla gjennom treffene.',

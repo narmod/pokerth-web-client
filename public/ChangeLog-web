@@ -1,4 +1,8 @@
-2026-12-24 version 2.1.12-web.30 (current series):
+2026-12-26 version 2.1.12-web.31 (current series):
+- improvement: lobby chat: the notification sound now plays only when someone writes your nickname or sends you a private message, as in the official client — no longer on every message; if you had turned the bell off because of the noise, you can turn it back on
+- bugfix: an ignored player's messages no longer play the lobby chat sound
+
+2026-12-24 version 2.1.12-web.30:
 - bugfix: Docker installs: the update check no longer leaves dead git processes behind in the container
 
 2026-12-18 version 2.1.12-web.29:

@@ -216,6 +216,12 @@ highlights below.
   Reported on the forum (t=1223, p=17584).
 
 ### Changed
+- **Lobby chat sound: quoted nickname only** (`web.31`) — player report (ollika, 25/12): the lobby chat rang on every
+  line, or never once the bell was off. QML / widget rule restored: `lobbychatnotify` plays when a lobby line quotes my
+  nickname (anywhere, case-insensitive, `/me ` left out) and on every private message. `mentionsMe()` in `ui/chat.mjs`
+  is shared by the gold highlight and the sound. Ignored players no longer ring. Unchanged: the bell and « Lobby chat
+  notification » still silence both, nothing rings while seated or on `/live`, and the table chat is untouched. Help
+  « Lobby chat and game chat » updated in all 83 languages; `scripts/test-msg-social.mjs` covers the rule.
 - **Snugger hood in the avatar studio** (`web.24`) — the `hood` hat (`avatar-parts/extras.mjs`) is redrawn as a hoodie
   hood: it hugs the skull, narrows at the cheeks and rests on the shoulders instead of draping wide like a veil. The
   face opening is tighter (`hoodHole` ×1.08/1.07, was ×1.17/1.15); id unchanged, so saved recipes keep working and

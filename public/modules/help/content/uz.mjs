@@ -211,7 +211,8 @@ export const help = {
         { id: "panels",
           t: "Lobbi chati va oʻyin chati",
           b: [
-            "Lobbida bitta chat, stolda yana bittasi bor. Telefonlarda oʻyin chati stol ustida suzib turadi; kattaroq ekranlarda esa suriladigan, oʻlchami oʻzgartiriladigan oyna. Chat tugmasidagi belgi oʻqilmagan xabarlarni sanaydi.", "O‘yinchi kartasini ochish uchun chatdagi taxallusga bosing; o‘ng tugma yoki uzoq bosish menyuni ochadi: shaxsiy xabar, iqtibos (maydonga “Ism: ” yozadi), e’tiborsiz qoldirish, eslatma… Kengaytirilgan sozlamalar → Chat bo‘limida o‘chirish mumkin."] },
+            "Lobbida bitta chat, stolda yana bittasi bor. Telefonlarda oʻyin chati stol ustida suzib turadi; kattaroq ekranlarda esa suriladigan, oʻlchami oʻzgartiriladigan oyna. Chat tugmasidagi belgi oʻqilmagan xabarlarni sanaydi.", "O‘yinchi kartasini ochish uchun chatdagi taxallusga bosing; o‘ng tugma yoki uzoq bosish menyuni ochadi: shaxsiy xabar, iqtibos (maydonga “Ism: ” yozadi), e’tiborsiz qoldirish, eslatma… Kengaytirilgan sozlamalar → Chat bo‘limida o‘chirish mumkin.",
+            "Lobbida ovoz faqat xabarda taxallusingiz bo‘lganda yoki shaxsiy xabar kelganda chalinadi. Chat tepasidagi qo‘ng‘iroqcha 🔔 uni o‘chiradi."] },
         { id: "typing",
           t: "Yozishga yordamchilar",
           list: [

@@ -513,7 +513,7 @@ function notifyGameReady() {
   if (_playSample('gameready')) return;
   [523, 659, 784].forEach(function(f, i){ setTimeout(function(){ playTone(f, 0.10, 0.16); }, i * 90); });
 }
-// lobbychatnotify.wav : message reçu dans le chat du lobby.
+// lobbychatnotify.wav : pseudo cité dans le chat du lobby, ou message privé (cf. msg-social.mjs).
 function notifyLobbyChat() {
   if (!_muteSync() || !sndCat('lobby')) return;
   if (_playSample('lobbychat')) return;

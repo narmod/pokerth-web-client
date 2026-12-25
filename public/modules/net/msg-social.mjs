@@ -18,7 +18,7 @@ import { send, show } from './session.mjs';
 import { t } from '../i18n.mjs';
 import { _inviteShow } from './petitions.mjs';
 import { handleIncomingReaction } from '../ui/reactions.mjs';
-import { addChat, isLobbyChatSoundMuted } from '../ui/chat.mjs';
+import { addChat, isLobbyChatSoundMuted, mentionsMe } from '../ui/chat.mjs';
 
 const T = MSG.T;
 
@@ -73,10 +73,16 @@ function onChat(sub) {
     // assis à une table, le panneau lobby n'est pas visible, le son n'avait
     // donc aucun référent à l'écran (remonté narmod 22/07). Le chat de partie
     // et les broadcasts (ctype 1 / 3) ne passent pas par ici.
+    // Lobby message: sound ONLY when it quotes my nickname; private message:
+    // always (QML LobbyHandler, widget chattools.cpp). It used to ring on every
+    // line, so players turned the bell off and missed the calls (ollika, 25/12).
+    // An ignored player never rings.
     // Coupé en LIVE_MODE (retour sp0ck 14/09) : un visiteur de /live reste
     // quasi en permanence sur la vue lobby, contrairement au client ordinaire
     // où ce son est un ping occasionnel — il jouait donc à chaque message.
-    if ((ctype === 0 || ctype === 4) && pid && pid !== S.myId && !_inGameScreen() && !window.LIVE_MODE) {
+    const rings = ctype === 4 || (ctype === 0 && mentionsMe(text));
+    if (rings && pid && pid !== S.myId && !_inGameScreen() && !window.LIVE_MODE
+        && !(typeof window._isIgnored === 'function' && window._isIgnored(who))) {
       try { if (typeof notifyLobbyChat === 'function' && !isLobbyChatSoundMuted()) notifyLobbyChat(); } catch (_e) {}
     }
     // Mon propre message : déjà affiché en optimiste à l'envoi (classe 'mine').

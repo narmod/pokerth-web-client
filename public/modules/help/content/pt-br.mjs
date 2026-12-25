@@ -145,7 +145,7 @@ export const help = {
       id: 'chat', icon: '\uD83D\uDCAC', title: 'Chat e social',
       sections: [
         { id: 'panels', t: 'Chat do lobby e chat da mesa',
-          b: ['Há um chat no lobby e outro na mesa. No celular, o chat da mesa flutua sobre o jogo; em telas maiores é uma janela móvel e redimensionável. Um selo no botão do chat conta as mensagens não lidas.', 'Toque em um apelido no chat para abrir a ficha do jogador; clique direito ou toque longo abre um menu: mensagem privada, citar (escreve “Nome: ” no campo), ignorar, nota… Pode ser desativado em Opções avançadas → Chat.'] },
+          b: ['Há um chat no lobby e outro na mesa. No celular, o chat da mesa flutua sobre o jogo; em telas maiores é uma janela móvel e redimensionável. Um selo no botão do chat conta as mensagens não lidas.', 'Toque em um apelido no chat para abrir a ficha do jogador; clique direito ou toque longo abre um menu: mensagem privada, citar (escreve “Nome: ” no campo), ignorar, nota… Pode ser desativado em Opções avançadas → Chat.', "No lobby, um som toca apenas quando uma mensagem contém o seu apelido ou quando chega uma mensagem privada. O sino 🔔 no topo do chat o desativa."] },
         { id: 'typing', t: 'Ajudas de digitação',
           list: [
             'Tab completa um apelido — aperte Tab de novo para percorrer as correspondências.',

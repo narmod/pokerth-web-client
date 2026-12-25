@@ -149,7 +149,7 @@ export const help = {
       id: 'chat', icon: '\uD83D\uDCAC', title: 'Chat & social',
       sections: [
         { id: 'panels', t: 'Lobby chat and game chat',
-          b: ['There is a chat in the lobby and one at the table. On phones the game chat floats over the table; on larger screens it is a draggable, resizable window. A badge on the chat button counts unread messages.', 'Tap a nickname in the chat to open the player card; right-click or long-press it for a menu: private message, quote (writes “Name: ” in the input), ignore, note… This can be turned off in Advanced options → Chat.'] },
+          b: ['There is a chat in the lobby and one at the table. On phones the game chat floats over the table; on larger screens it is a draggable, resizable window. A badge on the chat button counts unread messages.', 'Tap a nickname in the chat to open the player card; right-click or long-press it for a menu: private message, quote (writes “Name: ” in the input), ignore, note… This can be turned off in Advanced options → Chat.', "In the lobby, a sound plays only when a message contains your nickname, or for a private message. The bell 🔔 at the top of the chat turns it off."] },
         { id: 'typing', t: 'Typing helpers',
           list: [
             'Tab completes a nickname \u2014 press Tab again to cycle through matches.',

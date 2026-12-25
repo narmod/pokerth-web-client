@@ -32,7 +32,8 @@ const PHONES = [
   for (const f of readdirSync(hdir).filter((x) => x.endsWith('.mjs'))) {
     const h = (await import(new URL(f, hdir))).help;
     const s = h.chapters.find((c) => c.id === 'chat').sections.find((x) => x.id === 'panels');
-    assert.equal(s.b.length, 2, f + ': the help does not explain the clickable nicknames');
+    // chats · clickable nicknames · lobby sound rule (web.31)
+    assert.equal(s.b.length, 3, f + ': the help does not explain the clickable nicknames and the lobby sound');
   }
   const html = readFileSync(new URL('../public/pokerth-client.html', import.meta.url), 'utf8');
   assert.ok(html.includes('<script type="module" src="modules/ui/chat-nick.mjs"></script>'), 'module loaded by the page');

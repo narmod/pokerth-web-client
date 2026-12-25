@@ -4,9 +4,9 @@
 globalThis.window = globalThis;
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 function makeEl() { return { style: {}, children: [], textContent: '', innerHTML: '',
-  appendChild(c) { this.children.push(c); }, remove() {}, addEventListener() {},
+  appendChild(c) { this.children.push(c); }, remove() {}, addEventListener() {}, setAttribute() {},
   classList: { _on: {}, add(c) { this._on[c] = 1; }, remove(c) { delete this._on[c]; },
-    contains(c) { return !!this._on[c]; } },
+    contains(c) { return !!this._on[c]; }, toggle(c, on) { if (on) this._on[c] = 1; else delete this._on[c]; } },
   querySelector: () => null, querySelectorAll: () => [] }; }
 const els = {};
 globalThis.document = { readyState: 'complete', addEventListener() {}, removeEventListener() {},
@@ -28,6 +28,7 @@ const { S } = await import('../public/modules/game/state.mjs');
 const { Proto } = await import('../public/modules/net/proto.mjs');
 const { MSG } = await import('../public/modules/net/messages.mjs');
 const M = await import('../public/modules/net/msg-social.mjs');
+const ChatM = await import('../public/modules/ui/chat.mjs');
 const T = MSG.T;
 
 let n = 0, fail = 0;
@@ -66,19 +67,38 @@ lobbyDings = 0;
 function chatSub(pid, ctype, text) {
   return subOf([[2, 0, pid], [3, 0, ctype], [4, 2, new TextEncoder().encode(text)]]);
 }
+S.myName = 'Narmod';
 M.onChat(chatSub(9, 0, 'salut'));
-ok(lobbyDings === 1, 'onChat : message lobby d\'autrui → notifyLobbyChat');
+ok(lobbyDings === 0, 'onChat : message lobby ordinaire → aucun son');
+M.onChat(chatSub(9, 0, 'salut NARMOD, une partie ?'));
+ok(lobbyDings === 1, 'onChat : pseudo cité (casse ignorée) → notifyLobbyChat');
+M.onChat(chatSub(9, 0, '/me attend narmod'));
+ok(lobbyDings === 2, 'onChat : pseudo cité dans un /me → son');
+M.onChat(chatSub(9, 4, 'coucou'));
+ok(lobbyDings === 3, 'onChat : message privé → son sans citation');
+M.onChat(chatSub(5, 0, 'je suis Narmod'));
+ok(lobbyDings === 3, 'onChat : mon propre message → aucun son');
+window._isIgnored = () => true;
+M.onChat(chatSub(9, 0, 'Narmod !')); M.onChat(chatSub(9, 4, 'Narmod !'));
+ok(lobbyDings === 3, 'onChat : joueur ignoré → aucun son');
+window._isIgnored = () => false;
+ChatM.setLobbyChatSoundMuted(true);
+M.onChat(chatSub(9, 0, 'Narmod !'));
+ok(lobbyDings === 3, 'onChat : cloche coupée → aucun son');
+ChatM.setLobbyChatSoundMuted(false);
+const _me = S.myName; S.myName = '';
+M.onChat(chatSub(9, 0, 'personne'));
+ok(lobbyDings === 3, 'onChat : pseudo inconnu → aucun son');
+S.myName = _me;
 
 // Assis à une table : le panneau lobby n'est pas visible → pas de son.
 els['s-game'] = makeEl(); els['s-game'].classList.add('active');
 lobbyDings = 0;
-M.onChat(chatSub(9, 0, 'salut pendant la partie'));
+M.onChat(chatSub(9, 0, 'Narmod, pendant la partie'));
 ok(lobbyDings === 0, 'onChat : en partie, aucun son de chat lobby');
 els['s-game'].classList.remove('active');
-lobbyDings = 0;
-M.onChat(chatSub(9, 0, 'de retour au lobby'));
+M.onChat(chatSub(9, 0, 'Narmod, de retour au lobby'));
 ok(lobbyDings === 1, 'onChat : de retour au lobby, le son revient');
-lobbyDings = 1;
 ok(els['chat'].children.length >= 1, 'onChat : ligne ajoutée au chat');
 
 // Écho de mon propre message (ctype ≠ 3) → ignoré (déjà affiché en optimiste)
