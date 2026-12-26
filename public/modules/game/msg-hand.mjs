@@ -323,6 +323,7 @@ function onHandStart(sub) {
     // clic manuel sur une action.
     S._preActionOpen = false; // referme tout panneau "aperçu" à chaque main
     S._actionSent = false;    // aucune action en vol au début d'une main
+    S._prepBet = 0;
     S._preAction = '';        // désarme toute pré-action à chaque nouvelle main
     S._actedStreet = -1;      // je n'ai pas encore parlé dans cette main
     S._handSbPid = 0; S._handBbPid = 0; // blinds of this hand: set by PlayersActionDone
@@ -770,7 +771,12 @@ function onPlayersActionDone(sub) {
     for (const p of S.seats) if (S.seatData[p]) S.pot += S.seatData[p].bet;
     window.setPot(S.pot);
     // No log line for the blinds either: "Computer3: " says nothing.
-    if (aLabel) window.logAction(window.getPlayerName(pid) + ': ' + aLabel + (bet ? ' ' + bet : ''), true);
+    // Poker terms translated unless the option keeps them in English (upstream
+    // 55fb53ea); a function, so the log follows the option and the language.
+    if (aLabel) {
+      const _lgN = window.getPlayerName(pid), _lgK = ['', 'fold', 'check', 'call', 'bet', 'raise', 'allin'][action];
+      window.logAction(function () { return _lgN + ': ' + (window.pkTerm ? window.pkTerm(_lgK, 'actBadge' + _lgK[0].toUpperCase() + _lgK.slice(1)) : aLabel) + (bet ? ' ' + bet : ''); }, true);
+    }
     announce(voiceActionPhrase(action, pid, bet));
     if (pid === S.myId) {
       S._actionSent = false;   // the server took my action (_actedStreet takes over below)
@@ -828,6 +834,7 @@ function onPlayersActionDone(sub) {
 // révélation, puis jusqu'au premier tour de parole de la manche suivante
 // (S._roundEnded, levé par onPlayersTurn).
 function _beginStreet(dealMs) {
+    S._prepBet = 0;
     S._preAction    = '';
     S._actionSent   = false;
     S._actedStreet  = -1;
@@ -977,6 +984,7 @@ function onEndOfHandShow(sub) {
     // Showdown : la barre d'action est morte jusqu'à la main suivante, sinon on
     // clique d'avance pour la manche d'après (parité QML « inShowdown »).
     S._inShowdown = true;
+    S._prepBet = 0;
     S._preAction  = '';
     window._ownReveal = true; // showdown : mes cartes sont publiques, on les montre
     // Zoom-follow : suspension du zoom pour la vue d'ensemble du showdown

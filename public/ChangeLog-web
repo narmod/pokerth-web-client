@@ -1,4 +1,10 @@
-2026-12-26 version 2.1.12-web.35 (current series):
+2026-12-26 version 2.1.12-web.36 (current series):
+- new: prepare your bet before your turn: the field, the slider and the quick bets work while the others play, the amount stays when they act, and a preselected Raise plays it; if someone raises above it, the preselection is dropped
+- new: Classic layout: login, game creation, private messages, settings and the other windows now have the classic look; the lobby shows the spectators of a game
+- improvement: the game log translates Fold, Check, Call, Bet, Raise and All-In when "Do not translate international poker terms" is off
+- bugfix: a second click on "Advanced options" closes the window again
+
+2026-12-26 version 2.1.12-web.35:
 - new: on a computer, choose the layout "Classic": the lobby and the table of the PokerTH widget client, with its 24 table styles and 24 card decks (Advanced options, User interface, Layout; "Modern" brings the usual one back, even during a game)
 - improvement: light theme: small grey texts and the selected settings tab are easier to read
 

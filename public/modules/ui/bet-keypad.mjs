@@ -371,6 +371,12 @@ function _commit() {
   if (sl) sl.value = String(Math.max(_min, Math.min(v, _max)));
   if (window._syncRaiseBtnAmt) window._syncRaiseBtnAmt();
   closeBetKeypad();
+  // Before my turn the amount is only prepared: tick the raise.
+  const g = _actionGrid();
+  if (g && g.closest('.actions-preview')) {
+    try { const a = window.PthState && window.PthState._preAction; if (a !== 'raise') window.App.armPreAction('raise'); } catch (e) {}
+    return;
+  }
   // Passe par App.doRaise : un appui manuel doit aussi repasser le mode de
   // jeu a Manuel, exactement comme un clic sur le bouton Relancer.
   try {

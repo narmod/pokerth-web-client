@@ -126,7 +126,9 @@ function _renderPartners() {
   // the history (parity: the partner list is hidden below two entries,
   // `wideLayout && partners.length > 1` in PrivateMessageDialog.qml).
   const wide = _isWide();
-  const showCol  = wide && list.length > 1;
+  // The Classic mailbox always has the list on its left (MailboxWindow.qml).
+  const classic = document.documentElement && document.documentElement.hasAttribute && document.documentElement.hasAttribute('data-cls-lobby');
+  const showCol  = wide && list.length > (classic ? 0 : 1);
   const showDrop = !wide && list.length > 1;
   strip.style.display = showCol ? '' : 'none';
   if (sel) sel.style.display = showDrop ? '' : 'none';

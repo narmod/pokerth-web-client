@@ -53,6 +53,33 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
       assert.ok(await page.locator('#cls-lmenu button').count() >= 3);
       await page.keyboard.press('Escape'); assert.equal(await page.locator('#cls-lmenu').count(), 0);
     });
+    await check('lobby: the Spectators tab follows the server', async () => {
+      await page.evaluate(() => { const f = window.__fx; f.socket.receive(f.envelope(f.MSG.T.GameListSpectatorJoined, 79, [[1, 0, 403], [2, 0, 52]])); });
+      await page.locator('#cls-games tr[data-gid="403"]').click(); await page.waitForTimeout(150);
+      const tab = page.locator('.cls-tabs button').nth(1);
+      assert.match(await tab.textContent(), /\(1\)/); await tab.click();
+      assert.match(await page.locator('.cls-spec').textContent(), /Player 4/);
+      await page.evaluate(() => { const f = window.__fx; f.socket.receive(f.envelope(f.MSG.T.GameListSpectatorLeft, 80, [[1, 0, 403], [2, 0, 52]])); }); await page.waitForTimeout(150);
+      assert.match(await page.locator('.cls-tabs button').nth(1).textContent(), /\(0\)/); assert.equal(await page.locator('.cls-spec').isVisible(), true);
+    });
+    await check('lobby: only a server admin may close a game, after a question', async () => {
+      const row = page.locator('#cls-games tr[data-gid="403"]');
+      await row.click({ button: 'right' }); assert.equal(await page.locator('#cls-lmenu button').count(), 1); await page.keyboard.press('Escape');
+      await page.evaluate(() => { window.PthState._playerRights[window.PthState.myId] = 3; });
+      await row.click({ button: 'right' }); await page.locator('#cls-lmenu button').nth(1).click();
+      const a = await sent(); await page.locator('#cls-ask button').nth(1).click(); assert.equal(await sent(), a);
+      await row.click({ button: 'right' }); await page.locator('#cls-lmenu button').nth(1).click(); await page.locator('#cls-ask button.yes').click(); await page.waitForTimeout(100);
+      const f = await page.evaluate(() => { const d = window.__fx.socket.sent.at(-1); return [...new Uint8Array(d.buffer || d)]; });
+      assert.equal(await sent(), a + 1); assert.ok(f.join().endsWith('8,74,218,4,3,8,147,3'), f.join());
+      await page.evaluate(() => { window.PthState._playerRights[window.PthState.myId] = 2; });
+    });
+    await check('windows: settings open and close, the mailbox lists a single conversation', async () => {
+      const shown = (id) => page.evaluate((i) => { const e = document.getElementById(i); return getComputedStyle(e).display !== 'none'; }, id);
+      await page.evaluate(() => window.toggleAdvancedOptions()); assert.equal(await shown('adv-modal'), true);
+      await page.evaluate(() => window.toggleAdvancedOptions()); assert.equal(await shown('adv-modal'), false);
+      await page.evaluate(() => window.openPmModal('Player 3')); await page.waitForTimeout(300);
+      assert.equal(await shown('pm-modal'), true); assert.match(await page.locator('#pm-partners').textContent(), /Player 3/); await page.evaluate(() => window.closePmModal());
+    });
     await enterTable(page, { seats: 10, turn: 'me' });
     await page.locator('#cls-table').waitFor();
     await page.waitForTimeout(2600);

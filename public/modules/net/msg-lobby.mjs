@@ -1001,6 +1001,7 @@ function onGameListSpectatorJoined(sub) {
       if (!S.games[id].watchers) S.games[id].watchers = [];
       if (S.games[id].watchers.indexOf(pid) === -1) S.games[id].watchers.push(pid);
       _refreshPlayersPanelIfOpen();
+      if (window._classicWatchers) window._classicWatchers(id);
     }
     return;
 }
@@ -1010,7 +1011,7 @@ function onGameListSpectatorLeft(sub) {
     const pid = Proto.u32(sub, 2);
     if (S.games[id] && S.games[id].watchers) {
       const _iw = S.games[id].watchers.indexOf(pid);
-      if (_iw !== -1) { S.games[id].watchers.splice(_iw, 1); _refreshPlayersPanelIfOpen(); }
+      if (_iw !== -1) { S.games[id].watchers.splice(_iw, 1); _refreshPlayersPanelIfOpen(); if (window._classicWatchers) window._classicWatchers(id); }
     }
     return;
 }

@@ -17,6 +17,13 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Prepared bet** (`web.36`, upstream `760b4098` / `GameActionBar.qml` `raiseAmount`) — the amount can be chosen before my turn; it
+  stays when opponents act (`S._prepBet`, only limited to the new range), a preselected raise plays it, and it goes with my action,
+  every round and hand. A raise is no longer dropped because the call amount changed, only when the new minimum is above it.
+- **Classic windows** (`web.36`) — login, create game, private messages, settings, questions in the look of Qt Fusion
+  (`public/classic/classic-windows.css`); Spectators tab and « Close table » for server admins in the Classic lobby
+  (`AdminRemoveGameMessage`).
+- **Poker terms in the game log** (`web.36`, upstream `55fb53ea`) — follow the option and the language.
 - **Layout Modern / Classic** (`web.35`) — first row of the interface options, on a computer only and Modern by default, like
   `QmlClassicMode` in the official client (same key in `config.xml`). Works in the lobby and during a game.
 - **Classic lobby** (`web.35`) — port of `LobbyDialog.qml` by Kai Philipp (sp0ck): sortable game table, players with their menu on the

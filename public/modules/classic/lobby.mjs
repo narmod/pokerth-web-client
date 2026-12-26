@@ -13,7 +13,8 @@
 // give way to the table below, which follows every rendering of them.
 // ═══════════════════════════════════════════════════════════════════
 import { S } from '../game/state.mjs';
-import { _tableMatches, MODE_LABEL, GTYPE } from '../ui/lobby.mjs';
+import { _tableMatches, MODE_LABEL, GTYPE, _renderInfoRowsFromPids } from '../ui/lobby.mjs';
+import { MSG } from '../net/messages.mjs';
 import { sortGames, lobbyFont } from './geometry.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -109,16 +110,51 @@ function onPlayer(e) {
 function onGame(e) {
   const r = e.target.closest('tr[data-gid]'); if (!r) return;
   e.preventDefault();
-  const gid = +r.dataset.gid;
-  if (window._amMyPlayerGuest && window._amMyPlayerGuest()) return;      // guests may not report
-  openMenu(e.clientX, e.clientY, [[tr('reportGameTitle'), () => window.App.reportGameName(gid)]]);
+  const gid = +r.dataset.gid, items = [];
+  if (!(window._amMyPlayerGuest && window._amMyPlayerGuest())) items.push([tr('reportGameTitle'), () => window.App.reportGameName(gid)]);   // guests may not report
+  // server admins: close the game, never the own one
+  if (S._playerRights[S.myId] === 3 && gid !== S.gId) items.push([tr('closeTableTooltip'), () => closeGame(gid)]);
+  openMenu(e.clientX, e.clientY, items);
+}
+
+// « Are you sure you want to close the game »: the button names the action.
+function closeGame(gid) {
+  const g = S.games[gid]; if (!g) return;
+  const d = node('dialog'); d.id = 'cls-ask';
+  const no = node('button', '', tr('leaveCancel')), yes = node('button', 'yes', tr('closeTableTooltip')), b = node('div');
+  no.type = yes.type = 'button'; no.onclick = () => d.close();
+  yes.onclick = () => { d.close(); if (S.games[gid]) window.send(MSG.buildAdminRemoveGame(gid)); };
+  b.append(yes, no); d.append(node('p', '', tr('closeTableTooltip') + ' : « ' + g.name + ' » ?'), b);
+  d.addEventListener('close', () => d.remove()); document.body.appendChild(d); d.showModal(); no.focus();
+}
+
+// ── Tab « Spectators » next to « Players » in the game info ───────────────
+let specTab = false, infoObs = null;
+function tabs() {
+  const el = $('lobby-gameinfo'), title = el && el.querySelector('.lgi-ptitle'), list = el && el.querySelector('.lgi-players');
+  if (!title || !list || el.querySelector('.cls-tabs')) return;
+  const gid = S.gId && !S._gameStarted ? S.gId : S._selectedGame, g = S.games[gid] || {};
+  const pids = gid === S.gId ? [...(S._specPids || [])].concat(S._amSpectator ? [S.myId] : []) : (g.watchers || []);
+  const bar = node('div', 'cls-tabs'); bar.setAttribute('role', 'tablist');
+  const a = node('button', '', title.textContent), b = node('button', '', tr('piSpectators') + ' (' + pids.length + ')');
+  const spec = node('div', 'lgi-players cls-spec'); if (pids.length) spec.innerHTML = _renderInfoRowsFromPids(pids, 0);
+  const paint = () => { a.setAttribute('aria-selected', String(!specTab)); b.setAttribute('aria-selected', String(specTab)); list.style.display = specTab ? 'none' : ''; spec.style.display = specTab ? '' : 'none'; };
+  [a, b].forEach((q, i) => { q.type = 'button'; q.setAttribute('role', 'tab'); q.onclick = () => { specTab = i === 1; paint(); }; });
+  bar.append(a, b); title.before(bar); title.style.display = 'none'; list.after(spec); paint();
+}
+function noTabs() {
+  const el = $('lobby-gameinfo');
+  el.querySelectorAll('.cls-tabs, .cls-spec').forEach((e) => e.remove());
+  el.querySelectorAll('.lgi-ptitle, .lgi-players').forEach((e) => { e.style.display = ''; });
 }
 
 function size() { const l = $('s-lobby'); if (l && l.clientWidth) l.style.setProperty('--cls-px', lobbyFont(l.clientWidth, l.clientHeight) + 'px'); }
 
 function css() {
-  if ($('cls-lobby-css')) return;
-  const l = document.createElement('link'); l.id = 'cls-lobby-css'; l.rel = 'stylesheet'; l.href = '/classic/classic-lobby.css'; document.head.appendChild(l);
+  for (const n of ['lobby', 'windows']) {
+    if ($('cls-' + n + '-css')) continue;
+    const l = document.createElement('link'); l.id = 'cls-' + n + '-css'; l.rel = 'stylesheet'; l.href = '/classic/classic-' + n + '.css'; document.head.appendChild(l);
+  }
 }
 
 export function lobbyOn() {
@@ -141,13 +177,15 @@ export function lobbyOn() {
   box.addEventListener('contextmenu', onGame); $('players-list-body').addEventListener('contextmenu', onPlayer);
   document.addEventListener('pointerdown', onDown, true); document.addEventListener('keydown', onKey, true);
   obs = new MutationObserver(draw); obs.observe(g, { childList: true });
+  infoObs = new MutationObserver(tabs); infoObs.observe($('lobby-gameinfo'), { childList: true }); tabs();
+  window._classicWatchers = (id) => { if (id === S._selectedGame && !S.gId && window.renderGameInfoPanel) window.renderGameInfoPanel(id); };
   ro = new ResizeObserver(size); ro.observe($('s-lobby'));
   document.addEventListener('pth:langchange', draw);
   size(); render();
 }
 export function lobbyOff() {
   if (!box) return;
-  obs.disconnect(); ro.disconnect(); document.removeEventListener('pth:langchange', draw);
+  obs.disconnect(); ro.disconnect(); infoObs.disconnect(); noTabs(); window._classicWatchers = null; document.removeEventListener('pth:langchange', draw);
   $('players-list-body').removeEventListener('contextmenu', onPlayer); closeMenu();
   document.removeEventListener('pointerdown', onDown, true); document.removeEventListener('keydown', onKey, true);
   box.remove(); box = null;

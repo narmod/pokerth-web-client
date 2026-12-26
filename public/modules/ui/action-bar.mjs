@@ -353,6 +353,20 @@ window._barLocked = _barLocked;
 // Exécute l'action pré-armée quand notre tour arrive (runPreAction officiel).
 // Recalcule le contexte au moment de l'exécution. Un Fold pré-armé devient
 // Check si le check est gratuit. Retourne true si une action a été jouée.
+// ── Prepared bet (raiseAmount of GameActionBar.qml, 2.2.0) ──
+// The amount chosen before or during my turn stays when the opponents act and
+// is only limited to the new range; it goes with my action, every round and
+// every hand. In chips, 0 = nothing chosen.
+function _prepStill(minBet, toCall) { return S._prepBet > 0 ? S._prepBet >= minBet : toCall === S._preActionToCall; }
+function _prepReset() { S._prepBet = 0; }
+window._prepBetReset = _prepReset;
+// Arming a raise fixes the amount shown on the button.
+window._prepBetArm = function () {
+  var my = (S.seatData[S.myId] || {}).money || 0, min = _minRaiseRel();
+  var v = readBetField(document.getElementById('raise-amt'), min, my);
+  S._prepBet = Math.max(min, Math.min(Number.isFinite(v) && v > 0 ? v : (S._prepBet || min), my));
+};
+
 function _runPreAction() {
   if (!S._preAction || S._amSpectator) return false;
   var pa = S._preAction;
@@ -367,12 +381,14 @@ function _runPreAction() {
   // invalidation — the armed "Check" must NOT silently become a call of the
   // raise. Drop the pre-action and show the live action bar instead so the
   // player decides. Fold and All-In stay valid (amount-independent).
-  if ((pa === 'call' || pa === 'raise') && toCall !== S._preActionToCall) {
+  // A raise is valid as long as the prepared amount reaches the new minimum
+  // (GameActionBar.qml onMinRaiseAmountChanged, widget provideMyActions).
+  var minBet = _minRaiseRel();
+  if ((pa === 'call' && toCall !== S._preActionToCall) || (pa === 'raise' && !_prepStill(minBet, toCall))) {
     S._preAction = '';
     return false;
   }
   var canCheck = toCall === 0;
-  var minBet = _minRaiseRel();
   var canRaise = myMoney > toCall && myMoney >= minBet;
   // Disarm BEFORE playing: doAction re-renders the bar at once (preview),
   // and with S._preAction still set the button stayed gold after the action
@@ -384,7 +400,7 @@ function _runPreAction() {
   // Nothing bet yet on this street: it is a Bet (4), not a Raise (5) — the
   // server's checkMyAction() rejects a Raise when highestSet == 0, exactly
   // like doRaise() already distinguishes for the live button.
-  if (pa === 'raise') { if (!canRaise) return false; if (minBet >= myMoney) doAction(6, myMoney); else doAction(S.highestBet > 0 ? 5 : 4, minBet); return true; }
+  if (pa === 'raise') { if (!canRaise) return false; var amt = Math.max(minBet, Math.min(S._prepBet || minBet, myMoney)); if (amt >= myMoney) doAction(6, myMoney); else doAction(S.highestBet > 0 ? 5 : 4, amt); return true; }
   return false;
 }
 
@@ -445,7 +461,7 @@ window._pressAmountStill = _pressAmountStill;
 function renderMyTurnActions(preview) {
   // Le panneau est reconstruit : un pave de mise encore ouvert porterait des
   // bornes perimees (une relance adverse a pu passer). On le ferme d'abord.
-  try { closeBetKeypad(); } catch (e) {}
+  if (!preview) { try { closeBetKeypad(); } catch (e) {} }
   // Preview re-render while a preview button is held: postponed to the release.
   if (preview && _press && document.querySelector('#g-actions .actions-preview')) {
     _pressPending = true;
@@ -486,7 +502,7 @@ function renderMyTurnActions(preview) {
   // depuis l'armement (comme l'officiel : onCallAmountChanged). Fold/All-In
   // restent valides (pas de dépendance au montant).
   var _paCurToCall = Math.max(0, S.highestBet - ((S.seatData[S.myId] || {}).bet || 0));
-  if (S._preAction && (S._preAction === 'call' || S._preAction === 'raise') && _paCurToCall !== S._preActionToCall) {
+  if ((S._preAction === 'call' && _paCurToCall !== S._preActionToCall) || (S._preAction === 'raise' && !_prepStill(_minRaiseRel(), _paCurToCall))) {
     S._preAction = '';
   }
   const myMoney = (S.seatData[S.myId] || {}).money || 0;
@@ -633,7 +649,7 @@ function renderMyTurnActions(preview) {
     var _wAcc = 0;
     function _wheel(e) {
       if (!_sld || _sld.disabled || !_amt) return;
-      if (_sld.closest('.actions-preview')) return;   // aperçu hors-tour : inerte
+      if (_sld.closest('.no-action')) return;         // rien à décider : inerte
       var dy = e.deltaY || 0;
       if (!dy) return;
       e.preventDefault();
@@ -650,13 +666,21 @@ function renderMyTurnActions(preview) {
       if (v === cur) return;
       setBetField(_amt, v);
       _sld.value = String(v);
-      _sync();
+      _keep(); _sync();
     }
+    function _keep() { var v = readBetField(_amt, minBet, myMoney); S._prepBet = Number.isFinite(v) && v > 0 ? v : 0; }
+    // the amount chosen before this rendering, limited to the new range
+    if (canRaise && S._prepBet > 0 && _amt) {
+      var _pb = Math.max(minBet, Math.min(S._prepBet, myMoney));
+      setBetField(_amt, _pb); if (_sld) _sld.value = String(_pb);
+    }
+    if (_amt) _amt.addEventListener('input', _keep);
+    if (_sld) _sld.addEventListener('input', _keep);
     if (_amt) _amt.addEventListener('input', _sync);
     if (_sld) _sld.addEventListener('input', _sync);
     if (_sld) _sld.addEventListener('wheel', _wheel, { passive: false });
     if (_amt) _amt.addEventListener('wheel', _wheel, { passive: false });
-    window._syncRaiseBtnAmt = _sync;
+    window._syncRaiseBtnAmt = function () { _keep(); _sync(); };
     _sync();
   }
 
@@ -676,10 +700,20 @@ function renderMyTurnActions(preview) {
       window.updateBottomLayout();
       return;
     }
+    // typing in the bet field goes on through an opponent's action
+    var _act = document.activeElement, _typ = (_act && _act.id === 'raise-amt') ? { v: _act.value, a: _act.selectionStart, b: _act.selectionEnd } : null;
+    try { closeBetKeypad(); } catch (e) {}
     _gaPv.innerHTML = _pvHtml;
     _gaPv._pvHtml = _pvHtml; _gaPv._pvEl = _gaPv.firstElementChild;
     window.updateBottomLayout();
     _wireRaiseBtn();
+    if (_typ) {
+      var _nf = document.getElementById('raise-amt');
+      if (_nf && !_nf.disabled && !_fo) {
+        _nf.focus({ preventScroll: true }); _nf.value = _typ.v; _nf.dispatchEvent(new Event('input', { bubbles: true }));
+        try { _nf.setSelectionRange(_typ.a, _typ.b); } catch (e) {}   // not on type=number
+      }
+    }
     return;
   }
   document.getElementById('g-actions').innerHTML = h;
@@ -748,6 +782,7 @@ function doAction(action, bet) {
   }
   window.setMyTurnActive(false);
   send(MSG.buildMyAction(S.gId, S.handNum, S.gameState, action, bet));
+  _prepReset();
   S._actionSent = true;   // cleared by the server's answer (msg-hand.mjs)
   // Barre d'action TOUJOURS présente (demande narmod 2026-07-17) : le
   // remplacement de la grille par « Action envoyée » effondrait la hauteur

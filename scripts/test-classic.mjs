@@ -84,7 +84,7 @@ ok('every picture named by a style is there, and every colour of the CSS has a v
   }
 });
 ok('the PokerTH project and its author are credited in every file', () => {
-  for (const f of ['public/classic/classic.css', 'public/classic/classic-lobby.css', 'public/classic/ATTRIBUTION.md', ...fs.readdirSync('public/modules/classic').map((x) => 'public/modules/classic/' + x)])
+  for (const f of ['public/classic/classic.css', 'public/classic/classic-lobby.css', 'public/classic/classic-windows.css', 'public/classic/ATTRIBUTION.md', ...fs.readdirSync('public/modules/classic').map((x) => 'public/modules/classic/' + x)])
     assert.match(fs.readFileSync(f, 'utf8'), /Kai Philipp \(sp0ck\)/, f);
 });
 console.log(`classic: ${n} checks passed`);

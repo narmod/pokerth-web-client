@@ -92,3 +92,12 @@ html[data-cls-lobby] #s-lobby #players-list-body .pl-name * { font-size: inherit
 #cls-lmenu button { display: block; width: 100%; padding: 5px 12px; border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
 #cls-lmenu button:is(:hover, :focus) { background: #308cc6; color: #fff; outline: none; }
 html[data-theme="pokerth-light"] #cls-lmenu { background: #efefef; border-color: #a8a8a8; } html[data-theme="pokerth-light"] #cls-lmenu button:not(:hover, :focus) { color: #000; }
+
+/* tabs Players / Spectators */
+html[data-cls-lobby] #s-lobby .cls-tabs { order: -2; display: flex; gap: 0; flex: 0 0 auto; }
+html[data-cls-lobby] #s-lobby .cls-tabs button { min-height: 0; padding: 3px 9px; font: inherit; color: var(--tx); background: var(--b2); border: 1px solid var(--line); border-bottom: 0; border-radius: 3px 3px 0 0; cursor: pointer; }
+html[data-cls-lobby] #s-lobby .cls-tabs button + button { margin-left: -1px; } html[data-cls-lobby] #s-lobby .cls-tabs button[aria-selected=true] { background: var(--b1); padding-top: 5px; }
+html[data-cls-lobby] #s-lobby .cls-tabs button:focus-visible { outline: 2px solid var(--hl); outline-offset: -2px; }
+#cls-ask { margin: auto; padding: 16px; max-width: 420px; border: 1px solid #1b1b1b; border-radius: 3px; background: #323232; color: #fff; font: 13px/1.4 Helvetica, Arial, sans-serif; }
+#cls-ask p { margin: 0 0 14px; } #cls-ask div { display: flex; justify-content: flex-end; gap: 8px; } #cls-ask button { min-width: 85px; padding: 5px 12px; font: inherit; color: inherit; background: linear-gradient(#4a4a4a, #383838); border: 1px solid #1b1b1b; border-radius: 2px; cursor: pointer; } #cls-ask button:focus-visible { outline: 2px solid #308cc6; }
+html[data-theme="pokerth-light"] #cls-ask { background: #efefef; color: #000; border-color: #a8a8a8; } html[data-theme="pokerth-light"] #cls-ask button { background: linear-gradient(#fcfcfc, #e6e6e6); border-color: #a8a8a8; }

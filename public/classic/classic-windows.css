@@ -1,0 +1,56 @@
+/* ═══════════════════════════════════════════════════════════════════
+   classic-windows.css — the windows of the "Classic" layout: login, create
+   game, private messages, settings, questions… in the look of Qt Fusion.
+   Port of the dialogs in src/gui/qt6-qml/classic/ (InternetLoginDialog,
+   CreateInternetGameDialog, MailboxWindow, WMessageBox…) of the official
+   client: PokerTH — © the PokerTH project; Classic mode of the QML client by
+   Kai Philipp (sp0ck), https://github.com/pokerth/pokerth — AGPL-3.0.
+   The windows themselves are those of the modern layout, nothing is missing.
+   ═══════════════════════════════════════════════════════════════════ */
+html[data-cls-lobby] { --qw: #323232; --qb: #242424; --qt: #fff; --qt2: #c8c8c8; --ql: #1b1b1b; --ql2: #5a5a5a; --q1: #4a4a4a; --q2: #383838; --qk: #6cb4f0; --qkr: 108,180,240; }
+html[data-cls-lobby][data-theme="pokerth-light"] { --qw: #efefef; --qb: #fff; --qt: #000; --qt2: #444; --ql: #a8a8a8; --ql2: #b9b9b9; --q1: #fcfcfc; --q2: #e6e6e6; --qk: #0b57c4; --qkr: 11,87,196; }
+
+html[data-cls-lobby] :is(#s-connect, #s-create, [id$="-modal"], [id$="-dialog"], #invite-banner, #install-popup, #avatar-popup, #about-page) {
+  --modal-bg: var(--qw); --panel: var(--qw); --panel-hi: var(--q1); --panel2: var(--qw); --felt: var(--qw); --felt-mid: var(--qw); --felt-hi: var(--q1); --field-bg: var(--qb); --inset: var(--qb); --inset-hi: var(--q1);
+  --text: var(--qt); --text-hi: var(--qt); --text-dim: var(--qt2); --cream: var(--qt); --border: var(--ql2); --border-hi: var(--ql); --box-accent: var(--qk);
+  --gold: var(--qt); --gold-hi: var(--qt); --gold-dim: var(--qt2); --sel: var(--qk); --sel-rgb: var(--qkr); --on-gold: var(--qw);
+  --r-sm: 2px; --r-md: 2px; --r-lg: 3px; --r-xl: 3px; --r-bar: 2px; --ff-display: 'Nimbus Sans L', Helvetica, Arial, 'Liberation Sans', sans-serif; --ff-mono: var(--ff-display); font-family: var(--ff-display); }
+html[data-cls-lobby] :is(#s-create, [id$="-modal"], [id$="-dialog"]) :is(input, select, textarea, button) { font-family: inherit; letter-spacing: normal; }
+
+/* window frame: grey, square, a title at the top */
+html[data-cls-lobby] :is(.rk-card, .adv-card, .modal-card, .dlg-card) { border: 1px solid var(--ql) !important; border-radius: 3px !important; background: var(--qw) !important; box-shadow: 0 6px 22px rgba(0,0,0,.45) !important; color: var(--qt); }
+html[data-cls-lobby] #s-connect > .card { width: 400px; max-width: 94vw; padding: 14px 18px; border: 1px solid var(--ql); border-radius: 3px; background: var(--qw); }
+
+/* fields and buttons */
+html[data-cls-lobby] :is(#s-connect, #s-create, [id$="-modal"], [id$="-dialog"]) :is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), select, textarea) { color: var(--qt); background-color: var(--qb); border: 1px solid var(--ql); border-radius: 2px; box-shadow: none; }
+html[data-cls-lobby] :is(#s-connect, #s-create, [id$="-modal"], [id$="-dialog"]) :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea):focus { border-color: #308cc6; outline: 1px solid #308cc6; outline-offset: 0; }
+html[data-cls-lobby] :is(#s-connect, #s-create, [id$="-modal"], [id$="-dialog"]) :is(.btn-primary, .btn-secondary, .cf-create-btn, .btn-cf-cancel, .btn-cf-reset, .login-card, .guide-login-btn, .lv-btn, .dlg-btn, .adv-subtab, .cf-preset) {
+  color: var(--qt); background: linear-gradient(var(--q1), var(--q2)); border: 1px solid var(--ql); border-radius: 2px; box-shadow: none; text-shadow: none; letter-spacing: normal; text-transform: none; font-weight: 400; }
+html[data-cls-lobby] :is(#s-connect, #s-create, [id$="-modal"], [id$="-dialog"]) :is(.btn-primary, .cf-create-btn) { box-shadow: inset 0 0 0 1px #308cc6; }
+html[data-cls-lobby] :is(#s-connect, #s-create, [id$="-modal"], [id$="-dialog"]) :is(.btn-primary, .btn-secondary, .cf-create-btn, .btn-cf-cancel, .btn-cf-reset, .login-card, .guide-login-btn, .adv-subtab, .cf-preset):hover { filter: brightness(1.07); transform: none; }
+html[data-cls-lobby] :is(#s-connect, #s-create, [id$="-modal"], [id$="-dialog"]) :is(.adv-subtab.is-active, .cf-preset.active, .cf-preset.sel) { background: #308cc6; color: #fff; }
+
+/* create game: 460 px, captions on the left, groups with a line */
+html[data-cls-lobby] #s-create { background: var(--qw); }
+html[data-cls-lobby] #s-create .cp-body { max-width: 500px; width: 100%; }
+html[data-cls-lobby] #s-create #create-form { padding: 10px 14px; border: 1px solid var(--ql2); border-radius: 3px; background: var(--qw); box-shadow: none; font-size: 13px; }
+html[data-cls-lobby] #s-create .cf-row, html[data-cls-lobby] #s-create .cf-row.cf-row-col { flex-direction: row; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 4px 0; }
+html[data-cls-lobby] #s-create .cf-row-col > :not(.cf-lbl) { flex: 0 1 260px; min-width: 0; }
+html[data-cls-lobby] #s-create .cf-lbl { font-size: 13px; color: var(--qt); }
+html[data-cls-lobby] #s-create :is(.cf-input, .cf-select, .gt-dd-btn) { min-height: 26px; height: 26px; padding-top: 0; padding-bottom: 0; font-size: 13px; }
+html[data-cls-lobby] #s-create .gt-dd-btn { background: linear-gradient(var(--q1), var(--q2)); border: 1px solid var(--ql); border-radius: 2px; color: var(--qt); }
+html[data-cls-lobby] #s-create .cf-step { border-color: var(--ql); border-radius: 2px; background: var(--qb); } html[data-cls-lobby] #s-create .cf-step-btn { height: 24px; min-height: 0; background: linear-gradient(var(--q1), var(--q2)); color: var(--qt); } html[data-cls-lobby] #s-create .cf-step-num { height: 24px; min-height: 0; border: 0; }
+html[data-cls-lobby] #s-create .cf-sec { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--ql2); font-weight: 700; color: var(--qt); }
+html[data-cls-lobby] #s-create .cf-block { margin-bottom: 6px; }
+
+/* private messages: conversations always on the left */
+html[data-cls-lobby] #pm-modal .pm-main { display: flex; gap: 9px; }
+html[data-cls-lobby] #pm-modal .pm-partners { display: block !important; flex: 0 0 170px; overflow: auto; background: var(--qb); border: 1px solid var(--ql); }
+html[data-cls-lobby] #pm-modal .pm-select { display: none !important; }
+html[data-cls-lobby] #pm-modal .pm-conv { flex: 1; min-width: 0; }
+html[data-cls-lobby] #pm-modal .pm-msgs { background: var(--qb); border: 1px solid var(--ql); border-radius: 0; }
+
+/* login: captions as written, settings: selected category, About as a grey window */
+html[data-cls-lobby] #s-connect .card label { letter-spacing: normal; text-transform: none; font-size: 13px; color: var(--qt); }
+html[data-cls-lobby] #adv-modal .adv-cat.is-active .adv-cat-lbl { color: var(--qt); } html[data-cls-lobby] #adv-modal .adv-subtab.is-active { color: #fff; }
+html[data-cls-lobby] #about-page { background: var(--qw); color: var(--qt); }

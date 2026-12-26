@@ -602,7 +602,7 @@ window.closeAdvancedOptions = closeAdvancedOptions;
 // Re-clic sur l'entree du menu = fermer (parite des autres boutons a fenetre).
 window.toggleAdvancedOptions = function () {
   var m = document.getElementById('adv-modal');
-  if (m && m.style.display && m.style.display !== 'none') { closeAdvancedOptions(); return; }
+  if (m && m.style.display !== 'none') { closeAdvancedOptions(); return; }   // open = display '' (openAdvancedOptions)
   openAdvancedOptions();
 };
 // Options avancées : navigation par catégories (parité du dialogue officiel
@@ -7901,6 +7901,7 @@ const App = (() => {
       }
       if (S._playingMode !== 0) this.setPlayingMode(0);
       S._preAction = (S._preAction === name) ? '' : name;      // toggle
+      if (S._preAction === 'raise' && window._prepBetArm) window._prepBetArm();
       S._preActionToCall = Math.max(0, S.highestBet - ((S.seatData[S.myId] || {}).bet || 0)); // onCallAmountChanged : MON à-suivre
       renderMyTurnActions(true);                            // re-render pour le surlignage or
     },
@@ -12978,7 +12979,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.35'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.36'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

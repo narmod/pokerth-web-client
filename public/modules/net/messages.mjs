@@ -46,6 +46,7 @@ const MSG = (() => {
     69:70, 70:71, 71:72, 72:73,               // Report Avatar/Game + Acks
     73:74,                                     // Error
     240:241,                                   // « Play nearby » scoreboard (lan/protocol.mjs)
+    74:75, 75:76,                              // AdminRemoveGame + Ack (close a game)
     76:77, 77:78,                              // AdminBanPlayer + Ack (kickban total)
     82:83, 83:84,                              // AdminGlobalNotice + Ack (durchsage serveur)
     78:79, 79:80, 80:81, 81:82, 55:56, 56:57, 57:58, 58:59, 59:60, 60:61, 61:62,              // Spectator*
@@ -562,6 +563,12 @@ const MSG = (() => {
     return Proto.encode([[1,0,76],[77,2,msg]]);
   }
 
+  // AdminRemoveGameMessage (type 74, envelope field 75): removeGameId=1. For
+  // the admins of pokerth.net, as Lobby.adminCloseGame in the QML client.
+  function buildAdminRemoveGame(gameId) {
+    return Proto.encode([[1,0,74],[75,2,Proto.encode([[1,0,gameId]])]]);
+  }
+
   // ReportAvatarMessage (type 69, champ enveloppe 70) : reportedPlayerId=1,
   // reportedAvatarHash=2. Le hash est le MD5 BRUT sur 16 octets, jamais sa
   // forme hexadécimale — ClientThread::SendReportAvatar passe par MD5Buf
@@ -615,7 +622,7 @@ const MSG = (() => {
     const msg = Proto.encode([[1,0,gameId],[2,0,playerId]]);
     return Proto.encode([[1,0,T.InvitePlayerToGame],[33,2,msg]]);
   }
-  return { T, parse, b64ToBytes: _scB64ToBytes, bytesToB64: _scBytesToB64, scramClientFirst, scramClientFinal, scramFindServerFirst, buildInit, fitChat, buildChat, buildGameChat, buildPrivateChat, buildPrivateChatToName, buildJoin, buildJoinGame, buildRejoinGame, buildStartEventAck, buildMyAction, buildCreateGame, buildLeaveGame, buildStartWithBots, buildKickPlayer, buildShowMyCards, buildAdminBanPlayer, buildAdminGlobalNotice, buildRejectInvite, buildInvitePlayer, buildReportAvatar, hexToMd5Bytes };
+  return { T, parse, b64ToBytes: _scB64ToBytes, bytesToB64: _scBytesToB64, scramClientFirst, scramClientFinal, scramFindServerFirst, buildInit, fitChat, buildChat, buildGameChat, buildPrivateChat, buildPrivateChatToName, buildJoin, buildJoinGame, buildRejoinGame, buildStartEventAck, buildMyAction, buildCreateGame, buildLeaveGame, buildStartWithBots, buildKickPlayer, buildShowMyCards, buildAdminBanPlayer, buildAdminRemoveGame, buildAdminGlobalNotice, buildRejectInvite, buildInvitePlayer, buildReportAvatar, hexToMd5Bytes };
 })();
 
 // ─── Exports ES + alias legacy ───────────────────────────────────────────

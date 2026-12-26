@@ -5073,7 +5073,9 @@ body:not(.adv-no-chatnick) #g-chat-msgs .msg .who { cursor: pointer; -webkit-use
   opacity: 1;
 }
 
-/* Contrôles de montant : encore inactifs en aperçu (la pré-relance part au min). */
+/* Contrôles de montant hors-tour : utilisables — la mise se prépare avant son
+   tour (parité GameActionBar.qml) —, sauf quand il n'y a rien à décider. */
+.actions-preview:not(.no-action) :is(.btn-pct, .raise-slider, .raise-amt-field, .kp-open-btn):not(:disabled) { pointer-events: auto; }
 .actions-preview .btn-pct,
 .actions-preview .raise-slider,
 .actions-preview .raise-display {
