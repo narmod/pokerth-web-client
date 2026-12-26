@@ -10,7 +10,7 @@
 // Kai Philipp (sp0ck), https://github.com/pokerth/pokerth — AGPL-3.0.
 // ═══════════════════════════════════════════════════════════════════
 import { S } from '../game/state.mjs';
-import { loadStyle, styleVars } from './style.mjs';
+import { loadStyle, styleVars, catalogue, pickOf } from './style.mjs';
 import { ClassicTable } from './table.mjs';
 
 let table = null, style = null, wait = null, saved = null;
@@ -18,7 +18,8 @@ let table = null, style = null, wait = null, saved = null;
 // Captions the modern table does not have. English until the mode is opened to
 // everybody (docs/ROADMAP.md); the rest comes from the language catalogues.
 const EN = { view: 'View', settings: 'Settings', modern: 'Modern layout', toggle: 'Show/Hide: %1', hands: 'Hands', away: 'Away',
-  chance: 'Chance', speed: 'Speed', stop: 'Stop', start: 'Start', lobby: 'Lobby' };
+  chance: 'Chance', speed: 'Speed', stop: 'Stop', start: 'Start', lobby: 'Lobby',
+  save: 'Save', spectators: 'Spectators', tables: 'Game table style …', decks: 'Card deck style …' };
 window.clsText = (k, a) => EN[k].replace('%1', a || '');
 
 export function allowed() {
@@ -37,17 +38,59 @@ function css() {
   });
 }
 
+// ── Style and deck: pth_classic_table / pth_classic_deck ───────────────────
+const get = (k) => { try { return localStorage.getItem('pth_classic_' + k) || 'default'; } catch (e) { return 'default'; } };
+async function load() {
+  const c = await catalogue();
+  const id = pickOf(c.tables, get('table')).id, d = pickOf(c.decks, get('deck'));
+  const st = await loadStyle(id).catch(() => loadStyle('default'));
+  const v = styleVars(st, st._base);
+  v['--c-deck'] = 'url("/classic/cards/' + d.id + '/deck.webp")';
+  st._vars = v; st._big = !!d.big;
+  return st;
+}
+function dress() {
+  const r = table.root;
+  for (const n of [...r.style]) if (n.startsWith('--c-')) r.style.removeProperty(n);
+  for (const k of Object.keys(style._vars)) r.style.setProperty(k, style._vars[k]);
+  r.classList.toggle('bigidx', style._big);
+}
+// Picker with previews (settings dialog, « Game table style » / « Card deck style »)
+window._clsPick = async function (kind) {
+  const list = (await catalogue())[kind], key = kind === 'tables' ? 'table' : 'deck', dir = kind === 'tables' ? 'table' : 'cards';
+  const dlg = document.createElement('dialog'); dlg.id = 'cls-pick';
+  const h = document.createElement('div'); h.className = 'ph'; h.textContent = EN[kind].replace(' …', '');
+  const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', window.t('closeTooltip')); x.onclick = () => dlg.close(); h.appendChild(x);
+  const g = document.createElement('div'); g.className = 'pg'; dlg.append(h, g);
+  const cur = pickOf(list, get(key)).id;
+  for (const s of list) {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', s.id === cur ? 'true' : 'false');
+    const i = document.createElement('img'); i.loading = 'lazy'; i.alt = ''; i.src = '/classic/' + dir + '/' + s.id + '/preview.webp';
+    const n = document.createElement('b'); n.textContent = s.name;
+    const a = document.createElement('span'); a.textContent = s.by;
+    b.append(i, n, a);
+    b.onclick = async () => {
+      try { localStorage.setItem('pth_classic_' + key, s.id); } catch (e) {}
+      g.querySelectorAll('button').forEach((q) => q.setAttribute('aria-pressed', q === b ? 'true' : 'false'));
+      try { style = await load(); if (table) { dress(); table.restyle(style); } } catch (e) { console.error('[classic]', e); }
+    };
+    g.appendChild(b);
+  }
+  dlg.addEventListener('close', () => dlg.remove());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  document.body.appendChild(dlg); dlg.showModal();
+};
+
 async function on() {
   if (table || wait) return;
-  wait = Promise.all([css(), style || loadStyle('default')]);
+  wait = Promise.all([css(), style || load()]);
   try { style = (await wait)[1]; } catch (e) { console.error('[classic]', e); wait = null; return; }
   wait = null;
   if (!wanted()) return;
   // Close the drawers of the modern table before their contents move.
   ['g-chat-panel', 'g-log-panel'].forEach((id) => { const p = document.getElementById(id); if (p) p.style.display = 'none'; });
   table = new ClassicTable(style);
-  const v = styleVars(style, style._base);
-  for (const k of Object.keys(v)) table.root.style.setProperty(k, v[k]);
+  dress();
   document.documentElement.setAttribute('data-layout', 'classic'); window._classicOn = true;
   saved = { chat: window.toggleGameChat, log: window.toggleLog, tab: window.gipOpenTab, hands: window.toggleHandsHelp };
   // panel-keep.mjs restores the modern drawers at the start of a game

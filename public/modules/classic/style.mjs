@@ -41,7 +41,9 @@ export function normalizeStyle(raw) {
   const st = Object.assign({}, DEFAULTS);
   for (const k of Object.keys(raw || {})) {
     const v = raw[k];
-    if (v !== '' && v != null) st[k] = v;
+    // an unreadable colour keeps the default one
+    if (v === '' || v == null || (/Color$/.test(k) && !/^[0-9a-f]{6}$/i.test(v))) continue;
+    st[k] = v;
   }
   return st;
 }
@@ -58,6 +60,14 @@ export function styleVars(st, base) {
   out['--c-logpx'] = (px >= 6 && px <= 24 ? px : 11) + 'px';
   return out;
 }
+
+// Catalogue of the gallery (public/classic/styles.json).
+let cat = null;
+export async function catalogue() {
+  if (!cat) { const r = await fetch('/classic/styles.json'); if (!r.ok) throw new Error('styles.json: HTTP ' + r.status); cat = await r.json(); }
+  return cat;
+}
+export const pickOf = (list, id) => list.find((x) => x.id === id) || list[0];
 
 export async function loadStyle(name) {
   const dir = BASE + encodeURIComponent(name) + '/';

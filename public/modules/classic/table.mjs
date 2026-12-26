@@ -14,7 +14,7 @@
 // ═══════════════════════════════════════════════════════════════════
 import { S } from '../game/state.mjs';
 import { layout, isBottomSeat, puckOf, flipTimes, fadeTime, dealTimes, timeoutWidth, bestFive, MENU_H } from './geometry.mjs';
-import { openSeatMenu, openNoteFor } from '../ui/seat-menu.mjs';
+import { openSeatMenu } from '../ui/seat-menu.mjs';
 import { notes } from '../notes/index.mjs';
 import { _oddsCompute, _ensurePhe, _pheReady, _pheStrength } from '../game/cards.mjs';
 
@@ -134,6 +134,7 @@ export class ClassicTable {
   build() {
     const root = this.root = el('', null); root.id = 'cls-table'; root.lang = document.documentElement.lang || 'en';
     this.pic = el('cpic', root);
+    this.spec = el('cspec', root); this.specN = el('', this.spec); show(this.spec, false);
     this.menu = el('cmenu', root); this.menu.setAttribute('role', 'menubar');
     const cv = this.canvas = el('ccv', root);
 
@@ -150,7 +151,7 @@ export class ClassicTable {
         b.addEventListener('click', () => this.rate(s, k));
       }
       s.tip = el('ctip', s.e, 'button'); s.tip.type = 'button'; s.tip.textContent = 'i';
-      s.tip.addEventListener('click', () => openNoteFor(s.pid));
+      s.tip.addEventListener('click', () => this.editNote(s.pid));
       const cy = isBottomSeat(i) ? 26 : 39;
       s.cards = [new Card(s.e, 86, cy), new Card(s.e, 110, cy)];
       s.set = el('ctx cset', s.e); s.cash = el('ctx ccash', s.e); s.name = el('ctx cname', s.e);
@@ -211,6 +212,10 @@ export class ClassicTable {
     this.lt = new Tabs(lb, 4, 4, 252, 180);
     el('chands', this.lt.add('hands'));
     this.chat = this.lt.add('chat'); this.chat.classList.add('cchat');
+    const nt = this.lt.add('note'); nt.classList.add('cnote');
+    this.noteIn = el('', nt, 'textarea'); this.noteSave = el('', nt, 'button'); this.noteSave.type = 'button';
+    this.noteSave.addEventListener('click', () => this.saveNote());
+    this.lt.off(2, true);
     this.lt.onChange = (id) => { if (id === 'chat' && window.clearUnreadChat) { window.clearUnreadChat(); if (window._liveReset) window._liveReset($('g-chat-msgs')); } };
 
     // right tool box: Log, Away, Chance + speed and break
@@ -282,6 +287,8 @@ export class ClassicTable {
       }),
       top(() => L('settings'), (p) => {
         item(p, tr('advTitle'), () => window.toggleAdvancedOptions());
+        item(p, L('tables'), () => window._clsPick('tables'));
+        item(p, L('decks'), () => window._clsPick('decks'));
         item(p, L('modern'), () => window.setAdvOpt('classic_mode', false));
       }),
       // What only the web client has (sound, forum, ranking, table admin…):
@@ -348,14 +355,18 @@ export class ClassicTable {
     if (window._liveReset) { window._liveReset($('g-log-body')); window._liveReset($('g-chat-msgs')); }
     _ensurePhe();
     this.obs = new MutationObserver(() => this.draw());
-    ['g-seats', 'g-actions', 'pot-strip', 'g-comm', 'g-win-hand'].forEach((id) => {
+    ['g-seats', 'g-actions', 'pot-strip', 'g-comm', 'g-win-hand', 'g-ping-dot'].forEach((id) => {
       const n = $(id); if (n) this.obs.observe(n, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'disabled'] });
     });
     this.ro = new ResizeObserver(() => { this.place(); }); this.ro.observe(this.root);
     this.tick = setInterval(() => this.timeout(), 100);
     this.place(); this.render();
   }
+  // Another style at the running table
+  restyle(style) { this.st = style; this.seats.forEach((s) => { s._a = -1; }); this.place(); this.render(); }
+
   unmount() {
+    clearTimeout(this.blinkT);
     this.obs.disconnect(); this.ro.disconnect(); clearInterval(this.tick);
     document.removeEventListener('pointerdown', this.onDoc, true); document.removeEventListener('keydown', this.onKey, true);
     if (this.re) this.re.remove();
@@ -372,17 +383,20 @@ export class ClassicTable {
   place() {
     const w = this.root.clientWidth, h = this.root.clientHeight - MENU_H;
     if (!w || h <= 0) return;
-    const g = layout(w, h), px = (e, x, y) => { e.style.left = x + 'px'; e.style.top = y + 'px'; };
-    this.canvas.style.width = 1024 + g.ex + 'px'; this.canvas.style.height = 602 + g.ey + 'px';
-    this.canvas.style.left = (w - (1024 + g.ex) * g.scale) / 2 + 'px';
-    this.canvas.style.top = MENU_H + (h - (602 + g.ey) * g.scale) / 2 + 'px';
+    const g = layout(w, h, this.st), px = (e, x, y) => { e.style.left = x + 'px'; e.style.top = y + 'px'; };
+    const cx = (w - g.w * g.scale) / 2, cy = MENU_H + (h - g.h * g.scale) / 2;
+    this.canvas.style.width = g.w + 'px'; this.canvas.style.height = g.h + 'px';
+    this.canvas.style.left = cx + 'px'; this.canvas.style.top = cy + 'px';
     this.canvas.style.transform = 'scale(' + g.scale + ')';
     this.seats.forEach((s, i) => px(s.e, g.seats[i][0], g.seats[i][1]));
     px(this.bd, 212 + g.boardX, 154 + g.boardY); px(this.ct, 428 + g.ctrlX, 399 + g.ctrlY);
-    px(this.lb, 2, 414 + g.ctrlY); px(this.rb, 762 + g.rightX, 414 + g.ctrlY);
+    px(this.lb, 2, 414 + g.toolY); px(this.rb, 762 + g.rightX, 414 + g.toolY);
     const tw = +this.st.TableWidth || 1980, th = +this.st.TableHeight || 1200;
-    this.pic.style.backgroundSize = tw * g.scale + 'px ' + th * g.scale + 'px';
-    this.pic.style.backgroundPosition = 'center bottom';
+    // bottom centre of the canvas; a fixed style goes on with tiles of its corner
+    const ix = (w - tw * g.scale) / 2, iy = cy + (g.h - th) * g.scale, tile = 48 * g.scale;
+    this.pic.style.backgroundSize = tw * g.scale + 'px ' + th * g.scale + 'px' + (this.st.TableTile ? ', ' + tile + 'px ' + tile + 'px' : '');
+    this.pic.style.backgroundPosition = ix + 'px ' + iy + 'px' + (this.st.TableTile ? ', ' + ix + 'px ' + iy + 'px' : '');
+    this.pic.classList.toggle('tiled', !!this.st.TableTile);
   }
 
   // ── Drawing ──────────────────────────────────────────────────────────────
@@ -393,7 +407,12 @@ export class ClassicTable {
   get speed() {
     let v = 4;
     try { v = parseInt((JSON.parse(localStorage.getItem(window._offlineMode ? 'pth_prefs_local' : 'pth_prefs_internet') || '{}') || {}).guiSpeed, 10) || 4; } catch (e) {}
-    return Math.max(1, Math.min(11, this._sp || v));
+    return Math.max(this.minSpeed, Math.min(11, this._sp || v));
+  }
+  // In a network game the animations never lag behind the server's pace.
+  get minSpeed() {
+    const d = !window._offlineMode && S._gameMeta ? S._gameMeta.delay | 0 : 0;
+    return d > 0 && d < 11 ? Math.max(1, 12 - d) : 1;
   }
   setSpeed(v) {
     this._sp = v;
@@ -453,7 +472,7 @@ export class ClassicTable {
     const b = this.b, tx = (id) => { const n = $(id); return n ? n.textContent.trim() : ''; };
     const label = (window._winHandLabel && $('g-win-hand') && $('g-win-hand').style.display !== 'none') ? tx('g-win-hand') : '';
     cls(this.bd, 'sd', !!label); text(b.win, label);
-    text(b.pot, noColon(tr('pot'))); text(b.total, tr('gsbTotal')); text(b.bets, tr('gsbBets')); text(b.game, tr('gsbGame')); text(b.hand, tr('gsbHand'));
+    text(b.pot, this.hide ? '' : noColon(tr('pot'))); text(b.total, tr('gsbTotal')); text(b.bets, tr('gsbBets')); text(b.game, tr('gsbGame')); text(b.hand, tr('gsbHand'));
     text(b.totalV, tx('g-pot')); text(b.betsV, tx('g-bets')); text(b.phase, tx('g-round')); text(b.gameV, tx('g-gameid')); text(b.handV, tx('g-handn'));
     for (let i = 0; i < 5; i++) {
       const c = this.board[i], v = S.commCards[i] != null ? S.commCards[i] : -1, was = c.card;
@@ -465,12 +484,20 @@ export class ClassicTable {
 
     this.controls();
 
+    // spectators: number, names in the tooltip
+    const sn = [...(S._specPids || [])].map((p) => S.players[p] || '#' + p); if (S._amSpectator) sn.unshift(S.myName);
+    show(this.spec, !window._offlineMode && sn.length > 0); text(this.specN, String(sn.length));
+    const st = window.clsText('spectators') + ':\n' + sn.join('\n'); if (this.spec.title !== st) this.spec.title = st;
+    this.potBlink(!!(window._sdWinners && window._sdWinners.size), !!label, sp);
+
     // tool boxes
     this.lt.title(0, window.clsText('hands')); this.lt.title(1, tr('chatTooltip')); this.lt.off(1, !!window._offlineMode);
+    text(this.noteSave, window.clsText('save'));
     this.rt.title(0, tr('gipTabLog')); this.rt.title(1, window.clsText('away')); this.rt.title(2, window.clsText('chance')); this.rt.off(2, !opt('show_odds', true));
     const names = [tr('modeManual'), tr('modeAutoCheckFold'), tr('modeAutoCheckCall')];
     this.away.forEach((r, i) => { text(r, names[i]); cls(r, 'on', S._playingMode === r._mode); r.setAttribute('aria-checked', S._playingMode === r._mode ? 'true' : 'false'); });
     text(this.spL, window.clsText('speed') + ':'); text(this.spV, String(sp)); this.sp.setAttribute('aria-label', window.clsText('speed'));
+    if (+this.sp.min !== this.minSpeed) this.sp.min = this.minSpeed;
     if (document.activeElement !== this.sp) this.sp.value = sp;
     this.tops.forEach((q) => text(q.b, q.label()));
 
@@ -493,12 +520,16 @@ export class ClassicTable {
     cls(s.e, 'faded', present && !active);
     show(s.av, present);
     const me = pid === S.myId, name = present ? window.getPlayerName(pid) : '';
-    text(s.name, name); if (s.name.title !== name) s.name.title = name;
+    text(s.name, name); s.name.style.visibility = this.hide && window._sdWinners && window._sdWinners.has(pid) ? 'hidden' : ''; if (s.name.title !== name) s.name.title = name;
     if (present) {
       const u = this.avatar(pid);
       if (s._u !== u) { s._u = u; if (u) s.img.src = u; else s.img.removeAttribute('src'); }
       cls(s.av, 'def', !u); s.img.style.visibility = u ? '' : 'hidden';
     }
+    if (me) {
+      const q = $('g-ping-dot'), up = !!q && q.style.display !== 'none' && !!q.style.background && !window._offlineMode;
+      show(s.ping, up); if (up && s.ping.title !== q.title) { s.ping.style.background = q.style.background; s.ping.title = q.title; }
+    } else show(s.ping, false);
     const m = me ? null : name, note = m ? notes.noteOf(m) : '', stars = m ? notes.starsOf(m) : 0;
     show(s.stars, present && !me); show(s.tip, present && !me && !!note);
     if (s.tip.title !== note) s.tip.title = note;
@@ -523,13 +554,32 @@ export class ClassicTable {
 
     const won = !!(window._sdWinners && window._sdWinners.has(pid));
     const a = active ? (won ? 7 : (d.act || 0)) : 0;
-    if (s._a !== a) { s._a = a; s.act.style.backgroundImage = a ? 'url("/classic/action/' + ACTIONS[a] + '.webp")' : 'none'; }
+    if (s._a !== a) { s._a = a; const own = a && !opt('poker_en', false) && 'Action' + ['', 'Fold', 'Check', 'Call', 'Bet', 'Raise', 'AllIn', 'Winner'][a] + 'I18NPic'; s.act.style.backgroundImage = !a ? 'none' : own && this.st[own] ? 'var(--c-' + own + ')' : 'url("/classic/action/' + ACTIONS[a] + '.webp")'; }
     show(s.act, a > 0);
     if (me) {
       const can = !!window._canShowCards; show(this.showBtn, can);
       if (can) { text(this.showBtn._l, tr('showCards')); text(this.showBtn._k, 'F5'); }
     }
   }
+
+  // The winner's name and « Pot » blink five times (potBlinkTimer).
+  potBlink(on, label, sp) {
+    if (on === !!this.blinking) return;
+    this.blinking = on; clearTimeout(this.blinkT); this.hide = false;
+    if (!on) return;
+    const g = (11 - sp) * 10; let n = 0;
+    if (!g) return;
+    const step = () => { this.hide = n < 10 && n % 2 === 0; this.draw(); if (n++ < 10) this.blinkT = setTimeout(step, g * 3); };
+    this.blinkT = setTimeout(step, g * (label ? 30 : 12));
+  }
+
+  // Note about a player: a tab of the left tool box titled with the nick
+  editNote(pid) {
+    const n = window.getPlayerName(pid);
+    this.noteOf = n; this.noteIn.value = notes.noteOf(n); this.noteIn.maxLength = 500;
+    this.lt.title(2, n); this.lt.off(2, false); this.lb.classList.remove('off'); this.lt.go(2); this.noteIn.focus();
+  }
+  saveNote() { notes.set(this.noteOf, { note: this.noteIn.value.trim() }); this.lt.off(2, true); if (!window._offlineMode) this.lt.go(1); this.draw(); }
 
   avatar(pid) {
     const q = document.querySelector('#g-seats [data-pid="' + pid + '"] .seat-av img, #g-seats [data-pid="' + pid + '"] img.seat-av');

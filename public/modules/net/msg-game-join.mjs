@@ -151,6 +151,7 @@ function onJoinGameAck(sub) {
       priv:       !!_gm.priv,
       timeout:    _gm.timeout || S.gameTimeout || 15,
       startMoney: _gm.startMoney || S.gameStartMoney || 3000,
+      delay:      _gm.delay || 0,      // seconds between hands (slowest speed of the Classic table)
     };
     // Le header affiche desormais le nom reel de la partie (centre) +
     // les badges de statut (Admin / Public-Prive), tout en restant

@@ -18,17 +18,28 @@ export const SEAT_FX = [0.5, 0.25, 0, 0, 0.25, 0.5, 0.75, 1, 1, 0.75];
 export const SEAT_FY = [1, 1, 2 / 3, 1 / 3, 0, 0, 0, 1 / 3, 2 / 3, 1];
 export const isBottomSeat = (i) => i <= 2 || i >= 8;
 
+// Styles of a fixed size (the seats are painted on the picture) are 21 px lower
+// (FixedWindowHeight 600 less the menu bar): everything moves up a little and
+// nothing is spread. 0 = 602 px, 1 = 581 px.
+export function squeeze(st) {
+  if (!st || !st._fixed) return 0;
+  const base = Math.max(581, Math.min(602, (parseInt(st.FixedWindowHeight, 10) || 621) - 19));
+  return (602 - base) / 21;
+}
+const SEAT_DY = [-11, -11, -7, -4, 0, 0, 0, -4, -7, -11];
+
 // Uniform scale; what is left over is spread between the seats, the board and
 // the controls stay centred, the tool boxes go to the bottom corners.
-export function layout(w, h) {
-  const scale = Math.max(0.3, Math.min(w / BASE_W, h / BASE_H));
-  const ex = Math.max(0, Math.floor(w / scale - BASE_W));
-  const ey = Math.max(0, Math.floor(h / scale - BASE_H));
+export function layout(w, h, st) {
+  const q = squeeze(st), H = BASE_H - Math.round(21 * q), free = !(st && st._fixed);
+  const scale = Math.max(0.3, Math.min(w / BASE_W, h / H));
+  const ex = free ? Math.max(0, Math.floor(w / scale - BASE_W)) : 0;
+  const ey = free ? Math.max(0, Math.floor(h / scale - H)) : 0;
   return {
-    scale, ex, ey,
-    seats: SEAT_POS.map((p, i) => [p[0] + Math.round(ex * SEAT_FX[i]), p[1] + Math.round(ey * SEAT_FY[i])]),
-    boardX: Math.round(ex * 0.5), boardY: Math.round(ey * 0.5),
-    ctrlX: Math.round(ex * 0.5), ctrlY: ey, rightX: ex,
+    scale, ex, ey, w: BASE_W + ex, h: H + ey,
+    seats: SEAT_POS.map((p, i) => [p[0] + Math.round(ex * SEAT_FX[i]), p[1] + Math.round(ey * SEAT_FY[i]) + Math.round(SEAT_DY[i] * q)]),
+    boardX: Math.round(ex * 0.5), boardY: Math.round(ey * 0.5) + Math.round(-5 * q),
+    ctrlX: Math.round(ex * 0.5), ctrlY: ey + Math.round(-11 * q), toolY: ey + Math.round(-21 * q), rightX: ex,
   };
 }
 

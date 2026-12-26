@@ -102,5 +102,6 @@
  "PlayerInfoHintTextColor": "FFFF00",
  "ChatLogTextSize": "11",
  "TableWidth": 1980,
- "TableHeight": 1200
+ "TableHeight": 1200,
+ "TableEdgeColor": "124000"
 }

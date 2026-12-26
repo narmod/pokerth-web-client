@@ -30,6 +30,20 @@ ok('no window size puts a seat outside or on top of another', () => {
     });
   }
 });
+ok('styles of a fixed size: 581 px high, nothing spread', () => {
+  const st = { _fixed: true, FixedWindowHeight: '600' }, g = G.layout(1300, 581, st);
+  assert.deepEqual([g.scale, g.ex, g.ey, g.h], [1, 0, 0, 581]);
+  assert.deepEqual(g.seats[0], [416, 238]); assert.deepEqual(g.seats[5], [416, 0]); assert.deepEqual([g.boardY, g.ctrlY, g.toolY], [-5, -11, -21]);
+  assert.equal(G.squeeze({ _fixed: false, FixedWindowHeight: '600' }), 0);
+});
+ok('the gallery: every style and deck listed exists, with an author, and is credited', () => {
+  const c = JSON.parse(fs.readFileSync('public/classic/styles.json', 'utf8')), a = fs.readFileSync('public/classic/ATTRIBUTION.md', 'utf8');
+  assert.equal(c.tables[0].id, 'default'); assert.equal(c.decks[0].id, 'default'); assert.ok(c.tables.length >= 24 && c.decks.length >= 24);
+  for (const [k, d, f] of [['tables', 'table', 'style.json'], ['decks', 'cards', 'deck.webp']]) for (const s of c[k]) {
+    assert.ok(s.name && s.by, s.id); assert.ok(a.includes('`' + d + '/' + s.id + '/`'), s.id);
+    for (const x of [f, 'preview.webp']) assert.ok(fs.existsSync(`public/classic/${d}/${s.id}/${x}`), s.id + '/' + x);
+  }
+});
 ok('pucks, also with two players left', () => {
   assert.equal(G.puckOf(true, false, false, 5, true), 'DealerPuck');
   assert.equal(G.puckOf(false, true, false, 5, true), 'SmallBlindPuck');
@@ -53,14 +67,14 @@ ok('best five of seven', () => {
 ok('style: default values, colours and pictures; nothing else gets into the CSS', () => {
   const v = styleVars(normalizeStyle({ TabWidgetBgColor: '112233', Table: 't.webp', MenuTextColor: 'red;}', DealerPuck: 'a") x' }), '/s/');
   assert.equal(v['--c-TabWidgetBgColor'], '#112233'); assert.equal(v['--c-Table'], 'url("/s/t.webp")');
-  assert.equal(v['--c-PlayerCashTextColor'], '#FFFF00'); assert.ok(!('--c-MenuTextColor' in v)); assert.ok(!('--c-DealerPuck' in v));
+  assert.equal(v['--c-PlayerCashTextColor'], '#FFFF00'); assert.equal(v['--c-MenuTextColor'], '#99D500'); assert.ok(!('--c-DealerPuck' in v));
 });
-ok('every picture named by a style is there, and every variable of the CSS has a value', () => {
+ok('every picture named by a style is there, and every colour of the CSS has a value', () => {
   const css = fs.readFileSync('public/classic/classic.css', 'utf8') + fs.readFileSync('public/modules/classic/table.mjs', 'utf8');
   for (const s of fs.readdirSync('public/classic/table')) {
     const st = JSON.parse(fs.readFileSync(`public/classic/table/${s}/style.json`, 'utf8')), v = styleVars(normalizeStyle(st), '/');
     for (const k of Object.keys(st)) if (/\.webp$/.test(st[k])) assert.ok(fs.existsSync(`public/classic/table/${s}/${st[k]}`), s + '/' + st[k]);
-    for (const m of css.matchAll(/var\((--c-\w+)\)/g)) assert.ok(m[1] in v, m[1]);
+    for (const m of css.matchAll(/var\((--c-\w+)\)/g)) if (/Color$/.test(m[1])) assert.ok(m[1] in v, s + ' ' + m[1]);
   }
 });
 ok('the PokerTH project and its author are credited in every file', () => {

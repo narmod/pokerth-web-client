@@ -96,6 +96,28 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
       assert.equal(await page.evaluate(() => { const m = [...document.querySelectorAll('[data-ctx-i]')][0]; return !!m && m.getBoundingClientRect().width > 0; }), true);
       await page.keyboard.press('Escape');
     });
+    await check('the « i » opens the note in the left tool box, Save keeps it', async () => {
+      await page.evaluate(async () => { (await import('/modules/notes/index.mjs')).notes.set('Player 3', { note: 'bluffs' }); window.renderSeats(); }); await page.waitForTimeout(200);
+      await page.locator('#cls-table .cseat[data-pid="51"] .ctip').click();
+      assert.equal(await page.locator('#cls-table .cnote textarea').inputValue(), 'bluffs');
+      await page.locator('#cls-table .cnote textarea').fill('folds'); await page.locator('#cls-table .cnote button').click(); await page.waitForTimeout(150);
+      assert.equal(await page.locator('#cls-table .cseat[data-pid="51"] .ctip').getAttribute('title'), 'folds');
+    });
+    await check('spectators are counted, the slowest speed follows the server', async () => {
+      assert.equal(await page.locator('#cls-table .cspec').isVisible(), false);
+      await page.evaluate(() => { window.PthState._specPids.add(51); window.renderSeats(); }); await page.waitForTimeout(150);
+      assert.equal(await page.locator('#cls-table .cspec').innerText(), '1');
+      assert.equal(await page.locator('#cls-table .csp').getAttribute('min'), '7');      // 12 - 5 s
+    });
+    await check('another table and deck from the gallery, at the running table', async () => {
+      const css = (v) => page.evaluate((k) => document.getElementById('cls-table').style.getPropertyValue(k), v);
+      for (const [kind, id, v] of [['tables', 'danuxi1', '--c-Table'], ['decks', 'bella_union', '--c-deck']]) {
+        await page.evaluate((k) => window._clsPick(k), kind);
+        await page.locator('#cls-pick .pg button').filter({ has: page.locator(`img[src*="/${id}/"]`) }).click(); await page.waitForTimeout(400);
+        await page.keyboard.press('Escape'); await page.waitForTimeout(100);
+        assert.match(await css(v), new RegExp('/' + id + '/')); assert.equal(await page.locator('#cls-pick').count(), 0);
+      }
+    });
     await check('a small window and the option bring the modern table back, with its log and chat', async () => {
       await page.setViewportSize({ width: 800, height: 700 }); await page.waitForTimeout(400);
       const r = await page.evaluate(() => [!!document.getElementById('cls-table'), document.getElementById('g-log-body').parentNode.id, document.getElementById('g-chat-msgs').parentNode.id,
