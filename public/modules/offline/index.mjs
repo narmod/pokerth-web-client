@@ -60,6 +60,11 @@ export function createSocket(config){
   // du client (idempotente ; remplacée à chaque nouvelle connexion offline).
   if (typeof window !== 'undefined' && window.PokerOffline)
     window.PokerOffline.resumeNextHand = ()=>{ try { server.resumeNextHand(); } catch(e){} };
+  // Classic table: speed slider and Stop / Start button, live during the game.
+  if (typeof window !== 'undefined' && window.PokerOffline) {
+    window.PokerOffline.setSpeed = (v)=>{ server.cfg.guiSpeed = Math.max(1, Math.min(11, v|0)); };
+    window.PokerOffline.isPaused = ()=> !!server._pendingNext && !server.stopped && Date.now() >= (server._pausedAt || 0);
+  }
   return new FakeSocket(server);
 }
 

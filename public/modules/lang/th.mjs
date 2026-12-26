@@ -589,7 +589,7 @@ export const strings = {
     pvRightsH:'สิทธิ์ของคุณและการติดต่อ',
     pvRights:'ภายใต้ GDPR คุณสามารถขอเข้าถึง แก้ไข หรือลบข้อมูลที่เกี่ยวกับคุณ (เช่น การตั้งค่าที่ซิงค์ไว้หรือรายการในกระดานผู้นำ) โปรดติดต่อผู้ดูแล pokerth.net ซึ่งมีรายละเอียดการติดต่ออยู่ในหน้า Imprint ของ pokerth.net:',
     pvRightsGh:'สำหรับคำถามเกี่ยวกับตัวเว็บไคลเอนต์ คุณยังสามารถเปิด issue บน GitHub ได้:',
-    abCredSp0ck: "สำหรับไคลเอนต์ QML ซึ่งเป็นต้นแบบของเว็บไคลเอนต์นี้", abCredTracker:"สำหรับ pokerth-tracker ที่เป็นแรงบันดาลใจของ HUD สถิติ ตารางเรนจ์ และการส่งออก .pdb",
+    abTranslators: "ผู้แปลไคลเอนต์อย่างเป็นทางการ", abCredSp0ck: "สำหรับไคลเอนต์ QML ซึ่งเป็นต้นแบบของเว็บไคลเอนต์นี้", abCredTracker:"สำหรับ pokerth-tracker ที่เป็นแรงบันดาลใจของ HUD สถิติ ตารางเรนจ์ และการส่งออก .pdb",
     abCred1:'Wikimedia Commons: สำหรับอวาตาร์ยอดนิยมหลากหลาย',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: สำหรับอวาตาร์/ใบหน้าผู้เล่น',
     abCred3:'ZeiZei: สำหรับอวาตาร์หลากหลาย',

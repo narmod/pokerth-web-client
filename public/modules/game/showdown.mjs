@@ -265,7 +265,8 @@ function showWinnerOverlay(winners) {
   // Option avancée « Fenêtre du gagnant » (activée par défaut) : quand elle est
   // décochée, on saute uniquement l'AFFICHAGE — les sons de victoire ci-dessus
   // restent joués et la partie enchaîne normalement (dismissWinner est no-op).
-  if (!window._advGet('winner_popup', true)) { _maybeShowNextHandBtn(); return; }
+  if (!window._advGet('winner_popup', true)
+      || window._classicOn) { _maybeShowNextHandBtn(); return; } // the Classic table shows its own « Winner »
 
   // Snapshot figé à la fin de la main (montants + qui était réellement engagé).
   var snap = S._handResultSnapshot || {};

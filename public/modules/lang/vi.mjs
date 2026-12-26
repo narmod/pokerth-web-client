@@ -858,7 +858,7 @@ export const strings = {
     pvRightsH:'Quyền của bạn và liên hệ',
     pvRights:'Theo GDPR, bạn có thể yêu cầu truy cập, chỉnh sửa hoặc xóa dữ liệu liên quan đến bạn (ví dụ cài đặt đã đồng bộ hoặc một mục trên bảng xếp hạng). Hãy liên hệ quản trị viên pokerth.net; thông tin liên hệ có trên trang Imprint của pokerth.net:',
     pvRightsGh:'Với câu hỏi về chính ứng dụng web, bạn cũng có thể mở một issue trên GitHub:',
-    abCredSp0ck: "vì ứng dụng QML mà ứng dụng web này dựa trên", abCredTracker:"cho pokerth-tracker, nguồn cảm hứng cho HUD thống kê, lưới range và xuất .pdb",
+    abTranslators: "Người dịch ứng dụng chính thức", abCredSp0ck: "vì ứng dụng QML mà ứng dụng web này dựa trên", abCredTracker:"cho pokerth-tracker, nguồn cảm hứng cho HUD thống kê, lưới range và xuất .pdb",
     abCred1:"Wikimedia Commons: vì các avatar phổ biến của họ",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: vì các avatar/khuôn mặt người chơi",
     abCred3:"ZeiZei: vì nhiều avatar khác nhau",

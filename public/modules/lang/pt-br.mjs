@@ -862,7 +862,7 @@ export const strings = {
     pvRightsH:'Seus direitos e contato',
     pvRights:'Pela LGPD/GDPR você pode solicitar acesso, correção ou exclusão dos dados que dizem respeito a você (por exemplo, configurações sincronizadas ou uma entrada na classificação). Entre em contato com os administradores do pokerth.net, cujos dados estão na página Imprint do pokerth.net:',
     pvRightsGh:'Para dúvidas sobre o próprio cliente web, você também pode abrir uma issue no GitHub:',
-    abCredSp0ck: "pelo cliente QML, no qual este cliente web se baseia", abCredTracker:"pelo pokerth-tracker, que inspirou o HUD de stats, a grade de range e a exportação .pdb",
+    abTranslators: "Tradutores do cliente oficial", abCredSp0ck: "pelo cliente QML, no qual este cliente web se baseia", abCredTracker:"pelo pokerth-tracker, que inspirou o HUD de stats, a grade de range e a exportação .pdb",
     abCred1:"Wikimedia Commons: pelos seus diversos avatares populares",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: pelos avatares/rostos de jogadores",
     abCred3:"ZeiZei: por diversos avatares",

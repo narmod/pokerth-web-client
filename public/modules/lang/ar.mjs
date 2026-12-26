@@ -590,7 +590,7 @@ export const strings = {
     pvRightsH:'حقوقك والتواصل',
     pvRights:'بموجب اللائحة العامة لحماية البيانات (GDPR) يمكنك طلب الوصول إلى البيانات المتعلقة بك أو تصحيحها أو حذفها (مثل الإعدادات المُزامنة أو إدخال في لوحة الصدارة). يُرجى التواصل مع مسؤولي pokerth.net، وتجد بيانات الاتصال بهم في صفحة Imprint على pokerth.net:',
     pvRightsGh:'للأسئلة المتعلقة بعميل الويب نفسه، يمكنك أيضًا فتح issue على GitHub:',
-    abCredSp0ck: "على عميل QML الذي يستند إليه عميل الويب هذا", abCredTracker:'لمشروع pokerth-tracker الذي ألهم شاشة الإحصاءات وشبكة النطاقات وتصدير .pdb',
+    abTranslators: "مترجمو العميل الرسمي", abCredSp0ck: "على عميل QML الذي يستند إليه عميل الويب هذا", abCredTracker:'لمشروع pokerth-tracker الذي ألهم شاشة الإحصاءات وشبكة النطاقات وتصدير .pdb',
     abCred1:'Wikimedia Commons: على أفاتاراتهم الشائعة المتنوّعة',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: على أفاتارات/وجوه اللاعبين',
     abCred3:'ZeiZei: على أفاتارات متنوّعة',

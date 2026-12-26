@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'您的權利與聯絡方式',
     pvRights:'根據 GDPR，你可以要求存取、更正或刪除與你相關的資料（例如已同步的設定或排行榜項目）。請聯絡 pokerth.net 的管理員，其聯絡方式見 pokerth.net 的 Imprint 頁面：',
     pvRightsGh:'關於網頁客戶端本身的問題，也可以在 GitHub 上提交 issue：',
-    abCredSp0ck: "開發本網頁用戶端所依據的 QML 用戶端", abCredTracker:'感謝 pokerth-tracker，啟發了統計 HUD、範圍網格與 .pdb 匯出',
+    abTranslators: "官方客戶端譯者", abCredSp0ck: "開發本網頁用戶端所依據的 QML 用戶端", abCredTracker:'感謝 pokerth-tracker，啟發了統計 HUD、範圍網格與 .pdb 匯出',
     abCred1:'Wikimedia Commons：提供各種流行頭像',
     abCred2:'Benedikt、Erhard、Felix、Florian、Linus、Lothar、Steffi、Caro：提供玩家頭像/面孔',
     abCred3:'ZeiZei：提供各種頭像',

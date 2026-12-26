@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Do chearta agus teagmháil',
     pvRights:'Faoin RGCS is féidir leat rochtain ar shonraí fút, a gceartú nó a scriosadh a iarraidh (mar shampla socruithe sioncronaithe nó iontráil sa chlár ceannairí). Déan teagmháil le riarthóirí pokerth.net, a bhfuil a sonraí ar leathanach Imprint pokerth.net:',
     pvRightsGh:'Le haghaidh ceisteanna faoin gcliant gréasáin féin, is féidir leat issue a oscailt ar GitHub freisin:',
-    abCredSp0ck: "as an gcliant QML, ar a bhfuil an cliant gréasáin seo bunaithe", abCredTracker:'as pokerth-tracker, a spreag an HUD staitisticí, an greille raoin agus an easpórtáil .pdb',
+    abTranslators: "Aistritheoirí an chliaint oifigiúil", abCredSp0ck: "as an gcliant QML, ar a bhfuil an cliant gréasáin seo bunaithe", abCredTracker:'as pokerth-tracker, a spreag an HUD staitisticí, an greille raoin agus an easpórtáil .pdb',
     abCred1:'Wikimedia Commons: as abhatáir chlúiteacha éagsúla',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: as abhatáir/aghaidheanna na n-imreoirí',
     abCred3:'ZeiZei: as abhatáir éagsúla',

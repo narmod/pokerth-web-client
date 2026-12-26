@@ -292,11 +292,27 @@ function applyAdvOpts() {
     try { if (typeof window._mascotApply === 'function') window._mascotApply(); } catch (e) {}
     // Aide de l'As (option guide_on, modules/guide) : allume / éteint l'assistant.
     try { if (typeof window._guideApply === 'function') window._guideApply(); } catch (e) {}
+    // Classic table (modules/classic), loaded only once it has been switched on.
+    try { if (window._classicApply) window._classicApply(); } catch (e) {}
     // Gamepad (modules/ui/gamepad.mjs): glyph layout, pad on/off.
     try { if (typeof window.padApply === 'function') window.padApply(); } catch (e) {}
   } catch (e) {}
 }
 window.applyAdvOpts = applyAdvOpts;
+// « Classic » layout of the official 2.2.0 client (QmlClassicMode, by sp0ck).
+// Still being built: no entry in the options yet, ?classic=1 / ?classic=0 sets it.
+try {
+  var _clsQ = /[?&]classic=([01])(?:&|$)/.exec(location.search);
+  if (_clsQ) localStorage.setItem('pth_classic_mode', _clsQ[1]);
+} catch (e) {}
+window._classicApply = function () {
+  if (window._classicMod) { window._classicMod.apply(); return; }
+  if (!_advGet('classic_mode', false) || window._classicLoading) return;
+  window._classicLoading = true;
+  import('./modules/classic/index.mjs').then(function (m) { window._classicMod = m; })
+    .catch(function (e) { try { console.error('[classic]', e); } catch (_) {} })
+    .then(function () { window._classicLoading = false; });
+};
 function setAdvOpt(key, on) {
   try { localStorage.setItem('pth_' + key, on ? '1' : '0'); } catch (e) {}
   applyAdvOpts();
@@ -7154,7 +7170,7 @@ const App = (() => {
             botSkill: (function(){ try { return localStorage.getItem('pth_offline_skill') || 'mixed'; } catch (e) { return 'mixed'; } })(),
             // Pause entre les mains (parité QML PauseBetweenHands) : lue en
             // direct pour être basculable en cours de partie.
-            pauseGate: function () { return _advGet('pause_hands', false); } });
+            pauseGate: function () { return _advGet('pause_hands', false) || !!window._clsBreak; } }); // _clsBreak: Stop button of the Classic table
         } catch (e) {
           setStatus('Offline init failed: ' + e.message, 'err');
           return;
@@ -12953,7 +12969,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.32'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.33'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

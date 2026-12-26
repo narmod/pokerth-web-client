@@ -858,7 +858,7 @@ export const strings = {
     pvRightsH:'Jogaid és kapcsolat',
     pvRights:'A GDPR alapján kérheted a rád vonatkozó adatokhoz való hozzáférést, azok helyesbítését vagy törlését (például szinkronizált beállítások vagy egy ranglista-bejegyzés). Fordulj a pokerth.net adminisztrátoraihoz, akiknek elérhetősége a pokerth.net Imprint oldalán található:',
     pvRightsGh:'A webes kliensre vonatkozó kérdésekkel issue-t is nyithatsz a GitHubon:',
-    abCredSp0ck: "a QML kliensért, amelyen ez a webes kliens alapul", abCredTracker:"a pokerth-trackerért, amely a statisztikai HUD-ot, a range-rácsot és a .pdb-exportot ihlette",
+    abTranslators: "A hivatalos kliens fordítói", abCredSp0ck: "a QML kliensért, amelyen ez a webes kliens alapul", abCredTracker:"a pokerth-trackerért, amely a statisztikai HUD-ot, a range-rácsot és a .pdb-exportot ihlette",
     abCred1:"Wikimedia Commons: a különféle népszerű avatarokért",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: a játékos-avatarokért/arcokért",
     abCred3:"ZeiZei: különféle avatarokért",

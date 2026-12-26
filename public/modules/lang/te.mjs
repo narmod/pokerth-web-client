@@ -588,7 +588,7 @@ export const strings = {
     pvRightsH:'మీ హక్కులు మరియు సంప్రదింపు',
     pvRights:'GDPR ప్రకారం మీకు సంబంధించిన డేటాను (ఉదాహరణకు సింక్ చేసిన సెట్టింగ్‌లు లేదా లీడర్‌బోర్డ్ ఎంట్రీ) చూడటానికి, సరిదిద్దడానికి లేదా తొలగించడానికి మీరు అభ్యర్థించవచ్చు. దయచేసి pokerth.net నిర్వాహకులను సంప్రదించండి, వారి వివరాలు pokerth.net Imprint పేజీలో ఉన్నాయి:',
     pvRightsGh:'వెబ్ క్లయింట్‌కు సంబంధించిన ప్రశ్నల కోసం, మీరు GitHub లో ఒక issue కూడా తెరవవచ్చు:',
-    abCredSp0ck: "ఈ వెబ్ క్లయింట్‌కు ఆధారమైన QML క్లయింట్ కోసం", abCredTracker:'pokerth-tracker కోసం, ఇది గణాంకాల HUD, రేంజ్ గ్రిడ్ మరియు .pdb ఎగుమతికి ప్రేరణ',
+    abTranslators: "అధికారిక క్లయింట్ అనువాదకులు", abCredSp0ck: "ఈ వెబ్ క్లయింట్‌కు ఆధారమైన QML క్లయింట్ కోసం", abCredTracker:'pokerth-tracker కోసం, ఇది గణాంకాల HUD, రేంజ్ గ్రిడ్ మరియు .pdb ఎగుమతికి ప్రేరణ',
     abCred1:'Wikimedia Commons: వారి వివిధ ప్రసిద్ధ అవతార్‌ల కోసం',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: ఆటగాళ్ల అవతార్‌లు/ముఖాల కోసం',
     abCred3:'ZeiZei: వివిధ అవతార్‌ల కోసం',

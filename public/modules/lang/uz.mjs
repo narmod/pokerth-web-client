@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Huquqlaringiz va aloqa',
     pvRights:'GDPR’ga muvofiq siz oʻzingizga tegishli maʼlumotlarga (masalan, sinxronlangan sozlamalar yoki reyting jadvalidagi yozuv) kirish, ularni tuzatish yoki oʻchirishni soʻrashingiz mumkin. Iltimos, pokerth.net administratorlariga murojaat qiling, ularning aloqa maʼlumotlari pokerth.net Imprint sahifasida:',
     pvRightsGh:'Veb-mijozning oʻzi haqidagi savollar boʻyicha GitHub’da issue ochishingiz ham mumkin:',
-    abCredSp0ck: "ushbu veb-mijoz asoslangan QML mijozi uchun", abCredTracker:'statistika HUD’i, diapazon jadvali va .pdb eksportiga ilhom bergan pokerth-tracker uchun',
+    abTranslators: "Rasmiy klient tarjimonlari", abCredSp0ck: "ushbu veb-mijoz asoslangan QML mijozi uchun", abCredTracker:'statistika HUD’i, diapazon jadvali va .pdb eksportiga ilhom bergan pokerth-tracker uchun',
     abCred1:'Wikimedia Commons: turli mashhur avatarlari uchun',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: oʻyinchi avatarlari/yuzlari uchun',
     abCred3:'ZeiZei: turli avatarlar uchun',

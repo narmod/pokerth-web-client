@@ -858,7 +858,7 @@ export const strings = {
     pvRightsH:'Haklarınız ve iletişim',
     pvRights:'GDPR kapsamında seninle ilgili verilere erişim, bunların düzeltilmesi veya silinmesini talep edebilirsin (örneğin senkronize ayarlar veya bir sıralama kaydı). Lütfen iletişim bilgileri pokerth.net Imprint sayfasında bulunan pokerth.net yöneticileriyle iletişime geç:',
     pvRightsGh:'Web istemcisinin kendisiyle ilgili sorular için GitHub\'da bir issue da açabilirsin:',
-    abCredSp0ck: "bu web istemcisinin temel aldığı QML istemcisi için", abCredTracker:"istatistik HUD'u, range ızgarası ve .pdb dışa aktarımına ilham veren pokerth-tracker için",
+    abTranslators: "Resmî istemcinin çevirmenleri", abCredSp0ck: "bu web istemcisinin temel aldığı QML istemcisi için", abCredTracker:"istatistik HUD'u, range ızgarası ve .pdb dışa aktarımına ilham veren pokerth-tracker için",
     abCred1:"Wikimedia Commons: çeşitli popüler avatarları için",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: oyuncu avatarları/yüzleri için",
     abCred3:"ZeiZei: çeşitli avatarlar için",

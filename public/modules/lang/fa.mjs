@@ -587,7 +587,7 @@ export const strings = {
     pvRightsH:'حقوق شما و تماس',
     pvRights:'بر اساس GDPR می‌توانید درخواست دسترسی، اصلاح یا حذف داده‌های مربوط به خود را بدهید (مثلاً تنظیمات همگام‌شده یا ورودی جدول امتیازات). لطفاً با مدیران pokerth.net تماس بگیرید؛ اطلاعات تماس آن‌ها در صفحهٔ Imprint سایت pokerth.net آمده است:',
     pvRightsGh:'برای پرسش دربارهٔ خود کلاینت وب، می‌توانید در GitHub هم یک issue باز کنید:',
-    abCredSp0ck: "برای کلاینت QML که این کلاینت وب بر پایهٔ آن ساخته شده است", abCredTracker:'برای pokerth-tracker که الهام‌بخش HUD آمار، شبکهٔ دامنه و صدور .pdb بود',
+    abTranslators: "مترجمان برنامهٔ رسمی", abCredSp0ck: "برای کلاینت QML که این کلاینت وب بر پایهٔ آن ساخته شده است", abCredTracker:'برای pokerth-tracker که الهام‌بخش HUD آمار، شبکهٔ دامنه و صدور .pdb بود',
     abCred1:'Wikimedia Commons: برای آواتارهای محبوب گوناگونشان',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: برای آواتارها/چهره‌های بازیکنان',
     abCred3:'ZeiZei: برای آواتارهای گوناگون',

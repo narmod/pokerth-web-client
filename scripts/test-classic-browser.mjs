@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+// Classic table (modules/classic) in a real browser, on a network table: it is
+// drawn from the same state, its buttons press the modern action bar, and
+// switching it off gives the modern table back untouched.
+//
+// Run:  node scripts/test-classic-browser.mjs     (npm run test:classic-browser)
+// Env:  PTH_DEVICES / PTH_ENGINE (see harness).
+import assert from 'node:assert/strict';
+import { startServer, createReporter, openTable, runPlan, turnTo, dealTurn, ME } from './lib/mobile-harness.mjs';
+
+const MATRIX = [{ name: 'Desktop Chrome', family: 'android', engine: 'chromium' }];
+const { server, base } = await startServer();
+const reporter = createReporter();
+const check = reporter.check;
+
+await runPlan('Classic table (browser)', reporter, async (browser, name, descriptor) => {
+  const context = await browser.newContext({ ...descriptor, viewport: { width: 1280, height: 800 } });
+  await context.addInitScript(() => localStorage.setItem('pth_classic_mode', '1'));
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const cap = (sel) => page.locator('#cls-table ' + sel + ' .l').textContent();
+  const sent = () => page.evaluate(() => window.__fx.socket.sent.length);
+  const act = async (sel) => { const a = await sent(); await page.locator('#cls-table ' + sel).click(); await page.waitForTimeout(250); return (await sent()) - a; };
+  try {
+    await openTable(page, base, { seats: 10, turn: 'me' });
+    await page.locator('#cls-table').waitFor();
+    await page.waitForTimeout(2600);
+
+    await check('ten seats with names, my cards, the flop, four captions', async () => {
+      const r = await page.evaluate(() => ({ names: [...document.querySelectorAll('#cls-table .cname')].map((e) => e.textContent),
+        modern: getComputedStyle(document.querySelector('#s-game > .header')).visibility,
+        board: [...document.querySelectorAll('#cls-table .chold .cc')].filter((e) => e.style.display !== 'none').length,
+        own: [...document.querySelectorAll('#cls-table .own .cc')].filter((e) => e.style.display !== 'none').length }));
+      assert.equal(r.names[0], 'MobileTester'); assert.equal(r.names.filter(Boolean).length, 10);
+      assert.equal(r.modern, 'hidden'); assert.equal(r.board, 3); assert.equal(r.own, 2);
+      assert.equal(await cap('.c3'), 'Fold'); assert.equal(await cap('.c2'), 'Check'); assert.match(await cap('.c1'), /^Bet \$/); assert.equal(await cap('.callin'), 'All-In');
+    });
+    await check('everything is inside the window, nothing covers a button', async () => {
+      const bad = await page.evaluate(() => [...document.querySelectorAll('#cls-table .cbtn, #cls-table .cseat, #cls-table .ctool, #cls-table .cbet')].filter((e) => {
+        const r = e.getBoundingClientRect(); if (!r.width) return false;
+        if (r.left < -1 || r.top < 18 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) return true;
+        if (!e.matches('.cbtn,.cbet')) return false;
+        const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(h && e.contains(h));
+      }).map((e) => e.className));
+      assert.deepEqual(bad, []);
+    });
+    await check('the bet field, the pot buttons and the wheel follow the modern bar', async () => {
+      await page.locator('#cls-bet').fill('300');
+      await page.waitForTimeout(120);
+      assert.equal(await page.evaluate(() => document.getElementById('raise-amt').value), '300');
+      assert.match(await cap('.c1'), /300/);
+      await page.locator('#cls-table .csl').first().hover(); await page.mouse.wheel(0, -120); await page.waitForTimeout(150);
+      assert.equal(await page.locator('#cls-bet').inputValue(), '310');
+      await page.locator('#cls-bet').press('Escape');
+      await page.locator('#cls-table .cpct').nth(2).click(); await page.waitForTimeout(150);
+      assert.equal(await page.locator('#cls-bet').inputValue(), await page.evaluate(() => document.getElementById('raise-amt').value));
+    });
+    await check('Check sends one action, the bar goes back to pre-actions', async () => {
+      assert.equal(await act('.c2'), 1);
+      await turnTo(page, 51); await page.waitForTimeout(250);
+      assert.equal(await page.locator('#cls-table .cseat[data-pid="51"]').evaluate((e) => /Active/.test(e.style.backgroundImage) && !/Inactive/.test(e.style.backgroundImage)), true);
+    });
+    await check('before my turn a button is ticked, a second click takes it back', async () => {
+      await dealTurn(page, 20); await turnTo(page, 50); await page.waitForTimeout(300);
+      assert.equal(await act('.c3'), 0);
+      assert.equal(await page.locator('#cls-table .c3').evaluate((e) => e.classList.contains('on')), true);
+      assert.equal(await act('.c3'), 0);
+      assert.equal(await page.locator('#cls-table .c3').evaluate((e) => e.classList.contains('on')), false);
+      await page.waitForTimeout(900);
+      assert.equal(await page.evaluate(() => [...document.querySelectorAll('#cls-table .chold .cc')].filter((e) => e.style.display !== 'none').length), 4);
+    });
+    await check('F1 acts as in the official client', async () => {
+      await turnTo(page, ME); await page.waitForTimeout(250);
+      const a = await sent(); await page.keyboard.press('F1'); await page.waitForTimeout(200);
+      assert.equal((await sent()) - a, 1);
+    });
+    await check('log: newest line at the bottom, a reader is left where he is', async () => {
+      await page.evaluate(() => { localStorage.setItem('pth_log_interval', '0'); for (let i = 0; i < 60; i++) window.logAction('line ' + i, true); });
+      await page.waitForTimeout(150);
+      const last = await page.evaluate(() => { const l = document.getElementById('g-log-body'), f = l.children[0]; const r = f.getBoundingClientRect(), b = l.getBoundingClientRect(); return [f.textContent, r.bottom <= b.bottom + 1 && r.top > b.top]; });
+      assert.deepEqual(last, ['line 59', true]);
+      const top = () => page.evaluate(() => { const l = document.getElementById('g-log-body'), b = l.getBoundingClientRect(); return [...l.children].reverse().find((c) => { const r = c.getBoundingClientRect(); return r.bottom > b.top + 2; })?.textContent; });
+      await page.evaluate(() => { document.getElementById('g-log-body').scrollTop = -300; }); await page.waitForTimeout(120);
+      const before = await top(); await page.evaluate(() => { window.logAction('new a', true); window.logAction('new b', true); }); await page.waitForTimeout(120);
+      assert.ok(before); assert.equal(await top(), before);
+    });
+    await check('chat: sent from the tool box', async () => {
+      const a = await sent(); await page.locator('#cls-table #g-chat-in').fill('hello'); await page.locator('#cls-table #g-chat-in').press('Enter'); await page.waitForTimeout(200);
+      assert.equal((await sent()) - a, 1);
+    });
+    await check('the note editor and the seat menu open from a seat', async () => {
+      await page.locator('#cls-table .cseat[data-pid="51"] .cstars button').nth(3).click(); await page.waitForTimeout(120);
+      assert.equal(await page.locator('#cls-table .cseat[data-pid="51"] .cstars').textContent(), '★★★★☆');
+      await page.locator('#cls-table .cseat[data-pid="51"] .cav').click({ button: 'right' }); await page.waitForTimeout(150);
+      assert.equal(await page.evaluate(() => { const m = [...document.querySelectorAll('[data-ctx-i]')][0]; return !!m && m.getBoundingClientRect().width > 0; }), true);
+      await page.keyboard.press('Escape');
+    });
+    await check('a small window and the option bring the modern table back, with its log and chat', async () => {
+      await page.setViewportSize({ width: 800, height: 700 }); await page.waitForTimeout(400);
+      const r = await page.evaluate(() => [!!document.getElementById('cls-table'), document.getElementById('g-log-body').parentNode.id, document.getElementById('g-chat-msgs').parentNode.id,
+        !!document.querySelector('#g-chat-panel .chat-input #g-chat-in'), document.querySelectorAll('.cls-react').length, getComputedStyle(document.querySelector('#s-game > .header')).visibility]);
+      assert.deepEqual(r, [false, 'g-log-panel', 'g-chat-panel', true, 0, 'visible']);
+      await page.setViewportSize({ width: 1280, height: 800 }); await page.waitForTimeout(500);
+      assert.equal(await page.locator('#cls-table').count(), 1);
+      await page.evaluate(() => window.setAdvOpt('classic_mode', false)); await page.waitForTimeout(400);
+      assert.equal(await page.locator('#cls-table').count(), 0);
+    });
+    await check('no script error', async () => { assert.deepEqual(errors, []); });
+  } finally { await context.close(); }
+}, MATRIX);
+server.close();
+process.exit(reporter.failed ? 1 : 0);

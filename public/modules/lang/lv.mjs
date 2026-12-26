@@ -590,7 +590,7 @@ export const strings = {
     pvRightsH:'Tavas tiesības un kontakti',
     pvRights:'Saskaņā ar VDAR tu vari pieprasīt piekļuvi saviem datiem, to labošanu vai dzēšanu (piemēram, sinhronizētiem iestatījumiem vai ierakstam rezultātu tabulā). Lūdzu, sazinies ar pokerth.net administratoriem, kuru kontaktinformācija ir pokerth.net lapā “Imprint”:',
     pvRightsGh:'Ja jautājumi ir par pašu tīmekļa klientu, vari arī atvērt problēmas ziņojumu GitHub:',
-    abCredSp0ck: "par QML klientu, uz kura balstīts šis tīmekļa klients", abCredTracker:"par pokerth-tracker, kas iedvesmoja statistikas HUD, diapazona režģi un .pdb eksportu",
+    abTranslators: "Oficiālā klienta tulkotāji", abCredSp0ck: "par QML klientu, uz kura balstīts šis tīmekļa klients", abCredTracker:"par pokerth-tracker, kas iedvesmoja statistikas HUD, diapazona režģi un .pdb eksportu",
     abCred1:'Wikimedia Commons: par dažādiem populāriem avatariem',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: par spēlētāju avatariem/sejām',
     abCred3:'ZeiZei: par dažādiem avatariem',

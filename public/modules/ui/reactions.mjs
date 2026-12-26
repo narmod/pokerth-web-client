@@ -293,7 +293,7 @@ function showSeatReaction(pid, emoji) {
   seatEls[idx].appendChild(badge);
   setTimeout(function(){ if (badge.parentNode) badge.remove(); }, 2700);
   // Position pour l'animation flottante
-  var sr = seatEls[idx].getBoundingClientRect();
+  var sr = (document.querySelector('#cls-table .cseat[data-pid="' + pid + '"]') || seatEls[idx]).getBoundingClientRect(); // Classic table first
   showFloatingReaction(emoji, sr.left + sr.width/2, sr.top);
 }
 
@@ -305,7 +305,7 @@ function showSeatReaction(pid, emoji) {
 function showTableCenterReaction(emoji) {
   var x = null, y = null;
   try {
-    var el = document.getElementById('g-comm') || document.getElementById('g-table-zone');
+    var el = document.querySelector('#cls-table .cboard') || document.getElementById('g-comm') || document.getElementById('g-table-zone');
     if (el) {
       var r = el.getBoundingClientRect();
       if (r.width || r.height) { x = r.left + r.width / 2; y = r.top + r.height / 2 - 40; }

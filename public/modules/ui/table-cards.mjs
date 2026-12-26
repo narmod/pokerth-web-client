@@ -120,6 +120,7 @@ function animateCardDeal() {
 
 // ── Jeton qui glisse vers le pot ──
 function animateChipToPot(pid, amount) {
+  if (window._classicOn) return; // no flying chips in the widget client
   var myIdx = S.seats.indexOf(S.myId);
   var rotated2 = myIdx >= 0 ? S.seats.slice(myIdx).concat(S.seats.slice(0,myIdx)) : S.seats;
   var seatIdx = rotated2.indexOf(pid);

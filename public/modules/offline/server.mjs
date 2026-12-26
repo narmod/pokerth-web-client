@@ -636,6 +636,7 @@ export class FakeServer {
         }
         // The chosen « delay between hands » stays a minimum at the fast speeds.
         var _dh=Math.max((this._sdPause||96)*this._g(), Math.min(4000, (this.cfg.delayHands||2)*380)); var _o=_dh + this._roAcc; this._roAcc = 0;
+        this._pausedAt = Date.now() + _o;      // when a pause becomes effective: the hand is still being shown
         var _tbN=this.table;
         var _next=()=>{ if(!this.stopped && this.table && this.table===_tbN){ this._applyKicks(); this.table.nextHand(); } };
         // Pause entre les mains : on retient la continuation au lieu de la

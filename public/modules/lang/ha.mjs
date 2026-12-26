@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Haƙƙoƙinka da tuntuɓa',
     pvRights:'A ƙarƙashin GDPR za ka iya neman samun dama, gyara ko share bayanai game da kai (misali saitunan da aka daidaita ko shigarwa a jerin manyan \'yan wasa). Da fatan za ka tuntuɓi masu kula da pokerth.net, waɗanda bayanansu ke a shafin Imprint na pokerth.net:',
     pvRightsGh:'Don tambayoyi game da abokin cinikin yanar gizo kansa, za ka iya buɗe issue a GitHub:',
-    abCredSp0ck: "saboda manhajar QML, wadda aka gina wannan manhajar yanar gizo a kanta", abCredTracker:'saboda pokerth-tracker, wanda ya ba da ra\'ayin HUD na ƙididdiga, grid na jeri da fitar da .pdb',
+    abTranslators: "Masu fassarar manhajar hukuma", abCredSp0ck: "saboda manhajar QML, wadda aka gina wannan manhajar yanar gizo a kanta", abCredTracker:'saboda pokerth-tracker, wanda ya ba da ra\'ayin HUD na ƙididdiga, grid na jeri da fitar da .pdb',
     abCred1:'Wikimedia Commons: saboda avatar daban-daban na shahararru',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: saboda avatar/fuskokin \'yan wasa',
     abCred3:'ZeiZei: saboda avatar daban-daban',

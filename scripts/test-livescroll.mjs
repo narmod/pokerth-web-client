@@ -186,6 +186,17 @@ function snapCount(s) { return s.count; }
   ok(timers.filter(Boolean).length === 0, 'idle: no countdown on the game log');
   ok(!LS.liveBefore(lg).live, 'idle: the game log stays paused');
 
+  // Classic table: same list from bottom to top (column-reverse), scrollTop <= 0.
+  const cl = makeEl();
+  LS.attachLiveScroll(cl, { top: true, idle: false });
+  fill(cl, 10);
+  Object.defineProperty(cl, 'scrollTop', { value: -60, writable: true, configurable: true });
+  const sn = LS.liveBefore(cl);
+  ok(!sn.live, 'classic log: scrolled back = paused');
+  fill(cl, 12);
+  LS.liveAfter(cl, sn, 2);
+  eq(cl.scrollTop, -100, 'classic log: the reader keeps the same lines');
+
   globalThis.setTimeout = realST; globalThis.clearTimeout = realCT;
 }
 

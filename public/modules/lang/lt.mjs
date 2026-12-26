@@ -857,7 +857,7 @@ export const strings = {
     pvRightsH:'Jūsų teisės ir kontaktai',
     pvRights:'Pagal BDAR galite prašyti leisti susipažinti su jūsų duomenimis, juos ištaisyti ar ištrinti (pvz., sinchronizuotus nustatymus ar įrašą lyderių lentelėje). Kreipkitės į pokerth.net administratorius, kurių kontaktai nurodyti pokerth.net puslapyje Imprint:',
     pvRightsGh:'Klausimais apie patį žiniatinklio klientą taip pat galite sukurti issue „GitHub“:',
-    abCredSp0ck: "už QML klientą, kuriuo pagrįstas šis žiniatinklio klientas", abCredTracker:"už pokerth-tracker, kuris įkvėpė statistikos HUD, diapazono tinklelį ir .pdb eksportą",
+    abTranslators: "Oficialaus kliento vertėjai", abCredSp0ck: "už QML klientą, kuriuo pagrįstas šis žiniatinklio klientas", abCredTracker:"už pokerth-tracker, kuris įkvėpė statistikos HUD, diapazono tinklelį ir .pdb eksportą",
     abCred1:"Wikimedia Commons: už įvairius populiarius avatarus",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: už žaidėjų avatarus/veidus",
     abCred3:"ZeiZei: už įvairius avatarus",

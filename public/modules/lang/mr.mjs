@@ -588,7 +588,7 @@ export const strings = {
     pvRightsH:'तुमचे हक्क आणि संपर्क',
     pvRights:'GDPR अंतर्गत तुम्ही तुमच्याशी संबंधित डेटा (उदाहरणार्थ सिंक केलेली सेटिंग्ज किंवा लीडरबोर्ड नोंद) बघण्याची, दुरुस्त करण्याची किंवा हटवण्याची विनंती करू शकता. कृपया pokerth.net प्रशासकांशी संपर्क साधा, ज्यांचा तपशील pokerth.net Imprint पेजवर आहे:',
     pvRightsGh:'वेब क्लायंटबद्दलच्या प्रश्नांसाठी, तुम्ही GitHub वर issue सुद्धा उघडू शकता:',
-    abCredSp0ck: "QML क्लायंटसाठी, ज्यावर हा वेब क्लायंट आधारित आहे", abCredTracker:'pokerth-tracker ला, आकडेवारीचा HUD, रेंज ग्रिड आणि .pdb निर्यातीच्या प्रेरणेसाठी',
+    abTranslators: "अधिकृत क्लायंटचे अनुवादक", abCredSp0ck: "QML क्लायंटसाठी, ज्यावर हा वेब क्लायंट आधारित आहे", abCredTracker:'pokerth-tracker ला, आकडेवारीचा HUD, रेंज ग्रिड आणि .pdb निर्यातीच्या प्रेरणेसाठी',
     abCred1:'Wikimedia Commons: त्यांच्या विविध लोकप्रिय अवतारांसाठी',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: खेळाडूंच्या अवतारांसाठी/चेहऱ्यांसाठी',
     abCred3:'ZeiZei: विविध अवतारांसाठी',

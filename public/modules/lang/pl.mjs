@@ -860,7 +860,7 @@ export const strings = {
     pvRightsH:'Twoje prawa i kontakt',
     pvRights:'Na mocy RODO możesz żądać dostępu do dotyczących Cię danych, ich sprostowania lub usunięcia (na przykład zsynchronizowanych ustawień lub wpisu w rankingu). Skontaktuj się z administratorami pokerth.net, których dane znajdziesz na stronie Imprint serwisu pokerth.net:',
     pvRightsGh:'W sprawach dotyczących samego klienta webowego możesz też zgłosić problem na GitHubie:',
-    abCredSp0ck: "za klienta QML, na którym opiera się ten klient przeglądarkowy", abCredTracker:"za pokerth-tracker, który zainspirował HUD statystyk, siatkę range i eksport .pdb",
+    abTranslators: "Tłumacze oficjalnego klienta", abCredSp0ck: "za klienta QML, na którym opiera się ten klient przeglądarkowy", abCredTracker:"za pokerth-tracker, który zainspirował HUD statystyk, siatkę range i eksport .pdb",
     abCred1:"Wikimedia Commons: za różne popularne awatary",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: za awatary/twarze graczy",
     abCred3:"ZeiZei: za różne awatary",

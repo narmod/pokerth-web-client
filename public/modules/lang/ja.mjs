@@ -853,7 +853,7 @@ export const strings = {
     pvRightsH:'あなたの権利と連絡先',
     pvRights:'GDPR に基づき、ご自身に関するデータ（同期された設定やランキングの記録など）へのアクセス、訂正、削除を請求できます。pokerth.net の管理者にご連絡ください。連絡先は pokerth.net の Imprint ページにあります:',
     pvRightsGh:'Web クライアント自体に関するご質問は、GitHub で issue を作成することもできます:',
-    abCredSp0ck: "このWebクライアントの基になったQMLクライアントの開発", abCredTracker:"pokerth-tracker に感謝します。統計HUD、レンジグリッド、.pdb エクスポートの着想元です",
+    abTranslators: "公式クライアントの翻訳者", abCredSp0ck: "このWebクライアントの基になったQMLクライアントの開発", abCredTracker:"pokerth-tracker に感謝します。統計HUD、レンジグリッド、.pdb エクスポートの着想元です",
     abCred1:"Wikimedia Commons：人気のある様々なアバターの提供",
     abCred2:"Benedikt、Erhard、Felix、Florian、Linus、Lothar、Steffi、Caro：プレイヤーのアバター/顔の提供",
     abCred3:"ZeiZei：様々なアバターの提供",

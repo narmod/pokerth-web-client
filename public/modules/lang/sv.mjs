@@ -856,7 +856,7 @@ export const strings = {
     pvRightsH:'Dina rättigheter och kontakt',
     pvRights:'Enligt GDPR kan du begära tillgång till, rättelse eller radering av uppgifter om dig (till exempel synkade inställningar eller en post i topplistan). Kontakta administratörerna för pokerth.net; deras uppgifter finns på sidan Imprint på pokerth.net:',
     pvRightsGh:'För frågor om själva webbklienten kan du också öppna ett ärende på GitHub:',
-    abCredSp0ck: "för QML-klienten, som den här webbklienten bygger på", abCredTracker:"för pokerth-tracker, som inspirerade stats-HUD, range-rutnätet och .pdb-exporten",
+    abTranslators: "Översättare av den officiella klienten", abCredSp0ck: "för QML-klienten, som den här webbklienten bygger på", abCredTracker:"för pokerth-tracker, som inspirerade stats-HUD, range-rutnätet och .pdb-exporten",
     abCred1:"Wikimedia Commons: för deras olika populära avatarer",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: för spelaravatarerna/-ansiktena",
     abCred3:"ZeiZei: för diverse avatarer",

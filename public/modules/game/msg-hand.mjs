@@ -58,6 +58,11 @@ function _setRound(txt) {
   if (el) el.textContent = txt;
 }
 
+// New betting round: the action codes go, folded and all-in stay (Classic table).
+function _clearActs() {
+  for (const p of S.seats) { const d = S.seatData[p]; if (d && d.act !== 1 && d.act !== 6) d.act = 0; }
+}
+
 function onGameStartInitial(sub) {
     S._gameStarted = true;
     try { _updateLobbyWaitStatus(); } catch(e) {}
@@ -593,6 +598,7 @@ function onHandStart(sub) {
       if (!__sd || __sd.gone) continue;
       __sd.bet    = 0;
       __sd.action = '';
+      __sd.act    = 0;     // action code of the round (action picture of the Classic table)
       __sd.folded = false;
       __sd.card1  = null;
       __sd.card2  = null;
@@ -758,6 +764,7 @@ function onPlayersActionDone(sub) {
       S.seatData[pid].money  = money;
       S.seatData[pid].folded = action === 1;
       S.seatData[pid].action = aLabel;
+      S.seatData[pid].act    = action;
     }
     S.pot = S.collectedPot;
     for (const p of S.seats) if (S.seatData[p]) S.pot += S.seatData[p].bet;
@@ -870,6 +877,7 @@ function onDealFlop(sub) {
     // (rejectedActionNotAllowed) et le joueur restait coincé.
     S.highestBet = 0;
     S.minRaise   = 0;
+    _clearActs();
     window.setPot(S.pot);
     const flopStr = S.commCards.filter(n=>n!=null).map(n=>cardName(n,true)).join(', ');
     renderComm(true); // flip animation
@@ -903,6 +911,7 @@ function onDealTurn(sub) {
     // pour éviter que le bouton Call affiche un montant périmé.
     S.highestBet = 0;
     S.minRaise   = 0;
+    _clearActs();
     window.setPot(S.pot);
     const tvCard = S.commCards[3]; const tvName = tvCard != null ? cardName(tvCard, true) : '?';
     const _lhPotT = S.pot;
@@ -931,6 +940,7 @@ function onDealRiver(sub) {
     // pour éviter que le bouton Call affiche un montant périmé.
     S.highestBet = 0;
     S.minRaise   = 0;
+    _clearActs();
     window.setPot(S.pot);
     const rvCard = S.commCards[4]; const rvName = rvCard != null ? cardName(rvCard, true) : '?';
     const _lhPotR = S.pot;

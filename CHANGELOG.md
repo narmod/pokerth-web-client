@@ -17,6 +17,13 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Classic table, preview** (`web.33`) — first part of the « Classic » layout the official client gets in 2.2.0: the table of the
+  widget client, ported from the QML sources by Kai Philipp (sp0ck), `src/gui/qt6-qml/classic/` at `4e2c4db6`. Desktop only
+  (900 × 560 px or more, with a mouse). Not in the options yet: open the client with `?classic=1`, leave it with `?classic=0`.
+  `public/modules/classic/` is a view over the shared state; its buttons press the modern action bar, so the rules exist once.
+  Default style and deck only (`public/classic/`, built by `scripts/build-classic-assets.py`, credits in
+  `public/classic/ATTRIBUTION.md`). Tests: `test:classic`, `test:classic-browser`.
+- **Translators of the official client** (`web.33`) — named in « About › Thanks to » (`abTranslators`, all 83 languages).
 - **Credit to sp0ck** (`web.32`) — « About › Thanks to » names Kai Philipp first, for the QML client this web client is based on
   (`abCredSp0ck`, all 83 languages).
 - **Click on a note mark** (`web.32`, upstream `1e05854d`) — the tag or the stars at a seat open the note directly.

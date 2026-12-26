@@ -1,4 +1,7 @@
-2026-12-26 version 2.1.12-web.32 (current series):
+2026-12-26 version 2.1.12-web.33 (current series):
+- new: the translators of the official client are named in About, Thanks to
+
+2026-12-26 version 2.1.12-web.32:
 - new: sp0ck (Kai Philipp) is credited in About, Thanks to: this web client is based on his QML client
 - new: click the tag or the stars of a player at the table to open your note
 - new: the join sound also plays when you take your own seat in a network game

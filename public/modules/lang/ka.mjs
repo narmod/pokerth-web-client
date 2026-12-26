@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'თქვენი უფლებები და კონტაქტი',
     pvRights:'GDPR-ის მიხედვით შეგიძლიათ მოითხოვოთ თქვენთან დაკავშირებულ მონაცემებზე წვდომა, მათი გასწორება ან წაშლა (მაგალითად სინქრონიზებული პარამეტრები ან ლიდერბორდის ჩანაწერი). დაუკავშირდით pokerth.net-ის ადმინისტრატორებს; მათი მონაცემები მოცემულია pokerth.net-ის Imprint გვერდზე:',
     pvRightsGh:'ვებ-კლიენტთან დაკავშირებული კითხვებისთვის ასევე შეგიძლიათ გახსნათ issue GitHub-ზე:',
-    abCredSp0ck: "QML კლიენტისთვის, რომელსაც ეს ვებკლიენტი ეფუძნება", abCredTracker:'pokerth-tracker-ისთვის, რომელმაც შთააგონა სტატისტიკის HUD, range grid და .pdb ექსპორტი',
+    abTranslators: "ოფიციალური კლიენტის მთარგმნელები", abCredSp0ck: "QML კლიენტისთვის, რომელსაც ეს ვებკლიენტი ეფუძნება", abCredTracker:'pokerth-tracker-ისთვის, რომელმაც შთააგონა სტატისტიკის HUD, range grid და .pdb ექსპორტი',
     abCred1:'Wikimedia Commons: მათი სხვადასხვა პოპულარული ავატარისთვის',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: მოთამაშეთა ავატარებისა და სახეებისთვის',
     abCred3:'ZeiZei: სხვადასხვა ავატარისთვის',

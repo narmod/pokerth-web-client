@@ -31,8 +31,12 @@ const EPS = 4;             // px tolerance: "close enough" counts as live
 const IDLE_MS = 15000;     // = autoScrollTimer.interval in the QML client
 const REG = new Map();     // element -> state
 
+// The Classic table shows the same reversed list from bottom to top
+// (column-reverse): its edge is still scrollTop 0, scrolling back goes negative.
+function flipped(el) { return el.scrollTop < 0; }
+
 function atLive(el, st) {
-  return st.top ? (el.scrollTop <= EPS)
+  return st.top ? (Math.abs(el.scrollTop) <= EPS)
                 : (el.scrollHeight - (el.clientHeight || 0) - el.scrollTop <= EPS);
 }
 
@@ -98,8 +102,9 @@ function liveBefore(el) {
   return {
     st: st,
     live: atLive(el, st),
-    anchor: el.scrollHeight - el.scrollTop,
-    row: st.top ? topRow(el) : null,
+    anchor: el.scrollHeight - Math.abs(el.scrollTop),
+    neg: st.top && flipped(el),
+    row: st.top && !flipped(el) ? topRow(el) : null,
     count: el.children.length
   };
 }
@@ -129,6 +134,7 @@ function liveAfter(el, snap, addedTop) {
       // the caller cannot say how many arrived.
       const row = known && snap.row ? el.children[snap.row.i + addedTop] : null;
       if (row && typeof row.offsetTop === 'number') el.scrollTop = Math.max(0, row.offsetTop + snap.row.d);
+      else if (snap.neg) el.scrollTop = -Math.max(0, el.scrollHeight - snap.anchor);
       else el.scrollTop = Math.max(0, el.scrollHeight - snap.anchor);
     }
   }

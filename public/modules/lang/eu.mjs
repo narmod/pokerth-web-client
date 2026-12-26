@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Zure eskubideak eta harremana',
     pvRights:'DBEOren arabera, zuri buruzko datuetarako sarbidea, zuzenketa edo ezabaketa eska dezakezu (adibidez, sinkronizatutako ezarpenak edo sailkapen-taulako sarrera). Jarri harremanetan pokerth.net-eko administratzaileekin; haien datuak pokerth.net-eko Imprint orrian daude:',
     pvRightsGh:'Web bezeroari buruzko galderetarako, issue bat ere ireki dezakezu GitHub-en:',
-    abCredSp0ck: "QML bezeroagatik, web-bezero hau horretan oinarritzen baita", abCredTracker:'pokerth-tracker-engatik, estatistiken HUDa, tarte-sareta eta .pdb esportazioa inspiratu baitzituen',
+    abTranslators: "Bezero ofizialaren itzultzaileak", abCredSp0ck: "QML bezeroagatik, web-bezero hau horretan oinarritzen baita", abCredTracker:'pokerth-tracker-engatik, estatistiken HUDa, tarte-sareta eta .pdb esportazioa inspiratu baitzituen',
     abCred1:'Wikimedia Commons: hainbat abatar ezagunengatik',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: jokalarien abatar/aurpegiengatik',
     abCred3:'ZeiZei: hainbat abatarrengatik',

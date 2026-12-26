@@ -853,7 +853,7 @@ export const strings = {
     pvRightsH:'您的权利与联系方式',
     pvRights:'根据 GDPR，你可以请求访问、更正或删除与你相关的数据（例如已同步的设置或排行榜条目）。请联系 pokerth.net 的管理员，其联系方式见 pokerth.net 的 Imprint 页面：',
     pvRightsGh:'关于网页客户端本身的问题，也可以在 GitHub 上提交 issue：',
-    abCredSp0ck: "开发本网页客户端所依据的 QML 客户端", abCredTracker:"感谢 pokerth-tracker，启发了统计 HUD、范围网格和 .pdb 导出",
+    abTranslators: "官方客户端译者", abCredSp0ck: "开发本网页客户端所依据的 QML 客户端", abCredTracker:"感谢 pokerth-tracker，启发了统计 HUD、范围网格和 .pdb 导出",
     abCred1:"Wikimedia Commons：提供各种流行头像",
     abCred2:"Benedikt、Erhard、Felix、Florian、Linus、Lothar、Steffi、Caro：提供玩家头像/面孔",
     abCred3:"ZeiZei：提供各种头像",

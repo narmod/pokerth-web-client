@@ -1,0 +1,70 @@
+// ═══════════════════════════════════════════════════════════════════
+// classic/style.mjs — table style of the "Classic" table.
+//
+// Port of ClassicStyle (src/gui/qt6-qml/classic/cpp/classicstyle.cpp) of the
+// official PokerTH client: reads the values of a widget client table style and
+// publishes them as CSS custom properties on the Classic table.
+// PokerTH — © the PokerTH project; Classic mode of the QML client by
+// Kai Philipp (sp0ck), https://github.com/pokerth/pokerth — AGPL-3.0.
+// Styles: see public/classic/ATTRIBUTION.md.
+// ═══════════════════════════════════════════════════════════════════
+const BASE = '/classic/table/';
+
+// Defaults of GameTableStyleReader for values a style leaves out.
+const DEFAULTS = {
+  FKeyIndicatorColor: 'FFFFFF', ChanceLabelPossibleColor: '9CD500', ChanceLabelImpossibleColor: '55632F',
+  ChatLogTextColor: 'F0F0F0', ChatLogBgColor: '1D3B00',
+  ChatLogScrollBarBorderColor: '104600', ChatLogScrollBarBgColor: '135000',
+  ChatLogScrollBarHandleBorderColor: '1B7200', ChatLogScrollBarHandleBgColor: '176400',
+  LogWinnerMainPotColor: 'FFFF00', LogWinnerSidePotColor: 'FFFFCC',
+  LogPlayerSitsOutColor: 'FF6633', LogNewGameAdminColor: '69FF33',
+  TabWidgetBorderColor: '286400', TabWidgetBgColor: '145300', TabWidgetTextColor: '99D500',
+  MenuBgColor: '145300', MenuTextColor: '99D500',
+  BreakLobbyButtonBgColor: '145300', BreakLobbyButtonTextColor: '99D500',
+  BreakLobbyButtonBgDisabledColor: '145300', BreakLobbyButtonTextDisabledColor: '486F3E',
+  BreakLobbyButtonBgBlinkColor: '6E9E00', BreakLobbyButtonTextBlinkColor: '000000',
+  PlayerCashTextColor: 'FFFF00', PlayerBetTextColor: 'FFFF00', PlayerNickTextColor: 'F0F0F0',
+  BoardBigTextColor: '669900', BoardSmallTextColor: '669900', SpeedTextColor: '99D500',
+  BetInputTextColor: 'F0F0F0', BetInputBgColor: '1D3B00',
+  BetInputDisabledTextColor: '6D7B5F', BetInputDisabledBgColor: '316300',
+  FoldButtonTextColor: 'F0F0F0', FoldButtonCheckableTextColor: 'F0F0F0',
+  CheckCallButtonTextColor: 'F0F0F0', CheckCallButtonCheckableTextColor: 'F0F0F0',
+  BetRaiseButtonTextColor: 'F0F0F0', BetRaiseButtonCheckableTextColor: 'F0F0F0',
+  AllInButtonTextColor: 'F0F0F0', AllInButtonCheckableTextColor: 'F0F0F0',
+  ShowMyCardsButtonTextColor: 'F0F0F0',
+  BetSpeedSliderGrooveBgColor: '145300', BetSpeedSliderGrooveBorderColor: '286400',
+  BetSpeedSliderHandleBgColor: '99D500', BetSpeedSliderHandleBorderColor: '286400',
+  RatingStarsColor: 'FFD700', PlayerInfoHintTextColor: 'FFFF00', ChatLogTextSize: '11',
+};
+
+export function normalizeStyle(raw) {
+  const st = Object.assign({}, DEFAULTS);
+  for (const k of Object.keys(raw || {})) {
+    const v = raw[k];
+    if (v !== '' && v != null) st[k] = v;
+  }
+  return st;
+}
+
+// { css custom property: value } — colours as #rrggbb, pictures as url().
+export function styleVars(st, base) {
+  const out = {};
+  for (const k of Object.keys(st)) {
+    const v = String(st[k]);
+    if (/Color$/.test(k) && /^[0-9a-f]{6}$/i.test(v)) out['--c-' + k] = '#' + v;
+    else if (/^[\w./-]+\.webp$/i.test(v)) out['--c-' + k] = 'url("' + base + v + '")';
+  }
+  const px = parseInt(st.ChatLogTextSize, 10);
+  out['--c-logpx'] = (px >= 6 && px <= 24 ? px : 11) + 'px';
+  return out;
+}
+
+export async function loadStyle(name) {
+  const dir = BASE + encodeURIComponent(name) + '/';
+  const r = await fetch(dir + 'style.json');
+  if (!r.ok) throw new Error('style ' + name + ': HTTP ' + r.status);
+  const st = normalizeStyle(await r.json());
+  st._name = name; st._base = dir;
+  st._fixed = String(st.IfFixedWindowSize) === '1';
+  return st;
+}

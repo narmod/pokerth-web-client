@@ -104,7 +104,7 @@ document.addEventListener('keydown', function(e) {
   // Call : les intercepter pendant la frappe déclencherait des actions).
   var tag = (e.target.tagName || '').toLowerCase();
   var _typing = (tag === 'input' || tag === 'textarea' || e.target.isContentEditable);
-  var _betFocus = _typing && e.target.id === 'raise-amt';
+  var _betFocus = _typing && (e.target.id === 'raise-amt' || e.target.id === 'cls-bet'); // cls-bet: Classic table
   if (_typing && !_betFocus) return;
   if (_betFocus) {
     var _bk = (e.key || '').toLowerCase();
