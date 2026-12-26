@@ -17,9 +17,10 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
   const context = await browser.newContext({ ...descriptor, viewport: { width: 1280, height: 800 } });
   await context.addInitScript(() => {
     localStorage.setItem('pth_classic_mode', '1');
-    // headless Firefox on a machine without a mouse answers « no hover »
+    // headless Firefox on a machine without a mouse answers « no hover » and « no
+    // pointer at all », which turns the TV remote mode on (ui/remote.mjs)
     const mm = window.matchMedia.bind(window), q = '(hover: hover) and (pointer: fine)';
-    window.__hover = mm(q).matches; window.matchMedia = (x) => mm(x === q ? 'all' : x);
+    window.__hover = mm(q).matches; window.matchMedia = (x) => mm(x === q ? 'all' : x === '(any-pointer: none)' ? 'not all' : x);
   });
   const page = await context.newPage();
   const errors = [];
