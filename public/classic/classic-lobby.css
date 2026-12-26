@@ -90,6 +90,8 @@ html[data-cls-lobby] #s-lobby #players-list-body .pl-name * { font-size: inherit
 
 #cls-lmenu { position: fixed; z-index: 500; min-width: 200px; max-width: 340px; padding: 2px; background: #323232; border: 1px solid #1b1b1b; box-shadow: 0 4px 12px rgba(0,0,0,.4); font: 13px/1.3 Helvetica, Arial, sans-serif; }
 #cls-lmenu button { display: block; width: 100%; padding: 5px 12px; border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+#cls-lmenu p { margin: 2px 0 0; padding: 5px 12px; border-top: 1px solid #555; color: #ddd; }
+html[data-theme="pokerth-light"] #cls-lmenu p { color: #333; border-color: #bbb; }
 #cls-lmenu button:is(:hover, :focus) { background: #308cc6; color: #fff; outline: none; }
 html[data-theme="pokerth-light"] #cls-lmenu { background: #efefef; border-color: #a8a8a8; } html[data-theme="pokerth-light"] #cls-lmenu button:not(:hover, :focus) { color: #000; }
 

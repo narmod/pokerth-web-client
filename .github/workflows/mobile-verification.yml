@@ -23,6 +23,7 @@ on:
       - 'scripts/test-reconnect-browser.mjs'
       - 'scripts/test-notices-browser.mjs'
       - 'scripts/test-screen-matrix.mjs'
+      - 'scripts/test-classic-browser.mjs'
       - 'scripts/lib/mobile-harness.mjs'
       - 'scripts/lib/layout-audit.mjs'
       - '.github/workflows/mobile-verification.yml'
@@ -199,6 +200,44 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: screen-matrix-${{ matrix.engine }}
+          path: test-artifacts/mobile/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # The Classic layout (desktop only) in every engine.
+  classic:
+    # Pinned: ubuntu-latest moved to 26.04 (2026-11-15), where the pinned Playwright cannot install its browsers.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright (pinned version)
+        run: |
+          PW="$(node -p "require('./package.json').devDependencies.playwright")"
+          npm install --no-save --no-package-lock "playwright@${PW}"
+          npx playwright install --with-deps "${{ matrix.engine }}"
+
+      - name: Classic layout (${{ matrix.engine }})
+        env:
+          PTH_ENGINE: ${{ matrix.engine }}
+        run: npm run test:classic-browser
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: classic-${{ matrix.engine }}
           path: test-artifacts/mobile/
           if-no-files-found: ignore
           retention-days: 14

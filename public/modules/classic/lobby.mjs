@@ -82,11 +82,12 @@ function draw() { if (!raf) raf = requestAnimationFrame(render); }
 // ── Menus of the right button (showNickListContextMenu, showGameListContextMenu)
 let menu = null;
 function closeMenu() { if (menu) { menu.remove(); menu = null; } }
-function openMenu(x, y, items) {
+function openMenu(x, y, items, info) {
   closeMenu();
   if (!items.length) return;
   menu = node('div'); menu.id = 'cls-lmenu'; menu.setAttribute('role', 'menu');
   for (const [label, fn] of items) { const b = node('button', '', label); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.onclick = () => { closeMenu(); fn(); }; menu.appendChild(b); }
+  if (info) menu.appendChild(node('p', '', info));
   document.body.appendChild(menu);
   const r = menu.getBoundingClientRect();
   menu.style.left = Math.max(4, Math.min(x, innerWidth - r.width - 4)) + 'px'; menu.style.top = Math.max(4, Math.min(y, innerHeight - r.height - 4)) + 'px';
@@ -95,7 +96,7 @@ function openMenu(x, y, items) {
 function onDown(e) { if (menu && !menu.contains(e.target)) closeMenu(); }
 function onKey(e) {
   if (!menu) return;
-  const all = [...menu.children], i = all.indexOf(document.activeElement);
+  const all = [...menu.querySelectorAll('button')], i = all.indexOf(document.activeElement);
   if (e.key === 'Escape') closeMenu(); else if (e.key === 'ArrowDown') all[(i + 1) % all.length].focus(); else if (e.key === 'ArrowUp') all[(i + all.length - 1) % all.length].focus(); else return;
   e.preventDefault(); e.stopPropagation();
 }
@@ -105,7 +106,9 @@ function onPlayer(e) {
   e.preventDefault();
   const n = r.querySelector('.pl-name-link'), items = n ? [[n.textContent.trim(), () => n.click()]] : [];
   r.querySelectorAll('button.pl-act').forEach((b) => { if (b.title && !b.disabled) items.push([b.title, () => b.click()]); });
-  openMenu(e.clientX, e.clientY, items);
+  // nickListPlayerInfoSubMenu: where the player sits right now
+  const info = n ? n.title : '';
+  openMenu(e.clientX, e.clientY, items, info);
 }
 function onGame(e) {
   const r = e.target.closest('tr[data-gid]'); if (!r) return;

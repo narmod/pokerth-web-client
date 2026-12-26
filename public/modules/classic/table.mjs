@@ -322,7 +322,7 @@ export class ClassicTable {
       if (!w) {
         // Shift stops / starts a local game (gameTableImpl::keyPressEvent)
         if (ev.key === 'Shift' && !ev.repeat && window._offlineMode && this.break !== 1
-            && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName)
+            && (document.activeElement === this.bet || !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName))
             && getComputedStyle($('adv-modal') || document.body).display !== 'flex') this.breakClick();
         return;
       }
@@ -344,6 +344,8 @@ export class ClassicTable {
     if (box.classList.contains('off')) { box.classList.remove('off'); tabs.go(i); }
     else if (tabs.cur === i) box.classList.add('off');
     else tabs.go(i);
+    // ShowLeftToolBox / ShowRightToolBox
+    try { localStorage.setItem('pth_classic_' + side, box.classList.contains('off') ? '0' : '1'); } catch (e) {}
   }
 
   // ── Mounting: the log and the chat of the modern table move in and out ───
@@ -366,6 +368,7 @@ export class ClassicTable {
     }
     if (row) row.appendChild(this.re);
     this.lt.go(window._offlineMode ? 0 : 1); this.rt.go(0);
+    cls(this.lb, 'off', !opt('classic_left', true)); cls(this.rb, 'off', !opt('classic_right', true));
     if (window._liveReset) { window._liveReset($('g-log-body')); window._liveReset($('g-chat-msgs')); }
     _ensurePhe();
     this.obs = new MutationObserver(() => this.draw());
@@ -509,6 +512,7 @@ export class ClassicTable {
     // tool boxes
     this.lt.title(0, window.clsText('hands')); this.lt.title(1, tr('chatTooltip')); this.lt.off(1, !!window._offlineMode);
     text(this.noteSave, window.clsText('save'));
+    if (this.re) show(this.re, !window._reactMuted && !window._offlineMode);     // DisableEmojiReactions
     this.rt.title(0, tr('gipTabLog')); this.rt.title(1, window.clsText('away')); this.rt.title(2, window.clsText('chance')); this.rt.off(2, !opt('show_odds', true));
     const names = [tr('modeManual'), tr('modeAutoCheckFold'), tr('modeAutoCheckCall')];
     this.away.forEach((r, i) => { text(r, names[i]); cls(r, 'on', S._playingMode === r._mode); r.setAttribute('aria-checked', S._playingMode === r._mode ? 'true' : 'false'); });
@@ -528,19 +532,22 @@ export class ClassicTable {
 
   seat(s, i, pid, alive, sp, keep, shown) {
     const d = pid != null ? S.seatData[pid] || {} : null;
-    const present = !!d && !d.gone, active = present && d.active !== false;
+    // who left stays on the seat, dimmed, as in SeatBox.qml
+    const present = !!d, active = present && !d.gone && d.active !== false;
     const old = s.pid; s.pid = present ? pid : null;
     const turn = present && pid === S.turnPid;
     bg(s.e, 'Player' + (isBottomSeat(i) ? 'Bottom' : 'Top') + 'Seat' + (turn ? 'Active' : 'Inactive'));
     if (present) s.e.dataset.pid = pid; else delete s.e.dataset.pid;
-    cls(s.e, 'faded', present && !active);
+    cls(s.e, 'faded', present && !active); cls(s.e, 'left', present && !!d.gone);
     show(s.av, present);
     const me = pid === S.myId, name = present ? window.getPlayerName(pid) : '';
     text(s.name, name); s.name.style.visibility = this.hide && window._sdWinners && window._sdWinners.has(pid) ? 'hidden' : ''; if (s.name.title !== name) s.name.title = name;
     if (present) {
-      const u = this.avatar(pid);
+      // the picture of an ignored player is not drawn (DontHideAvatarsOfIgnored)
+      const ign = !me && !opt('no_hide_ignored', false) && !!(window._isIgnored && window._isIgnored(name));
+      const u = ign ? '' : this.avatar(pid);
       if (s._u !== u) { s._u = u; if (u) s.img.src = u; else s.img.removeAttribute('src'); }
-      cls(s.av, 'def', !u); s.img.style.visibility = u ? '' : 'hidden';
+      cls(s.av, 'def', !u && !ign); s.img.style.visibility = u ? '' : 'hidden';
     }
     if (me) {
       const q = $('g-ping-dot'), up = !!q && q.style.display !== 'none' && !!q.style.background && !window._offlineMode;
@@ -549,6 +556,7 @@ export class ClassicTable {
     const m = me ? null : name, note = m ? notes.noteOf(m) : '', stars = m ? notes.starsOf(m) : 0;
     show(s.stars, present && !me); show(s.tip, present && !me && !!note);
     if (s.tip.title !== note) s.tip.title = note;
+    if (s.av.title !== note) s.av.title = note;
     if (s._st !== stars) { s._st = stars; [...s.stars.children].forEach((b, k) => { b.textContent = k < stars ? '★' : '☆'; }); }
     bg(s.puck, active && shown ? puckOf(pid === S.dealerPid, pid === S._lastSbPid, pid === S._lastBbPid, alive, opt('show_blinds', true)) : '');
     text(s.cash, present && d.money != null && (active || d.money > 0) ? window.fmtChips(d.money) : '');
@@ -642,6 +650,19 @@ export class ClassicTable {
     if (live && s) { if (this.sl.min !== s.min) this.sl.min = s.min; if (this.sl.max !== s.max) this.sl.max = s.max; if (this.sl.step !== s.step) this.sl.step = s.step; }
     if (a) this.bet.setAttribute('aria-label', tr('raise') || 'Bet');
     this.syncBet(document.activeElement === this.bet);
+    const mine = live && !pv;
+    if (mine && !this.mine) this.focusBet();
+    this.mine = mine;
+  }
+  // focusBetField(): at my turn the bet field takes the focus in local games, in
+  // network games with « focus the bet field » only, never from another text field
+  // or a window, nor with a line begun in the chat (Enter would bet).
+  focusBet() {
+    const a = document.activeElement, line = $('g-chat-in');
+    if (!window._offlineMode && (!opt('focus_bet', false) || (line && line.value))) return;
+    if (a && a !== document.body && (!this.root.contains(a) || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
+    if (document.querySelector('dialog[open]') || this.menu.querySelector('.cmw.on') || getComputedStyle($('adv-modal') || document.body).display === 'flex') return;
+    this.bet.focus({ preventScroll: true }); this.bet.select();
   }
   syncBet(typing) {
     const s = this.src('#raise-slider'), a = this.src('#raise-amt');

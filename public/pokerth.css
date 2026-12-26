@@ -1167,8 +1167,13 @@ body.adv-no-communitycontent .adv-row:has(#adv-defcommunity) { display: none !im
   30%      { opacity: 1; }
 }
 @media (max-width: 599.98px) {
-  .lobby-wait-status { max-width: 62vw; font-size: var(--fs-xs); gap: 5px; }
+  /* In the row, between the door and the icons (it lay over them): two lines. */
+  .lobby-wait-status { position: static; transform: none; flex: 1 1 0; min-width: 0; max-width: none; justify-content: center; font-size: 0.7rem; letter-spacing: 0; gap: 4px; }
+  .lobby-wait-status #lws-txt { min-width: 0; white-space: normal; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .lobby-wait-status .wait-dots { display: none; }
+  #s-lobby .lobby-wait-status:not([style*="none"]) + .header-pills { flex: 0 0 0; margin: 0; }
 }
+@media (max-width: 339.98px) { .lobby-wait-status #lws-txt { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .lws-hourglass { animation: none; }
   .wait-dots span { animation: none; opacity: 0.85; }
@@ -11332,6 +11337,8 @@ html[data-buttons="pokerth"] .btn-action[disabled] { filter: grayscale(0.55) bri
 .lgi-prow { display:flex; align-items:center; gap:var(--sp-3); padding:6px 8px; border-radius:var(--r-sm); background:var(--inset); border:1px solid var(--border); }
 .lgi-pname { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--fs-base); color:var(--text); }
 .lgi-prow.lgi-pending { opacity:0.6; }
+.lgi-kick { flex:none; margin-left:auto; display:inline-flex; align-items:center; justify-content:center; min-width:32px; min-height:32px; margin-block:-5px; padding:0; border:0; border-radius:var(--r-sm); background:none; color:#e05050; cursor:pointer; }
+.lgi-kick:hover, .lgi-kick:focus-visible { background:rgba(224,80,80,.16); }
 /* Ligne joueur cliquable (popup joueur, comme la liste « Joueurs en ligne ») :
    curseur main, AUCUN soulignement/ligne, juste le pseudo qui passe or au survol. */
 .lgi-prow.lgi-click { cursor:pointer; -webkit-tap-highlight-color:transparent; }

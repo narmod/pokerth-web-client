@@ -60,6 +60,7 @@ html[data-layout="classic"] #g-next-hand-btn { display: none !important; }
 #cls-table .ccash { top: 25px; color: var(--c-PlayerCashTextColor); cursor: pointer; }
 #cls-table .cname { top: 11px; font-size: 11px; text-overflow: ellipsis; color: var(--c-PlayerNickTextColor); }
 #cls-table .faded .cname { opacity: .31; }
+#cls-table .left .ccash { opacity: .4; }
 #cls-table .cpuck { left: 18px; top: 88px; width: 40px; height: 42px; background: 0 center no-repeat; }
 #cls-table .cto { display: none; left: 12px; top: 75px; height: 10px; overflow: hidden; border: 1px solid #000; border-left-width: 1px; margin-top: 1px; height: 9px; z-index: 1; }
 #cls-table .ctobar { width: 48px; height: 9px; margin: -1px 0 0 -1px; background: linear-gradient(90deg, #f00, #ff0 50%, #0f0); }

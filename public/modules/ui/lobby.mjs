@@ -146,7 +146,7 @@ function renderTablePlayers(gid) {
     const label = nm ? esc(nm) : '#' + pid;
     const av = _avatarChipHtml(pid, label, 'gp-av');
     const isAdm = _adm && pid === _adm;
-    return '<span class="gp-player' + (nm ? '' : ' gp-pending') + (isAdm ? ' gp-adminrow' : '') + '">' + av + '<span class="gp-name">' + label + '</span>' + flag + (isAdm ? _adminBadgeHtml() : '') + '</span>';
+    return '<span class="gp-player' + (nm ? '' : ' gp-pending') + (isAdm ? ' gp-adminrow' : '') + '">' + av + '<span class="gp-name">' + label + '</span>' + flag + (isAdm ? _adminBadgeHtml() : '') + (_canKickAt(gid) ? _kickBtn(pid, label) : '') + '</span>';
   }).join('');
 }
 
@@ -168,7 +168,18 @@ function _gamePresentPids() {
 }
 // Rendu des lignes joueurs depuis une liste de pids arbitraire (pour ma
 // partie en attente, où games[gId].seats peut être vide/en retard).
-function _renderInfoRowsFromPids(pids, adminPid) {
+// Kick button of a row while my game waits: the game admin, except in ranking
+// games, never on oneself (GameWaitPage.canKick / confirmKick).
+function _canKickAt(gid) {
+  const g = S.games[gid];
+  return !!S.amGameAdmin && !!S.gId && +gid === S.gId && !S._gameStarted && (g ? g.type : (S._gameMeta || {}).type) !== 4;
+}
+function _kickBtn(pid, label) {
+  if (pid === S.myId) return '';
+  return '<button type="button" class="lgi-kick" onclick="event.stopPropagation();App.askConfirmKick(' + pid + ')" onkeydown="event.stopPropagation()" title="' + esc(t('kickTooltip')) + '" data-i18n-title="kickTooltip" aria-label="' + esc(t('kickTooltip')) + ' : ' + label + '">'
+    + '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M14,8c0-2.21-1.79-4-4-4S6,5.79 6,8s1.79,4 4,4 4-1.79 4-4Zm3,2v2h6v-2h-6ZM2,18v2h16v-2c0-2.66-5.33-4-8-4s-8,1.34-8,4Z"/></svg></button>';
+}
+function _renderInfoRowsFromPids(pids, adminPid, canKick) {
   if (!pids || !pids.length) return '<div class="lgi-pempty">' + t('tablePlayersEmpty') + '</div>';
   var _adm = adminPid || 0; // admin de table → badge + teinte (parite QML LobbyPage/GameWaitPage)
   return pids.map(function(pid){
@@ -185,7 +196,8 @@ function _renderInfoRowsFromPids(pids, adminPid) {
     return '<div class="lgi-prow lgi-click' + (nm ? '' : ' lgi-pending') + (isAdm ? ' lgi-adminrow' : '') + '" role="button" tabindex="0"'
          + ' onclick="window.openPlayerInfoPopup(' + pid + ')"'
          + ' onkeydown="if(event.key===\'Enter\')window.openPlayerInfoPopup(' + pid + ')">'
-         + av + flag + '<span class="lgi-pname">' + label + '</span>' + (isAdm ? _adminBadgeHtml() : '') + '</div>';
+         + av + flag + '<span class="lgi-pname">' + label + '</span>' + (isAdm ? _adminBadgeHtml() : '')
+         + (canKick ? _kickBtn(pid, label) : '') + '</div>';
   }).join('');
 }
 function renderGameInfoPanel(gid) {
@@ -217,7 +229,7 @@ function renderGameInfoPanel(gid) {
   // (seatData) au lieu de g.seats qui peut être vide sur une table fraîche.
   var _pids   = _mine ? _gamePresentPids() : (g.seats || []);
   var _count  = _pids.length;
-  var _rows   = _mine ? _renderInfoRowsFromPids(_pids, (g.admin || (S.amGameAdmin ? S.myId : 0))) : _renderInfoPlayerRows(gid);
+  var _rows   = _mine ? _renderInfoRowsFromPids(_pids, (g.admin || (S.amGameAdmin ? S.myId : 0)), _canKickAt(gid)) : _renderInfoPlayerRows(gid);
   var _blUp = (g.raiseMode === 2) ? (g.raiseMins > 0 ? t('blindsUpMins', { n: g.raiseMins }) : '') : (g.raiseHands > 0 ? t('blindsUpHands', { n: g.raiseHands }) : '');
   // Ordre manuel des blinds (NetGameInfo champ 14) : afficher la structure
   // complète, comme le Game Info du client officiel.

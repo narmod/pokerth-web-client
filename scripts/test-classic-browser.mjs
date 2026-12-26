@@ -73,6 +73,16 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
       assert.equal(await sent(), a + 1); assert.ok(f.join().endsWith('8,74,218,4,3,8,147,3'), f.join());
       await page.evaluate(() => { window.PthState._playerRights[window.PthState.myId] = 2; });
     });
+    await check('lobby: while waiting only the game admin may kick, not in a ranking game, after a question', async () => {
+      const kicks = (admin, type) => page.evaluate(([ad, ty]) => {
+        const P = window.PthState, old = { gId: P.gId, amGameAdmin: P.amGameAdmin, _gameStarted: P._gameStarted, seatData: P.seatData, type: P.games[401].type };
+        Object.assign(P, { gId: 401, amGameAdmin: ad, _gameStarted: false, seatData: { [P.myId]: {}, 51: {} } }); P.games[401].type = ty;
+        window.renderGameInfoPanel(401); const b = [...document.querySelectorAll('#lobby-gameinfo .lgi-kick')], n = b.length; let q = 0;
+        if (n) { b[0].click(); q = +(document.getElementById('kick-confirm-modal').style.display === 'flex' && window._pendingKickPid === 51); window.App.cancelKickConfirm(); }
+        P.games[401].type = old.type; delete old.type; Object.assign(P, old); window.renderGameInfoPanel(null); return [n, q];
+      }, [admin, type]);
+      assert.deepEqual([await kicks(true, 1), await kicks(false, 1), await kicks(true, 4)], [[1, 1], [0, 0], [0, 0]]);
+    });
     await check('windows: settings open and close, the mailbox lists a single conversation', async () => {
       const shown = (id) => page.evaluate((i) => { const e = document.getElementById(i); return getComputedStyle(e).display !== 'none'; }, id);
       await page.evaluate(() => window.toggleAdvancedOptions()); assert.equal(await shown('adv-modal'), true);
@@ -128,7 +138,11 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
       assert.equal(await page.evaluate(() => [...document.querySelectorAll('#cls-table .chold .cc')].filter((e) => e.style.display !== 'none').length), 4);
     });
     await check('F1 acts as in the official client', async () => {
-      await turnTo(page, ME); await page.waitForTimeout(250);
+      // with « focus the bet field » the field has the focus at my turn, never otherwise
+      await turnTo(page, 50); await page.evaluate(() => document.activeElement.blur()); await turnTo(page, ME); await page.waitForTimeout(250);
+      const foc = () => page.evaluate(() => document.activeElement.id); assert.notEqual(await foc(), 'cls-bet');
+      await page.evaluate(() => localStorage.setItem('pth_focus_bet', '1'));
+      await turnTo(page, 50); await page.waitForTimeout(150); await turnTo(page, ME); await page.waitForTimeout(250); assert.equal(await foc(), 'cls-bet');
       const a = await sent(); await page.keyboard.press('F1'); await page.waitForTimeout(200);
       assert.equal((await sent()) - a, 1);
     });
@@ -198,6 +212,20 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
       await page.locator('#cls-bet').evaluate((e) => { e.disabled = false; e.focus(); });
       await page.keyboard.press('Control+a'); await page.keyboard.press('Control+x');
       assert.deepEqual([await tab('right', 0), await page.evaluate(() => window.__left)], [true, 1]);
+    });
+    await check('options of the seats and the chat: ignored avatar, reactions, bet focus, tool boxes, a player who left', async () => {
+      await page.evaluate(() => { window.PthState._specPids.clear(); });
+      const seat = (n) => page.evaluate((k) => { const s = document.querySelectorAll('#cls-table .cseat[data-pid]')[k]; return [s.querySelector('.cav img').style.visibility, s.className, s.querySelector('.cname').textContent, s.dataset.pid]; }, n);
+      const [vis, , nick, pid] = await seat(1); assert.equal(typeof vis, 'string');
+      await page.evaluate((n) => { window.__ign = window._isIgnored; window._isIgnored = (x) => x === n; window.renderSeats(); }, nick); await page.waitForTimeout(150);
+      assert.equal((await seat(1))[0], 'hidden');
+      await page.evaluate(() => { window._isIgnored = window.__ign; window.setReactMuted(true); window.renderSeats(); }); await page.waitForTimeout(150);
+      assert.equal(await page.locator('.cls-react').isVisible(), false);
+      await page.evaluate((p) => { window.setReactMuted(false); const d = window.PthState.seatData[p]; d.gone = true; d.active = false; window.renderSeats(); }, +pid); await page.waitForTimeout(200);
+      const left = await seat(1); assert.match(left[1], /faded/); assert.match(left[1], /left/); assert.equal(left[2], nick);
+      await page.evaluate(() => { document.activeElement.blur(); getSelection().removeAllRanges(); }); const hid = () => page.evaluate(() => localStorage.getItem('pth_classic_right'));
+      await page.keyboard.press('Control+l'); if (await hid() !== '0') await page.keyboard.press('Control+l');
+      assert.equal(await hid(), '0'); await page.keyboard.press('Control+l'); assert.equal(await hid(), '1');
     });
     await check('the star burst of the modern table does not show', async () => {
       await page.evaluate(() => window.burstStars(400, 300, 3)); await page.waitForTimeout(150);

@@ -1,4 +1,10 @@
-2026-12-26 version 2.1.12-web.37 (current series):
+2026-12-26 version 2.1.12-web.38 (current series):
+- new: while your game waits for players you can kick a player: button next to the name in the game info, on a phone in the unfolded player list of your game (not in ranking games)
+- improvement: Classic layout: the menu of a player in the lobby tells where he plays; who leaves the table stays on the seat, dimmed; hidden tool boxes stay hidden
+- improvement: Classic layout: the avatars of ignored players are hidden, the reaction button follows its option, the bet field takes the focus at your turn in training games (in network games with the option)
+- bugfix: phones: "Waiting for players" no longer lies over the icons of the lobby header
+
+2026-12-26 version 2.1.12-web.37:
 - new: Classic layout: choose the card back (Settings menu of the table): the deck's own, BBC Anthem, Mile High Club, Terminus Hotel 2 or your imported picture
 - new: Classic layout: the Ctrl keys of the official client show or hide the hands, the log, the odds and the away window, switch to fullscreen and close the table
 - improvement: the help explains the Modern and Classic layouts, in every language

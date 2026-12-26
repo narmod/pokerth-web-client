@@ -17,6 +17,12 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Kick while waiting** (`web.38`, `GameWaitPage.qml` `canKick`) — the game admin has a button per player in the game info panel and
+  in the unfolded card of the own game; never in ranking games, always with the usual question. Until now it was only at the table.
+- **Classic: the remaining options of `SeatBox.qml` / `GameTableWindow.qml`** (`web.38`) — `DontHideAvatarsOfIgnored`,
+  `DisableEmojiReactions`, `EnableBetInputFocusSwitch` (always on in local games), `ShowLeftToolBox` / `ShowRightToolBox` (also in
+  `config.xml`), notes as avatar tooltip, players who left stay dimmed on their seat, « … is playing in … » in the player menu.
+- **Classic layout in Firefox and WebKit** (`web.38`) — new job of the mobile verification workflow.
 - **Classic card backs** (`web.37`) — the deck's own, the three of `data/gfx/gui/backside` (BaShFX) or the imported picture, as
   `FlipsideTux` / `FlipsideStyle` / `FlipsideOwn` upstream (`pth_classic_back`).
 - **Classic Ctrl keys** (`web.37`, `GameTableWindow.qml`) — Ctrl+F, H, L, A, C, X and T; in a text field, or with text selected,

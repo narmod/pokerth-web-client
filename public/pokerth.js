@@ -996,6 +996,8 @@ function _cfgCollectWebSettings(withNotes) {
   out.NetAutoLeaveGameAfterFinish = B('auto_leave', false);
   out.PauseBetweenHands         = B('pause_hands', false);
   out.QmlClassicMode            = B('classic_mode', false);
+  out.ShowLeftToolBox           = B('classic_left', true);
+  out.ShowRightToolBox          = B('classic_right', true);
   out.DontTranslateInternationalPokerStringsFromStyle = B('poker_en', true);  // case « ne pas traduire » (parité)
   out.DisableSplashScreenOnStartup = B('splash', true) ? 0 : 1;  // clé officielle inversée (1 = pas de splash)
   // Sons (catégories officielles)
@@ -1280,6 +1282,8 @@ function _cfgApplyImported(cfg) {
   setB('auto_leave', 'NetAutoLeaveGameAfterFinish');
   setB('pause_hands', 'PauseBetweenHands');
   setB('classic_mode', 'QmlClassicMode');
+  setB('classic_left', 'ShowLeftToolBox');
+  setB('classic_right', 'ShowRightToolBox');
   setB('poker_en', 'DontTranslateInternationalPokerStringsFromStyle');
   if (S.DisableSplashScreenOnStartup != null) setAdvOpt('splash', num('DisableSplashScreenOnStartup') === 0);  // inversée
   setB('snd_actions', 'PlayGameActions');
@@ -12979,7 +12983,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.37'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.38'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met
