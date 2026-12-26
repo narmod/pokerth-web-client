@@ -52,6 +52,21 @@ function betStepFor(maximum) {
   return bb ? bb / 2 : raiseStepFor(maximum);
 }
 
+// Mouse wheel over the bet slider or field (port of BetWheel.qml, upstream
+// aa979957 + 0a5a7c0c): one notch = half a big blind, snapped to whole steps,
+// kept within [min, max] with the all-in reached exactly.
+function wheelBet(value, steps, min, max, smallBlind) {
+  const st = Math.max(1, Math.round(smallBlind || 0));
+  let v = value;
+  if (steps > 0) {
+    if (v >= max) return max;
+    v = (Math.floor(v / st) + steps) * st;
+  } else if (steps < 0) {
+    v = (Math.ceil(v / st) + steps) * st;
+  }
+  return Math.max(min, Math.min(max, v));
+}
+
 // ─── State ─────────────────────────────────────────────────────────
 let _buf   = '';     // digits typed so far
 let _fresh = true;   // true until the first keypress: it replaces, not appends
@@ -364,7 +379,7 @@ function _commit() {
   } catch (e) {}
 }
 
-export { raiseStepFor, roundedRaiseAmount, betStepFor, isCoarsePointer, keypadAvailable,
+export { raiseStepFor, roundedRaiseAmount, betStepFor, wheelBet, isCoarsePointer, keypadAvailable,
          openBetKeypad, closeBetKeypad };
 
 for (const [k, v] of Object.entries({ openBetKeypad, closeBetKeypad }))

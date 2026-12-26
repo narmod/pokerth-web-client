@@ -51,7 +51,7 @@ export function closeSeatMenu() {
 // pas toujours (géométrie restaurée, zoom) : on attend une frame avant de
 // chercher le bloc, et on ne fait rien s'il n'est pas là (joueur sans bloc
 // note — moi-même, par exemple).
-function openNoteFor(pid) {
+export function openNoteFor(pid) {
   openPlayerInfoPopup(pid);
   requestAnimationFrame(() => {
     try {

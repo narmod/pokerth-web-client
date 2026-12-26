@@ -587,7 +587,7 @@ export const strings = {
     pvRightsH:'הזכויות שלכם ויצירת קשר',
     pvRights:'לפי GDPR אפשר לבקש גישה לנתונים הנוגעים לך, תיקונם או מחיקתם (למשל הגדרות מסונכרנות או רשומה בטבלת המובילים). נא לפנות למנהלי pokerth.net; פרטי הקשר שלהם מופיעים בדף Imprint של pokerth.net:',
     pvRightsGh:'לשאלות על לקוח הרשת עצמו אפשר גם לפתוח issue ב-GitHub:',
-    abCredTracker:'על pokerth-tracker, שהיווה השראה ל-HUD הסטטיסטיקות, לרשת הטווחים ולייצוא ה-.pdb',
+    abCredSp0ck: "על לקוח ה-QML, שעליו מבוסס לקוח הרשת הזה", abCredTracker:'על pokerth-tracker, שהיווה השראה ל-HUD הסטטיסטיקות, לרשת הטווחים ולייצוא ה-.pdb',
     abCred1:'Wikimedia Commons: על מגוון האווטארים הפופולריים',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: על אווטארים/פרצופי שחקנים',
     abCred3:'ZeiZei: על אווטארים שונים',

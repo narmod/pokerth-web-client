@@ -6085,7 +6085,9 @@ const App = (() => {
     var fn = function(){ return _src(); };
     fn.role = role || null;
     S.actionLog.push(fn);
-    if (S.actionLog.length > 500) S.actionLog.shift();
+    // 2000 lines (~130 hands), as the QML client (upstream a554e38a): earlier
+    // hands of a ranking game can still be studied at the table.
+    if (S.actionLog.length > 2000) S.actionLog.shift();
     renderLog(1);   // une ligne de plus en tete (liste inversee) — cf. renderLog
   }
   window.logAction = logAction; // pont requis par ui/action-bar.mjs (9g-B4)
@@ -6096,7 +6098,7 @@ const App = (() => {
   // ui/livescroll.mjs ; repli sur l'ancien comportement s'il n'est pas la.
   // `addedTop` = nombre de lignes gagnees en tete depuis le dernier rendu (1
   // depuis logAction, 0 pour une simple retraduction). Indispensable une fois
-  // le plafond de 500 entrees atteint : chaque nouvelle ligne en chasse une en
+  // le plafond de 2000 entrees atteint : chaque nouvelle ligne en chasse une en
   // queue, le nombre de lignes ne bouge donc plus et la seule geometrie ne
   // suffit plus a retrouver la ligne que le joueur est en train de lire.
   // Role de la ligne (cf. logAction) : resolu A CHAQUE rendu, donc un role
@@ -6112,7 +6114,7 @@ const App = (() => {
   }
   // Rows on screen, newest first: the entry behind each row, plus the rows
   // whose role is a function (they are re-resolved on every render). Lets one
-  // new line be inserted instead of rebuilding up to 500 rows (~9 ms on a
+  // new line be inserted instead of rebuilding up to 2000 rows (~9 ms on a
   // phone, ~35 ms with CPU x4 and the panel open, at every street).
   var _logShown = null;
   function renderLog(addedTop) {
@@ -12951,7 +12953,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.31'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.32'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

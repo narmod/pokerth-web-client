@@ -1,4 +1,13 @@
-2026-12-26 version 2.1.12-web.31 (current series):
+2026-12-26 version 2.1.12-web.32 (current series):
+- new: sp0ck (Kai Philipp) is credited in About, Thanks to: this web client is based on his QML client
+- new: click the tag or the stars of a player at the table to open your note
+- new: the join sound also plays when you take your own seat in a network game
+- improvement: training mode runs at the pace of the official client, and the game speed setting has its full effect
+- improvement: the mouse wheel on the bet moves by half a big blind in chips too
+- improvement: the game log keeps 2000 lines and stays where you scrolled while you read an earlier hand
+- improvement: when the server removes you from a table, the reason is shown as a message
+
+2026-12-26 version 2.1.12-web.31:
 - improvement: lobby chat: the notification sound now plays only when someone writes your nickname or sends you a private message, as in the official client — no longer on every message; if you had turned the bell off because of the noise, you can turn it back on
 - bugfix: an ignored player's messages no longer play the lobby chat sound
 

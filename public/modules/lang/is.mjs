@@ -587,7 +587,7 @@ export const strings = {
     pvRightsH:'Réttindi þín og tengiliðir',
     pvRights:'Samkvæmt GDPR geturðu beðið um að sjá, leiðrétta eða eyða gögnum sem varða þig (til dæmis samstilltum stillingum eða færslu á stigatöflu). Hafðu samband við stjórnendur pokerth.net, upplýsingar um þá eru á Imprint-síðu pokerth.net:',
     pvRightsGh:'Fyrir spurningar um vefbiðlarann geturðu líka opnað issue á GitHub:',
-    abCredTracker:'pokerth-tracker, fyrir innblásturinn að tölfræði-HUD, sviðstöflunni og .pdb-útflutningnum',
+    abCredSp0ck: "fyrir QML-biðlarann, sem þessi vefbiðlari byggir á", abCredTracker:'pokerth-tracker, fyrir innblásturinn að tölfræði-HUD, sviðstöflunni og .pdb-útflutningnum',
     abCred1:'Wikimedia Commons: fyrir ýmsa vinsæla avatara',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: fyrir avatara/andlit leikmanna',
     abCred3:'ZeiZei: fyrir ýmsa avatara',

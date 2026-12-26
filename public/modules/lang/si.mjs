@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'ඔබේ අයිතිවාසිකම් සහ සම්බන්ධ කරගැනීම',
     pvRights:'GDPR යටතේ ඔබට ඔබ සම්බන්ධ දත්ත (උදාහරණයක් ලෙස සමමුහුර්ත කළ සැකසුම් හෝ ප්‍රමුඛ පුවරු ඇතුළත් කිරීමක්) වෙත ප්‍රවේශය, නිවැරදි කිරීම හෝ මැකීම ඉල්ලා සිටිය හැක. කරුණාකර pokerth.net පරිපාලකයන් අමතන්න; ඔවුන්ගේ විස්තර pokerth.net Imprint පිටුවේ ඇත:',
     pvRightsGh:'වෙබ් සේවාලාභියා පිළිබඳ ප්‍රශ්න සඳහා, ඔබට GitHub හි issue එකක් ද විවෘත කළ හැක:',
-    abCredTracker:'සංඛ්‍යාලේඛන HUD, පරාස ජාලකය සහ .pdb නිර්යාතයට ආභාසය දුන් pokerth-tracker සඳහා',
+    abCredSp0ck: "මෙම වෙබ් සේවාලාභියා පදනම් වූ QML සේවාලාභියා සඳහා", abCredTracker:'සංඛ්‍යාලේඛන HUD, පරාස ජාලකය සහ .pdb නිර්යාතයට ආභාසය දුන් pokerth-tracker සඳහා',
     abCred1:'Wikimedia Commons: ඔවුන්ගේ විවිධ ජනප්‍රිය අවතාර සඳහා',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: ක්‍රීඩක අවතාර/මුහුණු සඳහා',
     abCred3:'ZeiZei: විවිධ අවතාර සඳහා',

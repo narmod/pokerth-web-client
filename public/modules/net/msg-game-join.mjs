@@ -105,6 +105,11 @@ function onJoinGameAck(sub) {
       try { localStorage.setItem('pth_resume', JSON.stringify({ n: S.myName, g: S.gId, t: Date.now(), s: S._amSpectator ? 1 : 0, k: _k })); } catch(e) {}
     }
     window._hideBanner();
+    // My own seat counts as a joined player too (upstream 763478c1): creating
+    // or joining a network game plays the « player connected » sound.
+    if (!_wasRejoin && !S._amSpectator && !window._offlineMode) {
+      try { if (typeof window.notifyPlayerConnected === 'function') window.notifyPlayerConnected(); } catch (_e) {}
+    }
     // Fresh game = empty spectator set. The server will replay
     // GameSpectatorJoined for each existing spectator so we'll
     // rebuild the set within milliseconds.
@@ -435,6 +440,12 @@ function onRemovedFromGame(sub) {
     // force:true → passe le filtre anti-« sys » de addChat (le joueur DOIT voir
     // la raison). Atterrit dans le chat lobby (#chat), non effacé au retour lobby.
     addChat(null, t(key), 'sys', { key: key, force: true });
+    // Said out loud as well, like the QML client since 2.2.0 (upstream
+    // e7541ad2): the chat line is easily missed. Not when I asked to leave
+    // (0) nor when the game simply closed (6).
+    if (reason >= 1 && reason <= 5) {
+      try { window.showToast(t(key), { tone: 'error', icon: '\u26a0', duration: 6000 }); } catch (e) {}
+    }
     S._pendingRejoin = 0; try { localStorage.removeItem('pth_resume'); } catch(e) {}
     App._resetGameState();
     show('s-lobby');

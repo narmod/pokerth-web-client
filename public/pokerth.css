@@ -3262,6 +3262,9 @@ body:not(.adv-no-chatnick) #g-chat-msgs .msg .who { cursor: pointer; -webkit-use
   width: 100%; box-sizing: border-box; text-align: left;
   display: flex; align-items: center;
 }
+/* Error text (Theme.colorDangerText, 2.2.0): readable on both grounds. */
+:root { --danger: #f28b82; }
+:root[data-theme="pokerth-light"] { --danger: #b3261e; }
 #seat-ctx-menu .ctx-danger { color: var(--danger, #e05050); border-color: var(--danger, #e05050); }
 /* En-tête : le pseudo visé. Sans lui, un menu ouvert au pointeur ne dit pas
    sur QUI il porte — la boîte QML, elle, reste visible sous son menu. */
@@ -12499,6 +12502,7 @@ body.adv-no-avcreate #avp-tab-create { display: none !important; }
 .seat-name.has-nv .seat-nv { flex: 0 0 auto; margin-left: 4px; }
 /* Dans le groupe, la pastille précède les étoiles et n'a plus à s'écarter
    d'un pseudo qui n'est plus derrière elle. */
+.seat-name.has-nv .seat-nv { cursor: pointer; }
 .seat-name.has-nv .seat-note-tag,
 .seat-name.has-nv .seat-note-stars { margin-right: 0; }
 .seat-name.has-nv .seat-note-tag + .seat-note-stars { margin-left: 3px; }

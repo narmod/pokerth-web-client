@@ -870,7 +870,7 @@ export const strings = {
     pvRightsH:'Tus derechos y contacto',
     pvRights:'Según el RGPD puedes solicitar el acceso, la rectificación o la supresión de los datos que te conciernen (por ejemplo, ajustes sincronizados o una entrada de la clasificación). Contacta con los administradores de pokerth.net, cuyos datos figuran en la página Imprint (aviso legal) de pokerth.net:',
     pvRightsGh:'Para preguntas sobre el propio cliente web, también puedes abrir una incidencia en GitHub:',
-    abCredTracker:"por pokerth-tracker, que inspiró el HUD de estadísticas, la cuadrícula de rango y la exportación .pdb",
+    abCredSp0ck: "por el cliente QML, en el que se basa este cliente web", abCredTracker:"por pokerth-tracker, que inspiró el HUD de estadísticas, la cuadrícula de rango y la exportación .pdb",
     abCred1:"Wikimedia Commons: por sus diversos avatares populares",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: por los avatares/rostros de jugadores",
     abCred3:"ZeiZei: por diversos avatares",

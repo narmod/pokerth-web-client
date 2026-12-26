@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Ҳуқуқҳои шумо ва тамос',
     pvRights:'Тибқи GDPR шумо метавонед дастрасӣ, ислоҳ ё нест кардани маълумоти марбут ба худро талаб кунед (масалан танзимоти ҳамоҳангшуда ё сабт дар рӯйхати ғолибон). Лутфан ба маъмурони pokerth.net муроҷиат кунед, маълумоти тамоси онҳо дар саҳифаи Imprint-и pokerth.net аст:',
     pvRightsGh:'Барои саволҳо дар бораи худи муштарии веб, шумо инчунин метавонед дар GitHub issue кушоед:',
-    abCredTracker:'барои pokerth-tracker, ки ба HUD-и омор, шабакаи диапазон ва содироти .pdb илҳом бахшид',
+    abCredSp0ck: "барои муштарии QML, ки ин муштарии веб бар он асос ёфтааст", abCredTracker:'барои pokerth-tracker, ки ба HUD-и омор, шабакаи диапазон ва содироти .pdb илҳом бахшид',
     abCred1:'Wikimedia Commons: барои аватарҳои гуногуни машҳур',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: барои аватарҳо/чеҳраҳои бозингарон',
     abCred3:'ZeiZei: барои аватарҳои гуногун',

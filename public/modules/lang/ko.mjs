@@ -662,7 +662,7 @@ export const strings = {
     pvRightsH:'권리 및 연락처',
     pvRights:'GDPR에 따라 본인에 관한 데이터(예: 동기화된 설정이나 순위표 항목)의 열람, 정정, 삭제를 요청할 수 있습니다. pokerth.net 관리자에게 문의하세요. 연락처는 pokerth.net의 Imprint 페이지에 있습니다:',
     pvRightsGh:'웹 클라이언트 자체에 관한 질문은 GitHub에 issue를 열어 주셔도 됩니다:',
-    abCredTracker:"통계 HUD, 레인지 그리드, .pdb 내보내기에 영감을 준 pokerth-tracker에 감사드립니다",
+    abCredSp0ck: "이 웹 클라이언트의 기반이 된 QML 클라이언트 개발", abCredTracker:"통계 HUD, 레인지 그리드, .pdb 내보내기에 영감을 준 pokerth-tracker에 감사드립니다",
     abCred1:"Wikimedia Commons: 다양한 인기 아바타 제공",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: 플레이어 아바타/얼굴 제공",
     abCred3:"ZeiZei: 다양한 아바타 제공",

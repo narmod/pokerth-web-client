@@ -590,7 +590,7 @@ export const strings = {
     pvRightsH:'Tvoje pravice in stik',
     pvRights:'Po GDPR lahko zahtevaš dostop do, popravek ali izbris podatkov, ki se nanašajo nate (na primer sinhronizirane nastavitve ali vnos na lestvici). Prosimo, kontaktiraj administratorje pokerth.net, katerih podatki so na strani pokerth.net Imprint:',
     pvRightsGh:'Za vprašanja o samem spletnem odjemalcu lahko odpreš tudi zadevo (issue) na GitHubu:',
-    abCredTracker:"za pokerth-tracker, ki je navdihnil statistični HUD, mrežo razponov in izvoz .pdb",
+    abCredSp0ck: "za odjemalca QML, na katerem temelji ta spletni odjemalec", abCredTracker:"za pokerth-tracker, ki je navdihnil statistični HUD, mrežo razponov in izvoz .pdb",
     abCred1:'Wikimedia Commons: za razne priljubljene avatarje',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: za avatarje/obraze igralcev',
     abCred3:'ZeiZei: za razne avatarje',

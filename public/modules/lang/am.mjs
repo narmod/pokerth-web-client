@@ -588,7 +588,7 @@ export const strings = {
     pvRightsH:'መብቶችዎ እና ግንኙነት',
     pvRights:'በ GDPR መሠረት እርስዎን የሚመለከት ውሂብ (ለምሳሌ የተመሳሰሉ ቅንብሮች ወይም የደረጃ ሰሌዳ ግቤት) መድረስ፣ ማስተካከል ወይም መሰረዝ መጠየቅ ይችላሉ። እባክዎ ዝርዝራቸው በ pokerth.net Imprint ገጽ ላይ የሚገኘውን የ pokerth.net አስተዳዳሪዎችን ያግኙ፦',
     pvRightsGh:'ስለ የድር ደንበኛው ራሱ ለሚነሱ ጥያቄዎች፣ በ GitHub ላይም ጉዳይ መክፈት ይችላሉ፦',
-    abCredTracker:"ለ pokerth-tracker፣ የስታቲስቲክስ HUD፣ የክልል ፍርግርግ እና የ .pdb መላኪያን ላነሳሳው",
+    abCredSp0ck: "ይህ የድር ደንበኛ የተመሠረተበትን የQML ደንበኛ ስለሠራ", abCredTracker:"ለ pokerth-tracker፣ የስታቲስቲክስ HUD፣ የክልል ፍርግርግ እና የ .pdb መላኪያን ላነሳሳው",
     abCred1:'Wikimedia Commons፦ ለተለያዩ ታዋቂ አምሳያዎቻቸው',
     abCred2:'Benedikt፣ Erhard፣ Felix፣ Florian፣ Linus፣ Lothar፣ Steffi፣ Caro፦ ለተጫዋች አምሳያዎች/ፊቶች',
     abCred3:'ZeiZei፦ ለተለያዩ አምሳያዎች',

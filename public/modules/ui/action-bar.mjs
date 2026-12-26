@@ -27,7 +27,7 @@ import { stopTurnTimer } from '../game/turn-timer.mjs';
 import { MSG } from '../net/messages.mjs';
 import { send } from '../net/session.mjs';
 import { _hsHide, renderHandStrength, renderPreFlopStrength } from './odds-panel.mjs';
-import { raiseStepFor, roundedRaiseAmount, betStepFor, isCoarsePointer, keypadAvailable,
+import { raiseStepFor, roundedRaiseAmount, betStepFor, wheelBet, isCoarsePointer, keypadAvailable,
          openBetKeypad, closeBetKeypad } from './bet-keypad.mjs';
 
 // Joue l'action du mode auto courant a NOTRE tour (sans afficher les boutons).
@@ -626,9 +626,9 @@ function renderMyTurnActions(preview) {
       var els = document.querySelectorAll('#g-actions .raise-btn-amt');
       for (var i = 0; i < els.length; i++) els[i].textContent = fmtBetExact(v);
     }
-    // Molette (souris) sur le slider ou le champ : un cran = un pas du
-    // slider — demi-BB en saisie BB, sinon le pas QML du tapis (le client
-    // QML n'a pas de molette : ajout web). Les pavés tactiles envoient des
+    // Molette (souris) sur le slider ou le champ : un cran = une demi-BB,
+    // calée sur des pas entiers (parité BetWheel.qml, 2.2.0), en saisie BB
+    // comme en jetons — cf. wheelBet(). Les pavés tactiles envoient des
     // petits deltas en rafale : on les cumule jusqu'à l'équivalent d'un cran.
     var _wAcc = 0;
     function _wheel(e) {
@@ -644,10 +644,9 @@ function renderMyTurnActions(preview) {
         if (Math.abs(_wAcc) < 100) return;
         n = _wAcc < 0 ? 1 : -1; _wAcc = 0;
       }
-      var st = parseFloat(_sld.step) || 1;
       var cur = readBetField(_amt, minBet, myMoney);
       if (!Number.isFinite(cur)) cur = parseFloat(_sld.value) || minBet;
-      var v = Math.max(minBet, Math.min(myMoney, cur + n * st));
+      var v = wheelBet(cur, n, minBet, myMoney, S.smallBlind);
       if (v === cur) return;
       setBetField(_amt, v);
       _sld.value = String(v);

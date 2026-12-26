@@ -177,6 +177,15 @@ function snapCount(s) { return s.count; }
   el.scrollTop = 200; el.fire('scroll');   // back at the edge
   ok(timers.filter(Boolean).length === 0, 'idle: countdown dropped at the edge');
 
+  // The game log (idle:false) never returns by itself (upstream dcef2a98).
+  timers.length = 0;
+  const lg = makeEl();
+  LS.attachLiveScroll(lg, { top: true, idle: false });
+  fill(lg, 10);
+  lg.scrollTop = 120; lg.fire('scroll');
+  ok(timers.filter(Boolean).length === 0, 'idle: no countdown on the game log');
+  ok(!LS.liveBefore(lg).live, 'idle: the game log stays paused');
+
   globalThis.setTimeout = realST; globalThis.clearTimeout = realCT;
 }
 

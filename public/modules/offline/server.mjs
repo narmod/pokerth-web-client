@@ -98,7 +98,7 @@ export class FakeServer {
     this.cfg.raiseEvery = (this.cfg.raiseMode === 2 ? n(6, this.cfg.raiseEvery) : n(5, this.cfg.raiseEvery)) || this.cfg.raiseEvery;
     this.cfg.endRaiseMode  = n(7, this.cfg.endRaiseMode) || 1;
     this.cfg.endRaiseValue = n(8, this.cfg.endRaiseValue) || 0;
-    this.cfg.guiSpeed   = Math.max(1, Math.min(10, n(9, this.cfg.guiSpeed) || 5));
+    this.cfg.guiSpeed   = Math.max(1, Math.min(11, n(9, this.cfg.guiSpeed) || 5));
     this.cfg.delayHands = n(10, this.cfg.delayHands);
     this.cfg.timeout    = n(11, this.cfg.timeout);
     this.cfg.smallBlind = n(12, this.cfg.smallBlind);
@@ -340,16 +340,28 @@ export class FakeServer {
   // en attente, ne fait rien (appelé aussi par le Continuer du popup gagnant
   // quand la pause n'est pas active).
   resumeNextHand(){ var f=this._pendingNext; this._pendingNext=null; if(f && !this.stopped) this.pace(f, 200); }
-  // Pas de temporisation entre cartes du run-out, modulé par la vitesse de jeu.
-  _roStep(){ return Math.max(450, 1100 - (this.cfg.guiSpeed||5)*70); }
-  // Envoi d'une distribution de board : immédiat en jeu normal ; en run-out
-  // (tous all-in, plus de décision), on révèle carte par carte avec un délai
-  // croissant pour le suspense, comme le vrai serveur.
+  // ── Pacing of a local game: the widget / QML client's own (2.2.0) ─────────
+  // Upstream 45becb94, QmlGuiInterface + gameTableImpl::setSpeeds, by q4z1
+  // (sp0ck). The unit is g = (11 - game speed) * 10 ms; every step waits a
+  // multiple of it:
+  //   10g after an action · 10g / 7g before a computer player acts (preflop /
+  //   later) · 4g before a betting round · flop shown after 25g, round goes on
+  //   at 50g (all-in 55g) · turn and river 15g, 30g (35g) · cards turned over
+  //   18g after the last round · next hand 96g later (78g when all folded).
+  // _roAcc = time already booked since the last player spoke; the pauses are
+  // wall-clock only, no rng draw: the deals and the bots' decisions are unchanged.
+  _g(){ return (11 - Math.max(1, Math.min(11, this.cfg.guiSpeed||5))) * 10; }
+  // Sends later, unless the game was left (or another one started) meanwhile.
+  _sendAt(name, spec, ms){
+    const tb=this.table;
+    this.pace(()=>{ if(!this.stopped && this.table===tb) this._send(name, spec); }, ms);
+  }
+  // Board cards: shown, then the round goes on (or the next card when all are all-in).
   _board(name, spec, runOut){
-    if(!runOut){ this._roAcc = 0; this._send(name, spec); return; }
-    this._roAcc += this._roStep();
-    var off = this._roAcc;
-    this.pace(()=>{ if(!this.stopped) this._send(name, spec); }, off);
+    const g=this._g(), flop=(name==='DealFlop');
+    this._sendAt(name, spec, this._roAcc + (flop?25:15)*g);
+    this._roAcc += (flop ? (runOut?55:50) : (runOut?35:30))*g;
+    this._newRound = true;
   }
   // ── Réactions cosmétiques des bots (rng dédié, n'affecte pas le jeu) ──
   // Transport : message Chat « [R]<emoji> », que le client interprète déjà
@@ -513,7 +525,7 @@ export class FakeServer {
     if (this._ach) { try { this._ach.observe(ev, { meId: this.meId, style: this._gameStyle }); } catch (e) {} }
     switch(ev.type){
       case 'handStart': {
-        this._roAcc = 0;   // nouvelle main : repartir d'un accumulateur vierge
+        this._roAcc = 0; this._newRound = true;   // nouvelle main : repartir d'un accumulateur vierge
         this._reactedHand = new Set(); this._reactN = 0; this._reactCap = 2;
         // Reset de l'état de barrel par-main pour chaque bot (compteur + street).
         for (const _id in this.botCfg){ const _c = this.botCfg[_id]; if (_c){ _c._barrels = 0; _c._barrelStreet = null; _c._hadDraw = false; } }
@@ -550,32 +562,26 @@ export class FakeServer {
         this._send('PlayersActionDone',[[1,0,G],[2,0,ev.playerId],[3,0,GS.preflop],[4,0,0],
           [5,0,ev.totalStreetBet],[6,0,ev.stack],[7,0,ev.currentBet],[8,0,ev.minRaise]]); break;
       case 'turn': {
-        this._roAcc = 0;   // un tour signifie qu'on n'est pas en run-out
+        var _g=this._g(), _lead=this._roAcc + (this._newRound ? 4*_g : 0);
+        this._roAcc = 0; this._newRound = false;
         this._clearHumanTimer();
         // ── Temps mort entre les tours ─────────────────────────────────────
         // Avant de passer la main au joueur suivant, on laisse un vrai « blanc »
         // (aucun siège allumé) pour bien VOIR l'action qui vient d'être jouée,
         // puis on allume le joueur suivant. Fixe (pas de rng) → déterminisme
         // intact : l'ordre des tirages this.rng (deck + decide) est inchangé.
-        var _sp=this.cfg.guiSpeed||5;
-        var _gap=Math.max(450, 900-_sp*45);   // ~0,45 s (rapide) … ~0,85 s (lent)
+        var _gap=_lead;   // 10g after the last action, plus the board and 4g on a new round
         var _ptSpec=[[1,0,G],[2,0,ev.playerId],[3,0,GS[ev.gameState]]];
-        this.pace(()=>{ if(!this.stopped && this.table) this._send('PlayersTurn', _ptSpec); }, _gap);
+        this._sendAt('PlayersTurn', _ptSpec, _gap);
         if(ev.playerId!==this.meId){
-          // Temps de réflexion "humain" APRÈS le temps mort, modulé par le TYPE
-          // de décision : fold/check vif, call standard, relance « fait réfléchir ».
-          // Le jitter this.rng() est tiré AVANT decide() (1 appel, même ordre
-          // qu'avant) → décisions des bots et tests déterministes inchangés.
-          // Plancher 0,65 s, plafond 4 s ; pente guiSpeed adoucie.
-          var _r=this.rng();
+          // The bot acts 10g (preflop) or 7g later, whatever it decides. The
+          // unused this.rng() draw stays: it keeps the order of the draws (deck
+          // + decide), hence every seeded game, unchanged.
+          this.rng();
           var d=decide(ev,this.botCfg[ev.playerId]);
-          var _base=Math.max(750, 1900-_sp*100);
-          var _mult=(d.action==='fold'||d.action==='check') ? 0.7
-                  : (d.action==='raise')                    ? 1.5
-                  :                                           1.05;
-          var _think=Math.max(650, Math.min(4000, Math.round(_base*_mult + _r*_base*0.6)));
+          var _think=(ev.gameState==='preflop' ? 10 : 7)*_g, _tb=this.table;
           this._reactBotTurn(ev, d, _gap + _think);   // réaction calée sur le highlight différé
-          this.pace(()=>{ if(this.stopped||!this.table) return; this.table.act(ev.playerId,d.action,d.amountTo); }, _gap + _think);
+          this.pace(()=>{ if(this.stopped||!this.table||this.table!==_tb) return; this.table.act(ev.playerId,d.action,d.amountTo); }, _gap + _think);
         } else {
           // Tour du joueur humain : armer un délai d'expiration (comme un vrai
           // serveur PokerTH), décompté APRÈS le temps mort. setTimeout direct →
@@ -592,16 +598,16 @@ export class FakeServer {
       }
       case 'actionDone':
         this._send('PlayersActionDone',[[1,0,G],[2,0,ev.playerId],[3,0,GS[ev.gameState]],[4,0,NPA[ev.action]||0],
-          [5,0,ev.totalStreetBet],[6,0,ev.stack],[7,0,ev.currentBet],[8,0,ev.minRaise]]); break;
+          [5,0,ev.totalStreetBet],[6,0,ev.stack],[7,0,ev.currentBet],[8,0,ev.minRaise]]);
+        this._roAcc = 10*this._g(); break;
       case 'dealFlop':  this._board('DealFlop',[[1,0,G],[2,0,ev.cards[0]],[3,0,ev.cards[1]],[4,0,ev.cards[2]]], ev.runOut); break;
       case 'dealTurn':  this._board('DealTurn',[[1,0,G],[2,0,ev.card]], ev.runOut); break;
       case 'dealRiver': this._board('DealRiver',[[1,0,G],[2,0,ev.card]], ev.runOut); break;
       case 'showdown': {
         const spec=[[1,0,G]];
         ev.results.forEach(r=>spec.push([2,2, encode([[1,0,r.playerId],[2,0,r.cards[0]],[3,0,r.cards[1]],[5,0,r.won],[6,0,this._stackOf(r.playerId)]])]));
-        var _base=0;
-        if(ev.runOut){ this._roAcc += this._roStep(); _base=this._roAcc; this.pace(()=>{ if(!this.stopped) this._send('EndOfHandShow', spec); }, _base); }
-        else { this._send('EndOfHandShow', spec); }
+        this._roAcc += 22*this._g(); this._sdPause = 96;     // 4g + 18g, then the cards are turned over
+        var _base=this._roAcc; this._sendAt('EndOfHandShow', spec, _base);
         this._reactShowdown(ev.results, ev.board, _base);
         break;
       }
@@ -610,11 +616,12 @@ export class FakeServer {
         else { this._react(ev.playerId, 'bad', 0.55, this._roAcc); this._rivalKo(ev.playerId); }
         break;
       case 'endOfHandHide': {
-        this._send('EndOfHandHide',[[1,0,G],[2,0,ev.playerId],[3,0,ev.moneyWon],[4,0,ev.playerMoney]]);
+        this._roAcc += 22*this._g(); this._sdPause = 78;
+        this._sendAt('EndOfHandHide',[[1,0,G],[2,0,ev.playerId],[3,0,ev.moneyWon],[4,0,ev.playerMoney]], this._roAcc);
         // Vol de pot sans abattage : l'agresseur (bot) rafle une mise non triviale.
         var _bb=(this.table && this.table.bb) || 20;
         if(ev.playerId!==this.meId && this.table && this.table.h && this.table.h.aggressorId===ev.playerId && (ev.moneyWon||0) > 3*_bb){
-          this._react(ev.playerId, 'steal', 0.5, 0);
+          this._react(ev.playerId, 'steal', 0.5, this._roAcc);
         }
         break;
       }
@@ -627,8 +634,10 @@ export class FakeServer {
           this.pace(()=>{ if(!this.stopped) this._send('EndOfGame',[[1,0,G],[2,0,this.meId],[3,0,_pl],[4,0,1]]); }, _oe);
           break;   // ne pas enchaîner nextHand
         }
-        var _dh=Math.max(600, Math.min(4000, (this.cfg.delayHands||2)*380)); var _o=_dh + this._roAcc; this._roAcc = 0;
-        var _next=()=>{ if(!this.stopped && this.table){ this._applyKicks(); this.table.nextHand(); } };
+        // The chosen « delay between hands » stays a minimum at the fast speeds.
+        var _dh=Math.max((this._sdPause||96)*this._g(), Math.min(4000, (this.cfg.delayHands||2)*380)); var _o=_dh + this._roAcc; this._roAcc = 0;
+        var _tbN=this.table;
+        var _next=()=>{ if(!this.stopped && this.table && this.table===_tbN){ this._applyKicks(); this.table.nextHand(); } };
         // Pause entre les mains : on retient la continuation au lieu de la
         // programmer — la reprise vient de resumeNextHand() (bouton Continuer
         // de la fenêtre du gagnant ou bouton « Main suivante »). Le temps

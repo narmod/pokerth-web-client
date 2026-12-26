@@ -23,6 +23,8 @@
 // the view returns to the live edge on its own. The timer is armed on every
 // scroll away from the edge and dropped as soon as the edge is reached
 // again, so it only ever fires on a reader who stopped scrolling.
+// Chats only (upstream dcef2a98): the game log is attached with idle:false and
+// stays where the reader scrolled to, however long an earlier hand is studied.
 // ═══════════════════════════════════════════════════════════════════
 
 const EPS = 4;             // px tolerance: "close enough" counts as live
@@ -43,7 +45,7 @@ function goLive(el, st) {
 // the reader's last movement, not from the moment the pause began.
 function arm(el, st) {
   if (st.timer) { clearTimeout(st.timer); st.timer = null; }
-  if (st.live) return;
+  if (st.live || st.idle === false) return;
   st.timer = setTimeout(function () {
     st.timer = null;
     st.live = true;
@@ -55,7 +57,8 @@ function arm(el, st) {
 function attachLiveScroll(el, opts) {
   if (!el) return null;
   if (REG.has(el)) return REG.get(el);
-  const st = { top: !!(opts && opts.top), live: true, timer: null };
+  const st = { top: !!(opts && opts.top), live: true, timer: null,
+               idle: !(opts && opts.idle === false) };
   REG.set(el, st);
 
   try {
@@ -141,7 +144,7 @@ function liveReset(el) {
 }
 
 function boot() {
-  attachLiveScroll(document.getElementById('g-log-body'),  { top: true });
+  attachLiveScroll(document.getElementById('g-log-body'),  { top: true, idle: false });
   attachLiveScroll(document.getElementById('g-chat-msgs'), { top: false });
   attachLiveScroll(document.getElementById('chat'),        { top: false });
 }

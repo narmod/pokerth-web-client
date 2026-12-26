@@ -17,6 +17,11 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Credit to sp0ck** (`web.32`) — « About › Thanks to » names Kai Philipp first, for the QML client this web client is based on
+  (`abCredSp0ck`, all 83 languages).
+- **Click on a note mark** (`web.32`, upstream `1e05854d`) — the tag or the stars at a seat open the note directly.
+- **Join sound for my own seat** (`web.32`, upstream `763478c1`) — when I create or join a network game; not on a rejoin, not as
+  a spectator.
 - **Bets entered in big blinds** (`web.29`) — player request (forum/Discord, 18/12): with « Show amounts in big blinds »
   on, the bet field, the slider and the bet keypad now work in BB; the server still receives chips. New helpers in
   `fmt.mjs` (`betBB`, `betChipsToText`, `betTextToChips`, `setBetField`, `readBetField`, `fmtBetExact`): the field
@@ -216,6 +221,21 @@ highlights below.
   Reported on the forum (t=1223, p=17584).
 
 ### Changed
+Preparing upstream 2.2.0 (due 2027-01-01), after the QML client by Kai Philipp (sp0ck, `q4z1`):
+
+- **Training mode paced like the QML client** (`web.32`, upstream `45becb94`) — the widget client's formulas,
+  g = (11 − game speed) × 10 ms: 10g after an action, 10g / 7g before a bot acts, the board and showdown timings, next
+  hand after 96g (78g when all folded; the chosen delay between hands stays a minimum). No rng draw moved: seeded
+  games are identical. Test `test-offline-pace`.
+- **Mouse wheel on the bet** (`web.32`, upstream `aa979957`, `0a5a7c0c`) — half a big blind per notch in chips as well, snapped
+  to whole steps, all-in reached exactly.
+- **Game log** (`web.32`, upstream `a554e38a`, `dcef2a98`) — keeps 2000 lines (500 before) and no longer returns to the newest line
+  after 15 s while an earlier hand is read; the chats still do.
+- **Removed from a table** (`web.32`, upstream `e7541ad2`) — the reason (kicked, full, running, inactivity, start failed) is also
+  shown as a message, not only in the lobby chat.
+- Error text of the menus readable on both grounds (upstream `f92b74a2`); German interface says « du » throughout
+  (upstream `ef68b883`).
+
 - **Lobby chat sound: quoted nickname only** (`web.31`) — player report (ollika, 25/12): the lobby chat rang on every
   line, or never once the bell was off. QML / widget rule restored: `lobbychatnotify` plays when a lobby line quotes my
   nickname (anywhere, case-insensitive, `/me ` left out) and on every private message. `mentionsMe()` in `ui/chat.mjs`

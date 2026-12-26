@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Your rights and contact',
     pvRights:'Under the GDPR you may request access to, correction of, or deletion of data concerning you (for example synced settings or a leaderboard entry). Please contact the pokerth.net administrators, whose details are on the pokerth.net Imprint page:',
     pvRightsGh:'For questions about the web client itself, you can also open an issue on GitHub:',
-    abCredTracker:"for pokerth-tracker, which inspired the stats HUD, range grid and .pdb export",
+    abCredSp0ck: "for the QML client, on which this web client is based", abCredTracker:"for pokerth-tracker, which inspired the stats HUD, range grid and .pdb export",
     abCred1:'Wikimedia Commons: for their various popular avatars',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: for the player avatars/faces',
     abCred3:'ZeiZei: for various avatars',

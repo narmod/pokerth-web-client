@@ -24,7 +24,7 @@ import { dodgePucks } from './puck-dodge.mjs';
 import { clampSeatsTop } from './seat-top-clamp.mjs';
 import { _timerRectSvg } from './turn-timer.mjs';
 import { _ccToFlag, _pthAvatarFor, _myAvChoice, _myAvImg, openPlayerInfoPopup } from '../ui/player-popup.mjs';
-import { openSeatMenu, closeSeatMenu, initSeatMenu } from '../ui/seat-menu.mjs';
+import { openSeatMenu, closeSeatMenu, initSeatMenu, openNoteFor } from '../ui/seat-menu.mjs';
 import { _ownCardsHidden } from '../ui/table-cards.mjs';
 
 function getPlayerName(pid) { return S.players[pid] || (pid === S.myId ? S.myName : '#'+pid); }
@@ -209,6 +209,9 @@ function renderSeatsImmediate() {
       }
       var sp = _seatPidAt(ev);
       if (sp === null) return;
+      // Click on the note mark (tag, stars): straight to the note, as the « i »
+      // of the QML client (upstream 1e05854d).
+      if (ev.target && ev.target.closest && ev.target.closest('.seat-nv')) { openNoteFor(sp); return; }
       // PAS d'autoStats depuis la table (revirement narmod 26/07) : les coupes
       // de saison ne se chargent plus automatiquement à l'ouverture — bouton 🏆
       // à la demande. Les stats de comportement (VPIP…) restent chargées par le

@@ -858,7 +858,7 @@ export const strings = {
     pvRightsH:'Вашите права и контакт',
     pvRights:'Съгласно GDPR можете да поискате достъп до отнасящите се до вас данни, коригирането или изтриването им (например синхронизирани настройки или запис в класирането). Свържете се с администраторите на pokerth.net, чиито данни за контакт са на страницата Imprint на pokerth.net:',
     pvRightsGh:'За въпроси относно самия уеб клиент можете също да отворите issue в GitHub:',
-    abCredTracker:"за pokerth-tracker, който вдъхнови HUD за статистика, мрежата за рейндж и експорта .pdb",
+    abCredSp0ck: "за QML клиента, на който се основава този уеб клиент", abCredTracker:"за pokerth-tracker, който вдъхнови HUD за статистика, мрежата за рейндж и експорта .pdb",
     abCred1:"Wikimedia Commons: за различните популярни аватари",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: за аватарите/лицата на играчите",
     abCred3:"ZeiZei: за различни аватари",

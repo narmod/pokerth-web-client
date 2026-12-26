@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Таны эрх ба холбоо барих',
     pvRights:'GDPR-ийн дагуу та өөрт хамаарах өгөгдөлд хандах, засах эсвэл устгахыг хүсч болно (жишээ нь синхрончилсон тохиргоо эсвэл ялагчдын жагсаалт дахь бичлэг). pokerth.net-ийн админуудтай холбогдоно уу, тэдний холбоо барих мэдээлэл pokerth.net-ийн Imprint хуудсанд байна:',
     pvRightsGh:'Вэб клиентийн тухай асуултаар GitHub дээр issue нээж болно:',
-    abCredTracker:'pokerth-tracker-т — статистикийн HUD, хүрээний сүлжээ болон .pdb экспортод санаа өгсөн',
+    abCredSp0ck: "энэ веб клиентийн үндэс болсон QML клиентийн төлөө", abCredTracker:'pokerth-tracker-т — статистикийн HUD, хүрээний сүлжээ болон .pdb экспортод санаа өгсөн',
     abCred1:'Wikimedia Commons: олон алдартай аватарт',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: тоглогчдын аватар/нүүрэнд',
     abCred3:'ZeiZei: төрөл бүрийн аватарт',

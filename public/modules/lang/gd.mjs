@@ -861,7 +861,7 @@ export const strings = {
     pvRightsH:'Do chòraichean is fios thugainn',
     pvRights:'Fon GDPR, faodaidh tu iarraidh cothrom air dàta mu do dhèidhinn, a cheartachadh no a sguabadh às (mar eisimpleir roghainnean sioncronaichte no innteart ann an clàr nan urrachan). Cuir fios gu rianairean pokerth.net; tha am fiosrachadh conaltraidh aca air duilleag Imprint pokerth.net:',
     pvRightsGh:'Airson ceistean mun chliant-lìn fhèin, ’s urrainn dhut issue fhosgladh air GitHub cuideachd:',
-    abCredTracker:"airson pokerth-tracker, a bhrosnaich an HUD staitistig, an cliath raoin agus às-phortadh .pdb",
+    abCredSp0ck: "airson a' chliant QML, air a bheil an cliant-lìn seo stèidhichte", abCredTracker:"airson pokerth-tracker, a bhrosnaich an HUD staitistig, an cliath raoin agus às-phortadh .pdb",
     abCred1:"Wikimedia Commons: airson nan avataran mòr-chòrdte aca",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: airson avataran/aodainn nan cluicheadairean",
     abCred3:"ZeiZei: airson caochladh avataran",
