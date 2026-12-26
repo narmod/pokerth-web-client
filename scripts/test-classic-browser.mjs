@@ -15,7 +15,12 @@ const check = reporter.check;
 
 await runPlan('Classic table (browser)', reporter, async (browser, name, descriptor) => {
   const context = await browser.newContext({ ...descriptor, viewport: { width: 1280, height: 800 } });
-  await context.addInitScript(() => localStorage.setItem('pth_classic_mode', '1'));
+  await context.addInitScript(() => {
+    localStorage.setItem('pth_classic_mode', '1');
+    // headless Firefox on a machine without a mouse answers « no hover »
+    const mm = window.matchMedia.bind(window), q = '(hover: hover) and (pointer: fine)';
+    window.__hover = mm(q).matches; window.matchMedia = (x) => mm(x === q ? 'all' : x);
+  });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -24,6 +29,7 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
   const act = async (sel) => { const a = await sent(); await page.locator('#cls-table ' + sel).click(); await page.waitForTimeout(250); return (await sent()) - a; };
   try {
     await openTable(page, base, { seats: 10, stopAt: 'lobby' });
+    console.log('  hover and fine pointer: ' + await page.evaluate(() => window.__hover));
     await page.locator('#cls-games').waitFor();
     await check('lobby: sortable game table, players, chat and info side by side', async () => {
       await page.evaluate(() => { const f = window.__fx, P = f.Proto;
@@ -177,7 +183,7 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
     await check('spectators are counted, the slowest speed follows the server', async () => {
       assert.equal(await page.locator('#cls-table .cspec').isVisible(), false);
       await page.evaluate(() => { window.PthState._specPids.add(51); window.renderSeats(); }); await page.waitForTimeout(150);
-      assert.equal(await page.locator('#cls-table .cspec').innerText(), '1');
+      assert.equal((await page.locator('#cls-table .cspec').textContent()).trim(), '1');
       assert.equal(await page.locator('#cls-table .csp').getAttribute('min'), '7');      // 12 - 5 s
     });
     await check('another table and deck from the gallery, at the running table', async () => {
