@@ -60,6 +60,12 @@ ok('card animations follow the speed, none at 11', () => {
   assert.equal(G.fadeTime(4), 3000); assert.ok(G.flipTimes(4).shut > G.flipTimes(10).shut);
   assert.deepEqual(G.dealTimes(2, 4), { back: 700, flip: 1750 }); assert.deepEqual(G.dealTimes(4, 4), { back: 0, flip: 350 });
 });
+ok('lobby: every column sorts both ways, the font grows with the window', () => {
+  const l = [{ id: 1, name: 'b', players: 9, maxPlayers: 10, mode: 2, type: 1, timeout: 5 }, { id: 2, name: 'A', players: 2, maxPlayers: 10, mode: 1, type: 4, priv: true, timeout: 20 }];
+  for (let c = 0; c < 6; c++) { const up = G.sortGames(l.slice(), c, true).map((g) => g.id); assert.deepEqual(G.sortGames(l.slice(), c, false).map((g) => g.id), up.slice().reverse(), 'column ' + c); }
+  assert.equal(G.sortGames(l.slice(), 0, true)[0].id, 2);
+  assert.deepEqual([G.lobbyFont(875, 570), G.lobbyFont(1500, 900), G.lobbyFont(4000, 3000), G.lobbyFont(600, 400)], [13, 16, 20, 13]);
+});
 ok('best five of seven', () => {
   assert.deepEqual(G.bestFive([9, 1, 8, 2, 7, 3, 4], (c) => c.reduce((a, b) => a + b)).sort(), [1, 2, 3, 4, 7]);
   assert.equal(G.bestFive([1, 2, 3], () => 1), null);
@@ -78,7 +84,7 @@ ok('every picture named by a style is there, and every colour of the CSS has a v
   }
 });
 ok('the PokerTH project and its author are credited in every file', () => {
-  for (const f of ['public/classic/classic.css', 'public/classic/ATTRIBUTION.md', ...fs.readdirSync('public/modules/classic').map((x) => 'public/modules/classic/' + x)])
+  for (const f of ['public/classic/classic.css', 'public/classic/classic-lobby.css', 'public/classic/ATTRIBUTION.md', ...fs.readdirSync('public/modules/classic').map((x) => 'public/modules/classic/' + x)])
     assert.match(fs.readFileSync(f, 'utf8'), /Kai Philipp \(sp0ck\)/, f);
 });
 console.log(`classic: ${n} checks passed`);

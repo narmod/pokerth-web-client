@@ -1,4 +1,8 @@
-2026-12-26 version 2.1.12-web.34 (current series):
+2026-12-26 version 2.1.12-web.35 (current series):
+- new: on a computer, choose the layout "Classic": the lobby and the table of the PokerTH widget client, with its 24 table styles and 24 card decks (Advanced options, User interface, Layout; "Modern" brings the usual one back, even during a game)
+- improvement: light theme: small grey texts and the selected settings tab are easier to read
+
+2026-12-26 version 2.1.12-web.34:
 - improvement: groundwork for the layout of the coming official release, nothing changes at your table yet
 
 2026-12-26 version 2.1.12-web.33:

@@ -17,9 +17,17 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Layout Modern / Classic** (`web.35`) — first row of the interface options, on a computer only and Modern by default, like
+  `QmlClassicMode` in the official client (same key in `config.xml`). Works in the lobby and during a game.
+- **Classic lobby** (`web.35`) — port of `LobbyDialog.qml` by Kai Philipp (sp0ck): sortable game table, players with their menu on the
+  right button, chat below the games, game info on the right, Qt Fusion colours in light and dark, font growing with the window.
+  Players, chat and info stay the elements of the modern lobby (`modules/classic/lobby.mjs`, `public/classic/classic-lobby.css`).
+- **Classic captions in all 83 languages** (`web.35`), upstream copyright notice shipped word for word
+  (`public/classic/data-copyright.txt`).
+- **Light theme contrast** (`web.35`, upstream `f92b74a2`) — secondary texts and the selected settings tab.
 - **Classic table: the whole style gallery** (`web.34`) — 24 table styles and 24+ card decks of the widget client, with previews
   (Classic menu bar › Settings), loaded on demand and not precached. Every author is named in the picker and in
-  `public/classic/ATTRIBUTION.md`; republished with the agreement of Kai Philipp (sp0ck). Also: styles of a fixed size, the
+  `public/classic/ATTRIBUTION.md`; credited as upstream. Also: styles of a fixed size, the
   winner and « Pot » blinking, spectators, connection light, notes in the left tool box, the server's pace as the slowest speed.
 - **Classic table, preview** (`web.33`) — first part of the « Classic » layout the official client gets in 2.2.0: the table of the
   widget client, ported from the QML sources by Kai Philipp (sp0ck), `src/gui/qt6-qml/classic/` at `4e2c4db6`. Desktop only

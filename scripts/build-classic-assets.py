@@ -103,6 +103,17 @@ def listing(kind):
     root = os.path.join(UP, 'data/gfx', kind)
     return sorted((d for d in os.listdir(root) if d not in SKIP and os.path.isdir(os.path.join(root, d))), key=lambda d: (d != 'default', d))
 
+def copyright_notice():
+    # the sections of data/data-copyright.txt about what is shipped here, word for word
+    txt = open(os.path.join(UP, 'data/data-copyright.txt'), encoding='utf-8').read()
+    parts = re.split(r'(?m)^-{80}\n (.+)\n-{80}\n', txt)
+    out = parts[0]
+    for head, body in zip(parts[1::2], parts[2::2]):
+        if re.match(r'(fonts/|gfx/cards/|gfx/gui/table/|gfx/gui/misc)', head):
+            out += '-' * 80 + '\n ' + head + '\n' + '-' * 80 + '\n' + body
+    open(os.path.join(OUT, 'data-copyright.txt'), 'w', encoding='utf-8').write(out)
+
+copyright_notice()
 tables = [table(d, f) for d in listing('gui/table')
           for f in sorted(os.listdir(os.path.join(UP, 'data/gfx/gui/table', d))) if f.endswith('tablestyle.xml')]
 decks = [deck(d) for d in listing('cards')]

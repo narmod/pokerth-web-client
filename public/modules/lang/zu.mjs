@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Amalungelo akho nokuxhumana',
     pvRights:'Ngaphansi kwe-GDPR ungacela ukufinyelela, ukulungisa noma ukususa idatha ekuphathelene nawe (isibonelo izilungiselelo ezivumelanisiwe noma ukufakwa ohlwini lwabanqobi). Sicela uxhumane nabalawuli be-pokerth.net, imininingwane yabo itholakala ekhasini le-Imprint le-pokerth.net:',
     pvRightsGh:'Ngemibuzo emayelana neklayenti lewebhu ngokwalo, ungavula futhi i-issue ku-GitHub:',
-    abTranslators: "Abahumushi beklayenti esemthethweni", abCredSp0ck: "ngeklayenti ye-QML, leli klayenti lewebhu elisekelwe kuyo", abCredTracker:'nge-pokerth-tracker, egqugquzele i-HUD yezibalo, igridi yobubanzi nokuthunyelwa kwe-.pdb',
+    clsLayout: "Isakhiwo", clsModern: "Isimanje", clsClassic: "Ikilasikhi", clsView: "Buka", clsSettings: "Izilungiselelo", clsHands: "Izandla", clsAway: "Akekho", clsSpeed: "Isivinini", clsStop: "Misa", clsStart: "Qala", clsSave: "Londoloza", clsLobby: "Ilobhi", abTranslators: "Abahumushi beklayenti esemthethweni", abCredSp0ck: "ngeklayenti ye-QML, leli klayenti lewebhu elisekelwe kuyo", abCredTracker:'nge-pokerth-tracker, egqugquzele i-HUD yezibalo, igridi yobubanzi nokuthunyelwa kwe-.pdb',
     abCred1:'Wikimedia Commons: ngama-avatar ahlukahlukene aziwayo',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: ngama-avatar/ubuso babadlali',
     abCred3:'ZeiZei: ngama-avatar ahlukahlukene',

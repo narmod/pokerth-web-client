@@ -14110,3 +14110,12 @@ body.nb-on:not(.nb-host) .nb-host-only { display: none !important; }
 .nb-status.err { color: var(--red); }
 .nb-notice { text-align: center; }
 .nb-board { text-align: left; max-height: 60vh; overflow-y: auto; }
+
+/* Light theme: small secondary texts and the selected settings tab at 4.5:1 or
+   more (as upstream f92b74a2; measured on the page). */
+:root[data-theme="pokerth-light"] #lsb-text,
+:root[data-theme="pokerth-light"] #lobby-gameinfo .lgi-empty { color: #565f72; opacity: 1; }
+:root[data-theme="pokerth-light"] .gip-tab:not(.gip-on) { color: #565f72; }
+:root[data-theme="pokerth-light"] .adv-cat.is-active .adv-cat-lbl,
+:root[data-theme="pokerth-light"] .adv-subtab.is-active { color: #6b5605; }
+:root[data-theme="pokerth-light"] .adv-webtag { color: #1b6a35; opacity: 1; }

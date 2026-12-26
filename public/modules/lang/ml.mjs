@@ -588,7 +588,7 @@ export const strings = {
     pvRightsH:'നിങ്ങളുടെ അവകാശങ്ങളും ബന്ധപ്പെടലും',
     pvRights:'GDPR പ്രകാരം നിങ്ങളെ സംബന്ധിച്ച ഡാറ്റ (ഉദാഹരണത്തിന് സിങ്ക് ചെയ്ത ക്രമീകരണങ്ങൾ അല്ലെങ്കിൽ ലീഡർബോർഡ് എൻട്രി) കാണാനോ തിരുത്താനോ ഇല്ലാതാക്കാനോ നിങ്ങൾക്ക് അഭ്യർത്ഥിക്കാം. ദയവായി pokerth.net അഡ്മിനിസ്ട്രേറ്റർമാരെ ബന്ധപ്പെടുക, അവരുടെ വിവരങ്ങൾ pokerth.net Imprint പേജിലുണ്ട്:',
     pvRightsGh:'വെബ് ക്ലയന്റിനെക്കുറിച്ചുള്ള ചോദ്യങ്ങൾക്ക്, GitHub ൽ ഒരു issue തുറക്കുകയും ചെയ്യാം:',
-    abTranslators: "ഔദ്യോഗിക ക്ലയന്റിന്റെ പരിഭാഷകർ", abCredSp0ck: "ഈ വെബ് ക്ലയന്റിന് അടിസ്ഥാനമായ QML ക്ലയന്റിന്", abCredTracker:'pokerth-tracker ന്, കണക്കുകളുടെ HUD, റേഞ്ച് ഗ്രിഡ്, .pdb കയറ്റുമതി എന്നിവയ്ക്ക് പ്രചോദനമായതിന്',
+    clsLayout: "ലേഔട്ട്", clsModern: "ആധുനികം", clsClassic: "ക്ലാസിക്", clsView: "കാഴ്ച", clsSettings: "ക്രമീകരണങ്ങൾ", clsHands: "ഹാൻഡുകൾ", clsAway: "സ്ഥലത്തില്ല", clsSpeed: "വേഗത", clsStop: "നിർത്തുക", clsStart: "തുടങ്ങുക", clsSave: "സംരക്ഷിക്കുക", clsLobby: "ലോബി", abTranslators: "ഔദ്യോഗിക ക്ലയന്റിന്റെ പരിഭാഷകർ", abCredSp0ck: "ഈ വെബ് ക്ലയന്റിന് അടിസ്ഥാനമായ QML ക്ലയന്റിന്", abCredTracker:'pokerth-tracker ന്, കണക്കുകളുടെ HUD, റേഞ്ച് ഗ്രിഡ്, .pdb കയറ്റുമതി എന്നിവയ്ക്ക് പ്രചോദനമായതിന്',
     abCred1:'Wikimedia Commons: അവരുടെ വിവിധ ജനപ്രിയ അവതാറുകൾക്ക്',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: കളിക്കാരുടെ അവതാറുകൾക്ക്/മുഖങ്ങൾക്ക്',
     abCred3:'ZeiZei: വിവിധ അവതാറുകൾക്ക്',

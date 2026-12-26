@@ -16,11 +16,10 @@ WebP by `scripts/build-classic-assets.py`. Credits as stated upstream in
 | `dejavu-sans-bold.woff2` | DejaVu Sans Bold 2.34 (subset) — Bitstream Vera Fonts © Bitstream Inc.; DejaVu changes in the public domain; glyphs from the Arev fonts © Tavmjong Bah — <https://dejavu-fonts.github.io/> |
 | `spectator.webp` | PokerTH project |
 
-Contributed table styles older than style file version 3 were updated to it
-upstream; where the "show my cards" button was missing it was copied from
-`default/`. Styles that came with their own licence or readme file keep it in
-their folder. All other styles are republished with the agreement of the
-PokerTH project (Kai Philipp, December 2026).
+The upstream notice itself is in [`data-copyright.txt`](data-copyright.txt)
+(sections fonts, cards and table). Styles that came with their own licence or
+readme file keep it in their folder, and every style carries its author in its
+`style.json` (`StyleMaintainerName`), as in the official client.
 
 <!-- generated -->
 

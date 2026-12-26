@@ -588,7 +588,7 @@ export const strings = {
     pvRightsH:'તમારા અધિકારો અને સંપર્ક',
     pvRights:'GDPR હેઠળ તમે તમારા સંબંધિત ડેટા (દાખલા તરીકે સિંક થયેલી સેટિંગ્સ કે લીડરબોર્ડ એન્ટ્રી) જોવા, સુધારવા કે કાઢી નાખવાની માગણી કરી શકો છો. કૃપા કરીને pokerth.net વહીવટકર્તાઓનો સંપર્ક કરો, જેમની વિગતો pokerth.net Imprint પેજ પર છે:',
     pvRightsGh:'વેબ ક્લાયન્ટ વિશેના પ્રશ્નો માટે, તમે GitHub પર issue પણ ખોલી શકો છો:',
-    abTranslators: "સત્તાવાર ક્લાયન્ટના અનુવાદકો", abCredSp0ck: "QML ક્લાયન્ટ માટે, જેના પર આ વેબ ક્લાયન્ટ આધારિત છે", abCredTracker:'pokerth-tracker ને, આંકડાના HUD, રેન્જ ગ્રિડ અને .pdb નિકાસની પ્રેરણા માટે',
+    clsLayout: "લેઆઉટ", clsModern: "આધુનિક", clsClassic: "ક્લાસિક", clsView: "દૃશ્ય", clsSettings: "સેટિંગ્સ", clsHands: "હેન્ડ", clsAway: "ગેરહાજર", clsSpeed: "ઝડપ", clsStop: "રોકો", clsStart: "શરૂ કરો", clsSave: "સાચવો", clsLobby: "લોબી", abTranslators: "સત્તાવાર ક્લાયન્ટના અનુવાદકો", abCredSp0ck: "QML ક્લાયન્ટ માટે, જેના પર આ વેબ ક્લાયન્ટ આધારિત છે", abCredTracker:'pokerth-tracker ને, આંકડાના HUD, રેન્જ ગ્રિડ અને .pdb નિકાસની પ્રેરણા માટે',
     abCred1:'Wikimedia Commons: તેમના વિવિધ લોકપ્રિય અવતારો માટે',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: ખેલાડીઓના અવતારો/ચહેરાઓ માટે',
     abCred3:'ZeiZei: વિવિધ અવતારો માટે',

@@ -300,7 +300,7 @@ function applyAdvOpts() {
 }
 window.applyAdvOpts = applyAdvOpts;
 // « Classic » layout of the official 2.2.0 client (QmlClassicMode, by sp0ck).
-// Still being built: no entry in the options yet, ?classic=1 / ?classic=0 sets it.
+// First row of the interface options; ?classic=1 / ?classic=0 sets it as well.
 try {
   var _clsQ = /[?&]classic=([01])(?:&|$)/.exec(location.search);
   if (_clsQ) localStorage.setItem('pth_classic_mode', _clsQ[1]);
@@ -537,6 +537,12 @@ function openAdvancedOptions() {
   sync('adv-confirmsocial', 'confirm_social', true);   // confirmation avant inviter/ignorer (parité QML 2.1.4)
   sync('adv-chatclearlogin', 'chat_clear_login', true); // vider le chat lobby au login (parité QML 2.1.5)
   sync('adv-lobbytypechat', 'lobby_type_chat', true);   // lobby : la frappe hors champ va dans le chat (web)
+  // Layout Modern / Classic (QmlClassicMode): on a computer only, as in the official client.
+  try {
+    var _ly = document.getElementById('adv-layout-row');
+    if (_ly) _ly.style.display = window.matchMedia('(hover: hover) and (pointer: fine)').matches ? '' : 'none';
+    var _lys = document.getElementById('adv-layout'); if (_lys) _lys.value = _advGet('classic_mode', false) ? '1' : '0';
+  } catch (e) {}
   try { var _dm = document.getElementById('adv-darkmode'); if (_dm && window.getTheme) _dm.value = window.getTheme() || 'auto'; } catch (e) {}
   sync('adv-pingavatar', 'ping_avatar', true); // défaut QML : ShowPingStateInAvatar=1
   sync('adv-autoleave', 'auto_leave', false);
@@ -989,6 +995,7 @@ function _cfgCollectWebSettings(withNotes) {
   out.QmlReduceEffects          = B('reduce_fx', false);
   out.NetAutoLeaveGameAfterFinish = B('auto_leave', false);
   out.PauseBetweenHands         = B('pause_hands', false);
+  out.QmlClassicMode            = B('classic_mode', false);
   out.DontTranslateInternationalPokerStringsFromStyle = B('poker_en', true);  // case « ne pas traduire » (parité)
   out.DisableSplashScreenOnStartup = B('splash', true) ? 0 : 1;  // clé officielle inversée (1 = pas de splash)
   // Sons (catégories officielles)
@@ -1272,6 +1279,7 @@ function _cfgApplyImported(cfg) {
   setB('reduce_fx', 'QmlReduceEffects');
   setB('auto_leave', 'NetAutoLeaveGameAfterFinish');
   setB('pause_hands', 'PauseBetweenHands');
+  setB('classic_mode', 'QmlClassicMode');
   setB('poker_en', 'DontTranslateInternationalPokerStringsFromStyle');
   if (S.DisableSplashScreenOnStartup != null) setAdvOpt('splash', num('DisableSplashScreenOnStartup') === 0);  // inversée
   setB('snd_actions', 'PlayGameActions');
@@ -1915,6 +1923,7 @@ var PTH_CFG_ADV_KEYS = {
   no_hide_ignored: 'DontHideAvatarsOfIgnored', lobby_chat: 'UseLobbyChat',
   react_muted: 'DisableEmojiReactions', reduce_fx: 'QmlReduceEffects',
   auto_leave: 'NetAutoLeaveGameAfterFinish', pause_hands: 'PauseBetweenHands',
+  classic_mode: 'QmlClassicMode',
   poker_en: 'DontTranslateInternationalPokerStringsFromStyle',
   splash: 'DisableSplashScreenOnStartup',
   snd_actions: 'PlayGameActions', snd_deal: 'PlayDealCardsNotification',
@@ -12969,7 +12978,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.34'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.35'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

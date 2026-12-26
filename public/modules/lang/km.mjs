@@ -588,7 +588,7 @@ export const strings = {
     pvRightsH:'សិទ្ធិរបស់អ្នក និងទំនាក់ទំនង',
     pvRights:'ក្រោម GDPR អ្នកអាចស្នើសុំចូលប្រើ កែតម្រូវ ឬលុបទិន្នន័យទាក់ទងនឹងអ្នក (ឧទាហរណ៍ ការកំណត់ដែលបានធ្វើសមកាលកម្ម ឬធាតុតារាងចំណាត់ថ្នាក់)។ សូមទាក់ទងអ្នកគ្រប់គ្រង pokerth.net ដែលព័ត៌មានលម្អិតមាននៅលើទំព័រ Imprint របស់ pokerth.net៖',
     pvRightsGh:'សម្រាប់សំណួរអំពីកម្មវិធីវេបខ្លួនឯង អ្នកក៏អាចបើក issue នៅលើ GitHub បានដែរ៖',
-    abTranslators: "អ្នកបកប្រែកម្មវិធីផ្លូវការ", abCredSp0ck: "សម្រាប់កម្មវិធី QML ដែលកម្មវិធីវេបនេះផ្អែកលើ", abCredTracker:"សម្រាប់ pokerth-tracker ដែលបានបំផុសគំនិត HUD ស្ថិតិ ក្រឡាចត្រង្គជួរ និងការនាំចេញ .pdb",
+    clsLayout: "ប្លង់", clsModern: "ទំនើប", clsClassic: "បុរាណ", clsView: "មើល", clsSettings: "ការកំណត់", clsHands: "ដៃ", clsAway: "មិននៅ", clsSpeed: "ល្បឿន", clsStop: "ឈប់", clsStart: "ចាប់ផ្ដើម", clsSave: "រក្សាទុក", clsLobby: "ឡប់ប៊ី", abTranslators: "អ្នកបកប្រែកម្មវិធីផ្លូវការ", abCredSp0ck: "សម្រាប់កម្មវិធី QML ដែលកម្មវិធីវេបនេះផ្អែកលើ", abCredTracker:"សម្រាប់ pokerth-tracker ដែលបានបំផុសគំនិត HUD ស្ថិតិ ក្រឡាចត្រង្គជួរ និងការនាំចេញ .pdb",
     abCred1:'Wikimedia Commons៖ សម្រាប់រូបតំណាងពេញនិយមផ្សេងៗរបស់ពួកគេ',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro៖ សម្រាប់រូបតំណាង/មុខអ្នកលេង',
     abCred3:'ZeiZei៖ សម្រាប់រូបតំណាងផ្សេងៗ',

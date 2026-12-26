@@ -857,7 +857,7 @@ export const strings = {
     pvRightsH:'Oikeutesi ja yhteydenotto',
     pvRights:'GDPR:n nojalla voit pyytää pääsyä sinua koskeviin tietoihin, niiden oikaisua tai poistamista (esimerkiksi synkronoidut asetukset tai tulostaulun merkintä). Ota yhteyttä pokerth.netin ylläpitäjiin; heidän yhteystietonsa ovat pokerth.netin Imprint-sivulla:',
     pvRightsGh:'Itse verkkoasiakasta koskevissa kysymyksissä voit myös avata issuen GitHubissa:',
-    abTranslators: "Virallisen asiakasohjelman kääntäjät", abCredSp0ck: "QML-asiakasohjelmasta, johon tämä verkkoasiakas perustuu", abCredTracker:"pokerth-trackerista, joka inspiroi tilasto-HUD:ia, range-ruudukkoa ja .pdb-vientiä",
+    clsLayout: "Asettelu", clsModern: "Moderni", clsClassic: "Klassinen", clsView: "Näytä", clsSettings: "Asetukset", clsHands: "Kädet", clsAway: "Poissa", clsSpeed: "Nopeus", clsStop: "Pysäytä", clsStart: "Aloita", clsSave: "Tallenna", clsLobby: "Aula", abTranslators: "Virallisen asiakasohjelman kääntäjät", abCredSp0ck: "QML-asiakasohjelmasta, johon tämä verkkoasiakas perustuu", abCredTracker:"pokerth-trackerista, joka inspiroi tilasto-HUD:ia, range-ruudukkoa ja .pdb-vientiä",
     abCred1:"Wikimedia Commons: erilaisista suosituista avatareista",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: pelaajien avatareista/kasvoista",
     abCred3:"ZeiZei: erilaisista avatareista",

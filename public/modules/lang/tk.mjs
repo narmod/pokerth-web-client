@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Hukuklaryňyz we habarlaşmak',
     pvRights:'GDPR boýunça özüňize degişli maglumatlara girmegi, olary düzetmegi ýa-da pozmagy talap edip bilersiňiz (mysal üçin sinhronlanan sazlamalar ýa-da ýeňijiler sanawyndaky ýazgy). pokerth.net administratorlaryna ýüz tutuň, olaryň habarlaşmak maglumatlary pokerth.net-iň Imprint sahypasynda:',
     pvRightsGh:'Web müşderiniň özi barada soraglar üçin GitHub-da issue hem açyp bilersiňiz:',
-    abTranslators: "Resmi müşderi programmasynyň terjimeçileri", abCredSp0ck: "bu web müşderisiniň esaslanýan QML müşderisi üçin", abCredTracker:'pokerth-tracker üçin — statistika HUD-yna, diapazon gözenegine we .pdb eksportyna ylham beren',
+    clsLayout: "Ýerleşiş", clsModern: "Häzirki zaman", clsClassic: "Klassiki", clsView: "Görnüş", clsSettings: "Sazlamalar", clsHands: "Eller", clsAway: "Ýok", clsSpeed: "Tizlik", clsStop: "Dur", clsStart: "Başla", clsSave: "Ýatda sakla", clsLobby: "Lobbi", abTranslators: "Resmi müşderi programmasynyň terjimeçileri", abCredSp0ck: "bu web müşderisiniň esaslanýan QML müşderisi üçin", abCredTracker:'pokerth-tracker üçin — statistika HUD-yna, diapazon gözenegine we .pdb eksportyna ylham beren',
     abCred1:'Wikimedia Commons: dürli meşhur awatarlar üçin',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: oýunçylaryň awatarlary/ýüzleri üçin',
     abCred3:'ZeiZei: dürli awatarlar üçin',

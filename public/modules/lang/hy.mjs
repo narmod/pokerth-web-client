@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Ձեր իրավունքները և կապ',
     pvRights:'GDPR-ի համաձայն կարող եք պահանջել ձեզ վերաբերող տվյալների հասանելիություն, ուղղում կամ ջնջում (օրինակ՝ համաժամեցված կարգավորումներ կամ աղյուսակի գրառում)։ Խնդրում ենք կապվել pokerth.net ադմինիստրատորների հետ, որոնց տվյալները նշված են pokerth.net Imprint էջում՝',
     pvRightsGh:'Վեբ կլիենտի վերաբերյալ հարցերի համար կարող եք նաև issue բացել GitHub-ում՝',
-    abTranslators: "Պաշտոնական հաճախորդի թարգմանիչները", abCredSp0ck: "QML հաճախորդի համար, որի վրա հիմնված է այս վեբ հաճախորդը", abCredTracker:'pokerth-tracker-ի համար, որը ոգեշնչել է վիճակագրության HUD-ը, միջակայքի ցանցը և .pdb արտահանումը',
+    clsLayout: "Դասավորություն", clsModern: "Ժամանակակից", clsClassic: "Դասական", clsView: "Տեսք", clsSettings: "Կարգավորումներ", clsHands: "Ձեռքեր", clsAway: "Բացակա", clsSpeed: "Արագություն", clsStop: "Կանգ", clsStart: "Սկսել", clsSave: "Պահպանել", clsLobby: "Լոբբի", abTranslators: "Պաշտոնական հաճախորդի թարգմանիչները", abCredSp0ck: "QML հաճախորդի համար, որի վրա հիմնված է այս վեբ հաճախորդը", abCredTracker:'pokerth-tracker-ի համար, որը ոգեշնչել է վիճակագրության HUD-ը, միջակայքի ցանցը և .pdb արտահանումը',
     abCred1:'Wikimedia Commons՝ տարբեր հայտնի ավատարների համար',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro՝ խաղացողների ավատարների/դեմքերի համար',
     abCred3:'ZeiZei՝ տարբեր ավատարների համար',

@@ -1,0 +1,156 @@
+// ═══════════════════════════════════════════════════════════════════
+// classic/lobby.mjs — the "Classic" lobby (gamelobbydialog of the widget
+// client): sortable game table, the rest of the lobby placed and coloured as
+// there by classic-lobby.css.
+//
+// Port of dialogs/internet/LobbyDialog.qml (src/gui/qt6-qml/classic/) of the
+// official PokerTH client.
+// PokerTH — © the PokerTH project; Classic mode of the QML client by
+// Kai Philipp (sp0ck), https://github.com/pokerth/pokerth — AGPL-3.0.
+//
+// Players list, chat, game info, filters and buttons are the ones of the
+// modern lobby, with all their menus and rules. Only the cards of the games
+// give way to the table below, which follows every rendering of them.
+// ═══════════════════════════════════════════════════════════════════
+import { S } from '../game/state.mjs';
+import { _tableMatches, MODE_LABEL, GTYPE } from '../ui/lobby.mjs';
+import { sortGames, lobbyFont } from './geometry.mjs';
+
+const $ = (id) => document.getElementById(id);
+const tr = (k) => window.t(k);
+let box = null, obs = null, ro = null, raf = 0;
+let sort = { col: 0, asc: true };
+try { const m = /^([0-5])([01])$/.exec(localStorage.getItem('pth_classic_lobbysort') || ''); if (m) sort = { col: +m[1], asc: m[2] === '1' }; } catch (e) {}
+
+function node(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+function heads() {
+  const none = (s) => String(s).replace(/\s*[::]\s*$/, '');
+  return [none(tr('gsbGame')), tr('hlPlayers'), '', '', '', tr('gameTimeLabel')];
+}
+const titles = () => ['', '', tr('gameDetailsTooltip'), tr('infoTypeLabel'), tr('passwordLabel'), ''];
+
+function select(gid) {
+  if (S.gId) return;                         // seated: the info stays on my game
+  window.App.selectGame(gid);
+}
+function activate() {                        // double click, Enter: join or watch
+  const j = $('lobby-foot-join'), w = $('lobby-foot-spec');
+  if (j && j.style.display !== 'none') window.App.joinSelectedGame();
+  else if (w && w.style.display !== 'none') window.App.spectateSelectedGame();
+}
+
+function render() {
+  raf = 0;
+  if (!box) return;
+  const keep = box.scrollTop, focus = box.contains(document.activeElement);
+  const list = Object.keys(S.games).map((id) => Object.assign({ id: +id }, S.games[id]))
+    .filter((g) => (S.gId && g.id === S.gId) || _tableMatches(g, S._tableFilter));
+  sortGames(list, sort.col, sort.asc);
+  const t = node('table'); t.setAttribute('role', 'grid'); t.setAttribute('aria-label', tr('tableCount'));
+  const hr = node('tr'), tt = titles();
+  heads().forEach((h, i) => {
+    const th = node('th', 'c' + i), b = node('button', '', h || '\u00a0'); b.type = 'button'; b.title = tt[i]; if (!h) b.setAttribute('aria-label', tt[i]);
+    if (sort.col === i) { b.dataset.dir = sort.asc ? 'a' : 'd'; th.setAttribute('aria-sort', sort.asc ? 'ascending' : 'descending'); }
+    b.onclick = () => {
+      sort = sort.col === i ? { col: i, asc: !sort.asc } : { col: i, asc: true };
+      try { localStorage.setItem('pth_classic_lobbysort', sort.col + (sort.asc ? '1' : '0')); } catch (e) {}
+      draw();
+    };
+    th.appendChild(b); hr.appendChild(th);
+  });
+  const th = node('thead'); th.appendChild(hr); t.appendChild(th);
+  const tb = node('tbody'); t.appendChild(tb);
+  for (const g of list) {
+    const r = node('tr'); r.dataset.gid = g.id;
+    if (S.gId && g.id === S.gId) r.className = 'mine';
+    if (g.id === S._selectedGame) { r.classList.add('sel'); r.setAttribute('aria-selected', 'true'); }
+    const type = node('td', 'c3'), ic = node('i', 'gt gt' + (g.type || 1)); ic.title = GTYPE(g.type) || ''; type.appendChild(ic);
+    const pw = node('td', 'c4', g.priv ? '🔒' : ''); if (g.priv) pw.title = tr('piPrivate');
+    const name = node('td', 'c0', g.name); name.title = g.name;
+    r.append(name, node('td', 'c1', g.players + '/' + (g.maxPlayers || 10)), node('td', 'c2', MODE_LABEL(g.mode)), type, pw,
+      node('td', 'c5', (g.timeout || 0) + 's/' + (g.delay || 0) + 's'));
+    tb.appendChild(r);
+  }
+  box.replaceChildren(t);
+  if (!list.length) box.appendChild(node('p', 'none', tr(!S.loaded ? 'loadingTables' : Object.keys(S.games).length ? 'noTablesForFilter' : 'noTablesAvailable')));
+  box.scrollTop = keep; if (focus) box.focus({ preventScroll: true });
+}
+function draw() { if (!raf) raf = requestAnimationFrame(render); }
+
+// ── Menus of the right button (showNickListContextMenu, showGameListContextMenu)
+let menu = null;
+function closeMenu() { if (menu) { menu.remove(); menu = null; } }
+function openMenu(x, y, items) {
+  closeMenu();
+  if (!items.length) return;
+  menu = node('div'); menu.id = 'cls-lmenu'; menu.setAttribute('role', 'menu');
+  for (const [label, fn] of items) { const b = node('button', '', label); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.onclick = () => { closeMenu(); fn(); }; menu.appendChild(b); }
+  document.body.appendChild(menu);
+  const r = menu.getBoundingClientRect();
+  menu.style.left = Math.max(4, Math.min(x, innerWidth - r.width - 4)) + 'px'; menu.style.top = Math.max(4, Math.min(y, innerHeight - r.height - 4)) + 'px';
+  menu.firstChild.focus({ preventScroll: true });
+}
+function onDown(e) { if (menu && !menu.contains(e.target)) closeMenu(); }
+function onKey(e) {
+  if (!menu) return;
+  const all = [...menu.children], i = all.indexOf(document.activeElement);
+  if (e.key === 'Escape') closeMenu(); else if (e.key === 'ArrowDown') all[(i + 1) % all.length].focus(); else if (e.key === 'ArrowUp') all[(i + all.length - 1) % all.length].focus(); else return;
+  e.preventDefault(); e.stopPropagation();
+}
+// The entries are the buttons of the row: same rights, same confirmations.
+function onPlayer(e) {
+  const r = e.target.closest('.pl-row'); if (!r) return;
+  e.preventDefault();
+  const n = r.querySelector('.pl-name-link'), items = n ? [[n.textContent.trim(), () => n.click()]] : [];
+  r.querySelectorAll('button.pl-act').forEach((b) => { if (b.title && !b.disabled) items.push([b.title, () => b.click()]); });
+  openMenu(e.clientX, e.clientY, items);
+}
+function onGame(e) {
+  const r = e.target.closest('tr[data-gid]'); if (!r) return;
+  e.preventDefault();
+  const gid = +r.dataset.gid;
+  if (window._amMyPlayerGuest && window._amMyPlayerGuest()) return;      // guests may not report
+  openMenu(e.clientX, e.clientY, [[tr('reportGameTitle'), () => window.App.reportGameName(gid)]]);
+}
+
+function size() { const l = $('s-lobby'); if (l && l.clientWidth) l.style.setProperty('--cls-px', lobbyFont(l.clientWidth, l.clientHeight) + 'px'); }
+
+function css() {
+  if ($('cls-lobby-css')) return;
+  const l = document.createElement('link'); l.id = 'cls-lobby-css'; l.rel = 'stylesheet'; l.href = '/classic/classic-lobby.css'; document.head.appendChild(l);
+}
+
+export function lobbyOn() {
+  if (box) return;
+  css();
+  document.documentElement.setAttribute('data-cls-lobby', '1');
+  box = node('div'); box.id = 'cls-games'; box.tabIndex = 0;
+  const g = $('g-list'); g.parentNode.insertBefore(box, g);
+  box.addEventListener('click', (e) => { const r = e.target.closest('tr[data-gid]'); if (r) select(+r.dataset.gid); });
+  box.addEventListener('dblclick', (e) => { if (e.target.closest('tr[data-gid]')) activate(); });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target === box) { e.preventDefault(); activate(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault(); e.stopPropagation();
+    const ids = [...box.querySelectorAll('tr[data-gid]')].map((r) => +r.dataset.gid); if (!ids.length) return;
+    const i = ids.indexOf(S._selectedGame), n = e.key === 'ArrowDown' ? Math.min(ids.length - 1, i + 1) : Math.max(0, i < 0 ? 0 : i - 1);
+    select(ids[n]);
+    requestAnimationFrame(() => { const r = box && box.querySelector('tr.sel'); if (r) r.scrollIntoView({ block: 'nearest' }); });
+  });
+  box.addEventListener('contextmenu', onGame); $('players-list-body').addEventListener('contextmenu', onPlayer);
+  document.addEventListener('pointerdown', onDown, true); document.addEventListener('keydown', onKey, true);
+  obs = new MutationObserver(draw); obs.observe(g, { childList: true });
+  ro = new ResizeObserver(size); ro.observe($('s-lobby'));
+  document.addEventListener('pth:langchange', draw);
+  size(); render();
+}
+export function lobbyOff() {
+  if (!box) return;
+  obs.disconnect(); ro.disconnect(); document.removeEventListener('pth:langchange', draw);
+  $('players-list-body').removeEventListener('contextmenu', onPlayer); closeMenu();
+  document.removeEventListener('pointerdown', onDown, true); document.removeEventListener('keydown', onKey, true);
+  box.remove(); box = null;
+  document.documentElement.removeAttribute('data-cls-lobby');
+  $('s-lobby').style.removeProperty('--cls-px');
+}

@@ -589,7 +589,7 @@ export const strings = {
     pvRightsH:'আপনার অধিকার ও যোগাযোগ',
     pvRights:'GDPR অনুযায়ী আপনি আপনার সম্পর্কিত ডেটা (যেমন সিঙ্ক করা সেটিংস বা লিডারবোর্ডের এন্ট্রি) দেখার, সংশোধনের বা মুছে ফেলার অনুরোধ করতে পারেন। অনুগ্রহ করে pokerth.net-এর প্রশাসকদের সঙ্গে যোগাযোগ করুন; তাঁদের যোগাযোগের তথ্য pokerth.net-এর Imprint পৃষ্ঠায় আছে:',
     pvRightsGh:'ওয়েব ক্লায়েন্ট সম্পর্কে প্রশ্নের জন্য GitHub-এ issue-ও খুলতে পারেন:',
-    abTranslators: "অফিসিয়াল ক্লায়েন্টের অনুবাদকবৃন্দ", abCredSp0ck: "QML ক্লায়েন্টের জন্য, যার উপর ভিত্তি করে এই ওয়েব ক্লায়েন্ট তৈরি", abCredTracker:"pokerth-tracker-এর জন্য, যা পরিসংখ্যান HUD, রেঞ্জ গ্রিড ও .pdb এক্সপোর্টের অনুপ্রেরণা",
+    clsLayout: "বিন্যাস", clsModern: "আধুনিক", clsClassic: "ক্লাসিক", clsView: "দৃশ্য", clsSettings: "সেটিংস", clsHands: "হ্যান্ড", clsAway: "অনুপস্থিত", clsSpeed: "গতি", clsStop: "থামান", clsStart: "শুরু", clsSave: "সংরক্ষণ", clsLobby: "লবি", abTranslators: "অফিসিয়াল ক্লায়েন্টের অনুবাদকবৃন্দ", abCredSp0ck: "QML ক্লায়েন্টের জন্য, যার উপর ভিত্তি করে এই ওয়েব ক্লায়েন্ট তৈরি", abCredTracker:"pokerth-tracker-এর জন্য, যা পরিসংখ্যান HUD, রেঞ্জ গ্রিড ও .pdb এক্সপোর্টের অনুপ্রেরণা",
     abCred1:'Wikimedia Commons: তাদের বিভিন্ন জনপ্রিয় অবতারের জন্য',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: খেলোয়াড়ের অবতার/মুখের জন্য',
     abCred3:'ZeiZei: বিভিন্ন অবতারের জন্য',

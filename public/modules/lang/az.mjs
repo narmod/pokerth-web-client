@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Hüquqlarınız və əlaqə',
     pvRights:'GDPR-a əsasən sizə aid məlumatlara (məsələn, sinxronlaşdırılmış parametrlər və ya reytinq cədvəlindəki qeyd) çıxış, onların düzəldilməsi və ya silinməsini tələb edə bilərsiniz. Zəhmət olmasa əlaqə məlumatları pokerth.net Imprint səhifəsində olan pokerth.net adminləri ilə əlaqə saxlayın:',
     pvRightsGh:'Veb klientin özü ilə bağlı suallar üçün GitHub-da issue da aça bilərsiniz:',
-    abTranslators: "Rəsmi klientin tərcüməçiləri", abCredSp0ck: "bu veb müştərinin əsaslandığı QML müştərisi üçün", abCredTracker:'statistika HUD-u, diapazon şəbəkəsi və .pdb ixracına ilham verən pokerth-tracker üçün',
+    clsLayout: "Düzən", clsModern: "Müasir", clsClassic: "Klassik", clsView: "Görünüş", clsSettings: "Parametrlər", clsHands: "Əllər", clsAway: "Uzaqda", clsSpeed: "Sürət", clsStop: "Dayandır", clsStart: "Başlat", clsSave: "Yadda saxla", clsLobby: "Lobbi", abTranslators: "Rəsmi klientin tərcüməçiləri", abCredSp0ck: "bu veb müştərinin əsaslandığı QML müştərisi üçün", abCredTracker:'statistika HUD-u, diapazon şəbəkəsi və .pdb ixracına ilham verən pokerth-tracker üçün',
     abCred1:'Wikimedia Commons: müxtəlif məşhur avatarları üçün',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: oyunçu avatarları/üzləri üçün',
     abCred3:'ZeiZei: müxtəlif avatarlar üçün',

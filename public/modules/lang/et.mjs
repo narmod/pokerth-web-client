@@ -581,7 +581,7 @@ export const strings = {
     pvRightsH:'Sinu õigused ja kontakt',
     pvRights:'Isikuandmete kaitse üldmääruse (GDPR) alusel võid taotleda juurdepääsu sind puudutavatele andmetele, nende parandamist või kustutamist (näiteks sünkroonitud seaded või edetabeli kirje). Palun võta ühendust pokerth.net administraatoritega, kelle andmed on pokerth.net impressumi lehel:',
     pvRightsGh:'Veebikliendi enda kohta tekkivate küsimuste korral võid avada ka GitHubis probleemiteate:',
-    abTranslators: "Ametliku kliendi tõlkijad", abCredSp0ck: "QML-kliendi eest, millel see veebiklient põhineb", abCredTracker:"pokerth-trackeri eest, mis inspireeris statistika HUD-i, vahemikutabelit ja .pdb eksporti",
+    clsLayout: "Paigutus", clsModern: "Moodne", clsClassic: "Klassikaline", clsView: "Vaade", clsSettings: "Seaded", clsHands: "Käed", clsAway: "Eemal", clsSpeed: "Kiirus", clsStop: "Peata", clsStart: "Alusta", clsSave: "Salvesta", clsLobby: "Fuajee", abTranslators: "Ametliku kliendi tõlkijad", abCredSp0ck: "QML-kliendi eest, millel see veebiklient põhineb", abCredTracker:"pokerth-trackeri eest, mis inspireeris statistika HUD-i, vahemikutabelit ja .pdb eksporti",
     abCred1:'Wikimedia Commons: nende mitmesuguste populaarsete avataride eest',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: mängijate avataride/nägude eest',
     abCred3:'ZeiZei: mitmesuguste avataride eest',

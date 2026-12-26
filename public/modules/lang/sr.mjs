@@ -858,7 +858,7 @@ export const strings = {
     pvRightsH:'Ваша права и контакт',
     pvRights:'Према GDPR-у можете затражити приступ подацима који се односе на вас, њихову исправку или брисање (на пример синхронизована подешавања или унос на ранг листи). Обратите се администраторима pokerth.net, чији се подаци за контакт налазе на страници Imprint сајта pokerth.net:',
     pvRightsGh:'За питања о самом веб клијенту можете отворити и issue на GitHub-у:',
-    abTranslators: "Преводиоци званичног клијента", abCredSp0ck: "за QML клијент, на коме се заснива овај веб клијент", abCredTracker:"за pokerth-tracker, који је инспирисао статистички HUD, мрежу распона и .pdb извоз",
+    clsLayout: "Распоред", clsModern: "Модерни", clsClassic: "Класични", clsView: "Приказ", clsSettings: "Подешавања", clsHands: "Руке", clsAway: "Одсутан", clsSpeed: "Брзина", clsStop: "Стоп", clsStart: "Старт", clsSave: "Сачувај", clsLobby: "Лоби", abTranslators: "Преводиоци званичног клијента", abCredSp0ck: "за QML клијент, на коме се заснива овај веб клијент", abCredTracker:"за pokerth-tracker, који је инспирисао статистички HUD, мрежу распона и .pdb извоз",
     abCred1:"Wikimedia Commons: за њихове разне популарне аватаре",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: за аватаре/лица играча",
     abCred3:"ZeiZei: за разне аватаре",

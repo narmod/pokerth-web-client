@@ -858,7 +858,7 @@ export const strings = {
     pvRightsH:'Τα δικαιώματά σας και επικοινωνία',
     pvRights:'Σύμφωνα με τον ΓΚΠΔ μπορείτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των δεδομένων που σας αφορούν (για παράδειγμα συγχρονισμένες ρυθμίσεις ή μια εγγραφή στην κατάταξη). Επικοινωνήστε με τους διαχειριστές του pokerth.net, τα στοιχεία των οποίων βρίσκονται στη σελίδα Imprint του pokerth.net:',
     pvRightsGh:'Για ερωτήσεις σχετικά με το ίδιο το πρόγραμμα web, μπορείτε επίσης να ανοίξετε ένα issue στο GitHub:',
-    abTranslators: "Μεταφραστές του επίσημου προγράμματος", abCredSp0ck: "για τον πελάτη QML, στον οποίο βασίζεται αυτός ο πελάτης ιστού", abCredTracker:"για το pokerth-tracker, που ενέπνευσε το HUD στατιστικών, το πλέγμα range και την εξαγωγή .pdb",
+    clsLayout: "Διάταξη", clsModern: "Μοντέρνα", clsClassic: "Κλασική", clsView: "Προβολή", clsSettings: "Ρυθμίσεις", clsHands: "Χέρια", clsAway: "Απουσία", clsSpeed: "Ταχύτητα", clsStop: "Στοπ", clsStart: "Έναρξη", clsSave: "Αποθήκευση", clsLobby: "Λόμπι", abTranslators: "Μεταφραστές του επίσημου προγράμματος", abCredSp0ck: "για τον πελάτη QML, στον οποίο βασίζεται αυτός ο πελάτης ιστού", abCredTracker:"για το pokerth-tracker, που ενέπνευσε το HUD στατιστικών, το πλέγμα range και την εξαγωγή .pdb",
     abCred1:"Wikimedia Commons: για τα διάφορα δημοφιλή avatar τους",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: για τα avatar/πρόσωπα των παικτών",
     abCred3:"ZeiZei: για διάφορα avatar",

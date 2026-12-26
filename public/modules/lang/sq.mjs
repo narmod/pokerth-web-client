@@ -590,7 +590,7 @@ export const strings = {
     pvRightsH:'Të drejtat e tua dhe kontakti',
     pvRights:'Sipas GDPR-së, mund të kërkosh akses në, korrigjim të, ose fshirje të të dhënave që të përkasin (për shembull, cilësime të sinkronizuara ose një hyrje në renditje). Të lutemi, kontakto administratorët e pokerth.net, të dhënat e të cilëve gjenden në faqen Impressum të pokerth.net:',
     pvRightsGh:'Për pyetje rreth vetë klientit web, mund të hapësh gjithashtu një çështje (issue) në GitHub:',
-    abTranslators: "Përkthyesit e klientit zyrtar", abCredSp0ck: "për klientin QML, mbi të cilin bazohet ky klient web", abCredTracker:"për pokerth-tracker, i cili frymëzoi HUD-in e statistikave, rrjetën e diapazoneve dhe eksportin .pdb",
+    clsLayout: "Paraqitja", clsModern: "Moderne", clsClassic: "Klasike", clsView: "Pamja", clsSettings: "Cilësimet", clsHands: "Duart", clsAway: "Larguar", clsSpeed: "Shpejtësia", clsStop: "Ndalo", clsStart: "Nis", clsSave: "Ruaj", clsLobby: "Salla", abTranslators: "Përkthyesit e klientit zyrtar", abCredSp0ck: "për klientin QML, mbi të cilin bazohet ky klient web", abCredTracker:"për pokerth-tracker, i cili frymëzoi HUD-in e statistikave, rrjetën e diapazoneve dhe eksportin .pdb",
     abCred1:'Wikimedia Commons: për avatarë të ndryshëm të njohur',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: për avatarët/fytyrat e lojtarëve',
     abCred3:'ZeiZei: për avatarë të ndryshëm',

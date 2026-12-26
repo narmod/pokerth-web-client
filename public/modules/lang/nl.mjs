@@ -861,7 +861,7 @@ export const strings = {
     pvRightsH:'Je rechten en contact',
     pvRights:'Op grond van de AVG kun je inzage, correctie of verwijdering vragen van gegevens over jou (bijvoorbeeld gesynchroniseerde instellingen of een vermelding in de ranglijst). Neem contact op met de beheerders van pokerth.net; hun gegevens staan op de Imprint-pagina van pokerth.net:',
     pvRightsGh:'Voor vragen over de webclient zelf kun je ook een issue openen op GitHub:',
-    abTranslators: "Vertalers van de officiële client", abCredSp0ck: "voor de QML-client, waarop deze webclient is gebaseerd", abCredTracker:"voor pokerth-tracker, die de stats-HUD, het range-raster en de .pdb-export inspireerde",
+    clsLayout: "Indeling", clsModern: "Modern", clsClassic: "Klassiek", clsView: "Beeld", clsSettings: "Instellingen", clsHands: "Handen", clsAway: "Afwezig", clsSpeed: "Snelheid", clsStop: "Stop", clsStart: "Start", clsSave: "Opslaan", clsLobby: "Lobby", abTranslators: "Vertalers van de officiële client", abCredSp0ck: "voor de QML-client, waarop deze webclient is gebaseerd", abCredTracker:"voor pokerth-tracker, die de stats-HUD, het range-raster en de .pdb-export inspireerde",
     abCred1:"Wikimedia Commons: voor hun diverse populaire avatars",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: voor de spelersavatars/-gezichten",
     abCred3:"ZeiZei: voor diverse avatars",

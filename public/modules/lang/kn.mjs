@@ -588,7 +588,7 @@ export const strings = {
     pvRightsH:'ನಿಮ್ಮ ಹಕ್ಕುಗಳು ಮತ್ತು ಸಂಪರ್ಕ',
     pvRights:'GDPR ಅಡಿಯಲ್ಲಿ ನಿಮಗೆ ಸಂಬಂಧಿಸಿದ ಡೇಟಾವನ್ನು (ಉದಾಹರಣೆಗೆ ಸಿಂಕ್ ಆದ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಅಥವಾ ಲೀಡರ್‌ಬೋರ್ಡ್ ಎಂಟ್ರಿ) ನೋಡಲು, ಸರಿಪಡಿಸಲು ಅಥವಾ ಅಳಿಸಲು ನೀವು ಕೇಳಬಹುದು. ದಯವಿಟ್ಟು pokerth.net ನಿರ್ವಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸಿ, ಅವರ ವಿವರಗಳು pokerth.net Imprint ಪುಟದಲ್ಲಿವೆ:',
     pvRightsGh:'ವೆಬ್ ಕ್ಲೈಂಟ್ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ, ನೀವು GitHub ನಲ್ಲಿ issue ತೆರೆಯಬಹುದು:',
-    abTranslators: "ಅಧಿಕೃತ ಕ್ಲೈಂಟ್‌ನ ಅನುವಾದಕರು", abCredSp0ck: "QML ಕ್ಲೈಂಟ್‌ಗಾಗಿ, ಈ ವೆಬ್ ಕ್ಲೈಂಟ್ ಅದನ್ನು ಆಧರಿಸಿದೆ", abCredTracker:'pokerth-tracker ಗೆ, ಅಂಕಿಅಂಶಗಳ HUD, ರೇಂಜ್ ಗ್ರಿಡ್ ಮತ್ತು .pdb ರಫ್ತಿಗೆ ಸ್ಫೂರ್ತಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ',
+    clsLayout: "ವಿನ್ಯಾಸ", clsModern: "ಆಧುನಿಕ", clsClassic: "ಕ್ಲಾಸಿಕ್", clsView: "ನೋಟ", clsSettings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", clsHands: "ಹ್ಯಾಂಡ್‌ಗಳು", clsAway: "ಗೈರು", clsSpeed: "ವೇಗ", clsStop: "ನಿಲ್ಲಿಸಿ", clsStart: "ಪ್ರಾರಂಭಿಸಿ", clsSave: "ಉಳಿಸಿ", clsLobby: "ಲಾಬಿ", abTranslators: "ಅಧಿಕೃತ ಕ್ಲೈಂಟ್‌ನ ಅನುವಾದಕರು", abCredSp0ck: "QML ಕ್ಲೈಂಟ್‌ಗಾಗಿ, ಈ ವೆಬ್ ಕ್ಲೈಂಟ್ ಅದನ್ನು ಆಧರಿಸಿದೆ", abCredTracker:'pokerth-tracker ಗೆ, ಅಂಕಿಅಂಶಗಳ HUD, ರೇಂಜ್ ಗ್ರಿಡ್ ಮತ್ತು .pdb ರಫ್ತಿಗೆ ಸ್ಫೂರ್ತಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ',
     abCred1:'Wikimedia Commons: ಅವರ ವಿವಿಧ ಜನಪ್ರಿಯ ಅವತಾರ್‌ಗಳಿಗಾಗಿ',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: ಆಟಗಾರರ ಅವತಾರ್‌ಗಳು/ಮುಖಗಳಿಗಾಗಿ',
     abCred3:'ZeiZei: ವಿವಿಧ ಅವತಾರ್‌ಗಳಿಗಾಗಿ',

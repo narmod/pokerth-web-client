@@ -589,7 +589,7 @@ export const strings = {
     pvRightsH:'Haki zako na mawasiliano',
     pvRights:'Chini ya GDPR unaweza kuomba kupata, kurekebisha au kufuta data zinazokuhusu (kwa mfano mipangilio iliyosawazishwa au ingizo kwenye ubao wa viongozi). Tafadhali wasiliana na wasimamizi wa pokerth.net; maelezo yao ya mawasiliano yako kwenye ukurasa wa Imprint wa pokerth.net:',
     pvRightsGh:'Kwa maswali kuhusu programu ya wavuti yenyewe, unaweza pia kufungua issue kwenye GitHub:',
-    abTranslators: "Watafsiri wa programu rasmi", abCredSp0ck: "kwa programu ya QML, ambayo programu hii ya wavuti imejengwa juu yake", abCredTracker:"kwa pokerth-tracker, iliyoongoza HUD ya takwimu, gridi ya wigo na uhamishaji wa .pdb",
+    clsLayout: "Mpangilio", clsModern: "Kisasa", clsClassic: "Kikawaida", clsView: "Mwonekano", clsSettings: "Mipangilio", clsHands: "Mikono", clsAway: "Hayupo", clsSpeed: "Kasi", clsStop: "Simamisha", clsStart: "Anza", clsSave: "Hifadhi", clsLobby: "Ukumbi", abTranslators: "Watafsiri wa programu rasmi", abCredSp0ck: "kwa programu ya QML, ambayo programu hii ya wavuti imejengwa juu yake", abCredTracker:"kwa pokerth-tracker, iliyoongoza HUD ya takwimu, gridi ya wigo na uhamishaji wa .pdb",
     abCred1:'Wikimedia Commons: kwa avatari zao mbalimbali maarufu',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: kwa avatari/nyuso za wachezaji',
     abCred3:'ZeiZei: kwa avatari mbalimbali',

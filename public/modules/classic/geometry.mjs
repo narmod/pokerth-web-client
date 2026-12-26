@@ -92,3 +92,14 @@ export function bestFive(cards, strength) {
     }
   return best;
 }
+
+// ── Lobby (LobbyDialog.qml) ────────────────────────────────────────────────
+// Columns: name, players, state, type, password, time.
+const KEYS = [(g) => String(g.name || '').toLowerCase(), (g) => (g.players | 0) * 1000 + (g.maxPlayers | 0), (g) => (g.mode === 2 ? 1 : 0),
+              (g) => g.type | 0, (g) => (g.priv ? 1 : 0), (g) => g.timeout | 0];
+export function sortGames(list, col, asc) {
+  const k = KEYS[col] || KEYS[0];
+  return list.sort((a, b) => { const x = k(a), y = k(b), r = x < y ? -1 : x > y ? 1 : 0; return asc ? r : -r; });
+}
+// The font grows with the window: 13 px at 875 × 570, 20 px at most.
+export const lobbyFont = (w, h) => Math.max(13, Math.min(20, Math.round(13 * Math.sqrt(Math.min(w / 875, h / 570)))));

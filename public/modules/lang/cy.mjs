@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Eich hawliau a chysylltu',
     pvRights:'Dan y GDPR gallwch ofyn am gael gweld, cywiro neu ddileu data amdanoch chi (er enghraifft gosodiadau wedi\'u cysoni neu gofnod ar y bwrdd arweinwyr). Cysylltwch â gweinyddwyr pokerth.net, y mae eu manylion ar dudalen Imprint pokerth.net:',
     pvRightsGh:'Ar gyfer cwestiynau am y cleient gwe ei hun, gallwch hefyd agor issue ar GitHub:',
-    abTranslators: "Cyfieithwyr y cleient swyddogol", abCredSp0ck: "am y cleient QML, y mae'r cleient gwe hwn wedi'i seilio arno", abCredTracker:'am pokerth-tracker, a ysbrydolodd yr HUD ystadegau, y grid ystod ac allforio .pdb',
+    clsLayout: "Cynllun", clsModern: "Modern", clsClassic: "Clasurol", clsView: "Golwg", clsSettings: "Gosodiadau", clsHands: "Dwylo", clsAway: "I ffwrdd", clsSpeed: "Cyflymder", clsStop: "Stopio", clsStart: "Dechrau", clsSave: "Cadw", clsLobby: "Lobi", abTranslators: "Cyfieithwyr y cleient swyddogol", abCredSp0ck: "am y cleient QML, y mae'r cleient gwe hwn wedi'i seilio arno", abCredTracker:'am pokerth-tracker, a ysbrydolodd yr HUD ystadegau, y grid ystod ac allforio .pdb',
     abCred1:'Wikimedia Commons: am amrywiol afatarau enwog',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: am afatarau/wynebau\'r chwaraewyr',
     abCred3:'ZeiZei: am amrywiol afatarau',

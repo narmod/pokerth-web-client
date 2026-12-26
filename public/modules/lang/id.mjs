@@ -589,7 +589,7 @@ export const strings = {
     pvRightsH:'Hak Anda dan kontak',
     pvRights:'Berdasarkan GDPR, Anda dapat meminta akses, perbaikan, atau penghapusan data tentang Anda (misalnya pengaturan yang disinkronkan atau entri papan peringkat). Silakan hubungi admin pokerth.net; detail kontaknya ada di halaman Imprint pokerth.net:',
     pvRightsGh:'Untuk pertanyaan tentang klien web itu sendiri, Anda juga dapat membuka issue di GitHub:',
-    abTranslators: "Penerjemah klien resmi", abCredSp0ck: "untuk klien QML, yang menjadi dasar klien web ini", abCredTracker:"untuk pokerth-tracker, yang menginspirasi HUD statistik, kisi range dan ekspor .pdb",
+    clsLayout: "Tata letak", clsModern: "Modern", clsClassic: "Klasik", clsView: "Tampilan", clsSettings: "Pengaturan", clsHands: "Kombinasi", clsAway: "Pergi", clsSpeed: "Kecepatan", clsStop: "Berhenti", clsStart: "Mulai", clsSave: "Simpan", clsLobby: "Lobi", abTranslators: "Penerjemah klien resmi", abCredSp0ck: "untuk klien QML, yang menjadi dasar klien web ini", abCredTracker:"untuk pokerth-tracker, yang menginspirasi HUD statistik, kisi range dan ekspor .pdb",
     abCred1:'Wikimedia Commons: untuk berbagai avatar populernya',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: untuk avatar/wajah pemain',
     abCred3:'ZeiZei: untuk berbagai avatar',

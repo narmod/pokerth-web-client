@@ -865,7 +865,7 @@ export const strings = {
     pvRightsH:'Deine Rechte und Kontakt',
     pvRights:'Nach der DSGVO kannst du Auskunft, Berichtigung oder Löschung der dich betreffenden Daten verlangen (zum Beispiel synchronisierte Einstellungen oder einen Ranglisteneintrag). Wende dich bitte an die Administratoren von pokerth.net, deren Kontaktdaten im Impressum von pokerth.net stehen:',
     pvRightsGh:'Für Fragen zum Web-Client selbst kannst du auch ein Issue auf GitHub eröffnen:',
-    abTranslators: "Übersetzer des offiziellen Clients", abCredSp0ck: "für den QML-Client, auf dem dieser Web-Client basiert", abCredTracker:"für pokerth-tracker, der das Stats-HUD, das Range-Raster und den .pdb-Export inspiriert hat",
+    clsLayout: "Layout", clsModern: "Modern", clsClassic: "Klassisch", clsView: "Ansicht", clsSettings: "Einstellungen", clsHands: "Blätter", clsAway: "Abwesend", clsSpeed: "Tempo", clsStop: "Stop", clsStart: "Start", clsSave: "Speichern", clsLobby: "Lobby", abTranslators: "Übersetzer des offiziellen Clients", abCredSp0ck: "für den QML-Client, auf dem dieser Web-Client basiert", abCredTracker:"für pokerth-tracker, der das Stats-HUD, das Range-Raster und den .pdb-Export inspiriert hat",
     abCred1:"Wikimedia Commons: für ihre verschiedenen populären Avatare",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: für die Spieler-Avatare/Gesichter",
     abCred3:"ZeiZei: für diverse Avatare",

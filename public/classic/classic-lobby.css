@@ -1,0 +1,94 @@
+/* ═══════════════════════════════════════════════════════════════════
+   classic-lobby.css — the "Classic" lobby (modules/classic/lobby.mjs).
+   Port of LobbyDialog.qml (src/gui/qt6-qml/classic/) of the official client:
+   PokerTH — © the PokerTH project; Classic mode of the QML client by
+   Kai Philipp (sp0ck), https://github.com/pokerth/pokerth — AGPL-3.0.
+   Colours: the Qt Fusion palettes, light and dark. --cls-px: font size.
+   ═══════════════════════════════════════════════════════════════════ */
+html[data-cls-lobby] #s-lobby {
+  --w: #323232; --base: #242424; --tx: #fff; --tx2: #c8c8c8; --line: #1b1b1b; --line2: #505050; --b1: #434343; --b2: #383838; --hl: #308cc6; --hltx: #fff; --lnk: #6cb4f0; --mine: rgba(0,170,0,.42);
+  --bg: var(--w); --panel: var(--w); --panel2: var(--w); --field-bg: var(--base); --chatlog-bg: var(--base); --text: var(--tx); --text-hi: var(--tx); --text-dim: var(--tx2); --border: var(--line2); --border-hi: var(--line2);
+  --gold: var(--lnk); --gold-dim: var(--tx2); --box-accent: var(--lnk); --interface-scale: 1; --r-md: 3px; --r-lg: 3px;
+  background: var(--w) !important; color: var(--tx); font-family: 'Nimbus Sans L', Helvetica, Arial, 'Liberation Sans', sans-serif; font-size: var(--cls-px, 13px); letter-spacing: normal; }
+html[data-cls-lobby][data-theme="pokerth-light"] #s-lobby {
+  --w: #efefef; --base: #fff; --tx: #000; --tx2: #444; --line: #a8a8a8; --line2: #b9b9b9; --b1: #fcfcfc; --b2: #ececec; --lnk: #0b57c4; --mine: rgba(0,200,0,.4); }
+html[data-cls-lobby] #s-lobby :is(button, input, select, textarea) { font-family: inherit; letter-spacing: normal; text-transform: none; }
+
+/* placement: players | games, buttons, chat | info, counters below */
+html[data-cls-lobby] #s-lobby .lobby-body { display: grid !important; padding: 5px !important; gap: 5px 7px; background: var(--w) !important; min-height: 0; overflow: hidden;
+  grid-template: "search filter info" calc(var(--cls-px) + 11px) "players games info" minmax(0, 248fr) "players foot info" calc(var(--cls-px) + 13px) "players chat info" minmax(0, 230fr) "stats stats stats" auto / minmax(165px, calc(var(--cls-px) * 15)) minmax(0, 1fr) minmax(250px, calc(var(--cls-px) * 20.7)); }
+html[data-cls-lobby] #s-lobby :is(.lobby-topbar, .lobby-grid) { display: contents !important; }
+html[data-cls-lobby] #s-lobby :is(.lob-h, .games-hdr, #g-list, .lfb-name) { display: none !important; }
+html[data-cls-lobby] #s-lobby .players-search { grid-area: search; } html[data-cls-lobby] #s-lobby #g-filter-bar { grid-area: filter; }
+html[data-cls-lobby] #s-lobby .games-col { grid-area: games; } html[data-cls-lobby] #s-lobby #lobby-gameinfo { grid-area: info; }
+html[data-cls-lobby] #s-lobby #players-panel { grid-area: players; } html[data-cls-lobby] #s-lobby #lobby-chat-panel { grid-area: chat; }
+html[data-cls-lobby] #s-lobby .lobby-footbar { grid-area: foot; } html[data-cls-lobby] #s-lobby #lobby-statsbar { grid-area: stats; }
+html[data-cls-lobby] #s-lobby :is(.players-search, #g-filter-bar, .games-col, #lobby-gameinfo, #players-panel, #lobby-chat-panel, .lobby-footbar, #lobby-statsbar) {
+  position: static !important; display: flex !important; width: auto !important; height: auto !important; min-width: 0; min-height: 0 !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; transform: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; border: 0 !important; }
+
+/* controls of Qt Fusion */
+html[data-cls-lobby] #s-lobby :is(#players-search-in, #chat-in) { height: 100%; width: 100%; min-height: 0; margin: 0; padding: 0 6px; font-size: inherit; color: var(--tx); background: var(--base); border: 1px solid var(--line); border-radius: 2px; box-shadow: none; }
+html[data-cls-lobby] #s-lobby :is(#players-search-in, #chat-in):focus { border-color: var(--hl); outline: none; }
+html[data-cls-lobby] #s-lobby .pls-field { flex: 1; height: 100%; }
+html[data-cls-lobby] #s-lobby :is(#g-filter-select, #pl-sort-select) { height: calc(var(--cls-px) + 11px); min-height: 0; width: 100%; padding: 0 22px 0 7px; font-size: inherit; color: var(--tx); background: linear-gradient(var(--b1), var(--b2)); border: 1px solid var(--line); border-radius: 2px; }
+html[data-cls-lobby] #s-lobby #g-filter-bar .sel-wrap { flex: 1; } html[data-cls-lobby] #s-lobby .fbar-players { display: none; }
+html[data-cls-lobby] #s-lobby .sel-arr { color: var(--tx); }
+html[data-cls-lobby] #s-lobby .lobby-footbar { justify-content: flex-end; gap: 6px; }
+html[data-cls-lobby] #s-lobby :is(.lobby-footbar button, #lobby-wait-actions button) { flex: 0 0 auto; min-width: 90px; height: 100%; min-height: 0; padding: 0 14px; font: inherit; color: var(--tx); background: linear-gradient(var(--b1), var(--b2)); border: 1px solid var(--line); border-radius: 2px; box-shadow: none; text-shadow: none; }
+html[data-cls-lobby] #s-lobby :is(.lobby-footbar button, #lobby-wait-actions button):hover { filter: brightness(1.08); } html[data-cls-lobby] #s-lobby .lobby-footbar button:focus-visible { outline: 2px solid var(--hl); }
+html[data-cls-lobby] #s-lobby .lfb-create { order: -1; } html[data-cls-lobby] #s-lobby .lfb-spectate { order: -2; margin-right: auto; }
+
+/* game table */
+#cls-games { flex: 1; min-height: 0; overflow: auto; background: var(--base); border: 1px solid var(--line); outline: none; }
+#cls-games:focus-visible { border-color: var(--hl); }
+#cls-games table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: inherit; }
+#cls-games th { position: sticky; top: 0; z-index: 1; padding: 0; height: calc(var(--cls-px) + 9px); background: linear-gradient(var(--b1), var(--b2)); border-right: 1px solid var(--line2); box-shadow: inset 0 -1px var(--line); }
+#cls-games th button { width: 100%; height: 100%; padding: 0 4px; border: 0; background: none; color: var(--tx); font: inherit; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; }
+#cls-games th button[data-dir]::after { content: '▴'; float: right; } #cls-games th button[data-dir=d]::after { content: '▾'; }
+#cls-games td { height: calc(var(--cls-px) + 7px); padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tx); }
+#cls-games .c1 { width: 4.6em; } #cls-games .c2 { width: 7.2em; } #cls-games .c3, #cls-games .c4 { width: 2.4em; text-align: center; } #cls-games .c5 { width: 5em; }
+#cls-games tbody tr { cursor: default; } #cls-games tbody tr:hover { background: color-mix(in srgb, var(--hl) 18%, transparent); }
+#cls-games tr.mine { background: var(--mine) !important; } #cls-games tr.sel { background: var(--hl) !important; } #cls-games tr.sel td { color: var(--hltx); }
+#cls-games .gt { display: inline-block; width: calc(var(--cls-px) + 3px); height: calc(var(--cls-px) + 3px); vertical-align: middle; background: center / contain no-repeat; }
+#cls-games .gt1 { background-image: url('/classic/lobby/player_play.webp'); } #cls-games .gt2 { background-image: url('/classic/lobby/registered.webp'); }
+#cls-games .gt3 { background-image: url('/classic/lobby/list_add_user.webp'); } #cls-games .gt4 { background-image: url('/classic/lobby/cup.webp'); }
+#cls-games .none { margin: 0; padding: 12px; color: var(--tx2); text-align: center; }
+
+/* players, chat, game info */
+html[data-cls-lobby] #s-lobby :is(#players-panel, #lobby-chat-panel, #lobby-gameinfo) { flex-direction: column; }
+html[data-cls-lobby] #s-lobby .g-chat-panel-header { flex: 0 0 auto; min-height: 0; height: calc(var(--cls-px) + 8px); padding: 0 6px; background: none; border: 0; color: var(--tx); }
+html[data-cls-lobby] #s-lobby .g-chat-panel-header span { color: var(--tx) !important; font-size: var(--cls-px) !important; letter-spacing: normal !important; text-transform: none !important; }
+html[data-cls-lobby] #s-lobby #players-panel .g-chat-panel-header { background: linear-gradient(var(--b1), var(--b2)); border: 1px solid var(--line); border-bottom: 0; }
+html[data-cls-lobby] #s-lobby :is(#players-list-body, #chat) { flex: 1 1 0 !important; min-height: 0 !important; max-height: none !important; padding: 0 4px !important; background: var(--base) !important; border: 1px solid var(--line); border-radius: 0; font-size: inherit; color: var(--tx); }
+html[data-cls-lobby] #s-lobby #chat * { font-size: inherit; } html[data-cls-lobby] #s-lobby #chat .txt { color: var(--tx); }
+html[data-cls-lobby] #s-lobby .pl-colhead { background: var(--base); }
+html[data-cls-lobby] #s-lobby .pl-row { min-height: calc(var(--cls-px) + 7px); padding-top: 1px; padding-bottom: 1px; font-size: inherit; border: 0; }
+html[data-cls-lobby] #s-lobby .pl-sortbar { padding: 4px 0 0; background: none; border: 0; }
+html[data-cls-lobby] #s-lobby #lobby-chat-panel .chat-input { flex: 0 0 calc(var(--cls-px) + 15px); height: calc(var(--cls-px) + 15px); padding: 0; margin: 0; gap: 2px; border: 0 !important; background: none; align-items: stretch; }
+html[data-cls-lobby] #s-lobby #lobby-chat-panel .chat-input button { height: auto; min-height: 0; width: 30px; }
+html[data-cls-lobby] #s-lobby #lobby-gameinfo { padding: 0 9px 9px !important; border: 1px solid var(--line2) !important; border-radius: 3px !important; }
+html[data-cls-lobby] #s-lobby .lgi-scroll { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0; overflow: hidden; background: none; }
+html[data-cls-lobby] #s-lobby .lgi-ptitle { order: -2; margin: 0; padding: 3px 8px; align-self: flex-start; font-weight: 400; color: var(--tx); background: var(--b1); border: 1px solid var(--line); border-bottom: 0; border-radius: 3px 3px 0 0; }
+html[data-cls-lobby] #s-lobby .lgi-players { order: -1; flex: 1 1 0; min-height: 60px; max-height: none; margin: 0 0 8px; padding: 0; overflow: auto; background: var(--base); border: 1px solid var(--line); }
+html[data-cls-lobby] #s-lobby .lgi-prow { min-height: calc(var(--cls-px) + 9px); margin: 0; padding: 1px 6px; background: none; border: 0; border-radius: 0; } html[data-cls-lobby] #s-lobby .lgi-prow.lgi-adminrow { background: var(--mine); }
+html[data-cls-lobby] #s-lobby .lgi-prow :is(.lgi-pname, span) { font-size: inherit; color: var(--tx); }
+html[data-cls-lobby] #s-lobby .lgi-row { padding: 2px 0; font-size: inherit; color: var(--tx); border: 0; }
+html[data-cls-lobby] #s-lobby .lobby-statsbar { justify-content: space-between; align-items: center; color: var(--tx); } html[data-cls-lobby] #s-lobby .lobby-statsbar :is(span, a, button) { font-size: inherit; }
+html[data-cls-lobby] #s-lobby .lobby-statsbar a { color: var(--lnk); text-decoration: underline; }
+html[data-cls-lobby] #s-lobby #lobby-wait-actions { padding: 4px 0 0; gap: 6px; font-size: inherit; } html[data-cls-lobby] #s-lobby #lobby-wait-actions button { height: calc(var(--cls-px) + 13px); }
+
+/* player list: flag and nick; the actions are in the menu of the right button */
+html[data-cls-lobby] #s-lobby .games-col > .g-chat-panel-header { display: none; }
+html[data-cls-lobby] #s-lobby #players-list-body .pl-colhead { display: none !important; }
+html[data-cls-lobby] #s-lobby #players-list-body .pl-row { display: flex !important; align-items: center; gap: 6px; cursor: default; }
+html[data-cls-lobby] #s-lobby #players-list-body .pl-row:hover { background: color-mix(in srgb, var(--hl) 18%, transparent); }
+html[data-cls-lobby] #s-lobby #players-list-body .pl-row > * { flex: 0 0 auto; }
+html[data-cls-lobby] #s-lobby #players-list-body :is(.pl-av, .pl-avc, .pl-status, .pl-acts, .pl-cc, .pl-cell-off) { display: none !important; }
+html[data-cls-lobby] #s-lobby #players-list-body .pl-flag { order: -1; width: calc(var(--cls-px) * 1.6); }
+html[data-cls-lobby] #s-lobby #players-list-body .pl-name { flex: 1 1 0; min-width: 0; font-size: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-cls-lobby] #s-lobby #players-list-body .pl-name * { font-size: inherit; color: var(--tx); font-weight: 400; } html[data-cls-lobby] #s-lobby .pl-me .pl-name * { font-weight: 700; }
+
+#cls-lmenu { position: fixed; z-index: 500; min-width: 200px; max-width: 340px; padding: 2px; background: #323232; border: 1px solid #1b1b1b; box-shadow: 0 4px 12px rgba(0,0,0,.4); font: 13px/1.3 Helvetica, Arial, sans-serif; }
+#cls-lmenu button { display: block; width: 100%; padding: 5px 12px; border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+#cls-lmenu button:is(:hover, :focus) { background: #308cc6; color: #fff; outline: none; }
+html[data-theme="pokerth-light"] #cls-lmenu { background: #efefef; border-color: #a8a8a8; } html[data-theme="pokerth-light"] #cls-lmenu button:not(:hover, :focus) { color: #000; }

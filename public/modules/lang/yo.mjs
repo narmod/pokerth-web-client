@@ -591,7 +591,7 @@ export const strings = {
     pvRightsH:'Ẹ̀tọ́ rẹ àti ìbánisọ̀rọ̀',
     pvRights:'Lábẹ́ GDPR o lè béèrè láti rí, ṣàtúnṣe tàbí pa dátà nípa rẹ rẹ́ (fún àpẹẹrẹ ètò tí a ti múṣọ̀kan tàbí ìwọlé nínú àkójọ olùborí). Jọ̀wọ́ kàn sí àwọn alábòójútó pokerth.net, tí àlàyé wọn wà lórí ojú-ewé Imprint ti pokerth.net:',
     pvRightsGh:'Fún ìbéèrè nípa oníbàárà wẹ́ẹ̀bù fúnra rẹ̀, o tún lè ṣí issue lórí GitHub:',
-    abTranslators: "Àwọn olùtúmọ̀ sọ́fítíwíà aláṣẹ", abCredSp0ck: "fún oníbàárà QML, tí a gbé oníbàárà wẹ́ẹ̀bù yìí kà", abCredTracker:'fún pokerth-tracker, tí ó mí sí HUD ìṣirò, àwọ̀n ìbú àti ìkójáde .pdb',
+    clsLayout: "Ìṣètò", clsModern: "Òde òní", clsClassic: "Àtijọ́", clsView: "Wíwò", clsSettings: "Àwọn ètò", clsHands: "Àwọn ọwọ́", clsAway: "Kò sí níbẹ̀", clsSpeed: "Ìyára", clsStop: "Dúró", clsStart: "Bẹ̀rẹ̀", clsSave: "Fipamọ́", clsLobby: "Gbọ̀ngàn", abTranslators: "Àwọn olùtúmọ̀ sọ́fítíwíà aláṣẹ", abCredSp0ck: "fún oníbàárà QML, tí a gbé oníbàárà wẹ́ẹ̀bù yìí kà", abCredTracker:'fún pokerth-tracker, tí ó mí sí HUD ìṣirò, àwọ̀n ìbú àti ìkójáde .pdb',
     abCred1:'Wikimedia Commons: fún oríṣiríṣi afàtá olókìkí',
     abCred2:'Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: fún afàtá/ojú àwọn òṣèré',
     abCred3:'ZeiZei: fún oríṣiríṣi afàtá',

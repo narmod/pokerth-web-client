@@ -865,7 +865,7 @@ export const strings = {
     pvRightsH:'I tuoi diritti e contatti',
     pvRights:'In base al GDPR puoi chiedere l\'accesso, la rettifica o la cancellazione dei dati che ti riguardano (per esempio impostazioni sincronizzate o una voce in classifica). Contatta gli amministratori di pokerth.net, i cui recapiti sono nella pagina Imprint (note legali) di pokerth.net:',
     pvRightsGh:'Per domande sul client web stesso puoi anche aprire una segnalazione su GitHub:',
-    abTranslators: "Traduttori del client ufficiale", abCredSp0ck: "per il client QML, su cui si basa questo client web", abCredTracker:"per pokerth-tracker, che ha ispirato l'HUD statistiche, la griglia di range e l'export .pdb",
+    clsLayout: "Disposizione", clsModern: "Moderna", clsClassic: "Classica", clsView: "Visualizza", clsSettings: "Impostazioni", clsHands: "Mani", clsAway: "Assente", clsSpeed: "Velocità", clsStop: "Ferma", clsStart: "Avvia", clsSave: "Salva", clsLobby: "Lobby", abTranslators: "Traduttori del client ufficiale", abCredSp0ck: "per il client QML, su cui si basa questo client web", abCredTracker:"per pokerth-tracker, che ha ispirato l'HUD statistiche, la griglia di range e l'export .pdb",
     abCred1:"Wikimedia Commons: per i loro vari avatar popolari",
     abCred2:"Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: per gli avatar/volti dei giocatori",
     abCred3:"ZeiZei: per vari avatar",

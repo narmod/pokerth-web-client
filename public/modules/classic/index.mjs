@@ -12,21 +12,21 @@
 import { S } from '../game/state.mjs';
 import { loadStyle, styleVars, catalogue, pickOf } from './style.mjs';
 import { ClassicTable } from './table.mjs';
+import { lobbyOn, lobbyOff } from './lobby.mjs';
 
 let table = null, style = null, wait = null, saved = null;
 
-// Captions the modern table does not have. English until the mode is opened to
-// everybody (docs/ROADMAP.md); the rest comes from the language catalogues.
-const EN = { view: 'View', settings: 'Settings', modern: 'Modern layout', toggle: 'Show/Hide: %1', hands: 'Hands', away: 'Away',
-  chance: 'Chance', speed: 'Speed', stop: 'Stop', start: 'Start', lobby: 'Lobby',
-  save: 'Save', spectators: 'Spectators', tables: 'Game table style …', decks: 'Card deck style …' };
-window.clsText = (k, a) => EN[k].replace('%1', a || '');
+// Captions: clsXxx of the language catalogues, the others are shared with the
+// modern table.
+const KEYS = { chance: 'gipTabOdds', spectators: 'piSpectators', tables: 'sectionTable', decks: 'sectionDeck' };
+window.clsText = (k) => window.t(KEYS[k] || 'cls' + k[0].toUpperCase() + k.slice(1));
 
 export function allowed() {
   return window.innerWidth >= 900 && window.innerHeight >= 560
     && !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
 }
-const wanted = () => !!(window._advGet && window._advGet('classic_mode', false)) && allowed()
+const chosen = () => !!(window._advGet && window._advGet('classic_mode', false)) && allowed();
+const wanted = () => chosen()
   && !!S._gameStarted && !!document.querySelector('#s-game.active');
 
 function css() {
@@ -59,7 +59,7 @@ function dress() {
 window._clsPick = async function (kind) {
   const list = (await catalogue())[kind], key = kind === 'tables' ? 'table' : 'deck', dir = kind === 'tables' ? 'table' : 'cards';
   const dlg = document.createElement('dialog'); dlg.id = 'cls-pick';
-  const h = document.createElement('div'); h.className = 'ph'; h.textContent = EN[kind].replace(' …', '');
+  const h = document.createElement('div'); h.className = 'ph'; h.textContent = window.clsText(kind);
   const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', window.t('closeTooltip')); x.onclick = () => dlg.close(); h.appendChild(x);
   const g = document.createElement('div'); g.className = 'pg'; dlg.append(h, g);
   const cur = pickOf(list, get(key)).id;
@@ -110,7 +110,7 @@ function off() {
   if (window.renderSeats) window.renderSeats();
 }
 
-export function apply() { if (wanted()) on(); else off(); }
+export function apply() { if (chosen()) lobbyOn(); else lobbyOff(); if (wanted()) on(); else off(); }
 export const isOn = () => !!table;
 
 window.addEventListener('resize', apply);

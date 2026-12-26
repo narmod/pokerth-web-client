@@ -275,21 +275,23 @@ export class ClassicTable {
       return { b, label };
     };
     const L = window.clsText;
+    // Show/Hide … Window: ticked while the tab is shown
+    const on = (box, tabs, i) => (!box.classList.contains('off') && tabs.cur === i ? '✓ ' : '\u2007 ') + tabs.pages[i].b.textContent;
     this.tops = [
       top(() => L('view'), (p) => {
         item(p, tr('fullscreenTooltip'), () => window.toggleFullscreen && window.toggleFullscreen(), 'F11');
-        item(p, L('toggle', this.lt.pages[1].b.textContent), () => this.toggleTab('left', 1), 'Alt+C');
-        item(p, L('toggle', this.lt.pages[0].b.textContent), () => this.toggleTab('left', 0), '');
-        item(p, L('toggle', this.rt.pages[0].b.textContent), () => this.toggleTab('right', 0), 'Alt+L');
-        item(p, L('toggle', this.rt.pages[1].b.textContent), () => this.toggleTab('right', 1), '');
-        if (!this.rt.pages[2].off) item(p, L('toggle', this.rt.pages[2].b.textContent), () => this.toggleTab('right', 2), 'Alt+I');
+        if (!this.lt.pages[1].off) item(p, on(this.lb, this.lt, 1), () => this.toggleTab('left', 1), 'Alt+C');
+        item(p, on(this.lb, this.lt, 0), () => this.toggleTab('left', 0), '');
+        item(p, on(this.rb, this.rt, 0), () => this.toggleTab('right', 0), 'Alt+L');
+        item(p, on(this.rb, this.rt, 1), () => this.toggleTab('right', 1), '');
+        if (!this.rt.pages[2].off) item(p, on(this.rb, this.rt, 2), () => this.toggleTab('right', 2), 'Alt+I');
         item(p, tr('quitTooltip'), () => window.App.confirmLeaveGame());
       }),
       top(() => L('settings'), (p) => {
         item(p, tr('advTitle'), () => window.toggleAdvancedOptions());
-        item(p, L('tables'), () => window._clsPick('tables'));
-        item(p, L('decks'), () => window._clsPick('decks'));
-        item(p, L('modern'), () => window.setAdvOpt('classic_mode', false));
+        item(p, L('tables') + ' …', () => window._clsPick('tables'));
+        item(p, L('decks') + ' …', () => window._clsPick('decks'));
+        item(p, L('layout') + ' : ' + L('modern'), () => window.setAdvOpt('classic_mode', false));
       }),
       // What only the web client has (sound, forum, ranking, table admin…):
       // the visible buttons of the modern header.
@@ -359,6 +361,7 @@ export class ClassicTable {
       const n = $(id); if (n) this.obs.observe(n, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'disabled'] });
     });
     this.ro = new ResizeObserver(() => { this.place(); }); this.ro.observe(this.root);
+    this.onLang = () => this.draw(); document.addEventListener('pth:langchange', this.onLang);
     this.tick = setInterval(() => this.timeout(), 100);
     this.place(); this.render();
   }
@@ -366,6 +369,7 @@ export class ClassicTable {
   restyle(style) { this.st = style; this.seats.forEach((s) => { s._a = -1; }); this.place(); this.render(); }
 
   unmount() {
+    document.removeEventListener('pth:langchange', this.onLang);
     clearTimeout(this.blinkT);
     this.obs.disconnect(); this.ro.disconnect(); clearInterval(this.tick);
     document.removeEventListener('pointerdown', this.onDoc, true); document.removeEventListener('keydown', this.onKey, true);
