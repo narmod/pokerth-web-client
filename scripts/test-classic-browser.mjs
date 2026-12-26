@@ -175,6 +175,34 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
         assert.match(await css(v), new RegExp('/' + id + '/')); assert.equal(await page.locator('#cls-pick').count(), 0);
       }
     });
+    await check('card backs: the deck\'s own, those of the official client, the imported picture', async () => {
+      const src = () => page.evaluate(() => getComputedStyle(document.querySelector('#cls-table .ccb')).backgroundImage);
+      const pick = async (n) => {
+        await page.evaluate(() => window._clsPick('backs')); await page.locator('#cls-pick .pg button').nth(n).click(); await page.waitForTimeout(300);
+        await page.keyboard.press('Escape'); await page.waitForTimeout(100);
+      };
+      await page.evaluate(() => localStorage.setItem('pth_cardback_img', 'data:image/png;base64,iVBORw0KGgo='));
+      await pick(2); assert.match(await src(), /\/classic\/back\/mile_high_club\.webp/);
+      await pick(4); assert.match(await src(), /data:image\/png/);
+      await pick(0); assert.match(await src(), /\/classic\/cards\/bella_union\/deck\.webp/);
+    });
+    await check('Ctrl keys of the View menu; copy and « select all » stay in a text field', async () => {
+      const tab = (s, i) => page.evaluate(([q, n]) => { const b = document.querySelector('#cls-table .' + q); return !b.classList.contains('off') && b.querySelectorAll('.ctt')[n].classList.contains('on'); }, [s, i]);
+      await page.evaluate(() => { document.activeElement && document.activeElement.blur(); getSelection().removeAllRanges(); });
+      const leave = await page.evaluate(() => { window.__left = 0; const o = window.App.confirmLeaveGame; window.App.confirmLeaveGame = () => { window.__left++; }; return !!o; }); assert.ok(leave);
+      for (const [k, s, i] of [['h', 'left', 0], ['a', 'right', 1], ['c', 'right', 2], ['l', 'right', 0]]) {
+        if (await tab(s, i)) await page.keyboard.press('Control+' + k);
+        await page.keyboard.press('Control+' + k); assert.equal(await tab(s, i), true, k + ' shows');
+      }
+      await page.keyboard.press('Control+x'); assert.equal(await page.evaluate(() => window.__left), 1);
+      await page.locator('#cls-bet').evaluate((e) => { e.disabled = false; e.focus(); });
+      await page.keyboard.press('Control+a'); await page.keyboard.press('Control+x');
+      assert.deepEqual([await tab('right', 0), await page.evaluate(() => window.__left)], [true, 1]);
+    });
+    await check('the star burst of the modern table does not show', async () => {
+      await page.evaluate(() => window.burstStars(400, 300, 3)); await page.waitForTimeout(150);
+      assert.ok(await page.locator('.win-star').count()); assert.equal(await page.locator('.win-star:visible').count(), 0);
+    });
     await check('a small window and the option bring the modern table back, with its log and chat', async () => {
       await page.setViewportSize({ width: 800, height: 700 }); await page.waitForTimeout(400);
       const r = await page.evaluate(() => [!!document.getElementById('cls-table'), document.getElementById('g-log-body').parentNode.id, document.getElementById('g-chat-msgs').parentNode.id,

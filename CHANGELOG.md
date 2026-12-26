@@ -17,6 +17,11 @@ Per-build detail is on the
 highlights below.
 
 ### Added
+- **Classic card backs** (`web.37`) — the deck's own, the three of `data/gfx/gui/backside` (BaShFX) or the imported picture, as
+  `FlipsideTux` / `FlipsideStyle` / `FlipsideOwn` upstream (`pth_classic_back`).
+- **Classic Ctrl keys** (`web.37`, `GameTableWindow.qml`) — Ctrl+F, H, L, A, C, X and T; in a text field, or with text selected,
+  A / C / X keep their usual meaning. Browsers keep Ctrl+T for themselves, Alt+C opens the chat.
+- **Help section « Layout: Modern / Classic »** (`web.37`) in all 83 languages.
 - **Prepared bet** (`web.36`, upstream `760b4098` / `GameActionBar.qml` `raiseAmount`) — the amount can be chosen before my turn; it
   stays when opponents act (`S._prepBet`, only limited to the new range), a preselected raise plays it, and it goes with my action,
   every round and hand. A raise is no longer dropped because the call amount changed, only when the new minimum is above it.

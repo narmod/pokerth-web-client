@@ -99,6 +99,13 @@ def deck(name):
         e['big'] = 1
     return e
 
+def backside(name):
+    src = os.path.join(UP, 'data/gfx/gui/backside', name)
+    st = read_style(os.path.join(src, next(f for f in os.listdir(src) if f.endswith('backsidestyle.xml'))))
+    os.makedirs(os.path.join(OUT, 'back'), exist_ok=True)
+    lossless(os.path.join(src, st['Backside']), os.path.join(OUT, 'back', name + '.webp'))
+    return {'id': name, 'name': st.get('StyleDescription', name), 'by': st.get('StyleMaintainerName', name)}
+
 def listing(kind):
     root = os.path.join(UP, 'data/gfx', kind)
     return sorted((d for d in os.listdir(root) if d not in SKIP and os.path.isdir(os.path.join(root, d))), key=lambda d: (d != 'default', d))
@@ -109,7 +116,7 @@ def copyright_notice():
     parts = re.split(r'(?m)^-{80}\n (.+)\n-{80}\n', txt)
     out = parts[0]
     for head, body in zip(parts[1::2], parts[2::2]):
-        if re.match(r'(fonts/|gfx/cards/|gfx/gui/table/|gfx/gui/misc)', head):
+        if re.match(r'(fonts/|gfx/cards/|gfx/gui/table/|gfx/gui/misc|gfx/gui/backside/)', head):
             out += '-' * 80 + '\n ' + head + '\n' + '-' * 80 + '\n' + body
     open(os.path.join(OUT, 'data-copyright.txt'), 'w', encoding='utf-8').write(out)
 
@@ -117,14 +124,15 @@ copyright_notice()
 tables = [table(d, f) for d in listing('gui/table')
           for f in sorted(os.listdir(os.path.join(UP, 'data/gfx/gui/table', d))) if f.endswith('tablestyle.xml')]
 decks = [deck(d) for d in listing('cards')]
-json.dump({'tables': tables, 'decks': decks}, open(os.path.join(OUT, 'styles.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+backs = [backside(d) for d in listing('gui/backside')]
+json.dump({'tables': tables, 'decks': decks, 'backs': backs}, open(os.path.join(OUT, 'styles.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 
 att = os.path.join(OUT, 'ATTRIBUTION.md')
 doc = open(att, encoding='utf-8').read().split('<!-- generated -->')[0]
 doc += '<!-- generated -->\n'
-for title, d, items in (('Table styles', 'table', tables), ('Card decks', 'cards', decks)):
+for title, d, items in (('Table styles', 'table', tables), ('Card decks', 'cards', decks), ('Card backs', 'back', backs)):
     doc += f'\n## {title}\n\n| Folder | Style | Author |\n|---|---|---|\n'
-    doc += ''.join(f"| `{d}/{i['id']}/` | {i['name']} | {i['by']} |\n" for i in items)
+    doc += ''.join(f"| `{d}/{i['id']}{'.webp' if d == 'back' else '/'}` | {i['name']} | {i['by']} |\n" for i in items)
 open(att, 'w', encoding='utf-8').write(doc)
 
 pics = os.path.join(UP, 'data/gfx/gui/misc/actionpics')

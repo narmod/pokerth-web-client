@@ -388,6 +388,10 @@ export const help = {
           t: "Boird, pacaí, suíocháin",
           b: [
             "Seachas an téama, is féidir roinnt eilimintí a athrú go neamhspleách: cúlra an bhoird, paca na gcártaí, cúl an chárta (meaitseáil leis an bpaca go huathoibríoch nó iompórtáil d'íomhá féin), diosca an déileálaí agus na blinds, stíl chnaipí na mbeart agus pacaí suíochán iomlána a athraíonn cuma bhoscaí na n-imreoirí. Roghnaigh gach rud in Ardroghanna → Stíl; bíonn na hathruithe le feiceáil ag an mbord láithreach."] },
+        { id: 'layouts', t: "Leagan amach: Nua-aimseartha / Clasaiceach",
+          b: ["Ar ríomhaire, tairgeann « Ardroghanna → Comhéadan úsáideora → Leagan amach » dhá leagan amach: Nua-aimseartha, an gnáthcheann, agus Clasaiceach, forsheomra agus bord sheanchliant deisce PokerTH. Is féidir athrú am ar bith, fiú i rith cluiche; ar fhón nó i bhfuinneog bheag is Nua-aimseartha a bhíonn ann i gcónaí.",
+            "In Clasaiceach, athraíonn roghchlár « Socruithe » an bhoird stíl an bhoird, an paca cártaí agus cúl na gcártaí, le réamhamharc ar gach ceann. Eochracha ag an mbord:"],
+          keys: [["Ctrl+F", "Lánscáileán"], ["Ctrl+H", "Lámha"], ["Ctrl+L", "Loga"], ["Ctrl+A", "As láthair"], ["Ctrl+C", "Seans"], ["Alt+C", "Comhrá"], ["Ctrl+X", "Fág"], ["Shift", "Stop / Tosaigh"]] },
         { id: "music",
           t: "Seinnteoir ceoil",
           b: ["Lasmuigh de chluiche, osclaíonn an cnaipe nóta ceoil sa cheanntásc an seinnteoir; fad a bhíonn ceol ag seinm, iompaíonn sé ina bharraí cothromóra órga. Le linn cluiche, tá mionseinnteoir i gcnaipe an challaire faoi airde fuaimeanna an chluiche: an rian reatha, roimhe / sos / ar aghaidh, airde an cheoil agus nasc chuig an seinnteoir iomlán.",

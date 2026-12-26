@@ -388,6 +388,10 @@ export const help = {
           t: "Teburi, katuna, kujeru",
           b: [
             "Baya ga jigo, ana iya canja abubuwa da dama ba tare da dogara da juna ba: bangon tebur, katunan, bayan kati (daidaita shi da katunan kai tsaye ko shigo da hotonka), fayafan mai rabawa da blinds, salon maɓallan motsi da cikakkun fakitin kujeru da ke canja kamannin akwatunan 'yan wasa. Zaɓi komai a Zaɓuɓɓuka na ci gaba → Salo; ana ganin canje-canje a tebur nan take."] },
+        { id: 'layouts', t: "Tsari: Na zamani / Na gargajiya",
+          b: ["A kan kwamfuta, « Zaɓuɓɓuka na ci gaba → Fuskar mai amfani → Tsari » yana ba da tsari biyu: Na zamani, wanda aka saba, da Na gargajiya, zauren jira da teburin tsohuwar manhajar PokerTH ta kwamfuta. Kuna iya canjawa a kowane lokaci, ko a tsakiyar wasa; a waya ko a karamar taga kullum Na zamani ne.",
+            "A cikin Na gargajiya, menu na « Saituna » na teburin yana canja salon teburi, katuna da bayan katuna, tare da samfotin kowanne. Maɓallai a teburi:"],
+          keys: [["Ctrl+F", "Cikakken allo"], ["Ctrl+H", "Hannaye"], ["Ctrl+L", "Log"], ["Ctrl+A", "Ba ya nan"], ["Ctrl+C", "Dama"], ["Alt+C", "Hira"], ["Ctrl+X", "Bar"], ["Shift", "Tsaya / Fara"]] },
         { id: "music",
           t: "Mai kunna kiɗa",
           b: ["A wajen wasa, maɓallin alamar waƙa a saman shafi yana buɗe mai kunna kiɗa; yayin da kiɗa ke kunnawa, yana zama sandunan ekwalaiza masu launin zinariya. Yayin wasa, maɓallin lasifika yana da ƙaramin mai kunna kiɗa a ƙarƙashin ƙarar sautukan wasa: waƙar da ke kunnawa, ta baya / dakata / ta gaba, ƙarar kiɗa da hanyar haɗi zuwa cikakken mai kunna kiɗa.",

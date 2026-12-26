@@ -388,6 +388,10 @@ export const help = {
           t: "Tabloj, kartaroj, sidlokoj",
           b: [
             "Krom la etoso, pluraj elementoj estas ŝanĝeblaj sendepende: la tablofono, la kartaro, la kartdorso (aŭtomate kongrui kun la kartaro aŭ importi vian propran bildon), la diskoj de disdonanto kaj blindoj, la stilo de la agobutonoj kaj plenaj sidlokaj pakoj, kiuj ŝanĝas la aspekton de la ludantaj skatoloj. Elektu ĉion en Altnivelaj opcioj → Stilo; ŝanĝoj estas tuj videblaj ĉe la tablo."] },
+        { id: 'layouts', t: "Aranĝo: Moderna / Klasika",
+          b: ["Per komputilo, « Altnivelaj opcioj → Uzantinterfaco → Aranĝo » proponas du aranĝojn: Moderna, la kutiman, kaj Klasika, la vestiblon kaj la tablon de la iama labortabla kliento de PokerTH. Vi povas ŝanĝi iam ajn, eĉ dum ludo; per telefono aŭ en malgranda fenestro ĝi ĉiam estas Moderna.",
+            "En Klasika, la menuo « Agordoj » de la tablo ŝanĝas la stilon de la tablo, la kartaron kaj la dorson de la kartoj, ĉiun kun antaŭvido. Klavoj ĉe la tablo:"],
+          keys: [["Ctrl+F", "Plenekrane"], ["Ctrl+H", "Manoj"], ["Ctrl+L", "Protokolo"], ["Ctrl+A", "For"], ["Ctrl+C", "Ŝancoj"], ["Alt+C", "Babilado"], ["Ctrl+X", "Forlasi"], ["Shift", "Halti / Komenci"]] },
         { id: "music",
           t: "Muzikludilo",
           b: ["Ekster ludo, la muziknota butono en la kaplinio malfermas la ludilon; dum muziko ludas, ĝi iĝas oraj egalizilaj stangoj. Dum ludo, la laŭtparolila butono enhavas miniludilon sub la laŭteco de la ludsonoj: la nuna trako, antaŭa / paŭzo / sekva, la muzika laŭteco kaj ligilo al la plena ludilo.",

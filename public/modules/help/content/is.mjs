@@ -388,6 +388,10 @@ export const help = {
           t: "Borð, stokkar og sæti",
           b: [
             "Fyrir utan þemað er hægt að breyta nokkrum þáttum hverjum fyrir sig: bakgrunni borðsins, spilastokknum, bakhlið spilanna (sjálfkrafa í stíl við stokkinn eða flyttu inn þína eigin mynd), gjafara- og blindaskífum, stíl aðgerðahnappa og heilum sætapökkum sem breyta útliti leikmannareitanna. Veldu allt í Ítarlegir valkostir → Útlit; breytingar sjást strax við borðið."] },
+        { id: 'layouts', t: "Uppsetning: Nútímalegt / Klassískt",
+          b: ["Í tölvu býður « Ítarlegir valkostir → Notendaviðmót → Uppsetning » upp á tvær uppsetningar: Nútímalegt, þá venjulegu, og Klassískt, anddyrið og borðið úr fyrri PokerTH-borðtölvubiðlaranum. Þú getur skipt hvenær sem er, líka í miðjum leik; í síma eða litlum glugga er það alltaf Nútímalegt.",
+            "Í Klassískt breytir valmyndin « Stillingar » við borðið útliti borðsins, spilastokknum og bakhlið spilanna, með forskoðun á hverju. Lyklar við borðið:"],
+          keys: [["Ctrl+F", "Allur skjárinn"], ["Ctrl+H", "Hendur"], ["Ctrl+L", "Skrá"], ["Ctrl+A", "Fjarverandi"], ["Ctrl+C", "Líkur"], ["Alt+C", "Spjall"], ["Ctrl+X", "Hætta"], ["Shift", "Stöðva / Byrja"]] },
         { id: "music",
           t: "Tónlistarspilari",
           b: ["Utan leiks opnar nótuhnappurinn í hausnum spilarann; á meðan tónlist spilar breytist hann í gullnar tónjafnarastikur. Í leik geymir hátalarahnappurinn smáspilara undir hljóðstyrk leikhljóðanna: núverandi lag, fyrra / hlé / næsta, hljóðstyrk tónlistar og tengil á fulla spilarann.",

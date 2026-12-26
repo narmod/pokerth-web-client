@@ -46,7 +46,7 @@ function face(e, n) {                                   // n = 0..51, 52 = flip 
 class Card {
   constructor(parent, x, y) {
     this.e = el('cc', parent); this.e.style.left = x + 'px'; this.e.style.top = y + 'px';
-    this.front = el('ccf', this.e); this.back = el('ccf', this.e); face(this.back, 52);
+    this.front = el('ccf', this.e); this.back = el('ccf ccb', this.e); face(this.back, 52);
     this.card = -1; this.hidden = false; this.faded = false; this.jobs = [];
     this.cover(true);
   }
@@ -279,18 +279,19 @@ export class ClassicTable {
     const on = (box, tabs, i) => (!box.classList.contains('off') && tabs.cur === i ? '✓ ' : '\u2007 ') + tabs.pages[i].b.textContent;
     this.tops = [
       top(() => L('view'), (p) => {
-        item(p, tr('fullscreenTooltip'), () => window.toggleFullscreen && window.toggleFullscreen(), 'F11');
+        item(p, tr('fullscreenTooltip'), () => window.toggleFullscreen && window.toggleFullscreen(), 'Ctrl+F');
         if (!this.lt.pages[1].off) item(p, on(this.lb, this.lt, 1), () => this.toggleTab('left', 1), 'Alt+C');
-        item(p, on(this.lb, this.lt, 0), () => this.toggleTab('left', 0), '');
-        item(p, on(this.rb, this.rt, 0), () => this.toggleTab('right', 0), 'Alt+L');
-        item(p, on(this.rb, this.rt, 1), () => this.toggleTab('right', 1), '');
-        if (!this.rt.pages[2].off) item(p, on(this.rb, this.rt, 2), () => this.toggleTab('right', 2), 'Alt+I');
-        item(p, tr('quitTooltip'), () => window.App.confirmLeaveGame());
+        item(p, on(this.lb, this.lt, 0), () => this.toggleTab('left', 0), 'Ctrl+H');
+        item(p, on(this.rb, this.rt, 0), () => this.toggleTab('right', 0), 'Ctrl+L');
+        item(p, on(this.rb, this.rt, 1), () => this.toggleTab('right', 1), 'Ctrl+A');
+        if (!this.rt.pages[2].off) item(p, on(this.rb, this.rt, 2), () => this.toggleTab('right', 2), 'Ctrl+C');
+        item(p, tr('quitTooltip'), () => window.App.confirmLeaveGame(), 'Ctrl+X');
       }),
       top(() => L('settings'), (p) => {
         item(p, tr('advTitle'), () => window.toggleAdvancedOptions());
         item(p, L('tables') + ' …', () => window._clsPick('tables'));
         item(p, L('decks') + ' …', () => window._clsPick('decks'));
+        item(p, L('backs') + ' …', () => window._clsPick('backs'));
         item(p, L('layout') + ' : ' + L('modern'), () => window.setAdvOpt('classic_mode', false));
       }),
       // What only the web client has (sound, forum, ranking, table admin…):
@@ -307,6 +308,17 @@ export class ClassicTable {
     this.onDoc = (ev) => { if (!ev.target.closest || !ev.target.closest('.cmw')) this.closeMenu(); };
     this.onKey = (ev) => {
       const w = mb.querySelector('.cmw.on');
+      // Ctrl shortcuts of the View menu (GameTableWindow.qml). In a text field, or
+      // with text selected, Ctrl+A / C / X stay select all / copy / cut. Browsers
+      // keep Ctrl+T for themselves (new tab): it only works in the installed app.
+      if (ev.ctrlKey && !ev.altKey && !ev.metaKey && !ev.shiftKey && !ev.repeat && !document.querySelector('dialog[open]')) {
+        const a = document.activeElement, k = (ev.key || '').toLowerCase();
+        const text = !!a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable) || !!String(window.getSelection() || '');
+        const cut = !text && { a: () => this.toggleTab('right', 1), c: () => !this.rt.pages[2].off && this.toggleTab('right', 2), x: () => window.App.confirmLeaveGame() }[k];
+        const go = cut || { f: () => window.toggleFullscreen && window.toggleFullscreen(), t: () => !this.lt.pages[1].off && this.toggleTab('left', 1),
+          h: () => this.toggleTab('left', 0), l: () => this.toggleTab('right', 0) }[k];
+        if (go) { ev.preventDefault(); ev.stopPropagation(); this.closeMenu(); go(); return; }
+      }
       if (!w) {
         // Shift stops / starts a local game (gameTableImpl::keyPressEvent)
         if (ev.key === 'Shift' && !ev.repeat && window._offlineMode && this.break !== 1

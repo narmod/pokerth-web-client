@@ -388,6 +388,10 @@ export const help = {
           t: "Amatafula, amakhadi, izihlalo",
           b: [
             "Ngaphandle kwetimu, izinto eziningana zingashintshwa ngokuzimela: ingemuva letafula, amakhadi, ingemuva lekhadi (hambisana namakhadi ngokuzenzakalelayo noma ungenise isithombe sakho), ama-puck omabi nawama-blinds, isitayela sezinkinobho zezenzo, namaphakethe ezihlalo agcwele ashintsha ukubukeka kwamabhokisi abadlali. Khetha konke ku-Izinketho ezithuthukisiwe → Isitayela; izinguquko zibonakala ngokushesha etafuleni."] },
+        { id: 'layouts', t: "Isakhiwo: Isimanje / Ikilasikhi",
+          b: ["Kukhompyutha, i-« Izinketho ezithuthukisiwe → Isixhumi esibonakalayo → Isakhiwo » inikeza izakhiwo ezimbili: Isimanje, esijwayelekile, no-Ikilasikhi, ilobhi netafula lohlelo lwakudala lwekhompyutha lwe-PokerTH. Ungashintsha noma nini, ngisho naphakathi nomdlalo; efonini noma ewindini elincane kuhlala kungu-Isimanje.",
+            "Ku-Ikilasikhi, imenyu « Izilungiselelo » yetafula ishintsha isitayela setafula, iphakethe lamakhadi nomhlane wamakhadi, konke kunokubuka kuqala. Okhiye etafuleni:"],
+          keys: [["Ctrl+F", "Isikrini esigcwele"], ["Ctrl+H", "Izandla"], ["Ctrl+L", "Ilogi"], ["Ctrl+A", "Akekho"], ["Ctrl+C", "Amathuba"], ["Alt+C", "Ingxoxo"], ["Ctrl+X", "Phuma"], ["Shift", "Misa / Qala"]] },
         { id: "music",
           t: "Isidlali somculo",
           b: ["Ngaphandle komdlalo, inkinobho yenothi yomculo esihlokweni ivula isidlali; lapho kudlala umculo, iba yimigoqo yegolide ye-equalizer. Phakathi nomdlalo, inkinobho yesipikha inesidlali esincane ngaphansi kwevolumu yemisindo yomdlalo: ingoma edlalayo, edlule / misa okwesikhashana / elandelayo, ivolumu yomculo nesixhumanisi esiya esidlalini esigcwele.",

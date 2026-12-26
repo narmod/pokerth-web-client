@@ -20,6 +20,7 @@ html[data-layout="classic"] #s-game > .game-area * { visibility: hidden !importa
 html[data-layout="classic"] #g-winner-overlay,
 html[data-layout="classic"] #g-chat-panel, html[data-layout="classic"] #g-log-panel,
 html[data-layout="classic"] .confetti-piece,
+html[data-layout="classic"] .win-star,
 html[data-layout="classic"] #g-next-hand-btn { display: none !important; }
 
 #cls-table { --f1: 'Nimbus Sans L', 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', sans-serif; --f2: 'ClsDejaVu', 'DejaVu Sans', Verdana, sans-serif;
@@ -78,6 +79,7 @@ html[data-layout="classic"] #g-next-hand-btn { display: none !important; }
 /* cards: 48 × 76 in a 13 × 5 sprite */
 #cls-table .cc { position: absolute; width: 48px; height: 76px; }
 #cls-table .ccf { position: absolute; top: 0; left: 0; width: 48px; height: 76px; background: var(--c-deck) no-repeat; }
+#cls-table.ownback .ccb { background: var(--c-back) 0 0 / 48px 76px no-repeat !important; }
 
 /* board: origin 212,154 */
 #cls-table .cboard { position: absolute; width: 600px; height: 96px; }

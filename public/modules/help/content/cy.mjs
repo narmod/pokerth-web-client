@@ -388,6 +388,10 @@ export const help = {
           t: "Byrddau, pecynnau, seddi",
           b: [
             "Y tu hwnt i'r thema, gellir newid sawl elfen yn annibynnol: cefndir y bwrdd, y pecyn cardiau, cefn y cerdyn (ei gyfateb i'r pecyn yn awtomatig neu fewnforio eich delwedd eich hun), disgiau'r deliwr a'r blinds, arddull y botymau gweithredu a phecynnau seddi llawn sy'n newid golwg blychau'r chwaraewyr. Dewiswch y cyfan yn Dewisiadau uwch → Arddull; mae'r newidiadau i'w gweld wrth y bwrdd ar unwaith."] },
+        { id: 'layouts', t: "Cynllun: Modern / Clasurol",
+          b: ["Ar gyfrifiadur, mae « Dewisiadau uwch → Rhyngwyneb defnyddiwr → Cynllun » yn cynnig dau gynllun: Modern, yr un arferol, a Clasurol, lobi a bwrdd hen raglen bwrdd gwaith PokerTH. Gallwch newid unrhyw bryd, hyd yn oed yn ystod gêm; ar ffôn neu mewn ffenestr fach Modern yw hi bob amser.",
+            "Yn Clasurol, mae dewislen « Gosodiadau » y bwrdd yn newid arddull y bwrdd, y pecyn cardiau a chefn y cardiau, gyda rhagolwg o bob un. Bysellau wrth y bwrdd:"],
+          keys: [["Ctrl+F", "Sgrin lawn"], ["Ctrl+H", "Dwylo"], ["Ctrl+L", "Log"], ["Ctrl+A", "I ffwrdd"], ["Ctrl+C", "Siawns"], ["Alt+C", "Sgwrs"], ["Ctrl+X", "Gadael"], ["Shift", "Stopio / Dechrau"]] },
         { id: "music",
           t: "Chwaraewr cerddoriaeth",
           b: ["Y tu allan i gêm, mae’r botwm nodyn cerddorol yn y pennawd yn agor y chwaraewr; tra bo cerddoriaeth yn chwarae, mae’n troi’n fariau cyfartalwr aur. Yn ystod gêm, mae botwm yr uchelseinydd yn cynnwys chwaraewr bach o dan uchder seiniau’r gêm: y trac presennol, blaenorol / saib / nesaf, uchder y gerddoriaeth a dolen i’r chwaraewr llawn.",

@@ -1,4 +1,10 @@
-2026-12-26 version 2.1.12-web.36 (current series):
+2026-12-26 version 2.1.12-web.37 (current series):
+- new: Classic layout: choose the card back (Settings menu of the table): the deck's own, BBC Anthem, Mile High Club, Terminus Hotel 2 or your imported picture
+- new: Classic layout: the Ctrl keys of the official client show or hide the hands, the log, the odds and the away window, switch to fullscreen and close the table
+- improvement: the help explains the Modern and Classic layouts, in every language
+- bugfix: Classic layout: the stars of the modern table no longer fly over the table when you win
+
+2026-12-26 version 2.1.12-web.36:
 - new: prepare your bet before your turn: the field, the slider and the quick bets work while the others play, the amount stays when they act, and a preselected Raise plays it; if someone raises above it, the preselection is dropped
 - new: Classic layout: login, game creation, private messages, settings and the other windows now have the classic look; the lobby shows the spectators of a game
 - improvement: the game log translates Fold, Check, Call, Bet, Raise and All-In when "Do not translate international poker terms" is off

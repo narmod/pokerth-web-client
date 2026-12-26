@@ -388,6 +388,10 @@ export const help = {
           t: "Stollar, kolodalar, oʻrinlar",
           b: [
             "Mavzudan tashqari, bir nechta elementni mustaqil almashtirish mumkin: stol foni, karta kolodasi, karta orqa tomoni (kolodaga avtomatik moslash yoki oʻz rasmingizni import qilish), diler va blaynd belgilari, harakat tugmalari uslubi hamda oʻyinchi qutilari koʻrinishini oʻzgartiradigan toʻliq oʻrinlar toʻplamlari. Hammasini Kengaytirilgan sozlamalar → Uslub boʻlimida tanlang; oʻzgarishlar stolda darhol koʻrinadi."] },
+        { id: 'layouts', t: "Joylashuv: Zamonaviy / Klassik",
+          b: ["Kompyuterda « Kengaytirilgan sozlamalar → Foydalanuvchi interfeysi → Joylashuv » ikki xil ko‘rinishni taklif qiladi: odatdagi Zamonaviy va avvalgi PokerTH kompyuter dasturining lobbisi hamda stoli bo‘lgan Klassik. Istalgan payt, hatto o‘yin vaqtida ham almashtirish mumkin; telefonda yoki kichik oynada doim Zamonaviy bo‘ladi.",
+            "Klassik ko‘rinishida stolning « Sozlamalar » menyusi stol uslubini, kartalar to‘plamini va kartalar orqasini oldindan ko‘rish bilan o‘zgartiradi. Stoldagi tugmalar:"],
+          keys: [["Ctrl+F", "Toʻliq ekran"], ["Ctrl+H", "Qo‘llar"], ["Ctrl+L", "Jurnal"], ["Ctrl+A", "Yo‘q"], ["Ctrl+C", "Ehtimollar"], ["Alt+C", "Chat"], ["Ctrl+X", "Chiqish"], ["Shift", "To‘xtatish / Boshlash"]] },
         { id: "music",
           t: "Musiqa pleyeri",
           b: ["O‘yindan tashqarida sarlavhadagi nota tugmasi pleyerni ochadi; musiqa chalinayotganda u oltin rangli ekvalayzer ustunlariga aylanadi. O‘yin paytida karnay tugmasida o‘yin ovozlari balandligi ostida mini-pleyer bor: joriy trek, oldingi / pauza / keyingi, musiqa balandligi va to‘liq pleyerga havola.",

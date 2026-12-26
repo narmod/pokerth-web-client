@@ -244,5 +244,22 @@
    "name": "xanax card deck 06",
    "by": "Sebastien Kerguen"
   }
+ ],
+ "backs": [
+  {
+   "id": "bbc_anthem",
+   "name": "BBC Anthem - Widget Card Back",
+   "by": "BaShFX"
+  },
+  {
+   "id": "mile_high_club",
+   "name": "Mile High Club - Widget Card Back",
+   "by": "BaShFX"
+  },
+  {
+   "id": "terminus_hotel_2",
+   "name": "Terminus Hotel 2 - Widget Card Back",
+   "by": "BaShFX"
+  }
  ]
 }

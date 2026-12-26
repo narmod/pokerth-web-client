@@ -388,6 +388,10 @@ export const help = {
           t: "Masalar, dəstələr, oturacaqlar",
           b: [
             "Temadan əlavə, bir neçə element müstəqil şəkildə dəyişdirilə bilər: masa fonu, kart dəstəsi, kartın arxası (dəstəyə avtomatik uyğunlaşdırın və ya öz şəklinizi idxal edin), diler və blaind fişkaları, hərəkət düymələrinin üslubu və oyunçu qutularının görünüşünü dəyişən tam oturacaq paketləri. Hər şeyi Əlavə seçimlər → Üslub bölməsində seçin; dəyişikliklər masada dərhal görünür."] },
+        { id: 'layouts', t: "Düzən: Müasir / Klassik",
+          b: ["Kompüterdə « Əlavə seçimlər → İstifadəçi interfeysi → Düzən » iki tərtibat təklif edir: adi Müasir və köhnə PokerTH masaüstü proqramının lobbisi ilə masası olan Klassik. İstənilən vaxt, oyun zamanı da dəyişə bilərsiniz; telefonda və ya kiçik pəncərədə həmişə Müasir olur.",
+            "Klassik tərtibatında masanın « Parametrlər » menyusu masa üslubunu, kart dəstini və kartların arxasını önizləmə ilə dəyişir. Masadakı düymələr:"],
+          keys: [["Ctrl+F", "Tam ekran"], ["Ctrl+H", "Əllər"], ["Ctrl+L", "Jurnal"], ["Ctrl+A", "Uzaqda"], ["Ctrl+C", "Ehtimallar"], ["Alt+C", "Çat"], ["Ctrl+X", "Çıx"], ["Shift", "Dayandır / Başlat"]] },
         { id: "music",
           t: "Musiqi pleyeri",
           b: ["Oyundan kənarda başlıqdakı not düyməsi pleyeri açır; musiqi çalarkən qızılı ekvalayzer zolaqlarına çevrilir. Oyun zamanı dinamik düyməsində oyun səslərinin səs səviyyəsinin altında mini pleyer var: cari trek, əvvəlki / fasilə / növbəti, musiqinin səs səviyyəsi və tam pleyerə keçid.",

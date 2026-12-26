@@ -388,6 +388,10 @@ export const help = {
           t: "Stollar, kart desteleri, orunlar",
           b: [
             "Temadan başga-da birnäçe elementi garaşsyz çalşyp bolýar: stoluň fony, kart destesi, kartyň arka tarapy (destä awtomatik laýyk ýa-da öz suratyňyzy import ediň), diler we blaýnd fişkalary, hereket düwmeleriniň stili we oýunçy gutularynyň görnüşini üýtgedýän doly orun toplumlary. Hemmesini Giňişleýin sazlamalar → Stil bölüminde saýlaň; üýtgeşmeler stolda derrew görünýär."] },
+        { id: 'layouts', t: "Ýerleşiş: Häzirki zaman / Klassiki",
+          b: ["Kompýuterde « Giňişleýin sazlamalar → Ulanyjy interfeýsi → Ýerleşiş » iki görnüş hödürleýär: adaty Häzirki zaman we öňki PokerTH kompýuter programmasynyň lobbisi hem stoly bolan Klassiki. Islendik wagt, hatda oýun wagtynda-da çalşyp bilersiňiz; telefonda ýa-da kiçi penjirede hemişe Häzirki zaman bolýar.",
+            "Klassiki görnüşinde stoluň « Sazlamalar » menýusy stoluň stilini, kart toplumyny we kartlaryň arkasyny deslapky syn bilen üýtgedýär. Stoldaky düwmeler:"],
+          keys: [["Ctrl+F", "Doly ekran"], ["Ctrl+H", "Eller"], ["Ctrl+L", "Žurnal"], ["Ctrl+A", "Ýok"], ["Ctrl+C", "Mümkinçilikler"], ["Alt+C", "Çat"], ["Ctrl+X", "Çyk"], ["Shift", "Dur / Başla"]] },
         { id: "music",
           t: "Aýdym-saz pleýeri",
           b: ["Oýundan daşarda sözbaşydaky nota düwmesi pleýeri açýar; aýdym-saz çalynýarka ol altyn reňkli ekwalaýzer zolaklaryna öwrülýär. Oýun wagtynda dinamik düwmesinde oýun sesleriniň ses derejesiniň aşagynda kiçi pleýer bar: häzirki trek, öňki / arakesme / indiki, aýdym-sazyň ses derejesi we doly pleýere salgylanma.",

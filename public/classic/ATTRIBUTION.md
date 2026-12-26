@@ -80,3 +80,11 @@ readme file keep it in their folder, and every style carries its author in its
 | `cards/xanax_04/` | xanax card deck 04 | Sebastien Kerguen |
 | `cards/xanax_05/` | xanax card deck 05 | Sebastien Kerguen |
 | `cards/xanax_06/` | xanax card deck 06 | Sebastien Kerguen |
+
+## Card backs
+
+| Folder | Style | Author |
+|---|---|---|
+| `back/bbc_anthem.webp` | BBC Anthem - Widget Card Back | BaShFX |
+| `back/mile_high_club.webp` | Mile High Club - Widget Card Back | BaShFX |
+| `back/terminus_hotel_2.webp` | Terminus Hotel 2 - Widget Card Back | BaShFX |

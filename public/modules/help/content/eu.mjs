@@ -388,6 +388,10 @@ export const help = {
           t: "Mahaiak, sortak, eserlekuak",
           b: [
             "Gaiaz gain, hainbat elementu independenteki alda daitezke: mahaiaren atzeko planoa, karta-sorta, kartaren atzealdea (egokitu automatikoki sortari edo inportatu zure irudia), banatzailearen eta blinden fitxak, ekintza-botoien estiloa, eta jokalarien koadroen itxura aldatzen duten eserleku-pakete osoak. Aukeratu dena Aukera aurreratuak → Estiloa atalean; aldaketak berehala ikusten dira mahaian."] },
+        { id: 'layouts', t: "Diseinua: Modernoa / Klasikoa",
+          b: ["Ordenagailuan, « Aukera aurreratuak → Erabiltzaile-interfazea → Diseinua » aukerak bi diseinu eskaintzen ditu: Modernoa, ohikoa, eta Klasikoa, PokerTHren mahaigaineko bezero zaharraren atondoa eta mahaia. Edozein unetan alda dezakezu, baita joko batean ere; telefonoan edo leiho txikian beti Modernoa da.",
+            "Klasikoa diseinuan, mahaiko « Ezarpenak » menuak mahaiaren estiloa, karta-sorta eta karten atzealdea aldatzen ditu, bakoitza aurrebistarekin. Teklak mahaian:"],
+          keys: [["Ctrl+F", "Pantaila osoa"], ["Ctrl+H", "Eskuak"], ["Ctrl+L", "Egunkaria"], ["Ctrl+A", "Kanpoan"], ["Ctrl+C", "Aukerak"], ["Alt+C", "Txata"], ["Ctrl+X", "Irten"], ["Shift", "Gelditu / Hasi"]] },
         { id: "music",
           t: "Musika-erreproduzigailua",
           b: ["Partidatik kanpo, goiburuko nota musikalaren botoiak erreproduzigailua irekitzen du; musika jotzen ari den bitartean, ekualizadore-barra urre-kolorekoak bihurtzen da. Partidan, bozgorailuaren botoiak mini-erreproduzigailu bat du jokoaren soinuen bolumenaren azpian: uneko pista, aurrekoa / pausa / hurrengoa, musikaren bolumena eta erreproduzigailu osorako esteka.",

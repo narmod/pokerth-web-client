@@ -388,6 +388,10 @@ export const help = {
           t: "Tábìlì, káàdì, ìjókòó",
           b: [
             "Yàtọ̀ sí àkòrí, a lè pàrọ̀ ọ̀pọ̀ nǹkan lọ́tọ̀ọ̀tọ̀: ìsàlẹ̀ tábìlì, àwọn káàdì, ẹ̀yìn káàdì (bá àwọn káàdì mu fúnra rẹ̀ tàbí kó àwòrán tìrẹ wọlé), àwo olùpín káàdì àti blinds, ọ̀nà bọ́tìnì ìgbésẹ̀, àti àpò ìjókòó pípé tí ń yí ìrísí àpótí òṣèré padà. Yan gbogbo nǹkan nínú Àṣàyàn ìlọsíwájú → Ọ̀nà; àwọn ìyípadà ń hàn lójú ẹsẹ̀ ní tábìlì."] },
+        { id: 'layouts', t: "Ìṣètò: Òde òní / Àtijọ́",
+          b: ["Lórí kọ̀ǹpútà, « Àṣàyàn ìlọsíwájú → Ojú olùlò → Ìṣètò » ní ètò ìfihàn méjì: Òde òní, èyí tó wọ́pọ̀, àti Àtijọ́, gbàgede àti tábìlì ètò PokerTH àtijọ́ ti kọ̀ǹpútà. O lè yí padà nígbàkúgbà, kódà láàárín eré; lórí fóònù tàbí nínú fèrèsé kékeré, Òde òní ni nígbà gbogbo.",
+            "Nínú Àtijọ́, àkójọ « Àwọn ètò » ti tábìlì ń yí àrà tábìlì, àpò káàdì àti ẹ̀yìn káàdì padà, pẹ̀lú àwòrán àkọ́wò. Àwọn bọ́tìnnì ní tábìlì:"],
+          keys: [["Ctrl+F", "Ojú kíkún"], ["Ctrl+H", "Àwọn ọwọ́"], ["Ctrl+L", "Ìwé-àkọsílẹ̀"], ["Ctrl+A", "Kò sí níbẹ̀"], ["Ctrl+C", "Àǹfààní"], ["Alt+C", "Ìjíròrò"], ["Ctrl+X", "Kúrò"], ["Shift", "Dúró / Bẹ̀rẹ̀"]] },
         { id: "music",
           t: "Aṣeré orin",
           b: ["Ní ìta ìdíje, bọ́tìnnì àmì orin ní orí ojú-ewé ń ṣí aṣeré orin; nígbà tí orin bá ń dún, ó máa di àwọn ọ̀pá ìdọ́gba ohùn aláwọ̀ wúrà. Nígbà ìdíje, bọ́tìnnì gbohùngbohùn ní aṣeré kékeré lábẹ́ ìwọ̀n ohùn àwọn ìró ìdíje: orin tó ń dún, èyí tó ṣáájú / dá dúró / èyí tó kàn, ìwọ̀n ohùn orin àti ìjápọ̀ sí aṣeré kíkún.",

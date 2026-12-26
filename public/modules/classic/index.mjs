@@ -18,7 +18,7 @@ let table = null, style = null, wait = null, saved = null;
 
 // Captions: clsXxx of the language catalogues, the others are shared with the
 // modern table.
-const KEYS = { chance: 'gipTabOdds', spectators: 'piSpectators', tables: 'sectionTable', decks: 'sectionDeck' };
+const KEYS = { chance: 'gipTabOdds', spectators: 'piSpectators', tables: 'sectionTable', decks: 'sectionDeck', backs: 'sectionCardback' };
 window.clsText = (k) => window.t(KEYS[k] || 'cls' + k[0].toUpperCase() + k.slice(1));
 
 export function allowed() {
@@ -38,26 +38,36 @@ function css() {
   });
 }
 
-// ── Style and deck: pth_classic_table / pth_classic_deck ───────────────────
+// ── Style, deck and card back: pth_classic_table / _deck / _back ───────────────────
 const get = (k) => { try { return localStorage.getItem('pth_classic_' + k) || 'default'; } catch (e) { return 'default'; } };
+// The deck's own back, those of the official client, and the imported picture
+// (« Card back › Imported image » of the modern table).
+function backs(c) {
+  const l = [{ id: 'default', name: window.t('cardbackAuto'), by: '' }].concat(c.backs.map((x) => ({ ...x, src: '/classic/back/' + x.id + '.webp' })));
+  let own = null; try { own = localStorage.getItem('pth_cardback_img'); } catch (e) {}
+  if (own && /^data:image\/[\w.+-]+;base64,[\w+/=]+$/.test(own)) l.push({ id: 'own', name: window.t('cardbackCustom'), by: '', src: own });
+  return l;
+}
 async function load() {
   const c = await catalogue();
   const id = pickOf(c.tables, get('table')).id, d = pickOf(c.decks, get('deck'));
   const st = await loadStyle(id).catch(() => loadStyle('default'));
   const v = styleVars(st, st._base);
   v['--c-deck'] = 'url("/classic/cards/' + d.id + '/deck.webp")';
-  st._vars = v; st._big = !!d.big;
+  const b = backs(c).find((x) => x.id === get('back')) || {};
+  if (b.src) v['--c-back'] = 'url("' + b.src + '")';
+  st._vars = v; st._big = !!d.big; st._back = !!b.src;
   return st;
 }
 function dress() {
   const r = table.root;
   for (const n of [...r.style]) if (n.startsWith('--c-')) r.style.removeProperty(n);
   for (const k of Object.keys(style._vars)) r.style.setProperty(k, style._vars[k]);
-  r.classList.toggle('bigidx', style._big);
+  r.classList.toggle('bigidx', style._big); r.classList.toggle('ownback', style._back);
 }
-// Picker with previews (settings dialog, « Game table style » / « Card deck style »)
+// Picker with previews (settings dialog, « Game table style » / « Card deck style » / flipside)
 window._clsPick = async function (kind) {
-  const list = (await catalogue())[kind], key = kind === 'tables' ? 'table' : 'deck', dir = kind === 'tables' ? 'table' : 'cards';
+  const cat = await catalogue(), list = kind === 'backs' ? backs(cat) : cat[kind], key = kind.slice(0, -1), dir = kind === 'tables' ? 'table' : 'cards';
   const dlg = document.createElement('dialog'); dlg.id = 'cls-pick';
   const h = document.createElement('div'); h.className = 'ph'; h.textContent = window.clsText(kind);
   const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', window.t('closeTooltip')); x.onclick = () => dlg.close(); h.appendChild(x);
@@ -65,7 +75,7 @@ window._clsPick = async function (kind) {
   const cur = pickOf(list, get(key)).id;
   for (const s of list) {
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', s.id === cur ? 'true' : 'false');
-    const i = document.createElement('img'); i.loading = 'lazy'; i.alt = ''; i.src = '/classic/' + dir + '/' + s.id + '/preview.webp';
+    const i = document.createElement('img'); i.loading = 'lazy'; i.alt = ''; i.src = s.src || '/classic/' + dir + '/' + (kind === 'backs' ? pickOf(cat.decks, get('deck')).id : s.id) + '/preview.webp';
     const n = document.createElement('b'); n.textContent = s.name;
     const a = document.createElement('span'); a.textContent = s.by;
     b.append(i, n, a);
