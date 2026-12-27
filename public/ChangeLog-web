@@ -1,4 +1,11 @@
-2026-12-27 version 2.1.12-web.39 (current series):
+2026-12-27 version 2.1.12-web.40 (current series):
+- new: Classic layout: a click on a nick at the table opens the player's page on pokerth.net (in a Ranking game: the statistics of the whole table), the right click copies the link
+- new: Classic layout: a full game counts down to its start and the start button blinks; statistics by right click on a player of the selected game
+- improvement: the list of players asks before (un)ignoring somebody, like the player card; the flags name the country
+- improvement: Classic layout: the chat tab puts the cursor into the chat line; a new training game starts with manual actions
+- bugfix: Classic layout: the "Connection problems" notice was not visible at the table
+
+2026-12-27 version 2.1.12-web.39:
 - bugfix: the Ace announced a wrong place and wrong points after a Ranking game (often 4th): he now follows the server's own rule, also when players leave or go out in the same hand, and never tells the result of an earlier game (reported by ollika)
 
 2026-12-26 version 2.1.12-web.38:

@@ -61,6 +61,7 @@ function _showBanner(msg) {
   var sg = document.getElementById('s-game');
   var usePill = !!(sg && sg.classList.contains('active'));
   try { usePill = usePill && _advGet('conn_pill', true); } catch (e) {}
+  if (window._classicOn) usePill = false;   // the pill lies on the modern felt, out of sight in the Classic layout
   // While the link is DOWN nothing can leave the machine: the action bar is
   // greyed out and inert (CSS: body.conn-lost) instead of looking live - a
   // player could tap Fold and believe it was sent. It follows the SOCKET, not
@@ -12163,10 +12164,21 @@ var _PL_BAR_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="current
 var _PL_PAD_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.5 7h11a4 4 0 0 1 4 4v3.1A2.9 2.9 0 0 1 16.3 16l-1-1.4H8.7l-1 1.4A2.9 2.9 0 0 1 2.5 14.1V11a4 4 0 0 1 4-4Zm.5 3v1.5H5.5V13H7v1.5h1.5V13H10v-1.5H8.5V10H7Zm8.6.1a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm1.9-1.9a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>';
 // Bascule ignorer depuis la LISTE (léger : toggle + re-render, sans ouvrir le
 // popup — contrairement à window._toggleIgnore qui est pour la carte joueur).
+var _cnFmt = null, _cnLang = '';
+function _countryName(cc) {
+  try {
+    var l = (window.I18N && window.I18N.getLang && window.I18N.getLang()) || 'en';
+    if (!_cnFmt || _cnLang !== l) { _cnFmt = new Intl.DisplayNames([l, 'en'], { type: 'region' }); _cnLang = l; }
+    return _cnFmt.of(String(cc).toUpperCase()) || cc;
+  } catch (e) { return cc; }
+}
 window._plToggleIgnore = function(pid){
   try {
     var nm = (window._readPlayers ? window._readPlayers()[pid] : null);
     if (!nm) return;
+    // the same question as in the player card (PlayerListItem.qml asks as well)
+    if (window._advGet && window._advGet('confirm_social', true)
+        && !window.confirm(t(_isIgnored(nm) ? 'unignoreConfirm' : 'ignoreConfirm', { name: nm }))) return;
     _setIgnoredName(nm, !_isIgnored(nm));
     if (typeof renderPlayersList === 'function') renderPlayersList();
   } catch(e){}
@@ -12514,7 +12526,7 @@ function renderPlayersList() {
         case 'av':     return avChip;
         case 'name':   return '<span class="pl-name' + (_nvTag ? ' has-nv' : '') + '">' + nameHtml + '</span>';
         case 'status': return _status;
-        case 'flag':   return '<span class="pl-flag">' + flag + (cc ? '<span class="pl-cc">' + cc + '</span>' : '') + '</span>';
+        case 'flag':   return '<span class="pl-flag"' + (cc ? ' title="' + _escHtml(_countryName(cc)) + '"' : '') + '>' + flag + (cc ? '<span class="pl-cc">' + cc + '</span>' : '') + '</span>';
         // Deux sens, une colonne : mon étoile sur ma ligne, ma note en étoiles
         // sur celle des autres. Ils ne peuvent pas se croiser (_nvStars est
         // vide sur ma propre ligne).
@@ -12983,7 +12995,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.39'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.40'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

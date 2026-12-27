@@ -13,7 +13,7 @@
 // give way to the table below, which follows every rendering of them.
 // ═══════════════════════════════════════════════════════════════════
 import { S } from '../game/state.mjs';
-import { _tableMatches, MODE_LABEL, GTYPE, _renderInfoRowsFromPids } from '../ui/lobby.mjs';
+import { _gamePresentPids, _tableMatches, MODE_LABEL, GTYPE, _renderInfoRowsFromPids } from '../ui/lobby.mjs';
 import { MSG } from '../net/messages.mjs';
 import { sortGames, lobbyFont } from './geometry.mjs';
 
@@ -120,6 +120,27 @@ function onGame(e) {
   openMenu(e.clientX, e.clientY, items);
 }
 
+// showConnectedPlayersContextMenu(): the players of the game, not for guests
+function onSeated(e) {
+  const r = e.target.closest('.lgi-prow[data-pid]'), pid = r && +r.dataset.pid; if (!pid || !S.players[pid]) return;
+  e.preventDefault();
+  openMenu(e.clientX, e.clientY, S._playerRights[pid] === 1 ? [] : [[tr('plStats'), () => window._plOpenStats(pid)]]);
+}
+
+// showAutoStartTimer(): on pokerth.net a full game starts by itself after six seconds.
+let count = null;
+function autoStart() {
+  const g = S.gId && !S._gameStarted ? S.games[S.gId] : null, pane = $('lobby-gameinfo');
+  const n = g ? _gamePresentPids().length : 0;
+  const full = !!g && n >= (g.maxPlayers || 10) && (S._currentLoginMode === 'auth' || S._currentLoginMode === 'guest');
+  if (!full) { if (count) { clearInterval(count.t); count.e.remove(); count = null; } return; }
+  if (!count) {
+    const e = node('div'), num = node('b', '', '6'); e.id = 'cls-count'; e.setAttribute('role', 'status'); e.append(node('span', '', tr('gameStarting')), num);
+    count = { e, n: 6, t: setInterval(() => { if (--count.n > 0) num.textContent = count.n; else { clearInterval(count.t); e.remove(); } }, 1000) };
+  }
+  if (count.n > 0 && count.e.parentNode !== pane.parentNode) pane.parentNode.appendChild(count.e);
+}
+
 // « Are you sure you want to close the game »: the button names the action.
 function closeGame(gid) {
   const g = S.games[gid]; if (!g) return;
@@ -180,7 +201,7 @@ export function lobbyOn() {
   box.addEventListener('contextmenu', onGame); $('players-list-body').addEventListener('contextmenu', onPlayer);
   document.addEventListener('pointerdown', onDown, true); document.addEventListener('keydown', onKey, true);
   obs = new MutationObserver(draw); obs.observe(g, { childList: true });
-  infoObs = new MutationObserver(tabs); infoObs.observe($('lobby-gameinfo'), { childList: true }); tabs();
+  infoObs = new MutationObserver(() => { tabs(); autoStart(); }); infoObs.observe($('lobby-gameinfo'), { childList: true }); $('lobby-gameinfo').addEventListener('contextmenu', onSeated); tabs(); autoStart();
   window._classicWatchers = (id) => { if (id === S._selectedGame && !S.gId && window.renderGameInfoPanel) window.renderGameInfoPanel(id); };
   ro = new ResizeObserver(size); ro.observe($('s-lobby'));
   document.addEventListener('pth:langchange', draw);
@@ -188,7 +209,7 @@ export function lobbyOn() {
 }
 export function lobbyOff() {
   if (!box) return;
-  obs.disconnect(); ro.disconnect(); infoObs.disconnect(); noTabs(); window._classicWatchers = null; document.removeEventListener('pth:langchange', draw);
+  obs.disconnect(); ro.disconnect(); infoObs.disconnect(); noTabs(); $('lobby-gameinfo').removeEventListener('contextmenu', onSeated); if (count) { clearInterval(count.t); count.e.remove(); count = null; } window._classicWatchers = null; document.removeEventListener('pth:langchange', draw);
   $('players-list-body').removeEventListener('contextmenu', onPlayer); closeMenu();
   document.removeEventListener('pointerdown', onDown, true); document.removeEventListener('keydown', onKey, true);
   box.remove(); box = null;

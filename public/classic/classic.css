@@ -59,6 +59,9 @@ html[data-layout="classic"] #g-next-hand-btn { display: none !important; }
 #cls-table .cset { top: 119px; text-align: center; color: var(--c-PlayerBetTextColor); }
 #cls-table .ccash { top: 25px; color: var(--c-PlayerCashTextColor); cursor: pointer; }
 #cls-table .cname { top: 11px; font-size: 11px; text-overflow: ellipsis; color: var(--c-PlayerNickTextColor); }
+#cls-table .cname a { color: inherit; text-decoration: none; }
+#cls-table .cname a[href] { text-decoration: underline; cursor: pointer; }
+body.conn-lost #cls-table .cbtn { opacity: .42; pointer-events: none; }
 #cls-table .faded .cname { opacity: .31; }
 #cls-table .left .ccash { opacity: .4; }
 #cls-table .cpuck { left: 18px; top: 88px; width: 40px; height: 42px; background: 0 center no-repeat; }

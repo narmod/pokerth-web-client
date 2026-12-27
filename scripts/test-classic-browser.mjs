@@ -90,6 +90,21 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
       }, [admin, type]);
       assert.deepEqual([await kicks(true, 1), await kicks(false, 1), await kicks(true, 4)], [[1, 1], [0, 0], [0, 0]]);
     });
+    await check('lobby: a full game counts down to its start, the start button blinks, a seated player has a stats menu, flags name the country', async () => {
+      const r = await page.evaluate(async () => {
+        const P = window.PthState, old = { gId: P.gId, _gameStarted: P._gameStarted, seatData: P.seatData, amGameAdmin: P.amGameAdmin, _currentLoginMode: P._currentLoginMode }, mx = P.games[401].maxPlayers, ty = P.games[401].type;
+        const shot = () => new Promise((ok) => setTimeout(() => { const c = document.getElementById('cls-count'); const z = (e) => +getComputedStyle(e).zIndex || 0; ok(c && c.offsetParent && z(c) > z(document.getElementById('lobby-gameinfo')) ? c.querySelector('b').textContent : ''); }, 60));
+        P.games[401].maxPlayers = 2; P.games[401].type = 1; Object.assign(P, { gId: 401, _gameStarted: false, amGameAdmin: true, _currentLoginMode: 'auth', seatData: { 51: {} } }); window.renderGameInfoPanel(401);
+        const out = [await shot(), !!document.querySelector('.wp-btn-start.wp-full')];
+        const row = document.querySelector('#lobby-gameinfo .lgi-prow[data-pid="51"]'); row.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 300, clientY: 300 }));
+        out.push(document.querySelectorAll('#cls-lmenu button').length); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        P.seatData = { [P.myId]: {} }; window.renderGameInfoPanel(401); out.push(await shot(), !!document.querySelector('.wp-full'));
+        P.seatData = { [P.myId]: {}, 51: {} }; P._currentLoginMode = 'lan'; window.renderGameInfoPanel(401); out.push(await shot());
+        P.games[401].maxPlayers = mx; P.games[401].type = ty; Object.assign(P, old); window.renderGameInfoPanel(null); return out;
+      });
+      assert.equal(JSON.stringify(r), '["6",true,1,"",false,""]');
+      const f = await page.evaluate(() => { const e = document.querySelector('.pl-flag[title]'); return e ? e.title.length : -1; }); assert.ok(f === -1 || f > 2);
+    });
     await check('windows: settings open and close, the mailbox lists a single conversation', async () => {
       const shown = (id) => page.evaluate((i) => { const e = document.getElementById(i); return getComputedStyle(e).display !== 'none'; }, id);
       await page.evaluate(() => window.toggleAdvancedOptions()); assert.equal(await shown('adv-modal'), true);
@@ -233,6 +248,21 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
       await page.evaluate(() => { document.activeElement.blur(); getSelection().removeAllRanges(); }); const hid = () => page.evaluate(() => localStorage.getItem('pth_classic_right'));
       await page.keyboard.press('Control+l'); if (await hid() !== '0') await page.keyboard.press('Control+l');
       assert.equal(await hid(), '0'); await page.keyboard.press('Control+l'); assert.equal(await hid(), '1');
+    });
+    await check('nicks lead to pokerth.net, the chat tab focuses its line, a lost connection is said', async () => {
+      const L = () => page.evaluate(() => [...document.querySelectorAll('#cls-table .cseat[data-pid] .cname a')].map((a) => a.getAttribute('href')));
+      const set = (m, ty) => page.evaluate(([a, b]) => { const P = window.PthState; P._currentLoginMode = a; (P.games[P.gId] = P.games[P.gId] || { name: 'T & 1' }).type = b; window.renderSeats(); }, [m, ty]);
+      const mode = await page.evaluate(() => window.PthState._currentLoginMode);
+      await set('lan', 1); await page.waitForTimeout(150);
+      await page.evaluate(() => document.querySelectorAll('#cls-table .cname a').forEach((a) => a.removeAttribute('href'))); await page.evaluate(() => window.renderSeats()); await page.waitForTimeout(150);
+      assert.ok((await L()).every((h) => h === null), 'none on another server');
+      await set('auth', 1); await page.waitForTimeout(150); assert.match((await L())[0], /redirect_user_profile\.php\?nick=./);
+      await page.evaluate(() => document.querySelectorAll('#cls-table .cname a').forEach((a) => a.removeAttribute('href')));
+      await set('auth', 4); await page.waitForTimeout(150); const h = (await L())[0]; assert.match(h, /tableview=1&nick1=.+&nick2=.+&table=/); assert.ok(!/ /.test(h));
+      await set(mode, 1);
+      await page.locator('#cls-table .left .ctt, #cls-table .ctt').nth(0).click(); await page.locator('#cls-table .ctt').nth(1).click(); assert.equal(await page.evaluate(() => document.activeElement.id), 'g-chat-in');
+      await page.evaluate(() => { document.activeElement.blur(); window._showBanner('x'); });
+      assert.equal(await page.locator('#reconnect-banner').isVisible(), true); await page.evaluate(() => window._hideBanner ? window._hideBanner() : document.getElementById('reconnect-banner').classList.remove('visible'));
     });
     await check('the star burst of the modern table does not show', async () => {
       await page.evaluate(() => window.burstStars(400, 300, 3)); await page.waitForTimeout(150);

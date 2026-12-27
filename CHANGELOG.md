@@ -17,6 +17,8 @@ Per-build detail is on the
 highlights below.
 
 ### Fixed
+- **Classic: connection notice at the table** (`web.40`, upstream `2881ddb0`) — the pill lies on the modern felt, hidden in Classic;
+  the banner is used there and the buttons are greyed out.
 - **Ace's Help: finishing place and points of a Ranking game** (`web.39`, reported by ollika) — `modules/game/rank-place.mjs` ports
   `ServerGame::UpdateRankingMap`: decided once at the end of the hand, from the seat states of `HandStart`, the stacks at the start of
   the hand and the players who left. The stacks were compared once a second: chips posted or pushed all-in read as « out », players who
@@ -24,6 +26,9 @@ highlights below.
   it with the server's rule over thousands of games. Goes further than upstream `31ade1f8`, which only keeps the last stack seen.
 
 ### Added
+- **Classic: what sp0ck added on 27/12** (`web.40`, upstream `d136c973`, `66431fef`) — nick links to pokerth.net, countdown and blinking
+  start button of a full game, stats menu in the game info, chat tab focus, manual actions in a new local game. Both layouts: question
+  before (un)ignoring from the list (`confirm_social`), country names on the flags.
 - **Kick while waiting** (`web.38`, `GameWaitPage.qml` `canKick`) — the game admin has a button per player in the game info panel and
   in the unfolded card of the own game; never in ranking games, always with the usual question. Until now it was only at the table.
 - **Classic: the remaining options of `SeatBox.qml` / `GameTableWindow.qml`** (`web.38`) — `DontHideAvatarsOfIgnored`,

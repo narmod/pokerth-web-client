@@ -193,7 +193,7 @@ function _renderInfoRowsFromPids(pids, adminPid, canKick) {
     var label = nm ? esc(nm) : '#' + pid;
     var av    = _avatarChipHtml(pid, label, 'gp-av');
     var isAdm = _adm && pid === _adm;
-    return '<div class="lgi-prow lgi-click' + (nm ? '' : ' lgi-pending') + (isAdm ? ' lgi-adminrow' : '') + '" role="button" tabindex="0"'
+    return '<div class="lgi-prow lgi-click' + (nm ? '' : ' lgi-pending') + (isAdm ? ' lgi-adminrow' : '') + '" data-pid="' + pid + '" role="button" tabindex="0"'
          + ' onclick="window.openPlayerInfoPopup(' + pid + ')"'
          + ' onkeydown="if(event.key===\'Enter\')window.openPlayerInfoPopup(' + pid + ')">'
          + av + flag + '<span class="lgi-pname">' + label + '</span>' + (isAdm ? _adminBadgeHtml() : '')
@@ -347,7 +347,7 @@ function _renderLobbyWaitActions() {
       + '<span aria-hidden="true">\uD83D\uDD14</span><span class="wp-notify-lbl"> ' + esc(_nl) + '</span></button>'
     : '';
   var startBtn = isHost
-    ? '<button class="wp-btn wp-btn-start" onclick="App.startFromWait()"' + (canStart ? '' : ' disabled') + ' title="' + t('wpStartHumansTip') + '">' + t('wpStartGame') + '</button>'
+    ? '<button class="wp-btn wp-btn-start' + (canStart && count >= maxP ? ' wp-full' : '') + '" onclick="App.startFromWait()"' + (canStart ? '' : ' disabled') + ' title="' + t('wpStartHumansTip') + '">' + t('wpStartGame') + '</button>'
     : '';
   // Table classée (type 4) : pas de lancement par un admin, la partie part
   // seule quand la table est pleine → hint dédié au lieu de waitingHintGuest.

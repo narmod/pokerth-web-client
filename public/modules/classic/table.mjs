@@ -94,6 +94,16 @@ class Card {
 }
 
 // ── A tab widget (GreenTabWidget.qml) ──────────────────────────────────────
+// PlayerSeatActions.nickLink(): on pokerth.net the nick leads to the table view with
+// all active players (ranking game) or to the profile; not for guests.
+function nickLink(pid) {
+  const nick = pid && S.players[pid];
+  if (!nick || window._offlineMode || (S._currentLoginMode !== 'auth' && S._currentLoginMode !== 'guest') || S._playerRights[pid] === 1) return '';
+  const g = S.games[S.gId] || S._gameMeta || {}, q = encodeURIComponent, base = 'https://www.pokerth.net/redirect_user_profile.php?';
+  if (g.type !== 4) return base + 'nick=' + q(nick);
+  const on = S.seats.filter((p) => S.players[p] && S.seatData[p] && !S.seatData[p].gone && S.seatData[p].active !== false);
+  return base + 'tableview=1' + on.map((p, i) => '&nick' + (i + 1) + '=' + q(S.players[p])).join('') + '&table=' + q(g.name || '');
+}
 class Tabs {
   constructor(parent, x, y, w, h) {
     this.e = el('ctw', parent);
@@ -105,7 +115,7 @@ class Tabs {
     const b = el('ctt', this.bar, 'button'); b.type = 'button'; b.setAttribute('role', 'tab');
     const p = el('ctg', this.body); p.setAttribute('role', 'tabpanel'); p.style.display = 'none';
     const i = this.pages.length;
-    b.addEventListener('click', () => this.go(i));
+    b.addEventListener('click', () => { this.go(i); if (this.picked) this.picked(i); });
     this.pages.push({ id, b, p });
     return p;
   }
@@ -154,7 +164,10 @@ export class ClassicTable {
       s.tip.addEventListener('click', () => this.editNote(s.pid));
       const cy = isBottomSeat(i) ? 26 : 39;
       s.cards = [new Card(s.e, 86, cy), new Card(s.e, 110, cy)];
-      s.set = el('ctx cset', s.e); s.cash = el('ctx ccash', s.e); s.name = el('ctx cname', s.e);
+      s.set = el('ctx cset', s.e); s.cash = el('ctx ccash', s.e); s.name = el('ctx cname', s.e); s.link = document.createElement('a'); s.link.target = '_blank'; s.link.rel = 'noopener noreferrer'; s.link.tabIndex = -1; s.name.appendChild(s.link);
+      // the target is made at the moment of the click; the right click is the browser's own menu (« copy link »)
+      s.link.addEventListener('pointerdown', () => { const u = nickLink(s.pid); if (u) s.link.href = u; });
+      s.link.addEventListener('contextmenu', (ev) => ev.stopPropagation());
       s.act = el('cact', s.e);
       s.av.addEventListener('contextmenu', (ev) => { ev.preventDefault(); if (s.pid != null) openSeatMenu(s.pid, ev.clientX, ev.clientY); });
       s.av.addEventListener('click', () => { if (s.pid != null && window.openPlayerInfoPopup) window.openPlayerInfoPopup(s.pid); });
@@ -338,12 +351,19 @@ export class ClassicTable {
   }
   closeMenu() { this.menu.querySelectorAll('.cmw.on').forEach((w) => { w.classList.remove('on'); w.firstChild.setAttribute('aria-expanded', 'false'); }); }
 
+  // tabSwitchAction(): the chat tab puts the cursor into the chat line, only when
+  // the player switches, not as the table opens (the bet field would miss its turn).
+  tabPicked() {
+    const line = $('g-chat-in'); if (!line || window._offlineMode) return;
+    if (this.lt.cur === 1 && !this.lb.classList.contains('off')) line.focus({ preventScroll: true }); else if (document.activeElement === line) line.blur();
+  }
   // Show/Hide … Window (switchLeftTab / switchRightTab of the widget client)
   toggleTab(side, i) {
     const box = side === 'left' ? this.lb : this.rb, tabs = side === 'left' ? this.lt : this.rt;
     if (box.classList.contains('off')) { box.classList.remove('off'); tabs.go(i); }
     else if (tabs.cur === i) box.classList.add('off');
     else tabs.go(i);
+    if (side === 'left') this.tabPicked();
     // ShowLeftToolBox / ShowRightToolBox
     try { localStorage.setItem('pth_classic_' + side, box.classList.contains('off') ? '0' : '1'); } catch (e) {}
   }
@@ -367,7 +387,8 @@ export class ClassicTable {
       this.re.addEventListener('click', () => window.toggleReactionPanel && window.toggleReactionPanel());
     }
     if (row) row.appendChild(this.re);
-    this.lt.go(window._offlineMode ? 0 : 1); this.rt.go(0);
+    if (window._offlineMode && (S.handNum || 0) <= 1) S._playingMode = 0;        // a new local game starts with manual actions
+    this.lt.go(window._offlineMode ? 0 : 1); this.rt.go(0); this.lt.picked = () => this.tabPicked();
     cls(this.lb, 'off', !opt('classic_left', true)); cls(this.rb, 'off', !opt('classic_right', true));
     if (window._liveReset) { window._liveReset($('g-log-body')); window._liveReset($('g-chat-msgs')); }
     _ensurePhe();
@@ -541,7 +562,8 @@ export class ClassicTable {
     cls(s.e, 'faded', present && !active); cls(s.e, 'left', present && !!d.gone);
     show(s.av, present);
     const me = pid === S.myId, name = present ? window.getPlayerName(pid) : '';
-    text(s.name, name); s.name.style.visibility = this.hide && window._sdWinners && window._sdWinners.has(pid) ? 'hidden' : ''; if (s.name.title !== name) s.name.title = name;
+    text(s.link, name); const nl = nickLink(pid); if (!nl) s.link.removeAttribute('href'); else if (!s.link.hasAttribute('href')) s.link.href = nl;
+    s.name.style.visibility = this.hide && window._sdWinners && window._sdWinners.has(pid) ? 'hidden' : ''; if (s.name.title !== name) s.name.title = name;
     if (present) {
       // the picture of an ignored player is not drawn (DontHideAvatarsOfIgnored)
       const ign = !me && !opt('no_hide_ignored', false) && !!(window._isIgnored && window._isIgnored(name));
