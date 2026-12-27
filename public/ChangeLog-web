@@ -1,4 +1,7 @@
-2026-12-26 version 2.1.12-web.38 (current series):
+2026-12-27 version 2.1.12-web.39 (current series):
+- bugfix: the Ace announced a wrong place and wrong points after a Ranking game (often 4th): he now follows the server's own rule, also when players leave or go out in the same hand, and never tells the result of an earlier game (reported by ollika)
+
+2026-12-26 version 2.1.12-web.38:
 - new: while your game waits for players you can kick a player: button next to the name in the game info, on a phone in the unfolded player list of your game (not in ranking games)
 - improvement: Classic layout: the menu of a player in the lobby tells where he plays; who leaves the table stays on the seat, dimmed; hidden tool boxes stay hidden
 - improvement: Classic layout: the avatars of ignored players are hidden, the reaction button follows its option, the bet field takes the focus at your turn in training games (in network games with the option)

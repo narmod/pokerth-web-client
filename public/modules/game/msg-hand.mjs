@@ -16,6 +16,7 @@
 // audit par tokens désormais obligatoire) et `_prevDealerPid` (var de
 // module anim.mjs exposée par accesseur window get/set) ; $( réécrit.
 // ═══════════════════════════════════════════════════════════════════
+import { placeHandStart, placeHandEnd, placeWinner } from './rank-place.mjs';
 import { S } from './state.mjs';
 import { logSeatOf } from './log-seats.mjs';
 import { Proto } from '../net/proto.mjs';
@@ -142,6 +143,7 @@ function onGameStartInitial(sub) {
       S._stats.bigLoss = 0; S._stats.history = [];
       S._statsInited = false;
       S._gameCounted = false;
+      S._myPlace = null;
       S._gameEndedGid = 0;   // new game: the « one player left » fallback is armed again
       S._myStackAtHandStart = null; S._seatStackAtHandStart = {};
       if (S._statsOpen) renderStats();
@@ -384,6 +386,7 @@ function onHandStart(sub) {
       if (S.seatData[_sp2] && S.seatData[_sp2].money != null) S._seatStackAtHandStart[_sp2] = S.seatData[_sp2].money;
     }
     S._myStackAtHandStart = (S._seatStackAtHandStart[S.myId] != null) ? S._seatStackAtHandStart[S.myId] : null;
+    placeHandStart(sub[5]);
     try {
       if (window._handlog) {
         // Sièges (base 1) via l'ordre figé seats[], tournés pour que le joueur
@@ -1189,6 +1192,7 @@ function onEndOfHandShow(sub) {
                   && _shSd.active !== false && !_shSd.folded && S.myCards[0] != null;
       if (_shOk && !_shSet.has(S.myId)) _setCanShow(true);
     } catch (_e) {}
+    placeHandEnd();
     window.renderGameWaiting(t('nextHand'));   // was a hard-coded French string in every language
     return;
 }
@@ -1199,6 +1203,7 @@ function onEndOfHandHide(sub) {
     const won  = Proto.u32(sub, 3);
     const cash = Proto.u32(sub, 4);
     if (S.seatData[pid]) { S.seatData[pid].money = cash; if(won) S.seatData[pid].action = '+'+won; }
+    placeHandEnd();
     // Fin de main sans abattage : un seul gagnant annonce, donc pot principal.
     if (won > 0) window.logAction('🏆 ' + window.getPlayerName(pid) + ' +' + _groupThousands(won), false, 'win');
     try { if (window._handlog) window._handlog.onHandHideEnd({ pid: pid, won: won, round: (typeof S.gameState === 'number' ? S.gameState : undefined), eliminated: _hlEliminatedPids(), gameOverPid: null }); } catch (_e) {}
@@ -1327,6 +1332,7 @@ function onEndOfGame(sub) {
     // Game over for this table: players leaving afterwards must not fire the
     // « only one player left » fallback (msg-game-join.mjs, forum 14/12/2026).
     S._gameEndedGid = S.gId || -1;
+    placeWinner(winnerPid);
     addChat(null, t('gameOverMsg'), 'sys', { key: 'gameOverMsg' });
     // Keep amInGame true until the user dismisses the overlay, so the
     // table screen stays visible behind it. Stop the turn timer and

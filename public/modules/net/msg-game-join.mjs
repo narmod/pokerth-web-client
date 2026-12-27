@@ -378,7 +378,7 @@ function onGamePlayerLeft(sub) {
     const pid = Proto.u32(sub, 2);
     const name = S.players[pid] || '#'+pid;
     addChat(null, t('playerLeftTable', { name: name }), 'sys', { key: 'playerLeftTable', params: { name: name } });
-    if (S.seatData[pid]) { S.seatData[pid].active = false; S.seatData[pid].gone = true; }
+    if (S.seatData[pid]) { S.seatData[pid].active = false; S.seatData[pid].gone = true; S.seatData[pid].leftWhy = Proto.u32(sub, 3); }
     window.renderSeats();
     // Refresh the waiting panel if the game hasn't started yet.
     if (!S._gameStarted) window.renderWaitingPanel();

@@ -30,7 +30,7 @@
 import { createState, mergeIn, KEY_ON } from './state.mjs';
 import { featureOff } from '../feature-off.mjs';
 import { canSpeak, pickContext, replayContext, applies, createRun } from './core.mjs';
-import { pickRankingTable, finishPlace, RANKED_TYPE, pointsFor } from './ranking-pick.mjs';
+import { pickRankingTable, RANKED_TYPE, pointsFor } from './ranking-pick.mjs';
 import { CONTEXTS } from './contexts/index.mjs';
 import { cupName, tableName } from './cup.mjs';
 import { gt, ready } from './i18n.mjs';
@@ -60,8 +60,8 @@ let lastSpot = null;          // where the outlined element was at the last tick
 let showing = null;           // { run, kind: 'ctx' | 'offer' | 'bak' | 'menu' | 'note' | 'flash' | 'ask' | 'help' }
 let lastWhere = null;
 let lastWait = null;          // { gid, n } seen in the waiting room (arrivals)
-let result = null;            // { gid, place, tied } of my last Ranking game
-let tracker = null;           // { gid, hand, snap, last, done } while I play a Ranking game
+let result = null;            // { gid, place } of my last Ranking game
+let rankedGid = 0;            // the Ranking game I am playing
 const snoozed = new Set();    // contexts put off with « Later » this session
 const resumeAt = new Map();   // tour id → the step it was left at with « Later » (this session)
 const counted = new Set();    // « shown » already counted this session (statistics, L3)
@@ -1423,7 +1423,7 @@ async function evaluate() {
   const prev = lastWhere;
   const w = where();
   lastWhere = w;
-  try { trackResult(w, prev); } catch (e) {}
+  try { trackResult(w); } catch (e) {}
   try { trackSignup(w); } catch (e) {}                 // web.268: tips on or off
   try { trackPlayed(w, prev); } catch (e) {}           // web.269: a game played, then left → the install question
   if (!available()) { if (!(showing && (showing.kind === 'offer' || (onDemand() && canComeHere())))) leave(); return; }   // live embed: only what the player asked for
@@ -1627,48 +1627,15 @@ function onListTap(ev) {
 }
 
 // ── My place in a Ranking game (C2.4) ──────────────────────────────
-// Stacks are read at every new hand (and when the end-of-game screen shows
-// up); ranking-pick.mjs::finishPlace decides. The Ace tells it back in the lobby.
-function stacks(s) {
-  const out = {};
-  for (const pid of s.seats || []) {
-    const d = s.seatData ? s.seatData[pid] : null;
-    out[pid] = d && typeof d.money === 'number' ? d.money : null;
-  }
-  return out;
-}
-function endScreenUp() {
-  const el = document.getElementById('g-endgame-overlay');
-  if (!el) return false;
-  try { const c = getComputedStyle(el); return c.display !== 'none' && c.visibility !== 'hidden'; } catch (e) { return false; }
-}
-function trackResult(w, prev) {
+// game/rank-place.mjs decides it by the server's rule and leaves it in
+// S._myPlace; the Ace tells it back in the lobby.
+function trackResult(w) {
   const s = S();
-  const inRanked = w.screen === 'game' && w.ranked && w.net && !w.spectator && s.myId && s.gId;
-  if (!inRanked) {
-    // left the table: settle with the last stacks seen (out in the last hand, then left)
-    if (tracker && !tracker.done && tracker.last) {
-      const r = finishPlace(tracker.snap, tracker.last, tracker.me);
-      if (r && r.place !== 1) result = { gid: tracker.gid, place: r.place, tied: !!r.tied };
-    }
-    if (w.screen !== 'game') tracker = null;
-    return;
-  }
-  const snap = stacks(s);
-  if (!tracker || tracker.gid !== s.gId) { tracker = { gid: s.gId, me: s.myId, hand: s.handNum, snap, last: snap, done: false }; return; }
-  tracker.last = snap;
-  if (tracker.done) return;
-  let r = null;
-  if (s.handNum !== tracker.hand) {
-    r = finishPlace(tracker.snap, snap, s.myId);
-    if (r && r.place === 1) r = null;                  // a winner is only known at the end screen
-    tracker.hand = s.handNum; tracker.snap = snap;
-  }
-  if (!r && endScreenUp()) {
-    const e = finishPlace(tracker.snap, snap, s.myId);
-    if (e && e.place === 1) r = e;
-  }
-  if (r) { tracker.done = true; result = { gid: s.gId, place: r.place, tied: !!r.tied }; }
+  const ranked = w.screen === 'game' && w.ranked && w.net && !w.spectator && !!s.myId && !!s.gId;
+  if (ranked && rankedGid !== s.gId) { rankedGid = s.gId; result = null; snoozed.delete('ranked-result'); }   // never the result of an earlier game
+  const p = s._myPlace;
+  if (p && p.gid === rankedGid) { result = { gid: p.gid, place: p.place }; s._myPlace = null; }
+  if (!ranked && w.screen !== 'game') rankedGid = 0;
 }
 let tickTimer = 0;
 let lastWins = '';
@@ -1690,10 +1657,10 @@ function tick() {
     if (lastSpot && lastSpot.el === t && lastSpot.k !== k && !scrollTimer) M.replace();
     lastSpot = { el: t, k };
   } else lastSpot = null;
-  // while seated at a Ranking game: follow the stacks (cheap, once a second)
+  // while seated at a Ranking game: follow the result (cheap, once a second)
   const w = lastWhere;
-  if (w && (w.screen === 'game' || tracker)) {
-    try { const now = where(); trackResult(now, w); lastWhere = now; } catch (e) {}
+  if (w && (w.screen === 'game' || rankedGid)) {
+    try { const now = where(); trackResult(now); lastWhere = now; } catch (e) {}
   }
 }
 

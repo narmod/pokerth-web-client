@@ -38,27 +38,5 @@ ok([1, 2, 3, 4, 5, 6, 7].map(R.pointsFor).join() === '15,9,6,4,3,2,1', 'points 1
 ok([8, 9, 10, 0, -1, 11].every((p) => R.pointsFor(p) === 0), 'no points from 8th, nor for nonsense');
 ok(R.POINTS.reduce((a, b) => a + b, 0) === 40, '40 points per table');
 
-// ── my finishing place ──
-const ME = 42;
-let r = R.finishPlace({ 42: 500, 1: 3000, 2: 2000, 3: 0, 4: 0 }, { 42: 0, 1: 3500, 2: 2000, 3: 0, 4: 0 }, ME);
-ok(r && r.place === 3, 'out with two players left → 3rd');
-r = R.finishPlace({ 42: 500, 1: 3000, 2: 20 }, { 42: 0, 1: 3520, 2: 0 }, ME);
-ok(r && r.place === null && r.tied, 'two players out in the same hand → unknown order, no guess');
-r = R.finishPlace({ 42: 9000, 1: 1000 }, { 42: 10000, 1: 0 }, ME);
-ok(r && r.place === 1, 'everyone else out → 1st');
-r = R.finishPlace({ 42: 500, 1: 3000 }, { 42: 450, 1: 3050 }, ME);
-ok(r === null, 'still playing → nothing decided');
-r = R.finishPlace({ 42: 0, 1: 3000 }, { 42: 0, 1: 3000 }, ME);
-ok(r === null, 'already out before → not counted twice');
-r = R.finishPlace({ 42: 500, 1: null, 2: 100 }, { 42: 0, 1: null, 2: 600 }, ME);
-ok(r && r.place === 3, 'an unknown stack counts as still in');
-r = R.finishPlace({ 42: 900, 1: null }, { 42: 1000, 1: null }, ME);
-ok(r === null, 'unknown stacks never make me the winner');
-ok(R.finishPlace(null, {}, ME) === null && R.finishPlace({}, {}, null) === null, 'missing data → null');
-const ten = {}; const ten2 = {};
-for (let p = 1; p <= 9; p++) { ten[p] = 1000; ten2[p] = 1000; }
-ten[42] = 100; ten2[42] = 0;
-ok(R.finishPlace(ten, ten2, ME).place === 10, 'first out of ten → 10th (0 points)');
-
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

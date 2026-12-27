@@ -1,6 +1,6 @@
 {
   "name": "pokerth-web-client",
-  "version": "2.1.12-web.38",
+  "version": "2.1.12-web.39",
   "description": "Experimental modern web client for PokerTH using a WebSocket-to-TCP proxy.",
   "main": "proxy.js",
   "private": false,
@@ -75,6 +75,7 @@
     "test:guide-core": "node scripts/test-guide-core.mjs",
     "test:guide-lang": "node scripts/test-guide-lang.mjs",
     "test:guide-pick": "node scripts/test-guide-pick.mjs",
+    "test:rank-place": "node scripts/test-rank-place.mjs",
     "test:guide-contexts": "node scripts/test-guide-contexts.mjs",
     "test:guide-admin": "node scripts/test-guide-admin.mjs",
     "test:guide-ask": "node scripts/test-guide-ask.mjs",

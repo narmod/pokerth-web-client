@@ -16,6 +16,13 @@ Per-build detail is on the
 [GitHub Releases](https://github.com/narmod/pokerth-web-client/releases) page;
 highlights below.
 
+### Fixed
+- **Ace's Help: finishing place and points of a Ranking game** (`web.39`, reported by ollika) — `modules/game/rank-place.mjs` ports
+  `ServerGame::UpdateRankingMap`: decided once at the end of the hand, from the seat states of `HandStart`, the stacks at the start of
+  the hand and the players who left. The stacks were compared once a second: chips posted or pushed all-in read as « out », players who
+  had left with chips still counted as in the game, and an earlier result could be told again. `scripts/test-rank-place.mjs` compares
+  it with the server's rule over thousands of games. Goes further than upstream `31ade1f8`, which only keeps the last stack seen.
+
 ### Added
 - **Kick while waiting** (`web.38`, `GameWaitPage.qml` `canKick`) — the game admin has a button per player in the game info panel and
   in the unfolded card of the own game; never in ranking games, always with the usual question. Until now it was only at the table.
