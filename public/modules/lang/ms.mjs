@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Hanya pemain yang dijemput boleh menyertai meja ini. Jemput mereka daripada senarai pemain dalam talian.",
     chatNickCard: 'Kad pemain',
     chatNickQuote: 'Petik',
     advChatNickMenu: 'Sembang: ketik nama samaran untuk kad pemain, klik kanan atau tekan lama untuk menu',

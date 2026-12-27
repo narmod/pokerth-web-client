@@ -9,6 +9,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Bara inbjudna spelare kan gå med vid det här bordet. Bjud in dem från listan över spelare online.",
     chatNickCard: 'Spelarkort',
     chatNickQuote: 'Citera',
     advChatNickMenu: 'Chatt: tryck på ett smeknamn för spelarkortet, högerklicka eller håll in för en meny',

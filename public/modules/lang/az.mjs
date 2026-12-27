@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Bu masaya yalnız dəvət olunmuş oyunçular qoşula bilər. Onları onlayn oyunçular siyahısından dəvət edin.",
     chatNickCard: 'Oyunçu kartı',
     chatNickQuote: 'Sitat gətir',
     advChatNickMenu: 'Çat: ləqəbə toxunmaq oyunçu kartını açır, sağ klik və ya uzun basmaq menyu açır',

@@ -10,6 +10,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Net genooide spelers kan by hierdie tafel aansluit. Nooi hulle uit die lys van aanlyn spelers.",
     chatNickCard: 'Spelerkaart',
     chatNickQuote: 'Haal aan',
     advChatNickMenu: 'Klets: tik op \'n bynaam vir die spelerkaart, regsklik of druk lank vir \'n kieslys',

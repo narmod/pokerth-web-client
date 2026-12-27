@@ -7796,6 +7796,8 @@ body.spectator-nosend #g-reaction-panel { display: none !important; }
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
+/* A long message in the waiting room: above its buttons. */
+.app-toast--raised { bottom: 180px; width: max-content; }
 .app-toast.show { opacity: 1; transform: translate(-50%, 0); }
 .app-toast-tick { color: #3fb950; font-weight: 700; }
 

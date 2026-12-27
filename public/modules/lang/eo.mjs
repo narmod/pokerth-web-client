@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Nur invititaj ludantoj povas aliĝi al ĉi tiu tablo. Invitu ilin el la listo de konektitaj ludantoj.",
     chatNickCard: 'Ludanta karto',
     chatNickQuote: 'Citi',
     advChatNickMenu: 'Babilejo: tuŝi kromnomon malfermas la ludantan karton, dekstra klako aŭ longa premo malfermas menuon',

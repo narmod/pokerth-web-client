@@ -13,6 +13,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "초대받은 플레이어만 이 테이블에 참가할 수 있습니다. 온라인 플레이어 목록에서 초대하세요.",
     chatNickCard: '플레이어 카드',
     chatNickQuote: '인용',
     advChatNickMenu: '채팅: 닉네임을 탭하면 플레이어 카드, 오른쪽 클릭이나 길게 누르면 메뉴',

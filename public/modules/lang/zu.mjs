@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Abadlali abamenyiwe kuphela abangajoyina leli tafula. Bameme ohlwini lwabadlali abaku-inthanethi.",
     chatNickCard: 'Ikhadi lomdlali',
     chatNickQuote: 'Caphuna',
     advChatNickMenu: 'Ingxoxo: thepha igama lokudlala ukuze uthole ikhadi lomdlali, chofoza kwesokudla noma cindezela isikhathi eside ukuze uthole imenyu',

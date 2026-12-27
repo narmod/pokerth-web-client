@@ -13,6 +13,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Aðeins boðnir leikmenn geta sest við þetta borð. Bjóddu þeim af listanum yfir leikmenn á netinu.",
     chatNickCard: 'Leikmannaspjald',
     chatNickQuote: 'Vitna í',
     advChatNickMenu: 'Spjall: pikkaðu á gælunafn fyrir leikmannaspjaldið, hægrismelltu eða haltu inni fyrir valmynd',

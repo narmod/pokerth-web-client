@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "’Yan wasan da aka gayyata kaɗai za su iya shiga wannan teburin. Gayyace su daga jerin ’yan wasan da ke kan layi.",
     chatNickCard: 'Katin ɗan wasa',
     chatNickQuote: 'Ambato',
     advChatNickMenu: 'Hira: taɓa laƙabi yana buɗe katin ɗan wasa, danna dama ko dogon latsawa yana buɗe menu',

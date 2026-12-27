@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Dim ond chwaraewyr sydd wedi’u gwahodd all ymuno â’r bwrdd hwn. Gwahoddwch nhw o’r rhestr chwaraewyr ar-lein.",
     chatNickCard: 'Cerdyn chwaraewr',
     chatNickQuote: 'Dyfynnu',
     advChatNickMenu: 'Sgwrs: tapio llysenw\'n agor cerdyn y chwaraewr, clic de neu wasg hir yn agor dewislen',

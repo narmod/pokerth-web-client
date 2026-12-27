@@ -14,6 +14,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "רק שחקנים שהוזמנו יכולים להצטרף לשולחן הזה. הזמינו אותם מרשימת השחקנים המחוברים.",
     chatNickCard: 'כרטיס שחקן',
     chatNickQuote: 'ציטוט',
     advChatNickMenu: 'צ׳אט: נגיעה בכינוי פותחת את כרטיס השחקן, לחיצה ימנית או לחיצה ארוכה פותחת תפריט',

@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Àwọn òṣèré tí a pè nìkan ló lè dara pọ̀ mọ́ tábìlì yìí. Pè wọ́n láti inú àtòkọ àwọn òṣèré orí ayélujára.",
     chatNickCard: 'Káàdì olùṣeré',
     chatNickQuote: 'Fà yọ',
     advChatNickMenu: 'Ìjíròrò: fọwọ́ kan orúkọ ìnagijẹ fún káàdì olùṣeré, tẹ ọ̀tún tàbí tẹ̀ ẹ́ pẹ́ fún àkójọ',

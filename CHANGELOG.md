@@ -26,6 +26,8 @@ highlights below.
   it with the server's rule over thousands of games. Goes further than upstream `31ade1f8`, which only keeps the last stack seen.
 
 ### Added
+- **Invite-only hint** (`web.41`, upstream `66431fef`) — one second after joining or creating an invite-only game, once per browser
+  (`pth_inv_hint`), in both layouts and all 83 languages (`invOnlyHint`).
 - **Classic: what sp0ck added on 27/12** (`web.40`, upstream `d136c973`, `66431fef`) — nick links to pokerth.net, countdown and blinking
   start button of a full game, stats menu in the game info, chat tab focus, manual actions in a new local game. Both layouts: question
   before (un)ignoring from the list (`confirm_social`), country names on the flags.

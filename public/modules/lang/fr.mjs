@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Seuls les joueurs invités peuvent rejoindre cette table. Invitez-les depuis la liste des joueurs en ligne.",
     chatNickCard: 'Carte joueur',
     chatNickQuote: 'Citer',
     advChatNickMenu: 'Chat : toucher un pseudo ouvre la carte joueur, clic droit ou appui long ouvre un menu',

@@ -14,6 +14,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "صرف مدعو کھلاڑی اس میز میں شامل ہو سکتے ہیں۔ انہیں آن لائن کھلاڑیوں کی فہرست سے مدعو کریں۔",
     chatNickCard: 'کھلاڑی کارڈ',
     chatNickQuote: 'اقتباس',
     advChatNickMenu: 'چیٹ: عرفی نام پر ٹیپ سے کھلاڑی کارڈ، رائٹ کلک یا دیر تک دبانے سے مینو کھلتا ہے',

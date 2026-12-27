@@ -68,6 +68,17 @@ function onGameSpectatorLeft(sub) {
     return;
 }
 
+// Seated at an invite-only table: say once per browser that the others only get
+// in when invited, and where that is done (upstream 66431fef, both layouts here).
+function _inviteOnlyHint(gid) {
+  try { if (localStorage.getItem('pth_inv_hint') === '1') return; } catch (e) { return; }
+  setTimeout(() => {
+    if (S.gId !== gid || S._gameStarted || S._amSpectator || window._offlineMode || !canInviteFromCurrentGame() || !window.showToast) return;
+    window.showToast(t('invOnlyHint'), { icon: '✉️', duration: 10000, raised: true });
+    try { localStorage.setItem('pth_inv_hint', '1'); } catch (e) {}
+  }, 1000);
+}
+
 function onJoinGameAck(sub) {
     S.gId = Proto.u32(sub, 1);
     S._createSentAt = 0;   // our CreateGame (if any) went through — see onJoinGameFailed
@@ -110,6 +121,7 @@ function onJoinGameAck(sub) {
     if (!_wasRejoin && !S._amSpectator && !window._offlineMode) {
       try { if (typeof window.notifyPlayerConnected === 'function') window.notifyPlayerConnected(); } catch (_e) {}
     }
+    if (!_wasRejoin && !S._amSpectator && !window._offlineMode) _inviteOnlyHint(S.gId);
     // Fresh game = empty spectator set. The server will replay
     // GameSpectatorJoined for each existing spectator so we'll
     // rebuild the set within milliseconds.

@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Mga inimbitahang manlalaro lang ang makakasali sa mesang ito. Imbitahan sila mula sa listahan ng mga manlalarong online.",
     chatNickCard: 'Card ng manlalaro',
     chatNickQuote: 'I-quote',
     advChatNickMenu: 'Chat: i-tap ang palayaw para sa card ng manlalaro, right-click o pindutin nang matagal para sa menu',

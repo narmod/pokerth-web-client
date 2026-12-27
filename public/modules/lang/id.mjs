@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Hanya pemain yang diundang yang bisa bergabung ke meja ini. Undang mereka dari daftar pemain online.",
     chatNickCard: 'Kartu pemain',
     chatNickQuote: 'Kutip',
     advChatNickMenu: 'Obrolan: ketuk nama panggilan untuk kartu pemain, klik kanan atau tekan lama untuk menu',

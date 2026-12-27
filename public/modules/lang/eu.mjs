@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Gonbidatutako jokalariak bakarrik sar daitezke mahai honetan. Gonbidatu itzazu lineako jokalarien zerrendatik.",
     chatNickCard: 'Jokalariaren txartela',
     chatNickQuote: 'Aipatu',
     advChatNickMenu: 'Txata: ezizen bat ukitzean jokalariaren txartela irekitzen da; eskuineko klikak edo sakatze luzeak menu bat irekitzen du',

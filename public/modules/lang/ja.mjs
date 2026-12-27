@@ -9,6 +9,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "このテーブルに参加できるのは招待されたプレイヤーだけです。オンラインのプレイヤー一覧から招待してください。",
     chatNickCard: 'プレイヤーカード',
     chatNickQuote: '引用',
     advChatNickMenu: 'チャット：ニックネームをタップでプレイヤーカード、右クリックまたは長押しでメニュー',

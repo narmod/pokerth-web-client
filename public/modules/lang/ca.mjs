@@ -10,6 +10,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Només els jugadors convidats poden unir-se a aquesta taula. Convida’ls des de la llista de jugadors en línia.",
     chatNickCard: 'Fitxa del jugador',
     chatNickQuote: 'Cita',
     advChatNickMenu: 'Xat: tocar un sobrenom obre la fitxa del jugador; clic dret o pulsació llarga obre un menú',

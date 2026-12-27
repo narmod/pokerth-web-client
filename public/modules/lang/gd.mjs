@@ -11,6 +11,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Chan fhaod ach cluicheadairean a fhuair cuireadh tighinn dhan bhòrd seo. Thoir cuireadh dhaibh on liosta de chluicheadairean air loidhne.",
     chatNickCard: 'Cairt cluicheadair',
     chatNickQuote: 'Thoir luaidh',
     advChatNickMenu: 'Cabadaich: thoir gnogag air far-ainm airson cairt a\' chluicheadair, briog deas no brùth fada airson clàr-taice',

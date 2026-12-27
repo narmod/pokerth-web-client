@@ -9,6 +9,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Vain kutsutut pelaajat voivat liittyä tähän pöytään. Kutsu heidät paikalla olevien pelaajien luettelosta.",
     chatNickCard: 'Pelaajakortti',
     chatNickQuote: 'Lainaa',
     advChatNickMenu: 'Chat: lempinimen napautus avaa pelaajakortin, oikea napsautus tai pitkä painallus avaa valikon',

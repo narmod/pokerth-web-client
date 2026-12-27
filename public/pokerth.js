@@ -2531,7 +2531,7 @@ function showToast(msg, opts) {
   if (prev) prev.remove();
   var el = document.createElement('div');
   el.id = 'app-toast';
-  el.className = 'app-toast' + (opts.tone === 'error' ? ' app-toast--error' : '');
+  el.className = 'app-toast' + (opts.tone === 'error' ? ' app-toast--error' : '') + (opts.raised ? ' app-toast--raised' : '');
   if (opts.icon !== '') {
     var tick = document.createElement('span');
     tick.className = 'app-toast-tick';
@@ -12995,7 +12995,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.40'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.41'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

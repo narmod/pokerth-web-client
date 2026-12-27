@@ -15,6 +15,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Alleen uitgenodigde spelers kunnen aan deze tafel deelnemen. Nodig ze uit via de lijst met spelers die online zijn.",
     chatNickCard: 'Spelerskaart',
     chatNickQuote: 'Citeren',
     advChatNickMenu: 'Chat: tik op een bijnaam voor de spelerskaart, rechtsklik of lang drukken voor een menu',

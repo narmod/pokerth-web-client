@@ -9,6 +9,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Só jogadores convidados podem entrar nesta mesa. Convide-os pela lista de jogadores online.",
     chatNickCard: 'Ficha do jogador',
     chatNickQuote: 'Citar',
     advChatNickMenu: 'Chat: tocar em um apelido abre a ficha do jogador; clique direito ou toque longo abre um menu',

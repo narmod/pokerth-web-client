@@ -10,6 +10,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Ehhez az asztalhoz csak meghívott játékosok csatlakozhatnak. Hívd meg őket az online játékosok listájából.",
     chatNickCard: 'Játékoskártya',
     chatNickQuote: 'Idézés',
     advChatNickMenu: 'Chat: egy becenév koppintása megnyitja a játékoskártyát, jobb klik vagy hosszú nyomás menüt nyit',

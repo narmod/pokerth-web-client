@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Selle lauaga saavad liituda ainult kutsutud mängijad. Kutsu nad võrgus olevate mängijate loendist.",
     chatNickCard: 'Mängija kaart',
     chatNickQuote: 'Tsiteeri',
     advChatNickMenu: 'Vestlus: hüüdnime puudutamine avab mängija kaardi, paremklõps või pikk vajutus avab menüü',

@@ -11,6 +11,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "只有受邀玩家才能加入此牌桌。请从在线玩家列表中邀请他们。",
     chatNickCard: '玩家卡片',
     chatNickQuote: '引用',
     advChatNickMenu: '聊天：点按昵称打开玩家卡片，右键或长按打开菜单',

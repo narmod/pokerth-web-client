@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Ovom stolu se mogu pridružiti samo pozvani igrači. Pozovite ih sa liste igrača na mreži.",
     chatNickCard: 'Kartica igrača',
     chatNickQuote: 'Citiraj',
     advChatNickMenu: 'Chat: dodir nadimka otvara karticu igrača, desni klik ili dugi pritisak otvara meni',

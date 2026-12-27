@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Tej mizi se lahko pridružijo le povabljeni igralci. Povabite jih s seznama igralcev na spletu.",
     chatNickCard: 'Kartica igralca',
     chatNickQuote: 'Citiraj',
     advChatNickMenu: 'Klepet: dotik vzdevka odpre kartico igralca, desni klik ali dolg pritisk odpre meni',

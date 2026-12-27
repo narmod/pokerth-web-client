@@ -10,6 +10,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Chỉ người chơi được mời mới vào được bàn này. Hãy mời họ từ danh sách người chơi trực tuyến.",
     chatNickCard: 'Thẻ người chơi',
     chatNickQuote: 'Trích dẫn',
     advChatNickMenu: 'Trò chuyện: chạm vào biệt danh để mở thẻ người chơi, nhấp phải hoặc nhấn giữ để mở menu',

@@ -15,6 +15,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Nur eingeladene Spieler können diesem Tisch beitreten. Lade sie über die Liste der Online-Spieler ein.",
     chatNickCard: 'Spielerkarte',
     chatNickQuote: 'Zitieren',
     advChatNickMenu: 'Chat: Antippen eines Nicknamens öffnet die Spielerkarte, Rechtsklick oder langes Drücken ein Menü',

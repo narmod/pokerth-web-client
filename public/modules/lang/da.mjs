@@ -9,6 +9,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Kun inviterede spillere kan komme med ved dette bord. Inviter dem fra listen over spillere online.",
     chatNickCard: 'Spillerkort',
     chatNickQuote: 'Citér',
     advChatNickMenu: 'Chat: tryk på et kaldenavn for spillerkortet, højreklik eller langt tryk for en menu',

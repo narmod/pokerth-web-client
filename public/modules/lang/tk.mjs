@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Bu stola diňe çagyrylan oýunçylar goşulyp bilýär. Olary onlaýn oýunçylaryň sanawyndan çagyryň.",
     chatNickCard: 'Oýunçy kartjasy',
     chatNickQuote: 'Sitata',
     advChatNickMenu: 'Çat: lakama basmak oýunçy kartjasyny açýar, sag basyş ýa-da uzak basmak menýu açýar',

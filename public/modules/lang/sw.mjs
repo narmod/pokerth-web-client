@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Wachezaji walioalikwa pekee wanaweza kujiunga na meza hii. Waalike kutoka kwenye orodha ya wachezaji walio mtandaoni.",
     chatNickCard: 'Kadi ya mchezaji',
     chatNickQuote: 'Nukuu',
     advChatNickMenu: 'Gumzo: gusa jina la utani kwa kadi ya mchezaji, bofya kulia au bonyeza kwa muda kwa menyu',

@@ -15,6 +15,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Solo i giocatori invitati possono unirsi a questo tavolo. Invitali dall’elenco dei giocatori online.",
     chatNickCard: 'Scheda giocatore',
     chatNickQuote: 'Cita',
     advChatNickMenu: 'Chat: toccare un nickname apre la scheda giocatore, clic destro o pressione lunga apre un menu',

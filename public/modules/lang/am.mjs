@@ -14,6 +14,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "ወደዚህ ጠረጴዛ መግባት የሚችሉት የተጋበዙ ተጫዋቾች ብቻ ናቸው። ከመስመር ላይ ተጫዋቾች ዝርዝር ይጋብዟቸው።",
     chatNickCard: 'የተጫዋች ካርድ',
     chatNickQuote: 'ጥቀስ',
     advChatNickMenu: 'ውይይት፦ ቅጽል ስም መንካት የተጫዋች ካርዱን ይከፍታል፤ የቀኝ ጠቅታ ወይም ረጅም መጫን ምናሌ ይከፍታል',

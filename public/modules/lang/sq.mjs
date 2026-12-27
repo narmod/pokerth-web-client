@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Vetëm lojtarët e ftuar mund t’i bashkohen kësaj tavoline. Ftojini nga lista e lojtarëve në linjë.",
     chatNickCard: 'Karta e lojtarit',
     chatNickQuote: 'Citoje',
     advChatNickMenu: 'Biseda: prekja e nofkës hap kartën e lojtarit, klikimi i djathtë ose shtypja e gjatë hap një meny',

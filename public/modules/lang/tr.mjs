@@ -12,6 +12,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Bu masaya yalnızca davet edilen oyuncular katılabilir. Onları çevrimiçi oyuncular listesinden davet edin.",
     chatNickCard: 'Oyuncu kartı',
     chatNickQuote: 'Alıntıla',
     advChatNickMenu: 'Sohbet: bir takma ada dokunmak oyuncu kartını, sağ tık veya uzun basma bir menü açar',

@@ -10,6 +10,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "K tomuto stolu se mohou připojit jen pozvaní hráči. Pozvěte je ze seznamu hráčů online.",
     chatNickCard: 'Karta hráče',
     chatNickQuote: 'Citovat',
     advChatNickMenu: 'Chat: klepnutí na přezdívku otevře kartu hráče, pravé tlačítko nebo dlouhé podržení otevře nabídku',

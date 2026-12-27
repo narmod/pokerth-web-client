@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Ní féidir ach le himreoirí a fuair cuireadh dul isteach sa bhord seo. Tabhair cuireadh dóibh ón liosta imreoirí ar líne.",
     chatNickCard: 'Cárta imreora',
     chatNickQuote: 'Luaigh',
     advChatNickMenu: 'Comhrá: tapáil leasainm le cárta an imreora a oscailt, deaschliceáil nó brú fada le roghchlár a oscailt',

@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Bu stolga faqat taklif qilingan o‘yinchilar qo‘shila oladi. Ularni onlayn o‘yinchilar ro‘yxatidan taklif qiling.",
     chatNickCard: 'O‘yinchi kartasi',
     chatNickQuote: 'Iqtibos',
     advChatNickMenu: 'Chat: taxallusga bosish o‘yinchi kartasini, o‘ng tugma yoki uzoq bosish menyuni ochadi',

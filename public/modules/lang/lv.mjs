@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Šim galdam var pievienoties tikai uzaicināti spēlētāji. Uzaiciniet viņus no tiešsaistes spēlētāju saraksta.",
     chatNickCard: 'Spēlētāja kartīte',
     chatNickQuote: 'Citēt',
     advChatNickMenu: 'Tērzēšana: pieskāriens segvārdam atver spēlētāja kartīti, labais klikšķis vai ilgs spiediens – izvēlni',

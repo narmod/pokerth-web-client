@@ -1,4 +1,7 @@
-2026-12-27 version 2.1.12-web.40 (current series):
+2026-12-27 version 2.1.12-web.41 (current series):
+- new: at your first invite-only table a message explains that the others can only join when you invite them from the list of online players
+
+2026-12-27 version 2.1.12-web.40:
 - new: Classic layout: a click on a nick at the table opens the player's page on pokerth.net (in a Ranking game: the statistics of the whole table), the right click copies the link
 - new: Classic layout: a full game counts down to its start and the start button blinks; statistics by right click on a player of the selected game
 - improvement: the list of players asks before (un)ignoring somebody, like the player card; the flags name the country

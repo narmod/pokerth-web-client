@@ -10,6 +10,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Prie šio stalo gali prisijungti tik pakviesti žaidėjai. Pakvieskite juos iš prisijungusių žaidėjų sąrašo.",
     chatNickCard: 'Žaidėjo kortelė',
     chatNickQuote: 'Cituoti',
     advChatNickMenu: 'Pokalbiai: palietus slapyvardį atsidaro žaidėjo kortelė, dešinysis spustelėjimas ar ilgas paspaudimas – meniu',

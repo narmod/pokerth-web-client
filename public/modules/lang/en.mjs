@@ -17,6 +17,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Only invited players can join this table. Invite them from the list of online players.",
     chatNickCard: 'Player card',
     chatNickQuote: 'Quote',
     advChatNickMenu: 'Chat: tap a nickname for the player card, right-click or long-press it for a menu',

@@ -10,6 +10,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Doar jucătorii invitați se pot alătura acestei mese. Invită-i din lista jucătorilor online.",
     chatNickCard: 'Fișa jucătorului',
     chatNickQuote: 'Citează',
     advChatNickMenu: 'Chat: atingerea unui pseudonim deschide fișa jucătorului, clic dreapta sau apăsare lungă deschide un meniu',

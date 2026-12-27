@@ -16,6 +16,7 @@ export const meta = {
 };
 
 export const strings = {
+    invOnlyHint: "Do tego stołu mogą dołączyć tylko zaproszeni gracze. Zaproś ich z listy graczy online.",
     chatNickCard: 'Karta gracza',
     chatNickQuote: 'Cytuj',
     advChatNickMenu: 'Czat: dotknięcie pseudonimu otwiera kartę gracza, prawy klik lub długie przytrzymanie – menu',
