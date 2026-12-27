@@ -14641,7 +14641,7 @@ const RANKING_SOURCES = {
   pth: { name: 'PokerTH', leaderboard: 'https://www.pokerth.net/pthranking/ranking/leaderboard/', json: true, parse: rankingParsePth, pageSize: 50 },
   // BBC ranking is server-rendered into <ranking-component :results="...">
   // (HTML-entity-encoded JSON). A plain GET is enough — no CSRF for reads.
-  bbc: { name: 'BBC', url: 'https://bbc.pokerth.net/results/ranking', csrf: null, parse: rankingParseBbc, supportsSeason: true },
+  bbc: { name: 'BBC', url: 'https://bbc.pokerth.net/results/ranking', csrf: null, parse: rankingParseBbc, supportsSeason: true, timeoutMs: 45000 },
   wec: { name: 'WEC', url: 'https://wec.pokerth.net/results/ranking', csrf: null, parse: rankingParseWec }
 };
 
@@ -14691,6 +14691,12 @@ const RANKING_CACHE = new Map();        // cacheKey -> { at, status, body }
 // web.253). The browser side keeps its own short max-age.
 const RANKING_TTL_MS = 5 * 60 * 1000;
 const RANKING_TIMEOUT_MS = 8000;
+// BBC computes a season it has not served for a while on request: about 20 s,
+// then its own cache answers at once. With the common 8 s limit every season
+// but the current one failed. Hence timeoutMs on that source, and a finished
+// season (it cannot change any more) is kept a day and refreshed behind.
+const RANKING_PAST_TTL_MS = 24 * 3600 * 1000;
+const RANKING_LAST_SEASON = {};          // source key -> newest season seen
 
 // Shared relay core (server/relay-cache.js, web.254): one upstream read per key
 // at a time, failures remembered 60 s (no retry storm on a site that is down,
@@ -14698,13 +14704,13 @@ const RANKING_TIMEOUT_MS = 8000;
 // and a purge so searches and old pages do not pile up in memory forever.
 const RELAY = require('./server/relay-cache.js').createRelayCache({
   cache: RANKING_CACHE, failTtlMs: 60 * 1000, keepMs: 6 * 3600 * 1000, max: 3000,
-  pinned: ['communityevents', 'forumfeed']
+  pinned: ['communityevents', 'forumfeed'].concat(Array.from({ length: 99 }, function (_, i) { return 'bbc|' + (i + 1); }))
 });
 setInterval(function () { try { RELAY.purge(); } catch (e) {} }, 10 * 60 * 1000);
 
-function rankingFetch(targetUrl, extraHeaders, opts) {
+function rankingFetch(targetUrl, extraHeaders, opts, timeoutMs) {
   const ctl = new AbortController();
-  const t = setTimeout(function () { ctl.abort(); }, RANKING_TIMEOUT_MS);
+  const t = setTimeout(function () { ctl.abort(); }, timeoutMs || RANKING_TIMEOUT_MS);
   const headers = Object.assign({
     'User-Agent': RANKING_UA,
     'Accept': 'application/json, text/plain, */*',
@@ -14813,7 +14819,7 @@ async function rankingUpstream(src, query) {
     // 'query' / 'form' send variants: wire once the real flow is known (TODO).
     if (tok.cookie) headers['Cookie'] = tok.cookie;
   }
-  const r = await rankingFetch(url, headers);
+  const r = await rankingFetch(url, headers, null, src.timeoutMs);
   const body = await r.text();
   if (!r.ok) {
     return { status: 502, body: JSON.stringify({ ok: false, error: 'upstream_' + r.status, source: src.name }) };
@@ -14824,7 +14830,8 @@ async function rankingUpstream(src, query) {
     let parsed;
     try { parsed = src.parse(body); }
     catch (e) { return { status: 502, body: JSON.stringify({ ok: false, error: 'parse_failed', source: src.name }) }; }
-    return { status: 200, body: JSON.stringify(parsed) };
+    // An unreadable page is a failure: it must not be kept like a good copy.
+    return { status: (parsed && parsed.ok === false) ? 502 : 200, body: JSON.stringify(parsed) };
   }
   return { status: 200, body: body };
 }
@@ -14837,13 +14844,27 @@ function handleRanking(req, res, query) {
     res.end(JSON.stringify({ ok: false, error: 'unknown_source', allowed: Object.keys(RANKING_SOURCES) }));
     return;
   }
+  function send(out) {
+    res.writeHead(out.status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': out.status === 200 ? 'public, max-age=30' : 'no-store', 'X-Ranking-Cache': out.note });
+    res.end(out.body);
+  }
+  if (src.supportsSeason) {
+    // Only the season is read here: q and page must not cause a second slow read.
+    const sn = rankingSeasonParam(query);
+    const last = RANKING_LAST_SEASON[key] || 0;
+    const past = sn != null && sn > 0 && sn < last;
+    RELAY.get(key + '|' + (sn != null ? sn : ''), past ? RANKING_PAST_TTL_MS : RANKING_TTL_MS, function () { return rankingUpstream(src, query); }, { swr: past || sn === 0 }).then(function (out) {
+      if (out.status === 200 && out.note === 'miss') {
+        try { (JSON.parse(out.body).seasons || []).forEach(function (s) { if (+s > (RANKING_LAST_SEASON[key] || 0)) RANKING_LAST_SEASON[key] = +s; }); } catch (e) {}
+      }
+      send(out);
+    });
+    return;
+  }
   // Keyed on the parameters the upstream call reads: any extra parameter
   // (&x=1, &x=2…) used to make every request a miss and an upstream fetch.
   const cacheKey = key + '|' + [String((query && query.season) || '').slice(0, 16), String((query && query.q) || '').trim().slice(0, 64), String((query && query.page) || '').slice(0, 8)].join('|');
-  RELAY.get(cacheKey, RANKING_TTL_MS, function () { return rankingUpstream(src, query); }).then(function (out) {
-    res.writeHead(out.status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': out.status === 200 ? 'public, max-age=30' : 'no-store', 'X-Ranking-Cache': out.note });
-    res.end(out.body);
-  });
+  RELAY.get(cacheKey, RANKING_TTL_MS, function () { return rankingUpstream(src, query); }).then(send);
 }
 
 

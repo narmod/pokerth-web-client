@@ -17,6 +17,10 @@ Per-build detail is on the
 highlights below.
 
 ### Fixed
+- **BBC ranking by season** (`web.42`, reported by ollika) — the BBC site computes a season on request (about 20 s, then its own cache
+  answers) and the relay gave up after 8 s. The limit is 45 s for this source, finished seasons are kept a day and refreshed behind,
+  the cache key holds the season only, an unreadable page is a failure (502) instead of a copy to keep. The season selector stays on a
+  failed or empty season, and a failure is no longer kept 30 s in the browser. `scripts/test-ranking-season.mjs`.
 - **Classic: connection notice at the table** (`web.40`, upstream `2881ddb0`) — the pill lies on the modern felt, hidden in Classic;
   the banner is used there and the buttons are greyed out.
 - **Ace's Help: finishing place and points of a Ranking game** (`web.39`, reported by ollika) — `modules/game/rank-place.mjs` ports

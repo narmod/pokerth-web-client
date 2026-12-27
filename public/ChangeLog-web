@@ -1,4 +1,8 @@
-2026-12-27 version 2.1.12-web.41 (current series):
+2026-12-28 version 2.1.12-web.42 (current series):
+- bugfix: Ranking, BBC: another season or "All-Time" often showed no results, because the BBC site needs about 20 seconds for a season nobody looked at lately; the client now waits for it and remembers finished seasons (reported by ollika)
+- improvement: Ranking: the season selector stays when a season cannot be loaded
+
+2026-12-27 version 2.1.12-web.41:
 - new: at your first invite-only table a message explains that the others can only join when you invite them from the list of online players
 
 2026-12-27 version 2.1.12-web.40:

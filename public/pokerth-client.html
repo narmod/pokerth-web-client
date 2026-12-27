@@ -4395,6 +4395,7 @@ if ('serviceWorker' in navigator && !window.LIVE_MODE) {
   var rkFetchSeq = 0;                             // discards out-of-order /api/ranking responses
   var RK_CACHE = {};                              // src|season -> { at, state, rows, cols, season, seasons }
   var RK_TTL = 30000;
+  var RK_SEASONS = {};                            // src -> last list of seasons received
   var RK_SRC = 'pth';
   var RK_ALLTIME = false;
   var RK_CUR = { state: 'loading', rows: [], cols: [], seasons: null, season: null };
@@ -4554,7 +4555,11 @@ if ('serviceWorker' in navigator && !window.LIVE_MODE) {
   function rkShow(o) {
     RK_CUR = o;
     var ctl = $('rk-controls');
-    var showCtl = (o.state === 'table' || o.state === 'nomatch') && o.seasons && o.seasons.length;
+    // A season that failed or is empty keeps the selector: without it the only
+    // way back to another season was to leave the tab.
+    if (o.seasons && o.seasons.length) RK_SEASONS[RK_SRC] = o.seasons;
+    else if (o.state === 'error' || o.state === 'empty') o.seasons = RK_SEASONS[RK_SRC] || null;
+    var showCtl = o.state !== 'soon' && o.seasons && o.seasons.length;
     if (showCtl) {
       rkPopulateSeasons(o.seasons, o.season);
       var atl = document.querySelector('#ranking-modal .rk-alltime-lbl');
@@ -4612,7 +4617,7 @@ if ('serviceWorker' in navigator && !window.LIVE_MODE) {
         var d; try { d = JSON.parse(t); } catch (e) { d = null; }
         var o = rkOutcome(d);
         if (server && o.state === 'empty' && q) o.state = 'nomatch';
-        RK_CACHE[ck] = { at: Date.now(), state: o.state, rows: o.rows, cols: o.cols, seasons: o.seasons, season: o.season, total: o.total, page: o.page, pageSize: o.pageSize };
+        if (o.state !== 'error') RK_CACHE[ck] = { at: Date.now(), state: o.state, rows: o.rows, cols: o.cols, seasons: o.seasons, season: o.season, total: o.total, page: o.page, pageSize: o.pageSize };
         rkShow(o);
       })
       .catch(function () { if (seq === rkFetchSeq) rkShow({ state: 'error', rows: [], cols: [], seasons: null, season: null }); });
