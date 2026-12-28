@@ -17,6 +17,8 @@ Per-build detail is on the
 highlights below.
 
 ### Fixed
+- **Log download, « ? » on the music player button, five stale tests** (`web.46`) — a cancelled `/admin/logs/download` closes its file;
+  `.sp-mus-open` has its `hsMusic` text; the es-419 hand edits are folded back into `scripts/es-419-rules.mjs`.
 - **Admin « Check » ignored the key pin on the screen** (`web.45`) — only saved pins counted, so a new self-signed server failed with
   `DEPTH_ZERO_SELF_SIGNED_CERT` and the advice was « Skip cert check ». The form's pins are sent and stand for the saved row; a
   malformed pin and a pin mismatch have their own message. `scripts/test-admin-check-pin.mjs`.

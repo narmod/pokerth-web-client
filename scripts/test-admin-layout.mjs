@@ -329,7 +329,7 @@ ok(!/class="defrow" style="display:flex/.test(admin), 'no settings row carries t
 // web.192: + the database Type row (76).
 // web.323: + the three rows of « Where the Arena runs » (79).
 // web.327: the Arena is its own app, only its address and key are left (78).
-ok((admin.match(/class="defrow fld/g) || []).length === 81, 'all 81 rows use it');
+ok((admin.match(/class="defrow fld/g) || []).length === 82, 'all 82 rows use it');
 ok(/\.fld\.left\{justify-content:flex-start\}/.test(admin), 'the left-aligned variant survives');
 ok(/\.fld\.gap\{margin:10px 0 5px\}/.test(admin), 'so does the wider-margin variant');
 ok(/\.fld>input\[type=number\]\{width:110px\}/.test(admin), 'short control widths live in the sheet');
@@ -614,7 +614,7 @@ ok(/title="removed from the catalogue"/.test(admin), 'a title no longer in the c
 // series shaped like the proxy's, to check the maths and not only the text.
 {
   const need = ['_musRank','_musDays','_musContext','_musChart','_musName','_stackChart','_niceAxis','_axLab','_isInt','_xTicks','_annEsc','_round1','_sLab','_perU',
-                '_musVoteCell','_musTrendWin','_musTrendBadge','_musVotedElsewhere','_langTrendStat','_stDate','_sFull'];
+                '_musVoteCell','_musFavCell','_musFavTop','_musTrendWin','_musTrendBadge','_musVotedElsewhere','_langTrendStat','_stDate','_sFull'];
   // body() strips the header; here the whole function is needed to run it.
   const whole = n => { const h = admin.indexOf('function ' + n + '('); const b = body(admin, n); return b ? admin.slice(h, admin.indexOf(b, h) + b.length) : ''; };
   const lifted = need.map(whole).join('\n');
@@ -626,7 +626,8 @@ ok(/title="removed from the catalogue"/.test(admin), 'a title no longer in the c
     var _trafSeries=[{date:'2026-08-21',v:100},{date:'2026-08-22',v:100},{date:'2026-08-23',v:200,mu:{t1:20,t2:10,t6:2}},{date:'2026-08-24',v:100,mu:{t1:10,t2:10,t3:10,t12:1}}];
     var _musLines=null,_musLabs=null;
     var _musVotes={t1:{up:4,down:1},r9:{up:2,down:0},t11:{up:0,down:3}}, _musVoteTitles={t1:{title:'Alpha',stream:false},r9:{title:'Jazz FM',stream:true}},
-        _musVotesSince=new Date(2026,7,23).getTime(), _musVotesKnown=true, MUS_TREND_MIN=7, _musTr=null;`;
+        _musVotesSince=new Date(2026,7,23).getTime(), _musVotesKnown=true, MUS_TREND_MIN=7, _musTr=null;
+    var _musFavs={t1:3}, _musFavsSince=0, _musFavsKnown=true;`;
   const fn = new Function(env + lifted + `
     var keys=Object.keys(_musData).sort(function(a,b){return _musData[b]-_musData[a];});
     var total=0; keys.forEach(function(k){ total+=_musData[k]; });
@@ -636,7 +637,7 @@ ok(/title="removed from the catalogue"/.test(admin), 'a title no longer in the c
   const r = fn();
   ok(r.days === 2, 'the window holds only the days since counting began');
   ok(/Alpha[^]*?30 \u00b7 39%/.test(r.rank), 'the top title carries its plays and share');
-  const ranked = r.rank.split('Voted on, outside this ranking')[0];
+  const ranked = r.rank.split(/Voted on, outside this ranking|Most starred/)[0];
   ok((ranked.match(/class="envrow"/g) || []).length === 10, 'ten rows are ranked');
   ok(/2 more titles \u00b7 2 plays/.test(r.rank), 'the rest is summed on one line');
   ok(/removed from the catalogue/.test(ranked) && />t10</.test(ranked) && /t11|t12/.test(r.rank) === false,
@@ -654,6 +655,7 @@ ok(/title="removed from the catalogue"/.test(admin), 'a title no longer in the c
   // Thumbs: beside each ranked title, a dash where nobody voted, and every
   // other voted entry (radios included) listed under the ranking.
   ok(/Alpha[^]*?class="votes"[^>]*>\u25B2 4 \u00b7 \u25BC 1</.test(ranked), 'a ranked title shows its thumbs up and down');
+  ok(/Alpha[^]*?class="favs"[^>]*>\u2605 3</.test(ranked) && /class="favs none"[^>]*>\u2014</.test(ranked), 'and its stars, a dash without any');
   ok(/class="votes none"[^>]*>\u2014</.test(ranked), 'a title nobody voted on shows a dash, not 0 · 0');
   ok(/Voted on, outside this ranking/.test(r.rank), 'entries voted on outside the ranking are listed under it');
   ok(/Jazz FM <span class="muted"[^>]*>\u00b7 radio<\/span>[^]*?\u25B2 2 \u00b7 \u25BC 0/.test(r.rank), 'a radio station shows its votes, marked as a radio');

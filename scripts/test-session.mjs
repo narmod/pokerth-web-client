@@ -27,7 +27,7 @@ function ok(cond, msg) { n++; if (!cond) { fail++; console.error('  ✗', msg); 
 
 // câblage des écouteurs de reprise (module eval)
 ok((listeners.pageshow || []).length === 1 && (listeners.focus || []).length === 1
-   && (docListeners.visibilitychange || []).length === 1,
+   && (docListeners.visibilitychange || []).length === 2,   // session.mjs + hidden-lobby.mjs (web.15)
    'écouteurs pageshow/focus/visibilitychange câblés');
 
 // _connectBtnEl + cycle begin/end

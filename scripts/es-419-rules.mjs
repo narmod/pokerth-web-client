@@ -161,6 +161,24 @@ export const RULES = [
   [/Una app añadida a la/g, 'Una app agregada a la'],
   [/\. Tras contraseñas/g, '. Después de contraseñas'],
   [/botón de nota musical de la cabecera/g, 'botón de nota musical del encabezado'],
+  // Tab lock, favourites, Chip Fall, bot rivals and table help (2.1.12 line),
+  // written by hand for es-419 and folded back here the same way.
+  [/^Tu cuenta se ha conectado desde/g, 'Tu cuenta se conectó desde'],
+  [/^Este apodo está jugando ahora en/g, 'Este apodo ahora está jugando en'],
+  [/; se borra a los 7 días\./g, '; se borra después de 7 días.'],
+  [/ se sincronizan como tus ajustes\. Cada estrella/g, ' se sincronizan como tu configuración. Cada estrella'],
+  [/ qué títulos gustan más a los jugadores/g, ' qué títulos les gustan más a los jugadores'],
+  [/^Añadido hace poco$/g, 'Agregado hace poco'], [/^Añadir a favoritos$/g, 'Agregar a favoritos'],
+  [/ una pista para añadirla aquí/g, ' una pista para agregarla aquí'],
+  [/ con mecha: cógelas a tiempo/g, ' con mecha: tómalas a tiempo'], [/ invitado: cogidas en un grupo/g, ' invitado: tomadas en un grupo'],
+  [/ con mecha: ¡cógela antes de que acabe la/g, ' con mecha: ¡tómala antes de que termine la'],
+  [/^Ficha invitado: cógela en/g, 'Ficha invitado: tómala en'], [/ segundos — ¡cógela en el momento/g, ' segundos — ¡tómala en el momento'],
+  [/^Cuando los importes se muestran en ciegas grandes, también introduces/g, 'Cuando los montos se muestran en ciegas grandes, también ingresas'],
+  [/\(se admiten decimales, p\. ej\. 2,5\)/g, '(se permiten decimales, p. ej. 2,5)'],
+  [/ Treinta llevan los personajes/g, ' Treinta usan los personajes'],
+  [/ como los trofeos; el archivo de copia de seguridad/g, ' como los trofeos; el archivo de respaldo'],
+  [/^La estrella junto a los pulgares añade/g, 'La estrella junto a los pulgares agrega'],
+  [/«Notificación al repartir cartas nuevas»/g, '“Notificación al repartir cartas nuevas”'],
 ];
 export function derive(text) {
   let t = String(text);

@@ -13105,9 +13105,13 @@ function handleAdmin(req, res, reqPathOnly, query) {
     if (!_lfiles) return adminJson(res, 404, { ok: false, error: 'no log for this day' });
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store',
       'Content-Disposition': 'attachment; filename="pokerth-web-proxy-' + (_lday === 'all' ? 'all' : _lday) + '.log"' });
+    // Like _pipeFile: a cancelled download must not keep its file open.
+    let rs = null, gone = false;
+    res.on('close', function () { gone = true; try { if (rs) rs.destroy(); } catch (_) {} });
     (function next(i) {
+      if (gone) return;
       if (i >= _lfiles.length) return res.end();
-      const rs = fs.createReadStream(_lfiles[i]);
+      rs = fs.createReadStream(_lfiles[i]);
       rs.on('error', function () { next(i + 1); });
       rs.on('end', function () { next(i + 1); });
       rs.pipe(res, { end: false });

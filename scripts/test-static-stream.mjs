@@ -27,7 +27,11 @@ const m = src.match(/\nfunction _pipeFile\(res, filePath, opts\) \{[\s\S]*?\n\}\
 ok(!!m, '_pipeFile is still declared in proxy.js');
 if (!m) { console.log('\nFAIL ' + fails); process.exit(1); }
 const streams = src.match(/createReadStream\(/g) || [];
-ok(streams.length === 1, 'createReadStream is only called inside _pipeFile (found ' + streams.length + ')');
+// One exception: /admin/logs/download chains several files into one response.
+const dl = (src.match(/if \(reqPathOnly === '\/admin\/logs\/download'[\s\S]*?\n  \}\n/) || [''])[0];
+ok(streams.length === 2 && /createReadStream\(/.test(dl), 'createReadStream is only called inside _pipeFile and the log download (found ' + streams.length + ')');
+ok(/rs\.on\('error'/.test(dl) && /res\.on\('close', function \(\) \{ gone = true; try \{ if \(rs\) rs\.destroy\(\)/.test(dl),
+  'the log download survives a missing file and closes its file when the client leaves');
 ok(!/\.pipe\(res\)/.test(src.replace(m[0], '')), 'no bare .pipe(res) left outside _pipeFile');
 
 // ── Behaviour ────────────────────────────────────────────────────

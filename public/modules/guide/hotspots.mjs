@@ -42,7 +42,7 @@ export const HOTSPOTS = [
   ['#adv-opts-lobby-mob, #adv-opts-connect-mob, [onclick*="toggleAdvancedOptions"]', 'hsAdv', false, 'options:where'],
   ['[onclick*="liveCycleThemeMode"]', 'hsThemeMode', true, 'style:themes'],
   ['[onclick*="openThemePanel"]', 'hsThemeBtn', false, 'style:tablelook'],
-  ['#music-toggle-lobby-mob, #music-toggle-connect-mob, [onclick*="toggleMusicPanel"]:not(.music-panel-close)', 'hsMusic', false, 'style:music'],
+  ['#music-toggle-lobby-mob, #music-toggle-connect-mob, [onclick*="toggleMusicPanel"]:not(.music-panel-close), .sp-mus-open', 'hsMusic', false, 'style:music'],
   // ── login screen ──
   ['#login-step1 .login-card', 'hsLoginCard', false, 'start:modes'],
   ['#av-trigger', 'hsAvatar', false, 'start:avatar'],

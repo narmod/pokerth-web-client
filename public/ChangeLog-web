@@ -1,4 +1,7 @@
-2026-12-28 version 2.1.12-web.45 (current series):
+2026-12-28 version 2.1.12-web.46 (current series):
+- bugfix: Ace's Help: "?" now explains the music player button in the sound window at the table
+
+2026-12-28 version 2.1.12-web.45:
 - bugfix: admin page, game servers: "Check" tests the key pin on the screen too, before it is saved, and no longer advises to switch the certificate check off
 
 2026-12-28 version 2.1.12-web.44:
