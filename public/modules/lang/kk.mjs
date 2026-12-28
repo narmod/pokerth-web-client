@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Банк:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'ойланып жатыр…', myCards:'Менің карталарым:', logEliminated:'{name} ойыннан шықты', logShowdown:'{name}: {cards} — {hand}', logDealer:'Дилер: {name}', gameStart:'Бастау',
+    thinking:'ойланып жатыр…', myCards:'Менің карталарым:', logEliminated:'{name} ойыннан шықты', logShowdown:'{name} көрсетеді [{cards}]', logHas:'{name} карталары [{cards}]', logDealer:'Дилер: {name}', gameStart:'Бастау',
     bet:'Ставка', wins:'ұтты', handOf:'Тарату #',
     handsTitle:'♠ Покер комбинацияларының реті ♥',
     h1n:'Роял-флеш', h1d:'A K Q J 10, бәрі бір масть||жеңілмейтін комбинация!',

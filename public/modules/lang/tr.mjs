@@ -310,7 +310,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'düşünüyor…',
     myCards: 'Kartlarım:',
-    logEliminated:'{name} elendi', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} elendi', logShowdown:'{name} gösteriyor: [{cards}]', logHas:'{name} elindekiler: [{cards}]',
     logDealer:'Dağıtıcı: {name}',
     gameStart: 'Başlat',
     bet: 'Bahis',

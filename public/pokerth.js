@@ -6786,7 +6786,10 @@ const App = (() => {
       }
       // Un appel à connect() (clic manuel OU réessai auto « pseudo occupé »)
       // annule le compte à rebours en cours : une seule tentative à la fois.
-      try { if (window._nickBusyCancel) window._nickBusyCancel(); } catch (e) {}
+      // Not for the second half of the same attempt (tab claim, training module):
+      // it would take our own retry for a click and reset its counter.
+      const _resumed = !!(opts._tabClaimed || opts._offlineLoaded);
+      try { if (!_resumed && window._nickBusyCancel) window._nickBusyCancel(); } catch (e) {}
       // ── Fix 2 + 3: re-entrancy guard ──
       // Disable double-clicks: if a connect() is already in progress
       // (either waiting on SW, waiting on previous WS to close, or
@@ -6929,9 +6932,15 @@ const App = (() => {
         return;
       }
       // Rate limiter seulement après un échec (pas après une déco normale)
-      if (S._lastConnectFailed && now - S._lastConnectTime < S.MIN_CONNECT_INTERVAL) {
-        const wait = Math.ceil((S.MIN_CONNECT_INTERVAL - (now - S._lastConnectTime)) / 1000);
-        setStatus(t('waitBeforeRetry', { n: wait }), 'err', null, { local: true });
+      // …and never against ourselves: the second half of an attempt comes back
+      // here 250 ms after the first one set _lastConnectTime. It was refused
+      // every time (« wait 2s », until a page reload — ollika 28/12/2026).
+      if (!_resumed && S._lastConnectFailed && now - S._lastConnectTime < S.MIN_CONNECT_INTERVAL) {
+        const _left = S.MIN_CONNECT_INTERVAL - (now - S._lastConnectTime);
+        const _msg = t('waitBeforeRetry', { n: Math.ceil(_left / 1000) });
+        setStatus(_msg, 'err', null, { local: true });
+        // The message goes when the wait is over.
+        setTimeout(function () { const c = $('cstatus'); if (c && c.textContent === _msg) setStatus(''); }, _left);
         return;
       }
       S._lastConnectTime = now;
@@ -7181,7 +7190,7 @@ const App = (() => {
         if (!(window.PokerOffline && window.PokerOffline.createSocket)) {
           try { setStatus(t('loadingOffline')); } catch (e) { setStatus('Loading offline mode…'); }
           import('/modules/offline/index.mjs')
-            .then(function(){ App.connect(); })
+            .then(function(){ App.connect({ _offlineLoaded: true, _gameChecked: true }); })
             .catch(function(e){
               // Say WHY (a module missing from the SW cache shows up here as
               // a failed dynamic import) instead of a bare message.
@@ -8170,6 +8179,10 @@ const App = (() => {
       if (!window._canShowCards || !S.ws || !S.gId) return;
       try { send(MSG.buildShowMyCards()); } catch (e) {}
       _setCanShow(false);
+      // QML: my two cards turn over as a confirmation (AvatarCardRow.playShowFlip).
+      if (_advGet('anim_cards', true)) document.querySelectorAll('#g-myseat-cards .pk').forEach(function (c) {
+        c.classList.remove('pk-flip'); void c.offsetWidth; c.classList.add('pk-flip');
+      });
     },
     // Bouton « durchsage » du chat lobby (visible aux seuls admins) : il
     // préremplit la commande au lieu d'ouvrir une boîte — l'admin relit son
@@ -13010,7 +13023,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.43'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.44'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

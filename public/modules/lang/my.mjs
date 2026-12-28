@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'ပေါ့တ်:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'စဉ်းစားနေသည်…', myCards:'ကျွန်ုပ်၏ဖဲများ:', logEliminated:'{name} ထွက်ရပြီ', logShowdown:'{name}: {cards} — {hand}', logDealer:'ဒီလာ: {name}', gameStart:'စတင်ရန်',
+    thinking:'စဉ်းစားနေသည်…', myCards:'ကျွန်ုပ်၏ဖဲများ:', logEliminated:'{name} ထွက်ရပြီ', logShowdown:'{name} ပြသည် [{cards}]', logHas:'{name} တွင်ရှိသည် [{cards}]', logDealer:'ဒီလာ: {name}', gameStart:'စတင်ရန်',
     bet:'Bet', wins:'အနိုင်ရသည်', handOf:'လက် #',
     handsTitle:'♠ ပိုကာ ဖဲလက် အဆင့်များ ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10၊ အားလုံး အပွင့်တူ||အနိုင်ယူ၍မရသော ဖဲလက်!',

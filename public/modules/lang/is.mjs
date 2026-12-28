@@ -183,7 +183,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Pottur:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'hugsar…', myCards:'Spilin mín:', logEliminated:'{name} er úr leik', logShowdown:'{name}: {cards} — {hand}', logDealer:'Gjafari: {name}', gameStart:'Byrjun',
+    thinking:'hugsar…', myCards:'Spilin mín:', logEliminated:'{name} er úr leik', logShowdown:'{name} sýnir [{cards}]', logHas:'{name} er með [{cards}]', logDealer:'Gjafari: {name}', gameStart:'Byrjun',
     bet:'Bet', wins:'vinnur', handOf:'Hönd #',
     handsTitle:'♠ Röðun pókerhanda ♥',
     h1n:'Konungleg litaröð', h1d:'A K Q J 10, öll í sömu sort||Ósigrandi hönd!',

@@ -307,7 +307,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'miettii…',
     myCards: 'Omat korttini:',
-    logEliminated:'{name} putosi', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} putosi', logShowdown:'{name} näyttää [{cards}]', logHas:'Pelaajalla {name} on [{cards}]',
     logDealer:'Jakaja: {name}',
     gameStart: 'Aloita',
     bet: 'Panosta',

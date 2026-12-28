@@ -1,4 +1,10 @@
-2026-12-28 version 2.1.12-web.43 (current series):
+2026-12-28 version 2.1.12-web.44 (current series):
+- improvement: the game log tells whether the others saw your cards, as in the QML client: "shows" for cards shown to the table, "has" for your own cards that stayed hidden (question by ollika)
+- improvement: a click on "Show" after the hand turns your cards over as a confirmation
+- bugfix: after a disconnection by the server (inactivity for example) or a failed connection, every new login stopped at "Wait 2s before retrying" until the page was reloaded (reported by ollika)
+- bugfix: with "Reveal my cards on tap", your losing cards were uncovered at the showdown although nobody else saw them
+
+2026-12-28 version 2.1.12-web.43:
 - improvement: the blinds in the status bar tell exactly when they rise next, also with a manual blinds order, near the limit and by time: "~" marks a time that is only known roughly because you joined the running game, and "do not rise any more" when it is so
 - improvement: phones: the blinds and the spectators in the status bar no longer lie over the pot and the bets
 - improvement: the chat stops accepting text at the limit of the server, instead of cutting the end off when sending

@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Pot:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'iyacabanga…', myCards:'Amakhadi ami:', logEliminated:'{name} ukhishiwe', logShowdown:'{name}: {cards} — {hand}', logDealer:'Umabi: {name}', gameStart:'Qala',
+    thinking:'iyacabanga…', myCards:'Amakhadi ami:', logEliminated:'{name} ukhishiwe', logShowdown:'{name} ubonisa [{cards}]', logHas:'{name} une [{cards}]', logDealer:'Umabi: {name}', gameStart:'Qala',
     bet:'Bheja', wins:'uyawina', handOf:'Isandla #',
     handsTitle:'♠ Izandla ze-poker ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, konke umbala ofanayo||isandla esingenakuhlulwa!',

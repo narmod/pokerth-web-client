@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'فولد', actBadgeCheck:'چک', actBadgeCall:'کال', actBadgeBet:'شرط', actBadgeRaise:'افزایش', actBadgeAllin:'آل‌این',
     pot:'پات:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'در حال فکرکردن…', myCards:'کارت‌های من:', logEliminated:'{name} حذف شد', logShowdown:'{name}: {cards} — {hand}', logDealer:'دیلر: {name}', gameStart:'شروع',
+    thinking:'در حال فکرکردن…', myCards:'کارت‌های من:', logEliminated:'{name} حذف شد', logShowdown:'{name} رو می‌کند [{cards}]', logHas:'{name} دارد [{cards}]', logDealer:'دیلر: {name}', gameStart:'شروع',
     bet:'شرط', wins:'می‌بَرد', handOf:'دست شمارهٔ ',
     handsTitle:'♠ رتبه‌بندی دست‌های پوکر ♥',
     h1n:'رویال فلاش', h1d:'A K Q J 10، همه از یک خال||دست شکست‌ناپذیر!',

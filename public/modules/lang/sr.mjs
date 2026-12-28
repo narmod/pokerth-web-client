@@ -308,7 +308,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'размишља…',
     myCards: 'Моје карте:',
-    logEliminated:'{name} испао', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} испао', logShowdown:'{name} показује [{cards}]', logHas:'{name} има [{cards}]',
     logDealer:'Делилац: {name}',
     gameStart: 'Почетак',
     bet: 'Уложи',

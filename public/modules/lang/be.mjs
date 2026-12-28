@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Банк:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'думае…', myCards:'Мае карты:', logEliminated:'{name} выбыў', logShowdown:'{name}: {cards} — {hand}', logDealer:'Дылер: {name}', gameStart:'Пачаць',
+    thinking:'думае…', myCards:'Мае карты:', logEliminated:'{name} выбыў', logShowdown:'{name} паказвае [{cards}]', logHas:'{name} мае [{cards}]', logDealer:'Дылер: {name}', gameStart:'Пачаць',
     bet:'Стаўка', wins:'выйграе', handOf:'Раздача #',
     handsTitle:'♠ Покерныя камбінацыі ♥',
     h1n:'Роял-флэш', h1d:'A K Q J 10, усе адной масці||непераможная камбінацыя!',

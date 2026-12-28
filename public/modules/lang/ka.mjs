@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'ბანკი:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'ფიქრობს…', myCards:'ჩემი კარტები:', logEliminated:'{name} გამოვარდა', logShowdown:'{name}: {cards} — {hand}', logDealer:'დილერი: {name}', gameStart:'დაწყება',
+    thinking:'ფიქრობს…', myCards:'ჩემი კარტები:', logEliminated:'{name} გამოვარდა', logShowdown:'{name} აჩვენებს [{cards}]', logHas:'{name} — კარტები [{cards}]', logDealer:'დილერი: {name}', gameStart:'დაწყება',
     bet:'Bet', wins:'იგებს', handOf:'დარიგება #',
     handsTitle:'♠ პოკერის ხელების რეიტინგი ♥',
     h1n:'როიალ ფლეში', h1d:'A K Q J 10, ყველა ერთი მასტის||დაუმარცხებელი ხელი!',

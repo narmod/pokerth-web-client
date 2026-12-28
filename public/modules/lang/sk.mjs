@@ -308,7 +308,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'premýšľa…',
     myCards: 'Moje karty:',
-    logEliminated:'{name} vyradený', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} vyradený', logShowdown:'{name} ukazuje [{cards}]', logHas:'{name} má [{cards}]',
     logDealer:'Rozdávajúci: {name}',
     gameStart: 'Štart',
     bet: 'Staviť',

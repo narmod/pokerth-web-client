@@ -186,7 +186,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Pot:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'nag-iisip…', myCards:'Aking mga baraha:', logEliminated:'Natanggal si {name}', logShowdown:'{name}: {cards} — {hand}', logDealer:'Dealer: {name}', gameStart:'Simula',
+    thinking:'nag-iisip…', myCards:'Aking mga baraha:', logEliminated:'Natanggal si {name}', logShowdown:'Ipinakita ni {name} ang [{cards}]', logHas:'Hawak ni {name} ang [{cards}]', logDealer:'Dealer: {name}', gameStart:'Simula',
     bet:'Bet', wins:'nanalo ng', handOf:'Kamay #',
     handsTitle:'♠ Mga Ranggo ng Kamay sa Poker ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, pare-parehong suit||ang kamay na hindi matatalo!',

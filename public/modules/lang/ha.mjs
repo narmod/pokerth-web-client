@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Pot:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'yana tunani…', myCards:'Katunana:', logEliminated:'An fitar da {name}', logShowdown:'{name}: {cards} — {hand}', logDealer:'Mai rabawa: {name}', gameStart:'Fara',
+    thinking:'yana tunani…', myCards:'Katunana:', logEliminated:'An fitar da {name}', logShowdown:'{name} ya nuna [{cards}]', logHas:'{name} yana da [{cards}]', logDealer:'Mai rabawa: {name}', gameStart:'Fara',
     bet:'Caca', wins:'ya ci', handOf:'Hannu #',
     handsTitle:'♠ Hannayen poker ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, duka launi ɗaya||hannun da ba a iya doke shi!',

@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Bank:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'oʻylamoqda…', myCards:'Kartalarim:', logEliminated:'{name} oʻyindan chiqdi', logShowdown:'{name}: {cards} — {hand}', logDealer:'Diler: {name}', gameStart:'Boshlash',
+    thinking:'oʻylamoqda…', myCards:'Kartalarim:', logEliminated:'{name} oʻyindan chiqdi', logShowdown:'{name} koʻrsatadi: [{cards}]', logHas:'{name} kartalari: [{cards}]', logDealer:'Diler: {name}', gameStart:'Boshlash',
     bet:'Bet', wins:'yutdi', handOf:'Qoʻl №',
     handsTitle:'♠ Poker kombinatsiyalari ♥',
     h1n:'Royal-flesh', h1d:'A K Q J 10, hammasi bir mastda||yengilmas qoʻl!',

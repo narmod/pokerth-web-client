@@ -186,7 +186,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Пот:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'размислува…', myCards:'Моите карти:', logEliminated:'{name} е елиминиран', logShowdown:'{name}: {cards} — {hand}', logDealer:'Делач: {name}', gameStart:'Започни',
+    thinking:'размислува…', myCards:'Моите карти:', logEliminated:'{name} е елиминиран', logShowdown:'{name} покажува [{cards}]', logHas:'{name} има [{cards}]', logDealer:'Делач: {name}', gameStart:'Започни',
     bet:'Влог', wins:'победува', handOf:'Рака #',
     handsTitle:'♠ Редослед на покер раце ♥',
     h1n:'Ројал флаш', h1d:'A K Q J 10, сите иста боја||непобедлива рака!',

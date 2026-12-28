@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Pota:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'ag smaoineamh…', myCards:'Mo chártaí:', logEliminated:'{name} amuigh', logShowdown:'{name}: {cards} — {hand}', logDealer:'Déileálaí: {name}', gameStart:'Tosaigh',
+    thinking:'ag smaoineamh…', myCards:'Mo chártaí:', logEliminated:'{name} amuigh', logShowdown:'Taispeánann {name} [{cards}]', logHas:'Tá [{cards}] ag {name}', logDealer:'Déileálaí: {name}', gameStart:'Tosaigh',
     bet:'Geall', wins:'a bhuann', handOf:'Lámh #',
     handsTitle:'♠ Lámha pócair ♥',
     h1n:'Sruth ríoga', h1d:'A K Q J 10, iad uile den chulaith chéanna||lámh nach féidir a bhualadh!',

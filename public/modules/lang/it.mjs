@@ -315,7 +315,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'sta pensando…',
     myCards: 'Le mie carte:',
-    logEliminated:'{name} eliminato', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} eliminato', logShowdown:'{name} mostra [{cards}]', logHas:'{name} ha [{cards}]',
     logDealer:'Mazziere: {name}',
     gameStart: 'Inizia',
     bet:'Bet',

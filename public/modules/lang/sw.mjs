@@ -186,7 +186,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Poti:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'anafikiria…', myCards:'Karata zangu:', logEliminated:'{name} ameondolewa', logShowdown:'{name}: {cards} — {hand}', logDealer:'Mgawaji: {name}', gameStart:'Kuanza',
+    thinking:'anafikiria…', myCards:'Karata zangu:', logEliminated:'{name} ameondolewa', logShowdown:'{name} anaonyesha [{cards}]', logHas:'{name} ana [{cards}]', logDealer:'Mgawaji: {name}', gameStart:'Kuanza',
     bet:'Bet', wins:'ameshinda', handOf:'Mkono #',
     handsTitle:'♠ Viwango vya Mikono ya Poker ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, aina moja zote||mkono usioweza kushindwa!',

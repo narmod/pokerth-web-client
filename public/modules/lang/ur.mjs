@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'فولڈ', actBadgeCheck:'چیک', actBadgeCall:'کال', actBadgeBet:'شرط', actBadgeRaise:'اضافہ', actBadgeAllin:'آل اِن',
     pot:'پاٹ:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'سوچ رہا ہے…', myCards:'میرے کارڈ:', logEliminated:'{name} باہر ہو گیا', logShowdown:'{name}: {cards} — {hand}', logDealer:'ڈیلر: {name}', gameStart:'شروع',
+    thinking:'سوچ رہا ہے…', myCards:'میرے کارڈ:', logEliminated:'{name} باہر ہو گیا', logShowdown:'{name} دکھاتے ہیں [{cards}]', logHas:'{name} کے پاس ہیں [{cards}]', logDealer:'ڈیلر: {name}', gameStart:'شروع',
     bet:'شرط', wins:'جیتتا ہے', handOf:'ہاتھ نمبر ',
     handsTitle:'♠ پوکر ہاتھوں کی درجہ بندی ♥',
     h1n:'رائل فلش', h1d:'A K Q J 10، سب ایک ہی رنگ کے||ناقابلِ شکست ہاتھ!',

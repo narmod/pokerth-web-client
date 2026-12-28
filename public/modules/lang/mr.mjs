@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'पॉट:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'विचार करत आहे…', myCards:'माझी कार्ड्स:', logEliminated:'{name} बाहेर पडला', logShowdown:'{name}: {cards} — {hand}', logDealer:'डीलर: {name}', gameStart:'सुरुवात',
+    thinking:'विचार करत आहे…', myCards:'माझी कार्ड्स:', logEliminated:'{name} बाहेर पडला', logShowdown:'{name} दाखवतात [{cards}]', logHas:'{name} यांच्याकडे आहेत [{cards}]', logDealer:'डीलर: {name}', gameStart:'सुरुवात',
     bet:'Bet', wins:'जिंकला', handOf:'हँड #',
     handsTitle:'♠ पोकर हँड क्रमवारी ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, सगळी एकाच सूटची||अजिंक्य हँड!',

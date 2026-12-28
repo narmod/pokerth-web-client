@@ -307,7 +307,7 @@ export const strings = {
     mute: '🔇',
     thinking: '考え中…',
     myCards: '自分のカード：',
-    logEliminated:'{name} 脱落', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} 脱落', logShowdown:'{name} がカードを公開 [{cards}]', logHas:'{name} のカード [{cards}]',
     logDealer:'ディーラー: {name}',
     gameStart: '開始',
     bet: 'ベット',

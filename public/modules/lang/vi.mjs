@@ -308,7 +308,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'đang suy nghĩ…',
     myCards: 'Bài của tôi:',
-    logEliminated:'{name} bị loại', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} bị loại', logShowdown:'{name} cho xem [{cards}]', logHas:'{name} có [{cards}]',
     logDealer:'Người chia bài: {name}',
     gameStart: 'Bắt đầu',
     bet: 'Cược',

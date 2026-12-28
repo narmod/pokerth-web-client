@@ -308,7 +308,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'gondolkodik…',
     myCards: 'Lapjaim:',
-    logEliminated:'{name} kiesett', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} kiesett', logShowdown:'{name} megmutatja: [{cards}]', logHas:'{name} lapjai: [{cards}]',
     logDealer:'Osztó: {name}',
     gameStart: 'Indítás',
     bet: 'Tét',

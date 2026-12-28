@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'പോട്ട്:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'ആലോചിക്കുന്നു…', myCards:'എന്റെ കാർഡുകൾ:', logEliminated:'{name} പുറത്തായി', logShowdown:'{name}: {cards} — {hand}', logDealer:'ഡീലർ: {name}', gameStart:'തുടക്കം',
+    thinking:'ആലോചിക്കുന്നു…', myCards:'എന്റെ കാർഡുകൾ:', logEliminated:'{name} പുറത്തായി', logShowdown:'{name} കാണിക്കുന്നു [{cards}]', logHas:'{name} കൈവശമുള്ളത് [{cards}]', logDealer:'ഡീലർ: {name}', gameStart:'തുടക്കം',
     bet:'Bet', wins:'ജയിച്ചു', handOf:'ഹാൻഡ് #',
     handsTitle:'♠ പോക്കർ ഹാൻഡ് റാങ്കിംഗുകൾ ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, എല്ലാം ഒരേ സ്യൂട്ട്||തോൽപ്പിക്കാനാവാത്ത ഹാൻഡ്!',

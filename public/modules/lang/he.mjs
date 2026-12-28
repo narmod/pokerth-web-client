@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'פולד', actBadgeCheck:'צ׳ק', actBadgeCall:'קול', actBadgeBet:'הימור', actBadgeRaise:'העלאה', actBadgeAllin:'אול-אין',
     pot:'קופה:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'חושב…', myCards:'הקלפים שלי:', logEliminated:'{name} הודח', logShowdown:'{name}: {cards} — {hand}', logDealer:'דילר: {name}', gameStart:'התחלה',
+    thinking:'חושב…', myCards:'הקלפים שלי:', logEliminated:'{name} הודח', logShowdown:'{name} מראה [{cards}]', logHas:'ל-{name} יש [{cards}]', logDealer:'דילר: {name}', gameStart:'התחלה',
     bet:'הימור', wins:'זוכה ב', handOf:'יד מס׳ ',
     handsTitle:'♠ דירוג ידיים בפוקר ♥',
     h1n:'רויאל פלאש', h1d:'A K Q J 10, כולם מאותה צורה||היד הבלתי מנוצחת!',

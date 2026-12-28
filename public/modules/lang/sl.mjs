@@ -186,7 +186,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Banka:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'razmišlja…', myCards:'Moje karte:', logEliminated:'{name} izločen', logShowdown:'{name}: {cards} — {hand}', logDealer:'Delivec: {name}', gameStart:'Začni',
+    thinking:'razmišlja…', myCards:'Moje karte:', logEliminated:'{name} izločen', logShowdown:'{name} pokaže [{cards}]', logHas:'{name} ima [{cards}]', logDealer:'Delivec: {name}', gameStart:'Začni',
     bet:'Stava', wins:'zmaga', handOf:'Roka #',
     handsTitle:'♠ Uvrstitve pokrskih rok ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, vse iste barve||nepremagljiva roka!',

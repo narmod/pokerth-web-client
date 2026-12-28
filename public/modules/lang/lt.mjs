@@ -308,7 +308,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'galvoja…',
     myCards: 'Mano kortos:',
-    logEliminated:'{name} iškrito', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} iškrito', logShowdown:'{name} parodo [{cards}]', logHas:'{name} turi [{cards}]',
     logDealer:'Dalintojas: {name}',
     gameStart: 'Pradžia',
     bet: 'Statyti',

@@ -186,7 +186,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Pott:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'mõtleb…', myCards:'Minu kaardid:', logEliminated:'{name} langes välja', logShowdown:'{name}: {cards} — {hand}', logDealer:'Jagaja: {name}', gameStart:'Alusta',
+    thinking:'mõtleb…', myCards:'Minu kaardid:', logEliminated:'{name} langes välja', logShowdown:'{name} näitab [{cards}]', logHas:'Mängijal {name} on [{cards}]', logDealer:'Jagaja: {name}', gameStart:'Alusta',
     bet:'Panus', wins:'võidab', handOf:'Käsi nr ',
     handsTitle:'♠ Pokkerikäte tugevus ♥',
     h1n:'Kuninglik mastirida', h1d:'A K Q J 10, kõik sama masti||võitmatu käsi!',

@@ -186,7 +186,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Banka:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'domā…', myCards:'Manas kārtis:', logEliminated:'{name} izslēgts', logShowdown:'{name}: {cards} — {hand}', logDealer:'Dalītājs: {name}', gameStart:'Sākt',
+    thinking:'domā…', myCards:'Manas kārtis:', logEliminated:'{name} izslēgts', logShowdown:'{name} parāda [{cards}]', logHas:'Spēlētājam {name} ir [{cards}]', logDealer:'Dalītājs: {name}', gameStart:'Sākt',
     bet:'Bet', wins:'uzvar', handOf:'Partija #',
     handsTitle:'♠ Pokera kombināciju stiprums ♥',
     h1n:'Karaliskā rinda', h1d:'A K Q J 10, visas vienā mastā||nepārspējamā kombinācija!',

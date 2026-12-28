@@ -187,7 +187,7 @@ export const strings = {
     fold:'棄牌', check:'過牌', call:'跟注', raise:'加注', allin:'全下',
     actBadgeFold:'棄牌', actBadgeCheck:'Check', actBadgeCall:'跟注', actBadgeBet:'下注', actBadgeRaise:'加注', actBadgeAllin:'全下',
     pot:'底池：', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'思考中…', myCards:'我的手牌：', logEliminated:'{name} 出局', logShowdown:'{name}: {cards} — {hand}', logDealer:'莊家: {name}', gameStart:'開始',
+    thinking:'思考中…', myCards:'我的手牌：', logEliminated:'{name} 出局', logShowdown:'{name} 亮牌 [{cards}]', logHas:'{name} 持有 [{cards}]', logDealer:'莊家: {name}', gameStart:'開始',
     bet:'下注', wins:'贏得', handOf:'手牌 #',
     handsTitle:'♠ 撲克牌型大小 ♥',
     h1n:'皇家同花順', h1d:'A K Q J 10，同一花色||無敵牌型！',

@@ -964,16 +964,35 @@ function onAllInShowCards(sub) {
     return;
 }
 
+// Table log, same three lines as the QML client (LiveGameLog::cards, GameHandler::onShowdown):
+// « shows [a, b] - "hand" » = everybody saw the cards, « has [a, b] » = only I know them.
+function _logCards(c1, c2) { return cardName(c1, false) + ', ' + cardName(c2, false); }
+function _logShows(pid, c1, c2, board) {
+    window.logAction(function () {
+      const line = t('logShowdown', { name: window.getPlayerName(pid), cards: _logCards(c1, c2) });
+      // The hand name needs the five board cards (widget: currentRound < GAME_STATE_RIVER).
+      const ev = (board.filter(function (c) { return c != null; }).length >= 5 && typeof evaluateBestHand === 'function')
+        ? evaluateBestHand([c1, c2], board) : null;
+      return ev && ev.label ? line + ' - "' + ev.label + '"' : line;
+    });
+}
+// After the winners, at every end of hand I was dealt into, folded or not.
+function _logOwnHas() {
+    const c1 = S.myCards[0], c2 = S.myCards[1], me = S.seatData[S.myId];
+    if (S._amSpectator || !me || me.active === false || c1 == null || c2 == null) return;
+    window.logAction(function () {
+      return t('logHas', { name: window.getPlayerName(S.myId), cards: _logCards(c1, c2) });
+    });
+}
+
 function onEndOfHandShow(sub) {
     // Showdown : la barre d'action est morte jusqu'à la main suivante, sinon on
     // clique d'avance pour la manche d'après (parité QML « inShowdown »).
     S._inShowdown = true;
     S._prepBet = 0;
     S._preAction  = '';
-    window._ownReveal = true; // showdown : mes cartes sont publiques, on les montre
     // Zoom-follow : suspension du zoom pour la vue d'ensemble du showdown
     try { if (window._zoomShowdownSuspend) window._zoomShowdownSuspend(); } catch (_e) {}
-    try { renderMyCards(); } catch (e) {}
     const results = sub[2] || [];
     // Parite QML / Qt-Widgets (gameTableImpl::postRiverRunAnimation2 +
     // ClientState::determinePlayerNeedToShowCards) : seules les cartes des
@@ -1001,7 +1020,12 @@ function onEndOfHandShow(sub) {
       for (const _p of (S.seats || [])) if (S.seatData[_p] && !S.seatData[_p].folded) _shSet.add(_p);
     }
     window._showList = _shSet;
+    // Anti-peek: my covered cards turn over only when the table sees them
+    // (SeatBox.qml ownRevealed); mucked cards stay covered.
+    if (_shSet.has(S.myId)) window._ownReveal = true;
+    try { renderMyCards(); } catch (e) {}
     const winners = [];
+    const _winLines = [];   // logged after all the shown cards, as the QML client does
     for (const rb of results) {
       const r   = Proto.decode(rb);
       const pid = Proto.u32(r, 1);
@@ -1027,17 +1051,8 @@ function onEndOfHandShow(sub) {
       // Abattage : cartes révélées + nom de la combinaison. Le label vient
       // de evaluateBestHand (clés hs* déjà traduites dans les 47 langues).
       // Joueurs couchés avant l'abattage : c1/c2 == null → pas de ligne.
-      if (c1 != null && c2 != null) {
-        const _bd = S.commCards.slice(); // fige le board de CETTE main
-        window.logAction(function(){
-          var ev = (typeof evaluateBestHand === 'function') ? evaluateBestHand([c1, c2], _bd) : null;
-          return t('logShowdown', {
-            name:  window.getPlayerName(pid),
-            cards: cardName(c1, false) + ' ' + cardName(c2, false),
-            hand:  ev ? ev.label : ''
-          });
-        });
-      }
+      // Mes cartes muckees ne sont PAS « montrees » : ligne « has » plus bas.
+      if (_shSet.has(pid) && c1 != null && c2 != null) _logShows(pid, c1, c2, S.commCards.slice());
       if (won > 0) {
         winners.push({ pid, won, cash, c1, c2 });
         // Stats si c'est moi
@@ -1057,14 +1072,16 @@ function onEndOfHandShow(sub) {
         // les deux. Ecrite tout de suite, la ligne ne peut pas savoir : le
         // gagnant suivant n'est pas encore arrive.
         const _wonHere = won;
-        window.logAction('🏆 ' + window.getPlayerName(pid) + ' +' + _groupThousands(won), false, function(){
+        _winLines.push(['🏆 ' + window.getPlayerName(pid) + ' +' + _groupThousands(won), false, function(){
           var top = 0;
           for (var _wi = 0; _wi < winners.length; _wi++) if (winners[_wi].won > top) top = winners[_wi].won;
           return _wonHere >= top ? 'win' : 'win-side';
-        });
+        }]);
     announce(t('voiceWins', { name: window.getPlayerName(pid), n: fmtChipsVoice(won) }));
       }
     }
+    for (const _wl of _winLines) window.logAction(_wl[0], _wl[1], _wl[2]);
+    if (!_shSet.has(S.myId)) _logOwnHas();
     // Enregistrer la perte si je ne suis pas dans les gagnants
     if (!winners.some(function(w){ return w.pid === S.myId; })) {
       var myEndMon = (S.seatData[S.myId] || {}).money;
@@ -1119,7 +1136,9 @@ function onEndOfHandShow(sub) {
           var _rr = Proto.decode(results[_ri]);
           var _rpid = Proto.u32(_rr, 1);
           // Meme filtre showList que la boucle de revelation ci-dessus.
-          var _rsh = _shSet.has(_rpid) || _rpid === S.myId;
+          // Mes cartes muckees : colonnes deja remplies par onOwnCards, sans
+          // action « shows » (Log::logPlayerHoleCards).
+          var _rsh = _shSet.has(_rpid);
           var _rc1 = _rsh ? Proto.u32orNull(_rr, 2) : null;
           var _rc2 = _rsh ? Proto.u32orNull(_rr, 3) : null;
           // champ 5 = moneyWon ; le champ 6 est playerMoney (stack final) —
@@ -1187,6 +1206,7 @@ function onEndOfHandHide(sub) {
     placeHandEnd();
     // Fin de main sans abattage : un seul gagnant annonce, donc pot principal.
     if (won > 0) window.logAction('🏆 ' + window.getPlayerName(pid) + ' +' + _groupThousands(won), false, 'win');
+    _logOwnHas();
     try { if (window._handlog) window._handlog.onHandHideEnd({ pid: pid, won: won, round: (typeof S.gameState === 'number' ? S.gameState : undefined), eliminated: _hlEliminatedPids(), gameOverPid: null }); } catch (_e) {}
     try { if (typeof window._hudRefresh === 'function') window._hudRefresh(); } catch (_e) {}
     try { window._sdWinners = won > 0 ? new Set([pid]) : new Set(); } catch (e) {}
@@ -1284,24 +1304,7 @@ function onAfterHandShowCards(sub) {
       if (S.seatData[_sPid]) { S.seatData[_sPid].card1 = _sC1; S.seatData[_sPid].card2 = _sC2; }
       if (_sPid === S.myId) { window._ownReveal = true; try { renderMyCards(); } catch (e) {} _setCanShow(false); }
       try { window.renderSeats(); } catch (e) {}
-      const _sBd = S.commCards.slice();
-      window.logAction(function () {
-        // Parité QML/widget (upstream stable 1bf7a73 « showdown/log
-        // fine-tuning ») : le nom de la combinaison n'est ajouté qu'à partir
-        // de la river (5 cartes de board posées). Show volontaire après un
-        // fold-out preflop/flop/turn → cartes seules, sans nom de blatt —
-        // le widget gatte au même endroit (showHoleCards: currentRound <
-        // GAME_STATE_RIVER ⇒ cartes sans valeur de main).
-        var ev = (_sBd.length >= 5 && typeof evaluateBestHand === 'function') ? evaluateBestHand([_sC1, _sC2], _sBd) : null;
-        var line = t('logShowdown', {
-          name:  window.getPlayerName(_sPid),
-          cards: cardName(_sC1, false) + ' ' + cardName(_sC2, false),
-          hand:  ev ? ev.label : ''
-        });
-        // Sans blatt : retirer le « — » final du gabarit (identique dans
-        // les 47 langues, toujours en fin de chaîne).
-        return ev ? line : line.replace(/\s*—\s*$/, '');
-      });
+      _logShows(_sPid, _sC1, _sC2, S.commCards.slice());
     }
     return;
 }

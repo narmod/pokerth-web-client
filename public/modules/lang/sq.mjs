@@ -186,7 +186,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Bank:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'po mendon…', myCards:'Letrat e mia:', logEliminated:'{name} u eliminua', logShowdown:'{name}: {cards} — {hand}', logDealer:'Dhënësi: {name}', gameStart:'Nis',
+    thinking:'po mendon…', myCards:'Letrat e mia:', logEliminated:'{name} u eliminua', logShowdown:'{name} tregon [{cards}]', logHas:'{name} ka [{cards}]', logDealer:'Dhënësi: {name}', gameStart:'Nis',
     bet:'Bast', wins:'fiton', handOf:'Dora #',
     handsTitle:'♠ Renditja e duarve në poker ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, të gjitha të njëjtën bojë||dora e paluftueshme!',

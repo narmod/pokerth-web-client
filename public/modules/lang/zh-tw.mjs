@@ -309,7 +309,7 @@ export const strings = {
     mute: '🔇',
     thinking: '思考中…',
     myCards: '我的手牌：',
-    logEliminated:'{name} 出局', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} 出局', logShowdown:'{name} 亮牌 [{cards}]', logHas:'{name} 持有 [{cards}]',
     logDealer:'莊家: {name}',
     gameStart: '開始',
     bet: '下注',

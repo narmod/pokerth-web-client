@@ -186,7 +186,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'พ็อต:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'กำลังคิด…', myCards:'ไพ่ของฉัน:', logEliminated:'{name} ตกรอบ', logShowdown:'{name}: {cards} — {hand}', logDealer:'ดีลเลอร์: {name}', gameStart:'เริ่ม',
+    thinking:'กำลังคิด…', myCards:'ไพ่ของฉัน:', logEliminated:'{name} ตกรอบ', logShowdown:'{name} เปิดไพ่ [{cards}]', logHas:'{name} มีไพ่ [{cards}]', logDealer:'ดีลเลอร์: {name}', gameStart:'เริ่ม',
     bet:'Bet', wins:'ชนะ', handOf:'มือที่ #',
     handsTitle:'♠ อันดับมือโป๊กเกอร์ ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10 ดอกเดียวกันทั้งหมด||มือที่ไม่มีใครชนะได้!',

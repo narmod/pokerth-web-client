@@ -278,7 +278,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     pot:'पॉट:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
     thinking:'सोच रहा है…', myCards:'मेरे कार्ड:', gameStart:'शुरू',
-    logEliminated:'{name} बाहर', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} बाहर', logShowdown:'{name} दिखाते हैं [{cards}]', logHas:'{name} के पास हैं [{cards}]',
     logDealer:'डीलर: {name}',
     bet:'Bet', wins:'जीतता है', handOf:'हाथ #',
     handsTitle:'♠ पोकर हैंड रैंकिंग ♥',

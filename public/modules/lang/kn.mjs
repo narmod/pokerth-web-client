@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'ಪಾಟ್:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'ಯೋಚಿಸುತ್ತಿದ್ದಾರೆ…', myCards:'ನನ್ನ ಕಾರ್ಡ್‌ಗಳು:', logEliminated:'{name} ಹೊರಬಿದ್ದರು', logShowdown:'{name}: {cards} — {hand}', logDealer:'ಡೀಲರ್: {name}', gameStart:'ಪ್ರಾರಂಭ',
+    thinking:'ಯೋಚಿಸುತ್ತಿದ್ದಾರೆ…', myCards:'ನನ್ನ ಕಾರ್ಡ್‌ಗಳು:', logEliminated:'{name} ಹೊರಬಿದ್ದರು', logShowdown:'{name} ತೋರಿಸುತ್ತಾರೆ [{cards}]', logHas:'{name} ಬಳಿ ಇವೆ [{cards}]', logDealer:'ಡೀಲರ್: {name}', gameStart:'ಪ್ರಾರಂಭ',
     bet:'Bet', wins:'ಗೆದ್ದರು', handOf:'ಹ್ಯಾಂಡ್ #',
     handsTitle:'♠ ಪೋಕರ್ ಹ್ಯಾಂಡ್ ಶ್ರೇಯಾಂಕಗಳು ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, ಎಲ್ಲವೂ ಒಂದೇ ಸೂಟ್||ಸೋಲಿಸಲಾಗದ ಹ್ಯಾಂಡ್!',

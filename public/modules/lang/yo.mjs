@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Pot:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'ó ń ronú…', myCards:'Àwọn káàdì mi:', logEliminated:'{name} ti jáde', logShowdown:'{name}: {cards} — {hand}', logDealer:'Olùpín káàdì: {name}', gameStart:'Bẹ̀rẹ̀',
+    thinking:'ó ń ronú…', myCards:'Àwọn káàdì mi:', logEliminated:'{name} ti jáde', logShowdown:'{name} fi hàn [{cards}]', logHas:'{name} ní [{cards}]', logDealer:'Olùpín káàdì: {name}', gameStart:'Bẹ̀rẹ̀',
     bet:'Tẹ́tẹ́', wins:'borí', handOf:'Ọwọ́ #',
     handsTitle:'♠ Àwọn ọwọ́ poker ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, gbogbo wọn àwọ̀ kan náà||ọwọ́ tí a kò lè borí!',

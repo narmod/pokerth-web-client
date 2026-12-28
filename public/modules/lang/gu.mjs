@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'પોટ:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'વિચારે છે…', myCards:'મારાં કાર્ડ્સ:', logEliminated:'{name} બહાર થયા', logShowdown:'{name}: {cards} — {hand}', logDealer:'ડીલર: {name}', gameStart:'શરૂઆત',
+    thinking:'વિચારે છે…', myCards:'મારાં કાર્ડ્સ:', logEliminated:'{name} બહાર થયા', logShowdown:'{name} બતાવે છે [{cards}]', logHas:'{name} પાસે છે [{cards}]', logDealer:'ડીલર: {name}', gameStart:'શરૂઆત',
     bet:'Bet', wins:'જીત્યા', handOf:'હેન્ડ #',
     handsTitle:'♠ પોકર હેન્ડ રેન્કિંગ ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, બધાં એક જ સૂટનાં||હરાવી ન શકાય તેવો હેન્ડ!',

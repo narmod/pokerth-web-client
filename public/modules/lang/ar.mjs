@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'طيّ', actBadgeCheck:'تشيك', actBadgeCall:'متابعة', actBadgeBet:'رهان', actBadgeRaise:'رفع', actBadgeAllin:'أول إن',
     pot:'الوعاء:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'يفكّر…', myCards:'أوراقي:', logEliminated:'أُقصي {name}', logShowdown:'{name}: {cards} — {hand}', logDealer:'الموزّع: {name}', gameStart:'ابدأ',
+    thinking:'يفكّر…', myCards:'أوراقي:', logEliminated:'أُقصي {name}', logShowdown:'{name} يكشف [{cards}]', logHas:'{name} لديه [{cards}]', logDealer:'الموزّع: {name}', gameStart:'ابدأ',
     bet:'رهان', wins:'يفوز بـ', handOf:'اليد رقم ',
     handsTitle:'♠ ترتيب أيدي البوكر ♥',
     h1n:'رويال فلَش', h1d:'A K Q J 10 من اللون نفسه||اليد التي لا تُهزم!',

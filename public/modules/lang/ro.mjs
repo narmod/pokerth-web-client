@@ -308,7 +308,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'se gândește…',
     myCards: 'Cărțile mele:',
-    logEliminated:'{name} eliminat', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} eliminat', logShowdown:'{name} arată [{cards}]', logHas:'{name} are [{cards}]',
     logDealer:'Dealer: {name}',
     gameStart: 'Start',
     bet: 'Pariază',

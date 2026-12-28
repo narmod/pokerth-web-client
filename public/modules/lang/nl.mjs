@@ -313,7 +313,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'denkt na…',
     myCards: 'Mijn kaarten:',
-    logEliminated:'{name} uitgeschakeld', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} uitgeschakeld', logShowdown:'{name} toont [{cards}]', logHas:'{name} heeft [{cards}]',
     logDealer:'Deler: {name}',
     gameStart: 'Start',
     bet: 'Inzetten',

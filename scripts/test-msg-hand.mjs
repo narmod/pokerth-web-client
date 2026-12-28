@@ -8,7 +8,7 @@ globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null),
 function makeEl() { return { style: {}, children: [], textContent: '', innerHTML: '',
   value: '', appendChild(c) { this.children.push(c); }, remove() {}, addEventListener() {},
   classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
-  querySelector: () => null, querySelectorAll: () => [] }; }
+  querySelector: () => null, querySelectorAll: () => [], getBoundingClientRect: () => ({ left: 0, top: 0 }) }; }
 const els = {};
 globalThis.document = { readyState: 'complete', addEventListener() {}, removeEventListener() {},
   querySelectorAll: () => [], querySelector: () => null,
@@ -200,6 +200,34 @@ ok(S.seatData[9].card1 === null && S.seatData[9].card2 === null,
 ok(S.seatData[8].card1 === 12 && S.seatData[8].card2 === 25,
    'onEndOfHandShow : cartes du joueur en abattage bien révélées');
 ok(S.seatData[9].money === 2900, 'onEndOfHandShow : stack du foldé quand même mis à jour');
+
+// ── « shows » / « has » : le journal du client QML (GameHandler::onShowdown)
+const PDB = []; window._handlog = { onShowdown: (r) => PDB.push(r), onHandHideEnd() {} };
+const showdown = (mine, his, meWins) => {
+  logs.length = 0; PDB.length = 0; window._ownReveal = false; window._canShowCards = false;
+  S._allInCondition = false; S.commCards = [0, 14, 28, 42, 9]; S.myCards = mine.slice(); S.seats = [5, 8];
+  S.seatData[5] = { money: 2900, folded: false }; S.seatData[8] = { money: 2900, folded: false };
+  S._seatStackAtHandStart = { 5: 3000, 8: 3000 }; S._lastActionPid = S._lastActionPlayer = 8;
+  M.onEndOfHandShow(subOf([
+    [2, 2, Proto.encode([[1, 0, 5], [2, 0, mine[0]], [3, 0, mine[1]], [5, 0, meWins ? 200 : 0], [6, 0, meWins ? 3100 : 2900], [7, 0, meWins ? 900 : 100]])],
+    [2, 2, Proto.encode([[1, 0, 8], [2, 0, his[0]], [3, 0, his[1]], [5, 0, meWins ? 0 : 200], [6, 0, meWins ? 2900 : 3100], [7, 0, 500]])]]));
+  return { txt: logs.join('\n'), set: window._showList };
+};
+let sd = showdown([5, 20], [12, 25], false);
+ok(!sd.set.has(5) && window._canShowCards === true, 'muck : pas dans la showList, bouton Show propose');
+ok(/J5 has \[[^\]]+, [^\]]+\]$/.test(sd.txt) && !/J5 shows/.test(sd.txt), 'muck : « has », jamais « shows », en dernier');
+ok(/J8 shows \[[^\]]+\] - ".+"/.test(sd.txt) && sd.txt.indexOf('J8 shows') < sd.txt.indexOf('🏆'), 'adversaire : « shows » + main, avant le gain');
+ok(PDB[0].find((r) => r.pid === 5).card1 === null, 'muck : pas de « shows » dans le log .pdb');
+ok(window._ownReveal === false, 'muck : anti-peek reste couvert');
+sd = showdown([12, 25], [5, 20], true);
+ok(/J5 shows/.test(sd.txt) && !/J5 has/.test(sd.txt) && window._ownReveal === true && !window._canShowCards, 'gagnant : « shows », cartes retournees, pas de bouton');
+logs.length = 0; S.seatData[5].folded = true;
+M.onEndOfHandHide(subOf([[1, 0, 12], [2, 0, 8], [3, 0, 50], [4, 0, 3150]]));
+ok(/J5 has \[/.test(logs[logs.length - 1]), 'main sans abattage : mes cartes en « has »');
+logs.length = 0; S.commCards = [0, 14, 28, null, null];
+M.onAfterHandShowCards(subOf([[1, 2, Proto.encode([[1, 0, 5], [2, 0, 12], [3, 0, 25]])]]));
+ok(/^J5 shows \[[^\]]+\]$/.test(logs[0]), 'Show avant la river : cartes sans nom de main');
+window._handlog = null;
 
 // Ponts window
 ok(window.onGameStartInitial === M.onGameStartInitial && window.onHandStart === M.onHandStart &&

@@ -17,6 +17,14 @@ Per-build detail is on the
 highlights below.
 
 ### Fixed
+- **Mucked cards as in the QML client** (`web.44`, question by ollika) — the table log wrote my own cards like shown ones at every
+  showdown. It now follows `GameHandler::onShowdown`: `shows [a, b] - "hand"` for the show list, then the winners, then `has [a, b]`
+  for my cards nobody saw (folded and uncontested hands included); new key `logHas`, 83 languages. The `.pdb` log no longer gets a
+  `shows` action for them (`Log::logPlayerHoleCards`), anti-peek keeps them covered, and Show turns my cards over (`playShowFlip`).
+- **« Wait 2s before retrying » for ever** (`web.44`, reported by ollika) — since the tab claim (`web.2`) `connect()` runs in two halves
+  250 ms apart; after a server refusal or a socket error the second half was held by the rate limiter against the first one, on every
+  click until a reload. The limiter now counts real attempts only; same for the first training start, and the automatic nickname retry
+  keeps its counter (3 tries). `scripts/test-offline-to-network-browser.mjs`.
 - **Waiting game: buttons out of reach** (`web.43`, upstream `0ff8242f`, `db2164f9`) — on low screens the tables and the chat panel stand
   side by side; with `lobby_chat` off the panel, which holds `#lobby-wait-actions`, stays without its chat.
 - **Community templates** (`web.43`) — « afterwards: double » is set with the template and restored with the other values.

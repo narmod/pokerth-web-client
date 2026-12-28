@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'පොට්:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'සිතමින් සිටී…', myCards:'මගේ කාඩ්:', logEliminated:'{name} ඉවත් විය', logShowdown:'{name}: {cards} — {hand}', logDealer:'ඩීලර්: {name}', gameStart:'ආරම්භය',
+    thinking:'සිතමින් සිටී…', myCards:'මගේ කාඩ්:', logEliminated:'{name} ඉවත් විය', logShowdown:'{name} පෙන්වයි [{cards}]', logHas:'{name} සතුව ඇත [{cards}]', logDealer:'ඩීලර්: {name}', gameStart:'ආරම්භය',
     bet:'Bet', wins:'දිනයි', handOf:'අත #',
     handsTitle:'♠ පෝකර් අත් ශ්‍රේණිගත කිරීම ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, සියල්ල එකම වර්ගයෙන්||පරාජය කළ නොහැකි අත!',

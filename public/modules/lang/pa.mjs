@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'ਪਾਟ:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'ਸੋਚ ਰਿਹਾ ਹੈ…', myCards:'ਮੇਰੇ ਪੱਤੇ:', logEliminated:'{name} ਬਾਹਰ ਹੋ ਗਿਆ', logShowdown:'{name}: {cards} — {hand}', logDealer:'ਡੀਲਰ: {name}', gameStart:'ਸ਼ੁਰੂ',
+    thinking:'ਸੋਚ ਰਿਹਾ ਹੈ…', myCards:'ਮੇਰੇ ਪੱਤੇ:', logEliminated:'{name} ਬਾਹਰ ਹੋ ਗਿਆ', logShowdown:'{name} ਦਿਖਾਉਂਦੇ ਹਨ [{cards}]', logHas:'{name} ਕੋਲ ਹਨ [{cards}]', logDealer:'ਡੀਲਰ: {name}', gameStart:'ਸ਼ੁਰੂ',
     bet:'Bet', wins:'ਜਿੱਤਿਆ', handOf:'ਹੱਥ #',
     handsTitle:'♠ ਪੋਕਰ ਹੱਥ ਰੈਂਕਿੰਗ ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, ਸਾਰੇ ਇੱਕੋ ਰੰਗ||ਸਭ ਤੋਂ ਵੱਡਾ ਹੱਥ!',

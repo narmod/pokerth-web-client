@@ -314,7 +314,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'razmišlja…',
     myCards: 'Moje karte:',
-    logEliminated:'{name} ispao', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} ispao', logShowdown:'{name} pokazuje [{cards}]', logHas:'{name} ima [{cards}]',
     logDealer:'Djelitelj: {name}',
     gameStart: 'Početak',
     bet: 'Uloži',

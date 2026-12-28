@@ -41,8 +41,8 @@ Copy `public/modules/lang/en.mjs` to `<code>.mjs` and translate every value.
 - Pack names are not translated: table styles, decks, card backs, seat packs
   (`tableSaloon`, `cardbackNobusBlack`…), and the community names Ranking,
   WeCup, BBC.
-- A handful of values legitimately stay identical to English — pure templates
-  (`logShowdown`), the copyright line, pack names.
+- A handful of values legitimately stay identical to English — the copyright
+  line, pack names.
 
 Before considering it done, check parity against English — keys **and**
 placeholders:

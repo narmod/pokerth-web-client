@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Pot:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'yn meddwl…', myCards:'Fy nghardiau:', logEliminated:'{name} allan', logShowdown:'{name}: {cards} — {hand}', logDealer:'Deliwr: {name}', gameStart:'Dechrau',
+    thinking:'yn meddwl…', myCards:'Fy nghardiau:', logEliminated:'{name} allan', logShowdown:'Mae {name} yn dangos [{cards}]', logHas:'Mae gan {name} [{cards}]', logDealer:'Deliwr: {name}', gameStart:'Dechrau',
     bet:'Bet', wins:'yn ennill', handOf:'Llaw #',
     handsTitle:'♠ Dwylo pocer ♥',
     h1n:'Fflysh brenhinol', h1d:'A K Q J 10, i gyd o\'r un siwt||llaw na ellir ei churo!',

@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Банк:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'фикр мекунад…', myCards:'Кортҳои ман:', logEliminated:'{name} берун шуд', logShowdown:'{name}: {cards} — {hand}', logDealer:'Дилер: {name}', gameStart:'Оғоз',
+    thinking:'фикр мекунад…', myCards:'Кортҳои ман:', logEliminated:'{name} берун шуд', logShowdown:'{name} нишон медиҳад [{cards}]', logHas:'{name} дорад [{cards}]', logDealer:'Дилер: {name}', gameStart:'Оғоз',
     bet:'Гаров', wins:'мебарад', handOf:'Даст #',
     handsTitle:'♠ Комбинатсияҳои покер ♥',
     h1n:'Роял-флеш', h1d:'A K Q J 10, ҳама як либос||комбинатсияи мағлубнашаванда!',

@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Poto:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'pensas…', myCards:'Miaj kartoj:', logEliminated:'{name} eliminita', logShowdown:'{name}: {cards} — {hand}', logDealer:'Disdonanto: {name}', gameStart:'Komenci',
+    thinking:'pensas…', myCards:'Miaj kartoj:', logEliminated:'{name} eliminita', logShowdown:'{name} montras [{cards}]', logHas:'{name} havas [{cards}]', logDealer:'Disdonanto: {name}', gameStart:'Komenci',
     bet:'Veto', wins:'gajnas', handOf:'Mano #',
     handsTitle:'♠ Pokeraj manoj ♥',
     h1n:'Reĝa samkolora vico', h1d:'A K Q J 10, ĉiuj samkoloraj||nevenkebla mano!',

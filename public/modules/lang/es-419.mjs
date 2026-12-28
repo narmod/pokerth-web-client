@@ -320,7 +320,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'está pensando…',
     myCards: 'Mis cartas:',
-    logEliminated:'{name} eliminado', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} eliminado', logShowdown:'{name} muestra [{cards}]', logHas:'{name} tiene [{cards}]',
     logDealer:'Repartidor: {name}',
     gameStart: 'Empezar',
     bet:'Bet',

@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'ፖት፦', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'እያሰበ ነው…', myCards:'ካርታዎቼ፦', logEliminated:'{name} ተወግዷል', logShowdown:'{name}: {cards} — {hand}', logDealer:'አከፋፋይ፦ {name}', gameStart:'ጀምር',
+    thinking:'እያሰበ ነው…', myCards:'ካርታዎቼ፦', logEliminated:'{name} ተወግዷል', logShowdown:'{name} ያሳያል [{cards}]', logHas:'{name} ያለው [{cards}]', logDealer:'አከፋፋይ፦ {name}', gameStart:'ጀምር',
     bet:'Bet', wins:'አሸነፈ', handOf:'እጅ #',
     handsTitle:'♠ የፖከር እጅ ደረጃዎች ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10፣ ሁሉም ተመሳሳይ ቀለም||የማይሸነፈው እጅ!',

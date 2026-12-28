@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Банк:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'бодож байна…', myCards:'Миний хөзөр:', logEliminated:'{name} хасагдлаа', logShowdown:'{name}: {cards} — {hand}', logDealer:'Дилер: {name}', gameStart:'Эхлэх',
+    thinking:'бодож байна…', myCards:'Миний хөзөр:', logEliminated:'{name} хасагдлаа', logShowdown:'{name} харуулж байна [{cards}]', logHas:'{name} хөзрүүд [{cards}]', logDealer:'Дилер: {name}', gameStart:'Эхлэх',
     bet:'Бооцоо', wins:'хожлоо', handOf:'Гар #',
     handsTitle:'♠ Покерын хослолууд ♥',
     h1n:'Роял флэш', h1d:'A K Q J 10, бүгд нэг зүстэй||ялагдашгүй хослол!',

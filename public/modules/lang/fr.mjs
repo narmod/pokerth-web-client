@@ -188,7 +188,7 @@ export const strings = {
     fold:'Se coucher', check:'Check', call:'Suivre', raise:'Relancer', allin:'Tapis',
     actBadgeFold:'Se coucher', actBadgeCheck:'Check', actBadgeCall:'Suivre', actBadgeBet:'Miser', actBadgeRaise:'Relancer', actBadgeAllin:'Tapis',
     pot:'Pot :', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'réfléchit…', myCards:'Mes cartes :', logEliminated:'{name} éliminé', logShowdown:'{name} : {cards} — {hand}', logDealer:'Donneur : {name}', gameStart:'Début',
+    thinking:'réfléchit…', myCards:'Mes cartes :', logEliminated:'{name} éliminé', logShowdown:'{name} montre [{cards}]', logHas:'{name} a [{cards}]', logDealer:'Donneur : {name}', gameStart:'Début',
     bet:'Miser', wins:'gagne', handOf:'Main #',
     handsTitle:'♠ Combinaisons du Poker ♥',
     h1n:'Quinte Flush Royale', h1d:'A K Q J 10, tous de la même couleur||la main imbattable !',

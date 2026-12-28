@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Potea:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'pentsatzen…', myCards:'Nire kartak:', logEliminated:'{name} kanporatua', logShowdown:'{name}: {cards} — {hand}', logDealer:'Banatzailea: {name}', gameStart:'Hasi',
+    thinking:'pentsatzen…', myCards:'Nire kartak:', logEliminated:'{name} kanporatua', logShowdown:'{name} erakusten ari da: [{cards}]', logHas:'{name} jokalariaren kartak: [{cards}]', logDealer:'Banatzailea: {name}', gameStart:'Hasi',
     bet:'Apustua', wins:'irabazten du', handOf:'Esku #',
     handsTitle:'♠ Pokerreko eskuak ♥',
     h1n:'Eskailera erreala', h1d:'A K Q J 10, guztiak kolore berekoak||esku garaiezina!',

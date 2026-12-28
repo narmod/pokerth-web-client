@@ -101,6 +101,21 @@ try {
   await scenario('training picked (no connect) then LAN reaches the lobby', [pick('offline'), nick('Narmod'), pick('lan-dedi'), lanAddr, connect(4000)]);
   await scenario('training connected, left, then LAN reaches the lobby', [pick('offline'), nick('Narmod'), connect(3000), disc, pick('lan-dedi'), lanAddr, connect(5000)]);
   await scenario('training game played, left, then LAN reaches the lobby', [pick('offline'), nick('Narmod'), connect(3000), play, pick('lan-dedi'), lanAddr, connect(5000)]);
+  // ollika, 28/12/2026: after a server refusal (idle kick) every login stopped at
+  // « Wait 2s before retrying » until a reload: the second half of connect()
+  // (after the tab claim) was held by the time stamp of the first one.
+  const refused = (pg) => pg.evaluate(() => { const S = window.PthState; S._lastConnectFailed = true; S._lastConnectTime = Date.now() - 60000; });
+  await scenario('login again after a server refusal reaches the lobby', [pick('lan-dedi'), nick('Narmod'), lanAddr, refused, connect(4000)]);
+  await scenario('one attempt counts once for the nickname retry', [pick('lan-dedi'), nick('Narmod'), lanAddr,
+    (pg) => pg.evaluate(() => { window._swReadyOnce = true; window.__nbc = 0; const f = window._nickBusyCancel; window._nickBusyCancel = () => { window.__nbc++; f(); }; }), connect(3000),
+    async (pg) => {
+      // A login resets the counter anyway: count the « new attempt » calls instead.
+      const n = await pg.evaluate(() => window.__nbc);
+      n === 1 ? pass++ : fail++; console.log((n === 1 ? 'ok   ' : 'FAIL ') + 'new attempt announced once: ' + n);
+    }]);
+  await scenario('refused, then training for the first time, then LAN', [pick('offline'), nick('Narmod'), refused, connect(3000),
+    async (pg) => { const sc = await screen(pg); sc === 's-connect' ? fail++ : pass++; console.log((sc === 's-connect' ? 'FAIL ' : 'ok   ') + 'training opens after a refusal: ' + sc); },
+    disc, pick('lan-dedi'), lanAddr, connect(4000)]);
 } finally {
   await b.close(); px.kill(); lan.close();
 }

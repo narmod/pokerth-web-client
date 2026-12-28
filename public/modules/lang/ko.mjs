@@ -277,7 +277,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     pot:'팟:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
     thinking:'생각 중…', myCards:'내 카드:', gameStart:'시작',
-    logEliminated:'{name} 탈락', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} 탈락', logShowdown:'{name} 카드 공개 [{cards}]', logHas:'{name} 보유 카드 [{cards}]',
     logDealer:'딜러: {name}',
     bet:'Bet', wins:'승리', handOf:'핸드 #',
     handsTitle:'♠ 포커 핸드 순위 ♥',

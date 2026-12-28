@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'पोट:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'सोच्दैछ…', myCards:'मेरा कार्डहरू:', logEliminated:'{name} बाहिरियो', logShowdown:'{name}: {cards} — {hand}', logDealer:'डिलर: {name}', gameStart:'सुरु',
+    thinking:'सोच्दैछ…', myCards:'मेरा कार्डहरू:', logEliminated:'{name} बाहिरियो', logShowdown:'{name} देखाउँछन् [{cards}]', logHas:'{name} सँग छन् [{cards}]', logDealer:'डिलर: {name}', gameStart:'सुरु',
     bet:'बाजी', wins:'जित्छ', handOf:'ह्यान्ड #',
     handsTitle:'♠ पोकर ह्यान्डको क्रम ♥',
     h1n:'रोयल फ्लस', h1d:'A K Q J 10, सबै एउटै सूटका||हराउन नसकिने ह्यान्ड!',

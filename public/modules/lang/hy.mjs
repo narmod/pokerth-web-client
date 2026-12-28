@@ -187,7 +187,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Բանկ՝', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'մտածում է…', myCards:'Իմ խաղաթղթերը՝', logEliminated:'{name}-ը դուրս մնաց', logShowdown:'{name}: {cards} — {hand}', logDealer:'Դիլեր՝ {name}', gameStart:'Սկսել',
+    thinking:'մտածում է…', myCards:'Իմ խաղաթղթերը՝', logEliminated:'{name}-ը դուրս մնաց', logShowdown:'{name} ցույց է տալիս [{cards}]', logHas:'{name} ունի [{cards}]', logDealer:'Դիլեր՝ {name}', gameStart:'Սկսել',
     bet:'Խաղադրույք', wins:'հաղթում է', handOf:'Ձեռք #',
     handsTitle:'♠ Պոկերի կոմբինացիաներ ♥',
     h1n:'Ռոյալ ֆլեշ', h1d:'A K Q J 10, բոլորը նույն մաստի||անպարտելի կոմբինացիա։',

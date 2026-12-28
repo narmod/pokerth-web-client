@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'పాట్:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'ఆలోచిస్తున్నారు…', myCards:'నా కార్డులు:', logEliminated:'{name} ఎలిమినేట్ అయ్యారు', logShowdown:'{name}: {cards} — {hand}', logDealer:'డీలర్: {name}', gameStart:'ప్రారంభం',
+    thinking:'ఆలోచిస్తున్నారు…', myCards:'నా కార్డులు:', logEliminated:'{name} ఎలిమినేట్ అయ్యారు', logShowdown:'{name} చూపిస్తున్నారు [{cards}]', logHas:'{name} వద్ద ఉన్నవి [{cards}]', logDealer:'డీలర్: {name}', gameStart:'ప్రారంభం',
     bet:'Bet', wins:'గెలిచారు', handOf:'హ్యాండ్ #',
     handsTitle:'♠ పోకర్ హ్యాండ్ ర్యాంకింగ్‌లు ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, అన్నీ ఒకే సూట్||ఓడించలేని హ్యాండ్!',

@@ -184,7 +184,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Pot៖', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'កំពុងគិត…', myCards:'បៀរបស់ខ្ញុំ៖', logEliminated:'{name} ត្រូវបានលុបចេញ', logShowdown:'{name}: {cards} — {hand}', logDealer:'អ្នកចែក៖ {name}', gameStart:'ចាប់ផ្ដើម',
+    thinking:'កំពុងគិត…', myCards:'បៀរបស់ខ្ញុំ៖', logEliminated:'{name} ត្រូវបានលុបចេញ', logShowdown:'{name} បង្ហាញ [{cards}]', logHas:'{name} មាន [{cards}]', logDealer:'អ្នកចែក៖ {name}', gameStart:'ចាប់ផ្ដើម',
     bet:'Bet', wins:'ឈ្នះ', handOf:'ដៃ #',
     handsTitle:'♠ ចំណាត់ថ្នាក់ដៃបៀ ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10 ពណ៌ដូចគ្នាទាំងអស់||ដៃដែលមិនអាចយកឈ្នះបាន!',

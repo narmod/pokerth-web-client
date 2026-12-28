@@ -186,7 +186,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'Pot:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'sedang berpikir…', myCards:'Kartu saya:', logEliminated:'{name} tersingkir', logShowdown:'{name}: {cards} — {hand}', logDealer:'Dealer: {name}', gameStart:'Mulai',
+    thinking:'sedang berpikir…', myCards:'Kartu saya:', logEliminated:'{name} tersingkir', logShowdown:'{name} menunjukkan [{cards}]', logHas:'{name} memiliki [{cards}]', logDealer:'Dealer: {name}', gameStart:'Mulai',
     bet:'Bet', wins:'menang', handOf:'Tangan #',
     handsTitle:'♠ Peringkat Tangan Poker ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, semua sekartu||tangan yang tak terkalahkan!',

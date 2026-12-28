@@ -309,7 +309,7 @@ export const strings = {
     mute: '🔇',
     thinking: 'a\' smaoineachadh…',
     myCards: 'Mo chairtean:',
-    logEliminated:'{name} air a chur a-mach', logShowdown:'{name}: {cards} — {hand}',
+    logEliminated:'{name} air a chur a-mach', logShowdown:'Tha {name} a’ sealltainn [{cards}]', logHas:'Tha [{cards}] aig {name}',
     logDealer:'Dèilear: {name}',
     gameStart: 'Toiseach',
     bet: 'Geall',

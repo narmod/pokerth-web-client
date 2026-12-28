@@ -186,7 +186,7 @@ export const strings = {
     fold:'Fold', check:'Check', call:'Call', raise:'Raise', allin:'All-In',
     actBadgeFold:'Fold', actBadgeCheck:'Check', actBadgeCall:'Call', actBadgeBet:'Bet', actBadgeRaise:'Raise', actBadgeAllin:'All-In',
     pot:'পট:', journal:'📋', chat:'💬', sound:'🔊', mute:'🔇',
-    thinking:'ভাবছে…', myCards:'আমার কার্ড:', logEliminated:'{name} বাদ পড়েছেন', logShowdown:'{name}: {cards} — {hand}', logDealer:'ডিলার: {name}', gameStart:'শুরু',
+    thinking:'ভাবছে…', myCards:'আমার কার্ড:', logEliminated:'{name} বাদ পড়েছেন', logShowdown:'{name} দেখাচ্ছেন [{cards}]', logHas:'{name}-এর কার্ড [{cards}]', logDealer:'ডিলার: {name}', gameStart:'শুরু',
     bet:'Bet', wins:'জিতলেন', handOf:'হাত #',
     handsTitle:'♠ পোকার হাতের র‍্যাংক ♥',
     h1n:'Royal Flush', h1d:'A K Q J 10, সব একই রঙের||অপরাজেয় হাত!',
