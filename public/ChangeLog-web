@@ -1,4 +1,7 @@
-2026-12-28 version 2.1.12-web.44 (current series):
+2026-12-28 version 2.1.12-web.45 (current series):
+- bugfix: admin page, game servers: "Check" tests the key pin on the screen too, before it is saved, and no longer advises to switch the certificate check off
+
+2026-12-28 version 2.1.12-web.44:
 - improvement: the game log tells whether the others saw your cards, as in the QML client: "shows" for cards shown to the table, "has" for your own cards that stayed hidden (question by ollika)
 - improvement: a click on "Show" after the hand turns your cards over as a confirmation
 - bugfix: after a disconnection by the server (inactivity for example) or a failed connection, every new login stopped at "Wait 2s before retrying" until the page was reloaded (reported by ollika)

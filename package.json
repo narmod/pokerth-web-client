@@ -1,6 +1,6 @@
 {
   "name": "pokerth-web-client",
-  "version": "2.1.12-web.44",
+  "version": "2.1.12-web.45",
   "description": "Experimental modern web client for PokerTH using a WebSocket-to-TCP proxy.",
   "main": "proxy.js",
   "private": false,
@@ -41,6 +41,7 @@
     "test:db-dialects": "node scripts/test-db-dialects.mjs",
     "test:arena-link": "node scripts/test-arena-link-host.mjs",
     "test:arena-witness": "node scripts/test-arena-witness-client.mjs",
+    "test:admin-check-pin": "node scripts/test-admin-check-pin.mjs",
     "test:admin-infra": "node scripts/test-admin-infra.mjs",
     "test:admin-ops": "node scripts/test-admin-ops.mjs",
     "test:admin-security": "node scripts/test-admin-security.mjs",

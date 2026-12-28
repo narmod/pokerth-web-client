@@ -2451,7 +2451,9 @@
   function srvAdvice(code){
     var c=String(code||'');
     if(/CERT_HAS_EXPIRED|DEPTH_ZERO_SELF_SIGNED_CERT|SELF_SIGNED_CERT_IN_CHAIN|UNABLE_TO_VERIFY_LEAF_SIGNATURE/.test(c))
-      return 'Certificate not trusted (expired or self-signed) → tick “Skip cert check” for this server, or wait for a valid certificate.';
+      return 'Certificate not trusted (expired or self-signed) → enter the server’s public key in “Key pins”: it is then accepted on that key alone. Without a pin, “Skip cert check” accepts any certificate.';
+    if(/pin mismatch/i.test(c))
+      return 'The server answers with another key than the pinned one. Ask its operator for the current pin before changing it.';
     if(/ALTNAME/.test(c))
       return 'The certificate does not cover this address → put the name it was issued for in “TLS name”.';
     if(/ECONNREFUSED/.test(c)) return 'Nothing is listening on that port.';
@@ -2464,14 +2466,19 @@
   function srvProbe(i,row){ var s=_srv[i]; if(!s||!s.host) return;
     var st=row.querySelector('.srvStat'); st.textContent='Checking…'; st.className='srvStat msg';
     // On envoie les valeurs AFFICHÉES : tester ce qu'on voit, pas ce qui est en base.
-    var body={host:s.host,port:s.port,tls:s.tls,sni:s.sni||'',noverify:!!s.noverify};
+    var body={host:s.host,port:s.port,tls:s.tls,sni:s.sni||'',noverify:!!s.noverify,pins:s.pins||[]};
+    // A pin with a typo is dropped (srvParsePins): say so instead of testing without it.
+    var typed=((row.querySelector('.srvPins')||{}).value||'').split(/[\s,;]+/).filter(Boolean);
+    if(s.tls&&typed.some(function(v){ return !/^[A-Za-z0-9+\/]{43}=$/.test(v); })){
+      st.textContent='✗ Invalid key pin: 44 characters expected, ending with “=”.'; st.className='srvStat msg err'; return; }
     api('/admin/servers/lobby',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(d){
       var e=row.querySelector('.srvStat'); if(!e) return;
       function fail(msg){ var a=srvAdvice(msg); e.innerHTML='✗ '+srvEsc(msg)+(a?'<div class="srvhint">'+srvEsc(a)+'</div>':''); e.className='srvStat msg err'; }
       if(!d||!d.ok){ fail((d&&d.error)||'error'); return; }
       if(!d.reachable){ fail(d.error||'unreachable'); return; }
       var parts=['✓ Reachable'+(d.ms!=null?' ('+d.ms+' ms)':'')];
-      if(s.tls) parts.push(s.noverify?'TLS, cert NOT verified':'TLS verified');
+      if(s.tls) parts.push(d.pinned?'TLS, key pin verified':(s.noverify?'TLS, cert NOT verified':'TLS verified'));
+      if(_srvDirty[i]) parts.push('not saved yet');
       if(d.players!=null) parts.push(d.players+' player'+(d.players===1?'':'s'));
       if(d.games!=null) parts.push(d.games+' game'+(d.games===1?'':'s')+(d.running?' · '+d.running+' running':''));
       else if(d.error) parts.push('games n/a ('+srvEsc(d.error)+')');

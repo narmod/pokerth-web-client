@@ -17,6 +17,9 @@ Per-build detail is on the
 highlights below.
 
 ### Fixed
+- **Admin « Check » ignored the key pin on the screen** (`web.45`) — only saved pins counted, so a new self-signed server failed with
+  `DEPTH_ZERO_SELF_SIGNED_CERT` and the advice was « Skip cert check ». The form's pins are sent and stand for the saved row; a
+  malformed pin and a pin mismatch have their own message. `scripts/test-admin-check-pin.mjs`.
 - **Mucked cards as in the QML client** (`web.44`, question by ollika) — the table log wrote my own cards like shown ones at every
   showdown. It now follows `GameHandler::onShowdown`: `shows [a, b] - "hand"` for the show list, then the winners, then `has [a, b]`
   for my cards nobody saw (folded and uncontested hands included); new key `logHas`, 83 languages. The `.pdb` log no longer gets a

@@ -845,7 +845,9 @@ const BUILTIN_TLS_PINS = {
 };
 const _TLS_PIN_RE = /^[A-Za-z0-9+\/]{43}=$/; // base64 of a 32-byte sha256
 
-function _tlsPinsFor(host) {
+// `own` = { port, pins } of a server row still being edited (admin « Check »):
+// it stands for the saved entry of that address, everything else counts as saved.
+function _tlsPinsFor(host, own) {
   var h = String(host || '').trim().toLowerCase();
   var pins = (BUILTIN_TLS_PINS[h] || []).slice();
   function add(arr) {
@@ -858,8 +860,9 @@ function _tlsPinsFor(host) {
   var list = _serversList();
   for (var j = 0; j < list.length; j++) {
     var e = list[j];
-    if (e && String(e.host).toLowerCase() === h) add(e.pins);
+    if (e && String(e.host).toLowerCase() === h && !(own && parseInt(e.port, 10) === own.port)) add(e.pins);
   }
+  if (own) add(own.pins);
   var auto = (typeof _serverlistCache !== 'undefined') && _serverlistCache.server;
   if (auto && String(auto.host).toLowerCase() === h) add(auto.pins);
   return pins;
@@ -1131,7 +1134,9 @@ function _tlsFromBody(d, host, port) {
   if (d && (typeof d.sni === 'string' || typeof d.noverify === 'boolean')) {
     var sni = String(d.sni || '').trim().toLowerCase().slice(0, 255);
     if (sni && !/^[a-z0-9.-]+$/.test(sni)) sni = '';
-    return { sni: sni, noverify: !!d.noverify };
+    var o = { sni: sni, noverify: !!d.noverify };
+    if (Array.isArray(d.pins)) o.pins = d.pins.slice(0, 4);   // unsaved pins of the form
+    return o;
   }
   return _serverTlsOpts(host, port);
 }
@@ -1184,7 +1189,7 @@ let PROTO = null;
 function lobbyProbe(host, port, useTls, cb, tlsOverride) {
   if (!PROTO) return cb({ ok: true, reachable: false, error: 'protocol not ready', ms: 0 });
   var t0 = Date.now(), done = false, sock = null, rx = Buffer.alloc(0), sentInit = false, gotAck = false;
-  var players = null, ver = '', games = new Map();
+  var players = null, ver = '', games = new Map(), pinned = false;
   var overall = setTimeout(function () { finish('timeout'); }, 8000);
   var quiet = null;
   function settle() { if (quiet) clearTimeout(quiet); quiet = setTimeout(function () { finish(''); }, 700); }
@@ -1194,7 +1199,7 @@ function lobbyProbe(host, port, useTls, cb, tlsOverride) {
     try { if (sock) sock.destroy(); } catch (e) {}
     var total = 0, running = 0;
     games.forEach(function (m) { if (m === 3) return; total++; if (m === 2) running++; });
-    cb({ ok: true, reachable: (players != null || gotAck), players: players, games: gotAck ? total : null, running: gotAck ? running : null, ver: ver, ms: Date.now() - t0, error: err || '' });
+    cb({ ok: true, reachable: (players != null || gotAck), players: players, games: gotAck ? total : null, running: gotAck ? running : null, ver: ver, pinned: pinned, ms: Date.now() - t0, error: err || '' });
   }
   function send(payload) { try { var hdr = Buffer.alloc(4); hdr.writeUInt32BE(payload.length, 0); sock.write(Buffer.concat([hdr, Buffer.from(payload)])); } catch (e) {} }
   function onMsg(m) {
@@ -1227,10 +1232,10 @@ function lobbyProbe(host, port, useTls, cb, tlsOverride) {
     var _sni = _t.sni || (/^[0-9.]+$/.test(host) ? '' : host);
     var opts = { host: host, port: port };
     // Épinglage SPKI (2.1.6) : cert auto-signé → la confiance vient du pin seul.
-    var _pins = useTls ? _tlsPinsFor(host) : [];
+    var _pins = useTls ? _tlsPinsFor(host, Array.isArray(_t.pins) ? { port: parseInt(port, 10), pins: _t.pins } : null) : [];
     sock = useTls
       ? tls.connect(Object.assign({ rejectUnauthorized: _pins.length ? false : !(INSECURE_TLS || _t.noverify) }, (_sni ? { servername: _sni } : {}), opts), function () {
-          if (_pins.length) { var _pe = _verifyTlsPin(sock, _pins); if (_pe) { console.warn('[probe] ' + _pe); return finish('tls pin mismatch'); } }
+          if (_pins.length) { var _pe = _verifyTlsPin(sock, _pins); if (_pe) { console.warn('[probe] ' + _pe); return finish('tls pin mismatch'); } pinned = true; }
         })
       : net.connect(opts, function () {});
     sock.setTimeout(8000);
