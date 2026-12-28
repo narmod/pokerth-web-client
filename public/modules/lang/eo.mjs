@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Ŝanĝi',
     srvSegNet:'Interreto', srvSegOffline:'Trejnado', srvSegLan:'LAN',
     botDifficulty:'Malfacileco de robotoj', botEasy:'Facila', botMixed:'Miksita', botNormal:'Normala', botHard:'Malfacila',
-    blindsNextTip:'post {n} manoj', blindsEveryMin:'ĉiujn {n} min', blindsUpHands:'{n} manoj', blindsUpMins:'{n} min',
+    blindsNextTip:'post {n} manoj', blindsNoMore:'La blindoj ne plu altiĝas', blindsEveryMin:'ĉiujn {n} min', blindsUpHands:'{n} manoj', blindsUpMins:'{n} min',
     connect:'Konekti', disconnect:'✕ Malkonekti', connecting:'Konektado…',
     nickname:'Kaŝnomo', password:'Pasvorto', useTLS:'Uzi TLS',
     lan:'LAN / Privata servilo (gasto)', privateGuest:'Privata servilo — Interreta gasto ✓',

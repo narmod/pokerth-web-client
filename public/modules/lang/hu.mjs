@@ -259,7 +259,7 @@ export const strings = {
     liveOnline:'{n} játékos online', liveToday:'{n} játék ma',
     loginChange:'Módosítás',
     preActionTitle:'Műveletek előnézete', preActionHint:'érintsd meg a lapokat a bezáráshoz',
-    blindsNextTip:'{n} leosztás múlva', blindsEveryMin:'{n} percenként',
+    blindsNextTip:'{n} leosztás múlva', blindsNoMore:'A vakok már nem emelkednek', blindsEveryMin:'{n} percenként',
     connect: 'Csatlakozás',
     disconnect: '✕ Lecsatlakozás',
     connecting: 'Csatlakozás…',

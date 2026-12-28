@@ -168,7 +168,7 @@ export const strings = {
     loginChange:'שינוי',
     srvSegNet:'אינטרנט', srvSegOffline:'אימון', srvSegLan:'LAN',
     botDifficulty:'רמת קושי בוטים', botEasy:'קל', botMixed:'מעורב', botNormal:'רגיל', botHard:'קשה',
-    blindsNextTip:'בעוד {n} ידיים', blindsEveryMin:'כל {n} דק׳', blindsUpHands:'{n} ידיים', blindsUpMins:'{n} דק׳',
+    blindsNextTip:'בעוד {n} ידיים', blindsNoMore:'הבליינדים לא עולים יותר', blindsEveryMin:'כל {n} דק׳', blindsUpHands:'{n} ידיים', blindsUpMins:'{n} דק׳',
     connect:'התחברות', disconnect:'✕ ניתוק', connecting:'מתחבר…',
     nickname:'כינוי', password:'סיסמה', useTLS:'שימוש ב-TLS',
     lan:'LAN / שרת פרטי (אורח)', privateGuest:'שרת פרטי — אורח אינטרנט ✓',

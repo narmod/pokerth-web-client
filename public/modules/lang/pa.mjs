@@ -168,7 +168,7 @@ export const strings = {
     loginChange:'ਬਦਲੋ',
     srvSegNet:'ਇੰਟਰਨੈੱਟ', srvSegOffline:'ਅਭਿਆਸ', srvSegLan:'LAN',
     botDifficulty:'ਬੋਟ ਮੁਸ਼ਕਲ', botEasy:'ਆਸਾਨ', botMixed:'ਮਿਲਿਆ-ਜੁਲਿਆ', botNormal:'ਸਧਾਰਨ', botHard:'ਸਖ਼ਤ',
-    blindsNextTip:'{n} ਹੱਥ(ਾਂ) ਵਿੱਚ', blindsEveryMin:'ਹਰ {n} ਮਿੰਟ', blindsUpHands:'{n} ਹੱਥ', blindsUpMins:'{n} ਮਿੰਟ',
+    blindsNextTip:'{n} ਹੱਥ(ਾਂ) ਵਿੱਚ', blindsNoMore:'ਬਲਾਇੰਡ ਹੁਣ ਹੋਰ ਨਹੀਂ ਵਧਣਗੇ', blindsEveryMin:'ਹਰ {n} ਮਿੰਟ', blindsUpHands:'{n} ਹੱਥ', blindsUpMins:'{n} ਮਿੰਟ',
     connect:'ਜੁੜੋ', disconnect:'✕ ਡਿਸਕਨੈਕਟ ਕਰੋ', connecting:'ਜੁੜ ਰਿਹਾ ਹੈ…',
     nickname:'ਨਾਮ', password:'ਪਾਸਵਰਡ', useTLS:'TLS ਵਰਤੋ',
     lan:'LAN / ਨਿੱਜੀ ਸਰਵਰ (ਮਹਿਮਾਨ)', privateGuest:'ਨਿੱਜੀ ਸਰਵਰ — ਇੰਟਰਨੈੱਟ ਮਹਿਮਾਨ ✓',

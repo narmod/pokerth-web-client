@@ -170,7 +170,7 @@ export const strings = {
     loginChange:'Смени',
     srvSegNet:'Интернет', srvSegOffline:'Тренинг', srvSegLan:'LAN',
     botDifficulty:'Тежина на ботовите', botEasy:'Лесно', botMixed:'Мешано', botNormal:'Нормално', botHard:'Тешко',
-    blindsNextTip:'за {n} рака(и)', blindsEveryMin:'на секои {n} мин', blindsUpHands:'{n} раце', blindsUpMins:'{n} мин',
+    blindsNextTip:'за {n} рака(и)', blindsNoMore:'Блајндовите повеќе не растат', blindsEveryMin:'на секои {n} мин', blindsUpHands:'{n} раце', blindsUpMins:'{n} мин',
     connect:'Поврзи се', disconnect:'✕ Прекини врска', connecting:'Поврзување…',
     nickname:'Прекар', password:'Лозинка', useTLS:'Користи TLS',
     lan:'LAN / приватен сервер (гостин)', privateGuest:'Приватен сервер — интернет гостин ✓',

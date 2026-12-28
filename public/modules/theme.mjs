@@ -468,7 +468,7 @@ function _pickSeatImport(){
 // Deck changes need the monolith to re-point card faces + back (no re-render).
 var _impDeck = {};   // deckId importe -> { faces:{n:blobUrl}, back:blobUrl }
 // Resolveur d'URL de carte : blob URL si deck importe, sinon null (chemin standard).
-window._deckCardUrl = function(deckId, n){ var d=_impDeck[deckId]; if(!d) return null; return (n==='flipside') ? (d.back||'') : (d.faces[n]||''); };
+window._deckCardUrl = function(deckId, n){ var d=_impDeck[deckId]; if(!d) return null; return (n==='flipside') ? (d.back||'/cards/pokerth-new/flipside.svg') : (d.faces[n]||''); };
 function _deckInGallery(id){ for(var i=0;i<_galleryDecks.length;i++) if(_galleryDecks[i].id===id) return true; return false; }
 function _importedDeckToGallery(rec){
   var A=rec.assets, ext=(rec.meta&&rec.meta.ext)||'png', faces={}, back=null;

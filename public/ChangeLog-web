@@ -1,4 +1,14 @@
-2026-12-28 version 2.1.12-web.42 (current series):
+2026-12-28 version 2.1.12-web.43 (current series):
+- improvement: the blinds in the status bar tell exactly when they rise next, also with a manual blinds order, near the limit and by time: "~" marks a time that is only known roughly because you joined the running game, and "do not rise any more" when it is so
+- improvement: phones: the blinds and the spectators in the status bar no longer lie over the pot and the bets
+- improvement: the chat stops accepting text at the limit of the server, instead of cutting the end off when sending
+- improvement: a stored password is selected when you click into the field: typing replaces it instead of adding to it
+- improvement: a card that is missing in a card deck is shown with the standard deck
+- bugfix: phones in landscape: the buttons of your waiting game (Start, Leave, Invite) were below the edge of the screen
+- bugfix: with the option "lobby chat" off, your waiting game had no Start and Leave buttons
+- bugfix: the community templates (BBC, Monthly Cup, WEC) kept your own setting for the blinds after the end of the list; they always double
+
+2026-12-28 version 2.1.12-web.42:
 - bugfix: Ranking, BBC: another season or "All-Time" often showed no results, because the BBC site needs about 20 seconds for a season nobody looked at lately; the client now waits for it and remembers finished seasons (reported by ollika)
 - improvement: Ranking: the season selector stays when a season cannot be loaded
 

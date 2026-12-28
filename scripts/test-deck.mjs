@@ -33,6 +33,17 @@ function ok(cond, label) {
   else console.log('ok   ' + label);
 }
 
+// 0) a face the deck lacks: found by the preload, the bundled card takes its place
+{
+  const imgs = [];
+  globalThis.Image = class { constructor() { imgs.push(this); } };
+  attrs.set('data-deck', 'mydeck');
+  M._preloadDeck ? M._preloadDeck() : window._preloadDeck();
+  for (let i = 0; i < imgs.length && i < 60; i++) { if (/\/mydeck\/7\.png$/.test(imgs[i].src)) imgs[i].onerror(); else imgs[i].onload(); }
+  ok(/\/cards\/pokerth-new\/7\.svg/.test(M.cardToHtml(7)) && /\/cards\/mydeck\/8\.png/.test(M.cardToHtml(8)), 'missing face replaced by the bundled card, the others stay');
+  attrs.set('data-deck', ''); delete globalThis.Image;
+}
+
 // 1) cardName : encodage PokerTH unique, valeurs exactes aux quatre coins
 ok(M.cardName(0) === '2♦', 'cardName(0) = 2♦');
 ok(M.cardName(12) === 'A♦', 'cardName(12) = A♦');

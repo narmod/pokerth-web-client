@@ -170,7 +170,7 @@ export const strings = {
     loginChange:'Badilisha',
     srvSegNet:'Intaneti', srvSegOffline:'Mazoezi', srvSegLan:'LAN',
     botDifficulty:'Ugumu wa boti', botEasy:'Rahisi', botMixed:'Mchanganyiko', botNormal:'Kawaida', botHard:'Ngumu',
-    blindsNextTip:'baada ya mikono {n}', blindsEveryMin:'kila dakika {n}', blindsUpHands:'mikono {n}', blindsUpMins:'dakika {n}',
+    blindsNextTip:'baada ya mikono {n}', blindsNoMore:'Blind hazipandi tena', blindsEveryMin:'kila dakika {n}', blindsUpHands:'mikono {n}', blindsUpMins:'dakika {n}',
     connect:'Unganisha', disconnect:'✕ Tenganisha', connecting:'Inaunganisha…',
     nickname:'Jina la utani', password:'Nenosiri', useTLS:'Tumia TLS',
     lan:'LAN / Seva binafsi (mgeni)', privateGuest:'Seva Binafsi — Mgeni wa Intaneti ✓',

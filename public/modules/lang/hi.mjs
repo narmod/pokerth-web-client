@@ -262,7 +262,7 @@ export const strings = {
     liveTables:'{n} टेबल चल रही हैं', liveWaiting:'{n} खिलाड़ी प्रतीक्षा में',
     liveOnline:'{n} खिलाड़ी ऑनलाइन', liveToday:'आज {n} खेल',
     loginChange:'बदलें',
-    blindsNextTip:'{n} हाथ में', blindsEveryMin:'हर {n} मिनट',
+    blindsNextTip:'{n} हाथ में', blindsNoMore:'ब्लाइंड अब और नहीं बढ़ेंगे', blindsEveryMin:'हर {n} मिनट',
     connect:'कनेक्ट करें', disconnect:'✕ डिस्कनेक्ट', connecting:'कनेक्ट हो रहा है…',
     nickname:'उपनाम', password:'पासवर्ड', useTLS:'TLS उपयोग करें',
     lan:'LAN / निजी सर्वर (अतिथि)', privateGuest:'निजी सर्वर — इंटरनेट अतिथि ✓',

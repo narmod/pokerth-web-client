@@ -258,7 +258,7 @@ export const strings = {
     liveOnline:'{n} pelaajaa paikalla', liveToday:'{n} peliä tänään',
     loginChange:'Vaihda',
     preActionTitle:'Toimintojen esikatselu', preActionHint:'sulje napauttamalla kortteja',
-    blindsNextTip:'{n} käden päästä', blindsEveryMin:'joka {n} min',
+    blindsNextTip:'{n} käden päästä', blindsNoMore:'Blindit eivät enää nouse', blindsEveryMin:'joka {n} min',
     connect: 'Yhdistä',
     disconnect: '✕ Katkaise yhteys',
     connecting: 'Yhdistetään…',

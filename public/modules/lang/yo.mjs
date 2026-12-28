@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Yí padà',
     srvSegNet:'Ayélujára', srvSegOffline:'Ìdánrawò', srvSegLan:'LAN',
     botDifficulty:'Ìṣòro àwọn bot', botEasy:'Rọrùn', botMixed:'Àdàpọ̀', botNormal:'Déédéé', botHard:'Le',
-    blindsNextTip:'lẹ́yìn ọwọ́ {n}', blindsEveryMin:'ní gbogbo ìṣẹ́jú {n}', blindsUpHands:'ọwọ́ {n}', blindsUpMins:'ìṣẹ́jú {n}',
+    blindsNextTip:'lẹ́yìn ọwọ́ {n}', blindsNoMore:'Àwọn blind kò ní pọ̀ sí i mọ́', blindsEveryMin:'ní gbogbo ìṣẹ́jú {n}', blindsUpHands:'ọwọ́ {n}', blindsUpMins:'ìṣẹ́jú {n}',
     connect:'Sopọ̀', disconnect:'✕ Gé ìsopọ̀', connecting:'Ó ń sopọ̀…',
     nickname:'Orúkọ ìnagijẹ', password:'Ọ̀rọ̀ aṣínà', useTLS:'Lo TLS',
     lan:'LAN / Olùpín àṣírí (àlejò)', privateGuest:'Olùpín àṣírí — Àlejò ayélujára ✓',

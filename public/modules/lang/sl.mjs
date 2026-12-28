@@ -170,7 +170,7 @@ export const strings = {
     loginChange:'Spremeni',
     srvSegNet:'Splet', srvSegOffline:'Vadba', srvSegLan:'LAN',
     botDifficulty:'Težavnost botov', botEasy:'Lahko', botMixed:'Mešano', botNormal:'Običajno', botHard:'Težko',
-    blindsNextTip:'čez {n} roko/rok', blindsEveryMin:'vsakih {n} min', blindsUpHands:'{n} rok', blindsUpMins:'{n} min',
+    blindsNextTip:'čez {n} roko/rok', blindsNoMore:'Blindi se ne zvišujejo več', blindsEveryMin:'vsakih {n} min', blindsUpHands:'{n} rok', blindsUpMins:'{n} min',
     connect:'Poveži se', disconnect:'✕ Prekini povezavo', connecting:'Povezovanje…',
     nickname:'Vzdevek', password:'Geslo', useTLS:'Uporabi TLS',
     lan:'LAN / zasebni strežnik (gost)', privateGuest:'Zasebni strežnik — spletni gost ✓',

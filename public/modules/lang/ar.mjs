@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'تغيير',
     srvSegNet:'إنترنت', srvSegOffline:'تدريب', srvSegLan:'LAN',
     botDifficulty:'صعوبة الروبوتات', botEasy:'سهل', botMixed:'مختلط', botNormal:'عادي', botHard:'صعب',
-    blindsNextTip:'بعد {n} يد/أيدٍ', blindsEveryMin:'كل {n} دقيقة', blindsUpHands:'{n} أيدٍ', blindsUpMins:'{n} دقيقة',
+    blindsNextTip:'بعد {n} يد/أيدٍ', blindsNoMore:'لن ترتفع الرهانات الإجبارية بعد الآن', blindsEveryMin:'كل {n} دقيقة', blindsUpHands:'{n} أيدٍ', blindsUpMins:'{n} دقيقة',
     connect:'اتصال', disconnect:'✕ قطع الاتصال', connecting:'جارٍ الاتصال…',
     nickname:'الاسم المستعار', password:'كلمة المرور', useTLS:'استخدام TLS',
     lan:'LAN / خادم خاص (ضيف)', privateGuest:'خادم خاص — ضيف إنترنت ✓',

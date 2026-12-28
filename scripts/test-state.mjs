@@ -91,7 +91,7 @@ ok(S.gId === 0 && S.handNum === 0 && S.smallBlind === 10, 'identité de partie i
 ok(S._raiseMode === 1 && S._raiseEvery === 0 && S._lastBlindsUpHand === 0
    && S._endRaiseMode === 1 && S._endRaiseValue === 0, 'modes de hausse des blinds init');
 ok(Array.isArray(S._manualBlinds) && S._manualBlinds.length === 0, '_manualBlinds init = []');
-ok(S._blindsClockStart === 0 && S._blindsCdTimer === null && S._displayBB === false,
+ok(S._blindsClock === null && S._blindsDue === 0 && S._blindsEst === false && S._blindsCdTimer === null && S._displayBB === false,
    'horloge blinds / affichage BB init');
 ok(S.gameTimeout === 15 && S.gameStartMoney === 3000, 'timeout 15 / stack 3000 par défaut');
 ok(S._gameMeta === null && S.amGameAdmin === false && S.MAX_GAME_NAME === 48, 'méta partie init');
@@ -187,7 +187,7 @@ ok(JSON.stringify(keys) === JSON.stringify(['REACT_EMOJI_MIN_GAP', 'REACT_EMOJI_
    '_pendingNameRequests', '_playerCountries', '_playerRights', 'MODE_DOT',
    '_GTYPE_KEY',
    'gId', 'smallBlind', 'handNum', '_raiseMode', '_raiseEvery', '_lastBlindsUpHand',
-   '_endRaiseMode', '_endRaiseValue', '_manualBlinds', '_blindsClockStart',
+   '_endRaiseMode', '_endRaiseValue', '_manualBlinds', '_blindsClock', '_blindsDue', '_blindsEst',
    '_blindsCdTimer', '_displayBB', 'gameTimeout', 'gameStartMoney', '_gameMeta',
    'amGameAdmin', 'MAX_GAME_NAME',
    'ws', 'rxBuf', 'lastMajor', 'lastMinor', 'lastLoginType', '_lastConnectParams',

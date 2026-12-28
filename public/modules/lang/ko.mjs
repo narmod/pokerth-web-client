@@ -261,7 +261,7 @@ export const strings = {
     liveTables:'진행 중 {n}테이블', liveWaiting:'대기 중 {n}명',
     liveOnline:'접속자 {n}명', liveToday:'오늘 {n}게임',
     loginChange:'변경',
-    blindsNextTip:'{n}핸드 후', blindsEveryMin:'{n}분마다',
+    blindsNextTip:'{n}핸드 후', blindsNoMore:'블라인드가 더 이상 오르지 않습니다', blindsEveryMin:'{n}분마다',
     connect:'접속', disconnect:'✕ 접속 해제', connecting:'접속 중…',
     nickname:'닉네임', password:'비밀번호', useTLS:'TLS 사용',
     lan:'LAN / 비공개 서버 (게스트)', privateGuest:'비공개 서버 — 인터넷 게스트 ✓',

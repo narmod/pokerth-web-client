@@ -168,7 +168,7 @@ export const strings = {
     loginChange:'మార్చు',
     srvSegNet:'ఇంటర్నెట్', srvSegOffline:'శిక్షణ', srvSegLan:'LAN',
     botDifficulty:'బాట్ కఠినత', botEasy:'సులభం', botMixed:'మిశ్రమం', botNormal:'సాధారణం', botHard:'కఠినం',
-    blindsNextTip:'{n} హ్యాండ్(ల)లో', blindsEveryMin:'ప్రతి {n} నిమి', blindsUpHands:'{n} హ్యాండ్‌లు', blindsUpMins:'{n} నిమి',
+    blindsNextTip:'{n} హ్యాండ్(ల)లో', blindsNoMore:'బ్లైండ్‌లు ఇక పెరగవు', blindsEveryMin:'ప్రతి {n} నిమి', blindsUpHands:'{n} హ్యాండ్‌లు', blindsUpMins:'{n} నిమి',
     connect:'కనెక్ట్', disconnect:'✕ డిస్‌కనెక్ట్', connecting:'కనెక్ట్ అవుతోంది…',
     nickname:'మారుపేరు', password:'పాస్‌వర్డ్', useTLS:'TLS వాడు',
     lan:'LAN / ప్రైవేట్ సర్వర్ (అతిథి)', privateGuest:'ప్రైవేట్ సర్వర్ — ఇంటర్నెట్ అతిథి ✓',

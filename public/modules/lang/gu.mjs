@@ -168,7 +168,7 @@ export const strings = {
     loginChange:'બદલો',
     srvSegNet:'ઇન્ટરનેટ', srvSegOffline:'પ્રેક્ટિસ', srvSegLan:'LAN',
     botDifficulty:'બોટની મુશ્કેલી', botEasy:'સહેલી', botMixed:'મિશ્ર', botNormal:'સામાન્ય', botHard:'અઘરી',
-    blindsNextTip:'{n} હેન્ડમાં', blindsEveryMin:'દર {n} મિનિટે', blindsUpHands:'{n} હેન્ડ્સ', blindsUpMins:'{n} મિનિટ',
+    blindsNextTip:'{n} હેન્ડમાં', blindsNoMore:'બ્લાઇન્ડ હવે વધશે નહીં', blindsEveryMin:'દર {n} મિનિટે', blindsUpHands:'{n} હેન્ડ્સ', blindsUpMins:'{n} મિનિટ',
     connect:'કનેક્ટ કરો', disconnect:'✕ ડિસ્કનેક્ટ કરો', connecting:'કનેક્ટ થઈ રહ્યું છે…',
     nickname:'ઉપનામ', password:'પાસવર્ડ', useTLS:'TLS વાપરો',
     lan:'LAN / ખાનગી સર્વર (મહેમાન)', privateGuest:'ખાનગી સર્વર — ઇન્ટરનેટ મહેમાન ✓',

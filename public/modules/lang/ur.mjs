@@ -168,7 +168,7 @@ export const strings = {
     loginChange:'تبدیل کریں',
     srvSegNet:'انٹرنیٹ', srvSegOffline:'مشق', srvSegLan:'LAN',
     botDifficulty:'بوٹ کی مشکل', botEasy:'آسان', botMixed:'ملا جلا', botNormal:'عام', botHard:'مشکل',
-    blindsNextTip:'{n} ہاتھ میں', blindsEveryMin:'ہر {n} منٹ', blindsUpHands:'{n} ہاتھ', blindsUpMins:'{n} منٹ',
+    blindsNextTip:'{n} ہاتھ میں', blindsNoMore:'بلائنڈ اب مزید نہیں بڑھیں گے', blindsEveryMin:'ہر {n} منٹ', blindsUpHands:'{n} ہاتھ', blindsUpMins:'{n} منٹ',
     connect:'جڑیں', disconnect:'✕ منقطع ہوں', connecting:'جڑ رہا ہے…',
     nickname:'نام', password:'پاس ورڈ', useTLS:'TLS استعمال کریں',
     lan:'LAN / نجی سرور (مہمان)', privateGuest:'نجی سرور — انٹرنیٹ مہمان ✓',

@@ -23,12 +23,15 @@ let n = 0, fail = 0;
 function ok(cond, msg) { n++; if (!cond) { fail++; console.error('  ✗', msg); } else console.log('  ✓', msg); }
 
 // _fmtBlindsCountdown : format m:ss depuis l'ancre du niveau
-S._raiseEvery = 5; // minutes
-S._blindsClockStart = Date.now() - 2 * 60000; // niveau entamé depuis 2 min
+S._blindsDue = Date.now() + 3 * 60000;
 const cd = G._fmtBlindsCountdown();
 ok(/^[23]:[0-5]\d$/.test(cd), '_fmtBlindsCountdown ≈ 3:00 restantes (' + cd + ')');
-S._blindsClockStart = Date.now() - 10 * 60000; // niveau dépassé
+S._blindsDue = Date.now() - 5 * 60000; // niveau dépassé
 ok(G._fmtBlindsCountdown() === '0:00', '_fmtBlindsCountdown plancher 0:00');
+
+S._blindsEst = true;
+ok(G._fmtBlindsCountdown() === '~0:00', 'approximate time marked with ~');
+S._blindsEst = false;
 
 // _start/_stopBlindsCountdown : timer armé puis nettoyé
 S._blindsCdTimer = null;

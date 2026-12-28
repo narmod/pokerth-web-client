@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'更改',
     srvSegNet:'網際網絡', srvSegOffline:'訓練', srvSegLan:'LAN',
     botDifficulty:'機器人難度', botEasy:'簡單', botMixed:'混合', botNormal:'普通', botHard:'困難',
-    blindsNextTip:'{n} 手後', blindsEveryMin:'每 {n} 分鐘', blindsUpHands:'{n} 手', blindsUpMins:'{n} 分鐘',
+    blindsNextTip:'{n} 手後', blindsNoMore:'盲注不再提升', blindsEveryMin:'每 {n} 分鐘', blindsUpHands:'{n} 手', blindsUpMins:'{n} 分鐘',
     connect:'連線', disconnect:'✕ 斷開連線', connecting:'連線中…',
     nickname:'暱稱', password:'密碼', useTLS:'使用 TLS',
     lan:'區域網 / 私人伺服器（訪客）', privateGuest:'私人伺服器 — 網際網絡訪客 ✓',

@@ -167,7 +167,7 @@ export const strings = {
     loginChange:'Breyta',
     srvSegNet:'Internet', srvSegOffline:'Æfing', srvSegLan:'LAN',
     botDifficulty:'Erfiðleikastig botta', botEasy:'Auðvelt', botMixed:'Blandað', botNormal:'Venjulegt', botHard:'Erfitt',
-    blindsNextTip:'eftir {n} hendur', blindsEveryMin:'á {n} mín. fresti', blindsUpHands:'{n} hendur', blindsUpMins:'{n} mín.',
+    blindsNextTip:'eftir {n} hendur', blindsNoMore:'Blindarnir hækka ekki meira', blindsEveryMin:'á {n} mín. fresti', blindsUpHands:'{n} hendur', blindsUpMins:'{n} mín.',
     connect:'Tengjast', disconnect:'✕ Aftengjast', connecting:'Tengist…',
     nickname:'Gælunafn', password:'Lykilorð', useTLS:'Nota TLS',
     lan:'LAN / einkaþjónn (gestur)', privateGuest:'Einkaþjónn — internetgestur ✓',

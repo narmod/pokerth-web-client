@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Փոխել',
     srvSegNet:'Ինտերնետ', srvSegOffline:'Մարզում', srvSegLan:'LAN',
     botDifficulty:'Բոտերի դժվարություն', botEasy:'Հեշտ', botMixed:'Խառը', botNormal:'Սովորական', botHard:'Դժվար',
-    blindsNextTip:'{n} ձեռքից', blindsEveryMin:'յուրաքանչյուր {n} րոպե', blindsUpHands:'{n} ձեռք', blindsUpMins:'{n} րոպե',
+    blindsNextTip:'{n} ձեռքից', blindsNoMore:'Բլայնդներն այլևս չեն բարձրանում', blindsEveryMin:'յուրաքանչյուր {n} րոպե', blindsUpHands:'{n} ձեռք', blindsUpMins:'{n} րոպե',
     connect:'Միանալ', disconnect:'✕ Անջատվել', connecting:'Միանում է…',
     nickname:'Մականուն', password:'Գաղտնաբառ', useTLS:'Օգտագործել TLS',
     lan:'LAN / Մասնավոր սերվեր (հյուր)', privateGuest:'Մասնավոր սերվեր — Ինտերնետ հյուր ✓',

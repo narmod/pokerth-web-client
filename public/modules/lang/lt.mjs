@@ -259,7 +259,7 @@ export const strings = {
     liveOnline:'{n} žaidėjų prisijungę', liveToday:'{n} žaidimų šiandien',
     loginChange:'Keisti',
     preActionTitle:'Veiksmų peržiūra', preActionHint:'palieskite kortas, kad uždarytumėte',
-    blindsNextTip:'po {n} rankų', blindsEveryMin:'kas {n} min',
+    blindsNextTip:'po {n} rankų', blindsNoMore:'Blaindai daugiau nebedidėja', blindsEveryMin:'kas {n} min',
     connect: 'Prisijungti',
     disconnect: '✕ Atsijungti',
     connecting: 'Jungiamasi…',

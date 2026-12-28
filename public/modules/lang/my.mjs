@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'ပြောင်းရန်',
     srvSegNet:'အင်တာနက်', srvSegOffline:'လေ့ကျင့်ရေး', srvSegLan:'LAN',
     botDifficulty:'ဘော့ အခက်အခဲ', botEasy:'လွယ်ကူ', botMixed:'ရောနှော', botNormal:'ပုံမှန်', botHard:'ခက်ခဲ',
-    blindsNextTip:'{n} လက်အကြာတွင်', blindsEveryMin:'{n} မိနစ်တိုင်း', blindsUpHands:'{n} လက်', blindsUpMins:'{n} မိနစ်',
+    blindsNextTip:'{n} လက်အကြာတွင်', blindsNoMore:'ဘလိုင်းများ ထပ်မတက်တော့ပါ', blindsEveryMin:'{n} မိနစ်တိုင်း', blindsUpHands:'{n} လက်', blindsUpMins:'{n} မိနစ်',
     connect:'ချိတ်ဆက်ရန်', disconnect:'✕ ချိတ်ဆက်မှု ဖြတ်ရန်', connecting:'ချိတ်ဆက်နေသည်…',
     nickname:'အမည်ပြောင်', password:'စကားဝှက်', useTLS:'TLS သုံးရန်',
     lan:'LAN / ကိုယ်ပိုင်ဆာဗာ (ဧည့်သည်)', privateGuest:'ကိုယ်ပိုင်ဆာဗာ — အင်တာနက် ဧည့်သည် ✓',

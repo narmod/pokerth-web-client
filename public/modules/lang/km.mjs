@@ -168,7 +168,7 @@ export const strings = {
     loginChange:'ប្ដូរ',
     srvSegNet:'អ៊ីនធឺណិត', srvSegOffline:'ហ្វឹកហាត់', srvSegLan:'LAN',
     botDifficulty:'កម្រិតបូត', botEasy:'ងាយ', botMixed:'ចម្រុះ', botNormal:'ធម្មតា', botHard:'ពិបាក',
-    blindsNextTip:'ក្នុង {n} ដៃ', blindsEveryMin:'រៀងរាល់ {n} នាទី', blindsUpHands:'{n} ដៃ', blindsUpMins:'{n} នាទី',
+    blindsNextTip:'ក្នុង {n} ដៃ', blindsNoMore:'Blind លែងឡើងទៀតហើយ', blindsEveryMin:'រៀងរាល់ {n} នាទី', blindsUpHands:'{n} ដៃ', blindsUpMins:'{n} នាទី',
     connect:'ភ្ជាប់', disconnect:'✕ ផ្ដាច់', connecting:'កំពុងភ្ជាប់…',
     nickname:'ឈ្មោះ', password:'ពាក្យសម្ងាត់', useTLS:'ប្រើ TLS',
     lan:'LAN / ម៉ាស៊ីនមេឯកជន (ភ្ញៀវ)', privateGuest:'ម៉ាស៊ីនមេឯកជន — ភ្ញៀវអ៊ីនធឺណិត ✓',

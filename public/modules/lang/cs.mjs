@@ -259,7 +259,7 @@ export const strings = {
     liveOnline:'{n} hráčů online', liveToday:'{n} her dnes',
     loginChange:'Změnit',
     preActionTitle:'Náhled akcí', preActionHint:'klepni na karty pro zavření',
-    blindsNextTip:'za {n} her', blindsEveryMin:'každých {n} min',
+    blindsNextTip:'za {n} her', blindsNoMore:'Blindy se už nezvyšují', blindsEveryMin:'každých {n} min',
     connect: 'Připojit',
     disconnect: '✕ Odpojit',
     connecting: 'Připojování…',

@@ -17,18 +17,16 @@ import { _gameTypeLabel } from './lobby.mjs';
 import { _avatarChipHtml } from './player-popup.mjs';
 
 // ── Minuteur de montée des blinds (mode « toutes les N minutes ») ──
-// _blindsClockStart : timestamp (ms) du début du niveau de blinds courant.
-// Ancré au 1er HandStart, ré-ancré à chaque montée de SB. Meilleure
-// estimation côté client : le serveur vérifie l'intervalle au début de
-// chaque main, donc le compte peut rester à 0:00 jusqu'à la main suivante.
+// S._blindsDue: when they may rise (game/blind-schedule.mjs). The server checks
+// the interval at the start of a hand, so it can stay at 0:00 until the next one.
 function _stopBlindsCountdown() {
   if (S._blindsCdTimer) { clearInterval(S._blindsCdTimer); S._blindsCdTimer = null; }
 }
 function _fmtBlindsCountdown() {
-  var ms = S._blindsClockStart + S._raiseEvery * 60000 - Date.now();
+  var ms = (S._blindsDue || 0) - Date.now();
   var sec = Math.max(0, Math.round(ms / 1000));
   var m = Math.floor(sec / 60), r = sec % 60;
-  return m + ':' + (r < 10 ? '0' : '') + r;
+  return (S._blindsEst ? '~' : '') + m + ':' + (r < 10 ? '0' : '') + r;
 }
 function _startBlindsCountdown() {
   _stopBlindsCountdown();

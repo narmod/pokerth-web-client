@@ -170,7 +170,7 @@ export const strings = {
     loginChange:'Mainīt',
     srvSegNet:'Internets', srvSegOffline:'Treniņš', srvSegLan:'LAN',
     botDifficulty:'Botu grūtība', botEasy:'Viegli', botMixed:'Jaukti', botNormal:'Normāli', botHard:'Grūti',
-    blindsNextTip:'pēc {n} partijas(-ām)', blindsEveryMin:'ik pēc {n} min', blindsUpHands:'{n} partijas', blindsUpMins:'{n} min',
+    blindsNextTip:'pēc {n} partijas(-ām)', blindsNoMore:'Aklās likmes vairs nepieaug', blindsEveryMin:'ik pēc {n} min', blindsUpHands:'{n} partijas', blindsUpMins:'{n} min',
     connect:'Savienoties', disconnect:'✕ Atvienoties', connecting:'Savienojas…',
     nickname:'Segvārds', password:'Parole', useTLS:'Lietot TLS',
     lan:'LAN / Privāts serveris (viesis)', privateGuest:'Privāts serveris — interneta viesis ✓',

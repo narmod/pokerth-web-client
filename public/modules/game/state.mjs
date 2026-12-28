@@ -99,7 +99,9 @@ export const S = {
   _endRaiseMode: 1,
   _endRaiseValue: 0,
   _manualBlinds: [],       // liste manuelle (NetGameInfo champ 14) de la partie en cours
-  _blindsClockStart: 0,
+  _blindsClock: null,      // game/blind-schedule.mjs: { gid, hand, start, raised, est }
+  _blindsDue: 0,
+  _blindsEst: false,
   _blindsCdTimer: null,
   _displayBB: false,
   gameTimeout: 15,         // timeout par joueur (depuis les settings de la partie)

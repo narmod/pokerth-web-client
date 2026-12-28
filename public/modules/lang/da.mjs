@@ -258,7 +258,7 @@ export const strings = {
     liveOnline:'{n} spillere online', liveToday:'{n} spil i dag',
     loginChange:'Skift',
     preActionTitle:'Forhåndsvisning af handlinger', preActionHint:'tryk på kortene for at lukke',
-    blindsNextTip:'om {n} hænder', blindsEveryMin:'hver {n}. min',
+    blindsNextTip:'om {n} hænder', blindsNoMore:'Blinds stiger ikke mere', blindsEveryMin:'hver {n}. min',
     connect: 'Tilslut',
     disconnect: '✕ Afbryd',
     connecting: 'Forbinder…',

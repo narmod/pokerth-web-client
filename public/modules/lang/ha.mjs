@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Canja',
     srvSegNet:'Intanet', srvSegOffline:'Horo', srvSegLan:'LAN',
     botDifficulty:'Wahalar bots', botEasy:'Mai sauƙi', botMixed:'Gauraye', botNormal:'Na al\'ada', botHard:'Mai wahala',
-    blindsNextTip:'bayan hannaye {n}', blindsEveryMin:'kowane minti {n}', blindsUpHands:'hannaye {n}', blindsUpMins:'minti {n}',
+    blindsNextTip:'bayan hannaye {n}', blindsNoMore:'Blinds ba za su ƙara tashi ba', blindsEveryMin:'kowane minti {n}', blindsUpHands:'hannaye {n}', blindsUpMins:'minti {n}',
     connect:'Haɗa', disconnect:'✕ Yanke haɗi', connecting:'Ana haɗawa…',
     nickname:'Laƙabi', password:'Kalmar sirri', useTLS:'Yi amfani da TLS',
     lan:'LAN / Sabar sirri (baƙo)', privateGuest:'Sabar sirri — Baƙon intanet ✓',

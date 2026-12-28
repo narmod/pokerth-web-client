@@ -258,7 +258,7 @@ export const strings = {
     liveOnline:'{n} гравців онлайн', liveToday:'{n} ігор сьогодні',
     loginChange:'Змінити',
     preActionTitle:'Попередній перегляд дій', preActionHint:'торкніться карт, щоб закрити',
-    blindsNextTip:'через {n} роздач', blindsEveryMin:'кожні {n} хв',
+    blindsNextTip:'через {n} роздач', blindsNoMore:'Блайнди більше не підвищуються', blindsEveryMin:'кожні {n} хв',
     connect: 'Підключитися',
     disconnect: '✕ Відключитися',
     connecting: 'Підключення…',

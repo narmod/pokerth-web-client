@@ -170,7 +170,7 @@ export const strings = {
     loginChange:'Tukar',
     srvSegNet:'Internet', srvSegOffline:'Latihan', srvSegLan:'LAN',
     botDifficulty:'Tahap kesukaran bot', botEasy:'Mudah', botMixed:'Campuran', botNormal:'Normal', botHard:'Sukar',
-    blindsNextTip:'dalam {n} tangan', blindsEveryMin:'setiap {n} min', blindsUpHands:'{n} tangan', blindsUpMins:'{n} min',
+    blindsNextTip:'dalam {n} tangan', blindsNoMore:'Blind tidak naik lagi', blindsEveryMin:'setiap {n} min', blindsUpHands:'{n} tangan', blindsUpMins:'{n} min',
     connect:'Sambung', disconnect:'✕ Putuskan sambungan', connecting:'Menyambung…',
     nickname:'Nama samaran', password:'Kata laluan', useTLS:'Gunakan TLS',
     lan:'LAN / Pelayan peribadi (tetamu)', privateGuest:'Pelayan Peribadi — Tetamu Internet ✓',

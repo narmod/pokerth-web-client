@@ -259,7 +259,7 @@ export const strings = {
     liveOnline:'{n} jugadors en línia', liveToday:'{n} partides avui',
     loginChange:'Canvia',
     preActionTitle:'Vista prèvia d\'accions', preActionHint:'toca les cartes per tancar',
-    blindsNextTip:'en {n} mans', blindsEveryMin:'cada {n} min',
+    blindsNextTip:'en {n} mans', blindsNoMore:'Les cegues ja no pugen més', blindsEveryMin:'cada {n} min',
     connect: 'Connecta',
     disconnect: '✕ Desconnecta',
     connecting: 'Connectant…',

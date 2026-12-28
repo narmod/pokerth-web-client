@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Athraigh',
     srvSegNet:'Idirlíon', srvSegOffline:'Cleachtadh', srvSegLan:'LAN',
     botDifficulty:'Deacracht na róbónna', botEasy:'Éasca', botMixed:'Measctha', botNormal:'Gnáth', botHard:'Deacair',
-    blindsNextTip:'i gceann {n} lámh', blindsEveryMin:'gach {n} nóim', blindsUpHands:'{n} lámh', blindsUpMins:'{n} nóim',
+    blindsNextTip:'i gceann {n} lámh', blindsNoMore:'Ní ardóidh na blinds níos mó', blindsEveryMin:'gach {n} nóim', blindsUpHands:'{n} lámh', blindsUpMins:'{n} nóim',
     connect:'Ceangail', disconnect:'✕ Dícheangail', connecting:'Ag ceangal…',
     nickname:'Leasainm', password:'Pasfhocal', useTLS:'Úsáid TLS',
     lan:'LAN / Freastalaí príobháideach (aoi)', privateGuest:'Freastalaí príobháideach — Aoi idirlín ✓',

@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Aldatu',
     srvSegNet:'Internet', srvSegOffline:'Entrenamendua', srvSegLan:'LAN',
     botDifficulty:'Boten zailtasuna', botEasy:'Erraza', botMixed:'Nahasia', botNormal:'Arrunta', botHard:'Zaila',
-    blindsNextTip:'{n} eskutan', blindsEveryMin:'{n} minuturo', blindsUpHands:'{n} esku', blindsUpMins:'{n} min',
+    blindsNextTip:'{n} eskutan', blindsNoMore:'Blindak ez dira gehiago igotzen', blindsEveryMin:'{n} minuturo', blindsUpHands:'{n} esku', blindsUpMins:'{n} min',
     connect:'Konektatu', disconnect:'✕ Deskonektatu', connecting:'Konektatzen…',
     nickname:'Ezizena', password:'Pasahitza', useTLS:'Erabili TLS',
     lan:'LAN / Zerbitzari pribatua (gonbidatua)', privateGuest:'Zerbitzari pribatua — Interneteko gonbidatua ✓',

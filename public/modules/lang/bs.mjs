@@ -265,7 +265,7 @@ export const strings = {
     liveOnline:'{n} igrača na mreži', liveToday:'{n} igara danas',
     loginChange:'Promijeni',
     preActionTitle:'Pregled poteza', preActionHint:'dodirni karte za zatvaranje',
-    blindsNextTip:'za {n} ruku', blindsEveryMin:'svakih {n} min',
+    blindsNextTip:'za {n} ruku', blindsNoMore:'Blindovi više ne rastu', blindsEveryMin:'svakih {n} min',
     connect: 'Spoji se',
     disconnect: '✕ Odspoji se',
     connecting: 'Spajanje…',

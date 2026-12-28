@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Иваз кардан',
     srvSegNet:'Онлайн', srvSegOffline:'Машқ', srvSegLan:'LAN',
     botDifficulty:'Душвории ботҳо', botEasy:'Осон', botMixed:'Омехта', botNormal:'Муқаррарӣ', botHard:'Душвор',
-    blindsNextTip:'пас аз {n} даст', blindsEveryMin:'ҳар {n} дақиқа', blindsUpHands:'{n} даст', blindsUpMins:'{n} дақ',
+    blindsNextTip:'пас аз {n} даст', blindsNoMore:'Блайндҳо дигар зиёд намешаванд', blindsEveryMin:'ҳар {n} дақиқа', blindsUpHands:'{n} даст', blindsUpMins:'{n} дақ',
     connect:'Пайваст шудан', disconnect:'✕ Қатъ кардан', connecting:'Пайваст шуда истодааст…',
     nickname:'Тахаллус', password:'Парол', useTLS:'Истифодаи TLS',
     lan:'LAN / Сервери хусусӣ (меҳмон)', privateGuest:'Сервери хусусӣ — Меҳмони интернетӣ ✓',

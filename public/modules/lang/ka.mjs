@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'შეცვლა',
     srvSegNet:'Internet', srvSegOffline:'სავარჯიშო', srvSegLan:'LAN',
     botDifficulty:'ბოტების სირთულე', botEasy:'მარტივი', botMixed:'შერეული', botNormal:'ნორმალური', botHard:'რთული',
-    blindsNextTip:'{n} დარიგებაში', blindsEveryMin:'ყოველ {n} წუთში', blindsUpHands:'{n} დარიგება', blindsUpMins:'{n} წთ',
+    blindsNextTip:'{n} დარიგებაში', blindsNoMore:'ბლაინდები აღარ იზრდება', blindsEveryMin:'ყოველ {n} წუთში', blindsUpHands:'{n} დარიგება', blindsUpMins:'{n} წთ',
     connect:'დაკავშირება', disconnect:'✕ გათიშვა', connecting:'დაკავშირება…',
     nickname:'მეტსახელი', password:'პაროლი', useTLS:'TLS-ის გამოყენება',
     lan:'LAN / კერძო სერვერი (სტუმარი)', privateGuest:'კერძო სერვერი — Internet Guest ✓',

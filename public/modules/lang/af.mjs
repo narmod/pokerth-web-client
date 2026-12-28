@@ -259,7 +259,7 @@ export const strings = {
     liveOnline:'{n} spelers aanlyn', liveToday:'{n} spele vandag',
     loginChange:'Verander',
     preActionTitle:'Aksievoorskou', preActionHint:'tik op kaarte om te sluit',
-    blindsNextTip:'oor {n} hand(e)', blindsEveryMin:'elke {n} min',
+    blindsNextTip:'oor {n} hand(e)', blindsNoMore:'Die blindes styg nie meer nie', blindsEveryMin:'elke {n} min',
     connect: 'Koppel',
     disconnect: '✕ Ontkoppel',
     connecting: 'Koppel tans…',

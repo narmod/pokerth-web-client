@@ -3824,6 +3824,17 @@ document.addEventListener("DOMContentLoaded", function() {
   // own keychain (via the <input autocomplete='current-password'>
   // attribute) holds it.
   try { localStorage.removeItem('pth_pass'); } catch(e) {}
+  // The browser fills in a stored password: select it when the field gets the
+  // focus, so that typing replaces it instead of adding to it (upstream 697c07d8).
+  // Not when the window gives the focus back: the password may be half typed.
+  try {
+    var _pwIn = document.getElementById('pass'), _pwBack = false;
+    window.addEventListener('blur', function () { _pwBack = document.activeElement === _pwIn; });
+    if (_pwIn) _pwIn.addEventListener('focus', function () {
+      if (_pwBack) { _pwBack = false; return; }
+      setTimeout(function () { if (document.activeElement === _pwIn && _pwIn.value) _pwIn.select(); }, 0);   // after the click placed the caret
+    });
+  } catch(e) {}
   // Note: nickname restore for all modes is handled inside
   // App.onLoginModeChange(), which fires below once the saved mode
   // is reapplied. This gives us a single source of truth for the
@@ -7057,7 +7068,7 @@ const App = (() => {
         S._playerCountries = {};
         S._playerRights = {};
         S._raiseMode = 1; S._raiseEvery = 0; S._lastBlindsUpHand = 0;
-        S._blindsClockStart = 0; _stopBlindsCountdown();
+        S._blindsClock = null; S._blindsDue = 0; _stopBlindsCountdown();
         S._endRaiseMode = 1; S._endRaiseValue = 0; S._manualBlinds = [];
         // Avatars : indexés par pid (stables tant que la session lobby dure) ou
         // par hash (cache réutilisable). Donc même cycle de vie que 'players' :
@@ -9164,7 +9175,8 @@ const App = (() => {
           timeout:    g('cf-timeout')     ? g('cf-timeout').value     : 20,
           delay:      g('cf-delay')       ? g('cf-delay').value       : 7,
           manual:     !!(g('cf-mb1') && g('cf-mb1').checked),
-          manualStr:  g('cf-manual-blinds') ? g('cf-manual-blinds').value : ''
+          manualStr:  g('cf-manual-blinds') ? g('cf-manual-blinds').value : '',
+          after:      parseInt((g('cf-end-raise') || {}).value, 10) || 1
         };
       }
       var p = this._communityVorlagen[idx - 1];
@@ -9195,6 +9207,8 @@ const App = (() => {
       setv('cf-raise-every', p.raiseOnHands ? p.raiseEveryHands : p.raiseEveryMinutes);
       setv('cf-timeout', p.playerActionTimeout);
       setv('cf-delay',   (window._createPresets && window._createPresets.TEMPLATE_DELAY) || 7);   // toutes les vorlagen : DelayBetweenHands = 7
+      // The official tables double after the list, whatever was chosen before.
+      this.setAfterMB(1);
       if (p.blinds.length) {
         this._setManualBlinds(p.blinds.slice());
         this.setManualBlindsMode(true);
@@ -9220,6 +9234,7 @@ const App = (() => {
       var rr = g(snap.raiseMode === 2 ? 'cf-rm2' : 'cf-rm1'); if (rr) rr.checked = true;
       setv('cf-timeout', snap.timeout); setv('cf-delay', snap.delay);
       setv('cf-manual-blinds', snap.manualStr);
+      this.setAfterMB(snap.after);
       this.setManualBlindsMode(snap.manual);
       this._renderManualBlinds();
     },
@@ -12995,7 +13010,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.1.12-web.42'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.1.12-web.43'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

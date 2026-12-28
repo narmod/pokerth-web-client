@@ -260,7 +260,7 @@ export const strings = {
     liveOnline:'{n} 名玩家線上', liveToday:'今日 {n} 局',
     loginChange:'更改',
     preActionTitle:'操作預覽', preActionHint:'點選手牌關閉',
-    blindsNextTip:'{n} 手後', blindsEveryMin:'每 {n} 分鐘',
+    blindsNextTip:'{n} 手後', blindsNoMore:'盲注不再提升', blindsEveryMin:'每 {n} 分鐘',
     connect: '連線',
     disconnect: '✕ 斷開連線',
     connecting: '連線中…',

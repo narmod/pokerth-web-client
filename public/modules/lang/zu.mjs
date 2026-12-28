@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Shintsha',
     srvSegNet:'Ku-inthanethi', srvSegOffline:'Ukuziqeqesha', srvSegLan:'LAN',
     botDifficulty:'Ubunzima bamabhothi', botEasy:'Kulula', botMixed:'Kuxubile', botNormal:'Okujwayelekile', botHard:'Kunzima',
-    blindsNextTip:'ngemuva kwezandla ezingu-{n}', blindsEveryMin:'njalo ngemizuzu engu-{n}', blindsUpHands:'izandla ezingu-{n}', blindsUpMins:'imizuzu engu-{n}',
+    blindsNextTip:'ngemuva kwezandla ezingu-{n}', blindsNoMore:'Ama-blind awasakhuphuki', blindsEveryMin:'njalo ngemizuzu engu-{n}', blindsUpHands:'izandla ezingu-{n}', blindsUpMins:'imizuzu engu-{n}',
     connect:'Xhuma', disconnect:'✕ Nqamula', connecting:'Iyaxhuma…',
     nickname:'Isiteketiso', password:'Iphasiwedi', useTLS:'Sebenzisa i-TLS',
     lan:'LAN / Iseva yangasese (isivakashi)', privateGuest:'Iseva yangasese — Isivakashi se-inthanethi ✓',

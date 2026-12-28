@@ -168,7 +168,7 @@ export const strings = {
     loginChange:'മാറ്റുക',
     srvSegNet:'ഇന്റർനെറ്റ്', srvSegOffline:'പരിശീലനം', srvSegLan:'LAN',
     botDifficulty:'ബോട്ടിന്റെ കാഠിന്യം', botEasy:'എളുപ്പം', botMixed:'മിശ്രിതം', botNormal:'സാധാരണ', botHard:'കഠിനം',
-    blindsNextTip:'{n} ഹാൻഡിൽ', blindsEveryMin:'ഓരോ {n} മിനിറ്റിലും', blindsUpHands:'{n} ഹാൻഡുകൾ', blindsUpMins:'{n} മിനിറ്റ്',
+    blindsNextTip:'{n} ഹാൻഡിൽ', blindsNoMore:'ബ്ലൈൻഡുകൾ ഇനി ഉയരില്ല', blindsEveryMin:'ഓരോ {n} മിനിറ്റിലും', blindsUpHands:'{n} ഹാൻഡുകൾ', blindsUpMins:'{n} മിനിറ്റ്',
     connect:'ബന്ധിപ്പിക്കുക', disconnect:'✕ വിച്ഛേദിക്കുക', connecting:'ബന്ധിപ്പിക്കുന്നു…',
     nickname:'വിളിപ്പേര്', password:'പാസ്‌വേഡ്', useTLS:'TLS ഉപയോഗിക്കുക',
     lan:'LAN / സ്വകാര്യ സെർവർ (അതിഥി)', privateGuest:'സ്വകാര്യ സെർവർ — ഇന്റർനെറ്റ് അതിഥി ✓',

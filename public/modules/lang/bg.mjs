@@ -259,7 +259,7 @@ export const strings = {
     liveOnline:'{n} играчи онлайн', liveToday:'{n} игри днес',
     loginChange:'Промяна',
     preActionTitle:'Преглед на действията', preActionHint:'докосни картите за затваряне',
-    blindsNextTip:'след {n} ръце', blindsEveryMin:'на всеки {n} мин',
+    blindsNextTip:'след {n} ръце', blindsNoMore:'Блайндовете вече не се вдигат', blindsEveryMin:'на всеки {n} мин',
     connect: 'Свързване',
     disconnect: '✕ Прекъсване',
     connecting: 'Свързване…',

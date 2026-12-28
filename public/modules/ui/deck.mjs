@@ -48,9 +48,13 @@ function cardName(n, isComm) {
 // /cards/decks.json, managed by install.sh deck-add). The face path is posed as
 // the inline --cf var on each .pk; the back via --card-back on <html>.
 // _refreshDeck re-applies both when the deck changes (no re-render needed).
+// Faces the deck does not have (found by the preload): the bundled card is shown
+// instead of an empty one (upstream 35da223b).
+var _missingFace = {};
 function _deckFace(n) {
   var d = document.documentElement.getAttribute('data-deck') || '';
   if (!d) return '';
+  if (_missingFace[d + '/' + n]) return '/cards/pokerth-new/' + n + '.svg';
   try { var _imp = window._deckCardUrl && window._deckCardUrl(d, n); if (_imp) return _imp; } catch (e) {}
   var ext = document.documentElement.getAttribute('data-deck-ext') || 'png';
   return '/cards/' + d + '/' + n + '.' + ext;
@@ -108,12 +112,12 @@ function _preloadDeck() {
   try {
     if (typeof Image === 'undefined') return;
     var d = document.documentElement.getAttribute('data-deck') || '';
-    var urls = [];
+    var urls = [], faceOf = {};
     var bk = _deckBack();
     if (bk && bk.slice(0, 5) !== 'data:') urls.push(bk);
     if (d) for (var n = 0; n < 52; n++) {
       var u = _deckFace(n);
-      if (u && u.slice(0, 5) !== 'data:') urls.push(u);
+      if (u && u.slice(0, 5) !== 'data:') { urls.push(u); faceOf[u] = n; }
     }
     var key = urls.join('|');
     if (!urls.length || key === _preloadedDeckKey) return;
@@ -123,8 +127,18 @@ function _preloadDeck() {
       if (i >= urls.length) return;
       var img = new Image();
       try { img.decoding = 'async'; img.fetchPriority = 'low'; } catch (e) {}
-      img.onload = img.onerror = next;
-      img.src = urls[i++];
+      var u2 = urls[i++];
+      img.onload = next;
+      img.onerror = function () {
+        // Offline it says nothing about the deck; the bundled deck has no substitute.
+        if (u2 in faceOf && d !== 'pokerth-new' && navigator.onLine !== false) {
+          _missingFace[d + '/' + faceOf[u2]] = 1;
+          var els = document.querySelectorAll('.pk[data-c="' + faceOf[u2] + '"]');
+          for (var m = 0; m < els.length; m++) els[m].style.setProperty('--cf', 'url(' + _deckFace(faceOf[u2]) + ')');
+        }
+        next();
+      };
+      img.src = u2;
     }
     for (var k = 0; k < PAR; k++) next();
   } catch (e) {}

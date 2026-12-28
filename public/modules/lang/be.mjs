@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Змяніць',
     srvSegNet:'Інтэрнэт', srvSegOffline:'Трэніроўка', srvSegLan:'LAN',
     botDifficulty:'Складанасць ботаў', botEasy:'Лёгка', botMixed:'Змяшана', botNormal:'Звычайна', botHard:'Складана',
-    blindsNextTip:'праз {n} разд.', blindsEveryMin:'кожныя {n} хв', blindsUpHands:'{n} разд.', blindsUpMins:'{n} хв',
+    blindsNextTip:'праз {n} разд.', blindsNoMore:'Блайнды больш не павышаюцца', blindsEveryMin:'кожныя {n} хв', blindsUpHands:'{n} разд.', blindsUpMins:'{n} хв',
     connect:'Падключыцца', disconnect:'✕ Адключыцца', connecting:'Падключэнне…',
     nickname:'Нікнэйм', password:'Пароль', useTLS:'Выкарыстоўваць TLS',
     lan:'LAN / Прыватны сервер (госць)', privateGuest:'Прыватны сервер — Інтэрнэт-госць ✓',

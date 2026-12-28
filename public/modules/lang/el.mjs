@@ -259,7 +259,7 @@ export const strings = {
     liveOnline:'{n} παίκτες συνδεδεμένοι', liveToday:'{n} παιχνίδια σήμερα',
     loginChange:'Αλλαγή',
     preActionTitle:'Προεπισκόπηση ενεργειών', preActionHint:'πάτα τα φύλλα για κλείσιμο',
-    blindsNextTip:'σε {n} χέρια', blindsEveryMin:'κάθε {n} λεπτά',
+    blindsNextTip:'σε {n} χέρια', blindsNoMore:'Τα τυφλά δεν αυξάνονται άλλο', blindsEveryMin:'κάθε {n} λεπτά',
     connect: 'Σύνδεση',
     disconnect: '✕ Αποσύνδεση',
     connecting: 'Σύνδεση…',

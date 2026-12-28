@@ -259,7 +259,7 @@ export const strings = {
     liveOnline:'{n} jucători online', liveToday:'{n} jocuri azi',
     loginChange:'Schimbă',
     preActionTitle:'Previzualizare acțiuni', preActionHint:'atinge cărțile pentru a închide',
-    blindsNextTip:'în {n} mâini', blindsEveryMin:'la fiecare {n} min',
+    blindsNextTip:'în {n} mâini', blindsNoMore:'Blindurile nu mai cresc', blindsEveryMin:'la fiecare {n} min',
     connect: 'Conectează',
     disconnect: '✕ Deconectează',
     connecting: 'Se conectează…',

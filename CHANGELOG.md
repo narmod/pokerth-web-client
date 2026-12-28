@@ -17,6 +17,11 @@ Per-build detail is on the
 highlights below.
 
 ### Fixed
+- **Waiting game: buttons out of reach** (`web.43`, upstream `0ff8242f`, `db2164f9`) — on low screens the tables and the chat panel stand
+  side by side; with `lobby_chat` off the panel, which holds `#lobby-wait-actions`, stays without its chat.
+- **Community templates** (`web.43`) — « afterwards: double » is set with the template and restored with the other values.
+- **Blinds badge** (`web.43`, upstream `fe0ee5a0`, `ebab2a5a`) — `modules/game/blind-schedule.mjs` ports `BlindSchedule` (checked against
+  the upstream header on 199,135 random cases); `modules/ui/strip-fit.mjs` keeps the middle of the status bar off its columns.
 - **BBC ranking by season** (`web.42`, reported by ollika) — the BBC site computes a season on request (about 20 s, then its own cache
   answers) and the relay gave up after 8 s. The limit is 45 s for this source, finished seasons are kept a day and refreshed behind,
   the cache key holds the season only, an unreadable page is a failure (502) instead of a copy to keep. The season selector stays on a
@@ -30,6 +35,8 @@ highlights below.
   it with the server's rule over thousands of games. Goes further than upstream `31ade1f8`, which only keeps the last stack seen.
 
 ### Added
+- **Chat limit while typing, password selected on focus, substitute for a missing card** (`web.43`, upstream `697c07d8`, `35da223b`) —
+  `modules/ui/chat-limit.mjs` counts the 128 bytes of the server in the lobby and table chat (the private messages did it already).
 - **Invite-only hint** (`web.41`, upstream `66431fef`) — one second after joining or creating an invite-only game, once per browser
   (`pth_inv_hint`), in both layouts and all 83 languages (`invOnlyHint`).
 - **Classic: what sp0ck added on 27/12** (`web.40`, upstream `d136c973`, `66431fef`) — nick links to pokerth.net, countdown and blinking

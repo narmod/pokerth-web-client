@@ -259,7 +259,7 @@ export const strings = {
     liveOnline:'{n} người chơi trực tuyến', liveToday:'{n} ván hôm nay',
     loginChange:'Thay đổi',
     preActionTitle:'Xem trước hành động', preActionHint:'chạm vào lá bài để đóng',
-    blindsNextTip:'sau {n} ván', blindsEveryMin:'mỗi {n} phút',
+    blindsNextTip:'sau {n} ván', blindsNoMore:'Tiền mù không tăng nữa', blindsEveryMin:'mỗi {n} phút',
     connect: 'Kết nối',
     disconnect: '✕ Ngắt kết nối',
     connecting: 'Đang kết nối…',

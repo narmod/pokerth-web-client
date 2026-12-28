@@ -258,7 +258,7 @@ export const strings = {
     liveOnline:'オンライン {n} 人', liveToday:'本日 {n} ゲーム',
     loginChange:'変更',
     preActionTitle:'アクションのプレビュー', preActionHint:'カードをタップして閉じる',
-    blindsNextTip:'あと{n}ハンド', blindsEveryMin:'{n}分ごと',
+    blindsNextTip:'あと{n}ハンド', blindsNoMore:'ブラインドはこれ以上上昇しません', blindsEveryMin:'{n}分ごと',
     connect: '接続',
     disconnect: '✕ 切断',
     connecting: '接続中…',

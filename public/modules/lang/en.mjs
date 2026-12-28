@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Change',
     srvSegNet:'Internet', srvSegOffline:'Training', srvSegLan:'LAN',
     botDifficulty:'Bot difficulty', botEasy:'Easy', botMixed:'Mixed', botNormal:'Normal', botHard:'Hard',
-    blindsNextTip:'in {n} hand(s)', blindsEveryMin:'every {n} min', blindsUpHands:'{n} hands', blindsUpMins:'{n} min',
+    blindsNextTip:'in {n} hand(s)', blindsNoMore:'The blinds do not rise any more', blindsEveryMin:'every {n} min', blindsUpHands:'{n} hands', blindsUpMins:'{n} min',
     connect:'Connect', disconnect:'✕ Disconnect', connecting:'Connecting…',
     nickname:'Nickname', password:'Password', useTLS:'Use TLS',
     lan:'LAN / Private server (guest)', privateGuest:'Private Server — Internet Guest ✓',

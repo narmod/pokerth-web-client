@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'बदल्नुहोस्',
     srvSegNet:'इन्टरनेट', srvSegOffline:'अभ्यास', srvSegLan:'LAN',
     botDifficulty:'बोटको कठिनाइ', botEasy:'सजिलो', botMixed:'मिश्रित', botNormal:'सामान्य', botHard:'कठिन',
-    blindsNextTip:'{n} ह्यान्डमा', blindsEveryMin:'हरेक {n} मिनेट', blindsUpHands:'{n} ह्यान्ड', blindsUpMins:'{n} मिनेट',
+    blindsNextTip:'{n} ह्यान्डमा', blindsNoMore:'ब्लाइन्ड अब बढ्दैन', blindsEveryMin:'हरेक {n} मिनेट', blindsUpHands:'{n} ह्यान्ड', blindsUpMins:'{n} मिनेट',
     connect:'जडान गर्नुहोस्', disconnect:'✕ जडान तोड्नुहोस्', connecting:'जडान हुँदैछ…',
     nickname:'उपनाम', password:'पासवर्ड', useTLS:'TLS प्रयोग गर्नुहोस्',
     lan:'LAN / निजी सर्भर (अतिथि)', privateGuest:'निजी सर्भर — इन्टरनेट अतिथि ✓',

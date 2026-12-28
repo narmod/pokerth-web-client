@@ -260,7 +260,7 @@ export const strings = {
     liveOnline:'{n} வீரர்கள் ஆன்லைனில்', liveToday:'இன்று {n} ஆட்டங்கள்',
     loginChange:'மாற்று',
     preActionTitle:'செயல் முன்னோட்டம்', preActionHint:'மூட அட்டைகளைத் தொடவும்',
-    blindsNextTip:'{n} கைகளில்', blindsEveryMin:'ஒவ்வொரு {n} நிமிடம்',
+    blindsNextTip:'{n} கைகளில்', blindsNoMore:'பந்தயத்தொகை இனி உயராது', blindsEveryMin:'ஒவ்வொரு {n} நிமிடம்',
     connect: 'இணை',
     disconnect: '✕ துண்டி',
     connecting: 'இணைக்கிறது…',

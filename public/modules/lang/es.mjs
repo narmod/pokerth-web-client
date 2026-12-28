@@ -267,7 +267,7 @@ export const strings = {
     liveOnline:'{n} jugadores conectados', liveToday:'{n} partidas hoy',
     loginChange:'Cambiar',
     preActionTitle:'Vista previa de acciones', preActionHint:'toca las cartas para cerrar',
-    blindsNextTip:'en {n} manos', blindsEveryMin:'cada {n} min',
+    blindsNextTip:'en {n} manos', blindsNoMore:'Las ciegas ya no suben más', blindsEveryMin:'cada {n} min',
     connect: 'Conectar',
     disconnect: '✕ Desconectar',
     connecting: 'Conectando…',

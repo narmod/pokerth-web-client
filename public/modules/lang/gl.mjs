@@ -259,7 +259,7 @@ export const strings = {
     liveOnline:'{n} xogadores en liña', liveToday:'{n} partidas hoxe',
     loginChange:'Cambiar',
     preActionTitle:'Vista previa de accións', preActionHint:'toca as cartas para pechar',
-    blindsNextTip:'en {n} mans', blindsEveryMin:'cada {n} min',
+    blindsNextTip:'en {n} mans', blindsNoMore:'As apostas obrigatorias xa non soben máis', blindsEveryMin:'cada {n} min',
     connect: 'Conectar',
     disconnect: '✕ Desconectar',
     connecting: 'Conectando…',

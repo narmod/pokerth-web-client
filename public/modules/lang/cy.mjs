@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Newid',
     srvSegNet:'Rhyngrwyd', srvSegOffline:'Ymarfer', srvSegLan:'LAN',
     botDifficulty:'Anhawster y botiaid', botEasy:'Hawdd', botMixed:'Cymysg', botNormal:'Arferol', botHard:'Anodd',
-    blindsNextTip:'mewn {n} llaw', blindsEveryMin:'bob {n} mun', blindsUpHands:'{n} llaw', blindsUpMins:'{n} mun',
+    blindsNextTip:'mewn {n} llaw', blindsNoMore:'Nid yw\'r bleinds yn codi mwyach', blindsEveryMin:'bob {n} mun', blindsUpHands:'{n} llaw', blindsUpMins:'{n} mun',
     connect:'Cysylltu', disconnect:'✕ Datgysylltu', connecting:'Yn cysylltu…',
     nickname:'Llysenw', password:'Cyfrinair', useTLS:'Defnyddio TLS',
     lan:'LAN / Gweinydd preifat (gwestai)', privateGuest:'Gweinydd preifat — Gwestai rhyngrwyd ✓',

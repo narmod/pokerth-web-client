@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Dəyiş',
     srvSegNet:'İnternet', srvSegOffline:'Məşq', srvSegLan:'LAN',
     botDifficulty:'Botların çətinliyi', botEasy:'Asan', botMixed:'Qarışıq', botNormal:'Normal', botHard:'Çətin',
-    blindsNextTip:'{n} əldən sonra', blindsEveryMin:'hər {n} dəq', blindsUpHands:'{n} əl', blindsUpMins:'{n} dəq',
+    blindsNextTip:'{n} əldən sonra', blindsNoMore:'Blaindlər daha artmır', blindsEveryMin:'hər {n} dəq', blindsUpHands:'{n} əl', blindsUpMins:'{n} dəq',
     connect:'Qoşul', disconnect:'✕ Bağlantını kəs', connecting:'Qoşulur…',
     nickname:'Ləqəb', password:'Parol', useTLS:'TLS istifadə et',
     lan:'LAN / Şəxsi server (qonaq)', privateGuest:'Şəxsi server — İnternet qonağı ✓',

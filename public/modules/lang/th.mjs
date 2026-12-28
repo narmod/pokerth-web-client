@@ -170,7 +170,7 @@ export const strings = {
     loginChange:'เปลี่ยน',
     srvSegNet:'อินเทอร์เน็ต', srvSegOffline:'ฝึกซ้อม', srvSegLan:'LAN',
     botDifficulty:'ความยากของบอต', botEasy:'ง่าย', botMixed:'ผสม', botNormal:'ปกติ', botHard:'ยาก',
-    blindsNextTip:'ในอีก {n} มือ', blindsEveryMin:'ทุก {n} นาที', blindsUpHands:'{n} มือ', blindsUpMins:'{n} นาที',
+    blindsNextTip:'ในอีก {n} มือ', blindsNoMore:'บลายด์จะไม่เพิ่มขึ้นอีก', blindsEveryMin:'ทุก {n} นาที', blindsUpHands:'{n} มือ', blindsUpMins:'{n} นาที',
     connect:'เชื่อมต่อ', disconnect:'✕ ตัดการเชื่อมต่อ', connecting:'กำลังเชื่อมต่อ…',
     nickname:'ชื่อเล่น', password:'รหัสผ่าน', useTLS:'ใช้ TLS',
     lan:'LAN / เซิร์ฟเวอร์ส่วนตัว (ผู้เยี่ยมชม)', privateGuest:'เซิร์ฟเวอร์ส่วนตัว — ผู้เยี่ยมชมอินเทอร์เน็ต ✓',

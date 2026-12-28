@@ -264,7 +264,7 @@ export const strings = {
     liveOnline:'{n} spelers online', liveToday:'{n} spellen vandaag',
     loginChange:'Wijzigen',
     preActionTitle:'Actievoorbeeld', preActionHint:'tik op kaarten om te sluiten',
-    blindsNextTip:'over {n} hand(en)', blindsEveryMin:'elke {n} min',
+    blindsNextTip:'over {n} hand(en)', blindsNoMore:'De blinds stijgen niet meer', blindsEveryMin:'elke {n} min',
     connect: 'Verbinden',
     disconnect: '✕ Verbinding verbreken',
     connecting: 'Verbinden…',

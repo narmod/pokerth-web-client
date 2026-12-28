@@ -264,7 +264,7 @@ export const strings = {
     liveOnline:'{n} игроков онлайн', liveToday:'{n} игр сегодня',
     loginChange:'Изменить',
     preActionTitle:'Предпросмотр действий', preActionHint:'коснитесь карт, чтобы закрыть',
-    blindsNextTip:'через {n} раздач', blindsEveryMin:'каждые {n} мин',
+    blindsNextTip:'через {n} раздач', blindsNoMore:'Блайнды больше не повышаются', blindsEveryMin:'каждые {n} мин',
     connect: 'Подключиться',
     disconnect: '✕ Отключиться',
     connecting: 'Подключение…',

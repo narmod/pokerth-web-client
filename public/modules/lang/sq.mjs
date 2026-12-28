@@ -170,7 +170,7 @@ export const strings = {
     loginChange:'Ndrysho',
     srvSegNet:'Internet', srvSegOffline:'Stërvitje', srvSegLan:'LAN',
     botDifficulty:'Vështirësia e botëve', botEasy:'E lehtë', botMixed:'E përzier', botNormal:'Normale', botHard:'E vështirë',
-    blindsNextTip:'pas {n} dore/duarve', blindsEveryMin:'çdo {n} min', blindsUpHands:'{n} duar', blindsUpMins:'{n} min',
+    blindsNextTip:'pas {n} dore/duarve', blindsNoMore:'Blindet nuk rriten më', blindsEveryMin:'çdo {n} min', blindsUpHands:'{n} duar', blindsUpMins:'{n} min',
     connect:'Lidhu', disconnect:'✕ Ndërprit lidhjen', connecting:'Duke u lidhur…',
     nickname:'Pseudonimi', password:'Fjalëkalimi', useTLS:'Përdor TLS',
     lan:'LAN / server privat (vizitor)', privateGuest:'Server privat — vizitor interneti ✓',

@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Солих',
     srvSegNet:'Онлайн', srvSegOffline:'Дадлага', srvSegLan:'LAN',
     botDifficulty:'Ботын хүндрэл', botEasy:'Хялбар', botMixed:'Холимог', botNormal:'Энгийн', botHard:'Хэцүү',
-    blindsNextTip:'{n} гарын дараа', blindsEveryMin:'{n} минут тутамд', blindsUpHands:'{n} гар', blindsUpMins:'{n} мин',
+    blindsNextTip:'{n} гарын дараа', blindsNoMore:'Блайнд цаашид өсөхгүй', blindsEveryMin:'{n} минут тутамд', blindsUpHands:'{n} гар', blindsUpMins:'{n} мин',
     connect:'Холбогдох', disconnect:'✕ Салгах', connecting:'Холбогдож байна…',
     nickname:'Хоч', password:'Нууц үг', useTLS:'TLS ашиглах',
     lan:'LAN / Хувийн сервер (зочин)', privateGuest:'Хувийн сервер — Интернэт зочин ✓',

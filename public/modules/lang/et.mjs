@@ -170,7 +170,7 @@ export const strings = {
     loginChange:'Muuda',
     srvSegNet:'Internet', srvSegOffline:'Treening', srvSegLan:'LAN',
     botDifficulty:'Bottide raskusaste', botEasy:'Lihtne', botMixed:'Segatud', botNormal:'Tavaline', botHard:'Raske',
-    blindsNextTip:'{n} käe pärast', blindsEveryMin:'iga {n} min', blindsUpHands:'{n} kätt', blindsUpMins:'{n} min',
+    blindsNextTip:'{n} käe pärast', blindsNoMore:'Blindid enam ei tõuse', blindsEveryMin:'iga {n} min', blindsUpHands:'{n} kätt', blindsUpMins:'{n} min',
     connect:'Ühenda', disconnect:'✕ Katkesta ühendus', connecting:'Ühendamine…',
     nickname:'Hüüdnimi', password:'Parool', useTLS:'Kasuta TLS-i',
     lan:'LAN / privaatserver (külaline)', privateGuest:'Privaatserver — internetikülaline ✓',

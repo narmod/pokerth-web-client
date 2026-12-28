@@ -170,7 +170,7 @@ export const strings = {
     loginChange:'Palitan',
     srvSegNet:'Internet', srvSegOffline:'Pagsasanay', srvSegLan:'LAN',
     botDifficulty:'Hirap ng bot', botEasy:'Madali', botMixed:'Halo-halo', botNormal:'Normal', botHard:'Mahirap',
-    blindsNextTip:'sa {n} (na) kamay', blindsEveryMin:'bawat {n} min', blindsUpHands:'{n} kamay', blindsUpMins:'{n} min',
+    blindsNextTip:'sa {n} (na) kamay', blindsNoMore:'Hindi na tataas ang mga blind', blindsEveryMin:'bawat {n} min', blindsUpHands:'{n} kamay', blindsUpMins:'{n} min',
     connect:'Kumonekta', disconnect:'✕ Mag-disconnect', connecting:'Kumokonekta…',
     nickname:'Palayaw', password:'Password', useTLS:'Gamitin ang TLS',
     lan:'LAN / Pribadong server (guest)', privateGuest:'Pribadong Server — Internet Guest ✓',

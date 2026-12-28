@@ -168,7 +168,7 @@ export const strings = {
     loginChange:'ቀይር',
     srvSegNet:'ኢንተርኔት', srvSegOffline:'ልምምድ', srvSegLan:'LAN',
     botDifficulty:'የቦት ችግር ደረጃ', botEasy:'ቀላል', botMixed:'ድብልቅ', botNormal:'መደበኛ', botHard:'ከባድ',
-    blindsNextTip:'በ{n} እጅ(ጆች) ውስጥ', blindsEveryMin:'በየ{n} ደቂቃ', blindsUpHands:'{n} እጆች', blindsUpMins:'{n} ደቂቃ',
+    blindsNextTip:'በ{n} እጅ(ጆች) ውስጥ', blindsNoMore:'ብላይንዶቹ ከእንግዲህ አይጨምሩም', blindsEveryMin:'በየ{n} ደቂቃ', blindsUpHands:'{n} እጆች', blindsUpMins:'{n} ደቂቃ',
     connect:'ተገናኝ', disconnect:'✕ ግንኙነት አቋርጥ', connecting:'በመገናኘት ላይ…',
     nickname:'ቅጽል ስም', password:'የይለፍ ቃል', useTLS:'TLS ተጠቀም',
     lan:'LAN / የግል አገልጋይ (እንግዳ)', privateGuest:'የግል አገልጋይ — የኢንተርኔት እንግዳ ✓',

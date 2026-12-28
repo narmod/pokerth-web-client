@@ -171,7 +171,7 @@ export const strings = {
     loginChange:'Üýtget',
     srvSegNet:'Onlaýn', srvSegOffline:'Türgenleşik', srvSegLan:'LAN',
     botDifficulty:'Botlaryň kynlygy', botEasy:'Aňsat', botMixed:'Garyşyk', botNormal:'Adaty', botHard:'Kyn',
-    blindsNextTip:'{n} elden soň', blindsEveryMin:'her {n} minutda', blindsUpHands:'{n} el', blindsUpMins:'{n} min',
+    blindsNextTip:'{n} elden soň', blindsNoMore:'Blaýndlar mundan beýläk ýokarlanmaýar', blindsEveryMin:'her {n} minutda', blindsUpHands:'{n} el', blindsUpMins:'{n} min',
     connect:'Birik', disconnect:'✕ Birikmäni kes', connecting:'Birikdirilýär…',
     nickname:'Lakam', password:'Parol', useTLS:'TLS ulan',
     lan:'LAN / Hususy serwer (myhman)', privateGuest:'Hususy serwer — Internet myhmany ✓',

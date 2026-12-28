@@ -168,7 +168,7 @@ export const strings = {
     loginChange:'تغییر',
     srvSegNet:'اینترنت', srvSegOffline:'تمرین', srvSegLan:'LAN',
     botDifficulty:'سختی ربات‌ها', botEasy:'آسان', botMixed:'ترکیبی', botNormal:'معمولی', botHard:'سخت',
-    blindsNextTip:'تا {n} دست دیگر', blindsEveryMin:'هر {n} دقیقه', blindsUpHands:'{n} دست', blindsUpMins:'{n} دقیقه',
+    blindsNextTip:'تا {n} دست دیگر', blindsNoMore:'بلایندها دیگر افزایش نمی‌یابند', blindsEveryMin:'هر {n} دقیقه', blindsUpHands:'{n} دست', blindsUpMins:'{n} دقیقه',
     connect:'اتصال', disconnect:'✕ قطع اتصال', connecting:'در حال اتصال…',
     nickname:'نام مستعار', password:'گذرواژه', useTLS:'استفاده از TLS',
     lan:'LAN / سرور خصوصی (مهمان)', privateGuest:'سرور خصوصی — مهمان اینترنت ✓',

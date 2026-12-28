@@ -16,6 +16,7 @@
 // audit par tokens désormais obligatoire) et `_prevDealerPid` (var de
 // module anim.mjs exposée par accesseur window get/set) ; $( réécrit.
 // ═══════════════════════════════════════════════════════════════════
+import { blindsOfHand } from './blind-schedule.mjs';
 import { placeHandStart, placeHandEnd, placeWinner } from './rank-place.mjs';
 import { S } from './state.mjs';
 import { logSeatOf } from './log-seats.mjs';
@@ -127,6 +128,7 @@ function onGameStartInitial(sub) {
       S.seats  = newSeats.slice(); // copy, defensive
       S._seatsFrozen = true;
       S.handNum = 0;
+      S._blindsClock = null;
       // New game → empty game chat AND game log (parity QML
       // GameHandler::setGame, which clears m_chatLog and m_gameLogModel when
       // the game starts). Without it the lines of the previous games stayed
@@ -513,26 +515,9 @@ function onHandStart(sub) {
     // (cliquable) et le texte d'explication détaillé stocké pour le tap.
     try {
       var grp = (typeof _groupThousands === 'function') ? _groupThousands : function(n){ return String(n); };
-      // Prochaine valeur de small blind — sémantique officielle
-      // (Game::raiseBlinds) : avec une liste manuelle, la prochaine SB est
-      // la première valeur de la liste > SB courante ; liste épuisée →
-      // endRaiseMode (1=doubler, 2=+valeur, 3=garder). Sans liste (mode
-      // auto), les blinds doublent toujours — endRaiseMode ne s'applique
-      // qu'après une liste manuelle côté serveur.
-      var _nextSB = null;
-      var _mbNext = null;
-      if (S._manualBlinds && S._manualBlinds.length) {
-        for (var _bi = 0; _bi < S._manualBlinds.length; _bi++) {
-          if (S._manualBlinds[_bi] > sb) { _mbNext = S._manualBlinds[_bi]; break; }
-        }
-      }
-      if (_mbNext != null) _nextSB = _mbNext;                                        // liste manuelle
-      else if (S._manualBlinds && S._manualBlinds.length) {                              // liste épuisée → Ensuite
-        if (S._endRaiseMode === 2 && S._endRaiseValue > 0) _nextSB = sb + S._endRaiseValue;
-        else if (S._endRaiseMode === 3) _nextSB = null;
-        else _nextSB = sb * 2;
-      }
-      else _nextSB = sb * 2;                                                         // auto : doubler
+      // Next raise by the engine's rules (game/blind-schedule.mjs, upstream fe0ee5a0).
+      var _bl = blindsOfHand(_prevSB, Date.now());
+      var _nextSB = _bl.next || null;
 
       // Blinds actuelles (small/big) : affichées DANS la pastille du
       // bandeau (demande narmod 2026-07-15) en plus du compteur de montée.
@@ -542,19 +527,15 @@ function onHandStart(sub) {
       // Pastille = blinds actuelles + éventuel compteur de montée ;
       // blinds fixes (aucune montée) → blinds seules, sans flèche.
       var _whenTxt = '', _chip = _curStr;
-      if (S._raiseMode === 1 && S._raiseEvery > 0) {
-        var _left = S._raiseEvery - ((S.handNum - 1) % S._raiseEvery);
-        _whenTxt = t('blindsNextTip', { n: _left });
-        _chip = _curStr + ' ↑\u202F' + _left;
-      } else if (S._raiseMode === 2 && S._raiseEvery > 0) {
-        // Ancre du niveau courant : 1re main (ou rejoint en cours) et à
-        // chaque montée effective du small blind.
-        if (!S._blindsClockStart || S.handNum <= 1) S._blindsClockStart = Date.now();
-        else if (_prevSB > 0 && sb > _prevSB) S._blindsClockStart = Date.now();
-        _whenTxt = t('blindsEveryMin', { n: S._raiseEvery });
-        _chip = _curStr + ' ↑ <span id="blinds-cd" style="font-variant-numeric:tabular-nums">'
+      if (_bl.hands) {
+        _whenTxt = t('blindsNextTip', { n: _bl.hands });
+        _chip = _curStr + ' ↑\u202F' + _bl.hands;
+      } else if (_bl.minutes) {
+        _whenTxt = t('blindsEveryMin', { n: _bl.minutes });
+        // Joined the running game: no countdown before the first raise we see.
+        if (S._blindsDue) _chip = _curStr + ' ↑ <span id="blinds-cd" style="font-variant-numeric:tabular-nums">'
           + _fmtBlindsCountdown() + '</span>';
-      }
+      } else if (S._raiseEvery > 0) _whenTxt = t('blindsNoMore');
 
       // Texte d'explication (affiché au tap et lors de la montée).
       // Ex : "Blinds 1600/3200 → 3200/6400 · dans 1 main".
@@ -573,7 +554,7 @@ function onHandStart(sub) {
           '<span class="blinds-next" role="button" tabindex="0" title="' + _tip + '"'
           + ' onclick="window.showBlindsInfo&&window.showBlindsInfo()">' + _chip + '</span>';
       }
-      if (S._raiseMode === 2 && S._raiseEvery > 0) _startBlindsCountdown();
+      if (S._blindsDue) _startBlindsCountdown();
       else _stopBlindsCountdown();
     } catch (e) {}
     // Fin de la fenêtre « Show » de la main précédente

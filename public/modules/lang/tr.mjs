@@ -261,7 +261,7 @@ export const strings = {
     liveOnline:'{n} oyuncu çevrimiçi', liveToday:'bugün {n} oyun',
     loginChange:'Değiştir',
     preActionTitle:'Eylem önizlemesi', preActionHint:'kapatmak için kartlara dokun',
-    blindsNextTip:'{n} el sonra', blindsEveryMin:'her {n} dk',
+    blindsNextTip:'{n} el sonra', blindsNoMore:'Körler artık yükselmiyor', blindsEveryMin:'her {n} dk',
     connect: 'Bağlan',
     disconnect: '✕ Bağlantıyı kes',
     connecting: 'Bağlanıyor…',
