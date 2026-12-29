@@ -39,6 +39,7 @@
 - 🃏 **Full Texas Hold'em** — flying card deals, sliding chips, 3D card flips, emoji reactions, in-game chat and a hand log
 - 🎨 **Deep theming** — a QML-style styles window: table felt × card deck × card back × seats (buttons & pucks follow the table style)
 - ☁️ **Settings that follow you** — sign in with a registered account on your dedicated server and **every** option syncs automatically across your devices: the official settings travel as a standard PokerTH `config.xml`, and the web-only extras (theme, seats, keyboard, voice…) as a separate blob — on by default, one tap to turn off
+- 🕰️ **Two layouts on a computer** — Modern, or [Classic](#modern-or-classic) with the look of the former PokerTH desktop client
 - 🌍 **83 languages**
 - 🤝 **Tracks the official QML client** — F-key shortcuts, admin tools, sounds, full chat and more, kept in sync as the official client evolves
 
@@ -62,6 +63,7 @@
 - [🎮 Play now](#live-demo)
 - [Why this project exists](#why-this-project-exists)
 - [Screenshots](#screenshots)
+- [Modern or Classic](#modern-or-classic)
 - [Features](#features)
 - [Login modes &amp; transport](#login-modes-transport)
 - [Playing a game](#playing-a-game)
@@ -207,6 +209,36 @@ It has stayed what it set out to be: a **web frontend** that connects to any Pok
 <p align="center">
   <em>The connect screen on desktop, dark and light — pick a mode, type a nickname and you're in</em>
 </p>
+
+---
+
+<a id="modern-or-classic"></a>
+## Modern or Classic
+
+One client, two layouts, as in the official QML client. On a computer you choose under **Advanced options → User interface → Layout**; phones and small windows always use Modern.
+
+- **Modern** — the default: it adapts to everything from a phone to a desktop screen (all the screenshots above).
+- **Classic** — for everyone who grew up with the old PokerTH: the familiar look of its desktop (Qt Widgets) client.
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/26-classic-default.jpg" alt="Classic layout — the default green table" width="420"/></td>
+    <td align="center"><img src="docs/screenshots/27-classic-nick-k-red.jpg" alt="Classic layout — the Nick K. Red table" width="420"/></td>
+  </tr>
+</table>
+</div>
+
+<p align="center">
+  <em>The Classic layout — left: the default table; right: “Nick K. Red” by Nick K.</em>
+</p>
+
+- **Table and lobby** — with the menus, the tool boxes and the right-click menus of the old client
+- **A table that scales** with its window, up to full screen
+- **24 tables and 24 card decks** from the PokerTH style gallery, each with the name of its author
+- **Switch at any time** — even in the middle of a game, without losing your seat
+
+The Classic layout is a port of the Classic mode of the official client, written by **Kai Philipp (sp0ck)** for the [PokerTH project](https://github.com/pokerth/pokerth). Authors and licences of the styles: [public/classic/ATTRIBUTION.md](public/classic/ATTRIBUTION.md).
 
 ---
 
