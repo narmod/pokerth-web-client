@@ -17,6 +17,8 @@ Per-build detail is on the
 highlights below.
 
 ### Fixed
+- **Classic: no flying cards while dealing; no invitations from spectators** (`web.47`, upstream `f06251fe`) — `animateCardDeal` is a
+  Modern effect, like the flying chips; `canInviteFromCurrentGame()` is false while watching.
 - **Log download, « ? » on the music player button, five stale tests** (`web.46`) — a cancelled `/admin/logs/download` closes its file;
   `.sp-mus-open` has its `hsMusic` text; the es-419 hand edits are folded back into `scripts/es-419-rules.mjs`.
 - **Admin « Check » ignored the key pin on the screen** (`web.45`) — only saved pins counted, so a new self-signed server failed with

@@ -149,7 +149,8 @@ function _connected() {
 // canInviteToGame() for the table I am currently seated at (lobby entry
 // first, join-time snapshot otherwise); false when not at a table.
 export function canInviteFromCurrentGame() {
-  if (!S.gId) return false;
+  // Watching a table is not a seat: the server ignores it (upstream f06251fe).
+  if (!S.gId || S._amSpectator) return false;
   var g = (S.games && S.games[S.gId]) || {};
   var type = g.type || (S._gameMeta && S._gameMeta.type) || 0;
   return canInviteToGame(type);

@@ -90,6 +90,14 @@ await new Promise((r) => setTimeout(r, 1500));
 ok(bodyKids.length === 4, 'animateCardDeal : 2 joueurs × 2 cartes volantes (' + bodyKids.length + ')');
 ok(bodyKids[0].className.includes('fly-card'), 'animateCardDeal : classe fly-card');
 
+// Classic layout: neither flying cards nor flying chips, like the widget client
+bodyKids.length = 0;
+window._classicOn = true;
+T.animateCardDeal();
+await new Promise((r) => setTimeout(r, 300));
+ok(bodyKids.length === 0, 'animateCardDeal: no flying cards in the Classic layout');
+window._classicOn = false;
+
 // animateChipToPot : jeton depuis le siège du joueur, montant formaté
 S.seats = [1, 2]; S.myId = 1;
 bodyKids.length = 0;

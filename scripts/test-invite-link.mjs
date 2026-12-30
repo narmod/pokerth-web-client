@@ -164,6 +164,14 @@ ok(IL.canInviteToGame(3) && !IL.canInviteToGame(1) && !IL.canInviteToGame(2) && 
    'invite: server invitation offered only for type 3 (invite-only)');
 ok(/_plColOrder\(\) \{ return \(_plWaitingMode\(\) && _plCanInviteHere\(\)\)/.test(pj), 'player list: « Invite » column gated on invite-only tables');
 ok(/sendInvite\(pid\) \{\n\s+if \([^)]*!App\._canInviteHere\(\)\) return;/.test(pj), 'sendInvite: refused outside invite-only tables');
+{
+  const keep = { gId: S.gId, games: S.games, spec: S._amSpectator };
+  S.gId = 10; S.games = { 10: { type: 3 } };
+  S._amSpectator = false; const seated = IL.canInviteFromCurrentGame();
+  S._amSpectator = true;
+  ok(seated && !IL.canInviteFromCurrentGame(), 'invite: seated players only, not while watching');
+  S.gId = keep.gId; S.games = keep.games; S._amSpectator = keep.spec;
+}
 // ── Who may be invited (parity QML canInvite, forum t=1298) ─────────────
 {
   const keep = { myId: S.myId, games: S.games, seatData: S.seatData, rights: S._playerRights, lobby: S._lobbyPids };

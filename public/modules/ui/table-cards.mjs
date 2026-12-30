@@ -63,6 +63,7 @@ window._refreshOwnCards = function () {
 
 // ── Distribution des cartes ──
 function animateCardDeal() {
+  if (window._classicOn) return; // no flying cards in the widget client
   // Option avancée « Animation de la distribution » (web, défaut ON) —
   // désactivable, demande du forum : le va-et-vient des cartes distrait.
   // L'interrupteur admin (deal_anim) prime sur le choix du joueur.

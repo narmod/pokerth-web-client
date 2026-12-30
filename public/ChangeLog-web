@@ -1,4 +1,8 @@
-2026-12-28 version 2.1.12-web.46 (current series):
+2026-12-30 version 2.1.12-web.47 (current series):
+- improvement: Classic layout: no more small cards flying over the table while dealing, like in the former desktop client
+- improvement: spectators are no longer offered to invite players to the table: the server only takes invitations from seated players
+
+2026-12-28 version 2.1.12-web.46:
 - bugfix: Ace's Help: "?" now explains the music player button in the sound window at the table
 
 2026-12-28 version 2.1.12-web.45:
