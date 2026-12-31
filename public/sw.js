@@ -23,7 +23,7 @@
  *                 Cross-origin requests and WS upgrades are left untouched.
  *                 (Fonts are now self-hosted and handled by SWR above.)
  */
-const CACHE_VERSION = 'pokerth-v2.1.12-web.47';
+const CACHE_VERSION = 'pokerth-v2.1.12-web.48';
 // Build id the page puts on the card back URL (deck.mjs _deckBack →
 // flipside.<ext>?v=<BUILD_VERSION>): CACHE_VERSION without its prefix.
 const BUILD_ID = CACHE_VERSION.replace(/^pokerth-v/, '');
@@ -250,6 +250,7 @@ const ASSETS = [
   '/modules/ui/game-info.mjs',
   '/modules/ui/odds-panel.mjs',
   '/modules/ui/table-cards.mjs',
+  '/modules/ui/deal-fx.mjs',
   '/modules/ui/action-bar.mjs',
   '/modules/ui/bet-keypad.mjs',
   '/modules/net/msg-avatars.mjs',

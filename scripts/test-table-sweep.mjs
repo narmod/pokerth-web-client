@@ -55,7 +55,7 @@ async function runDevice(browser, name, descriptor) {
           await openTable(page, base, { seats: n, spectator, board: 'river', turn: 'first' });
           // Let the deal / chip animations land: they do not move the layout, but
           // the screenshots are meant to be looked at.
-          await page.waitForFunction(() => !document.querySelector('.fly-card, .fly-chip'), null, { timeout: 3000 }).catch(() => {});
+          await page.waitForFunction(() => !document.querySelector('.fly-card, .fly-chip'), null, { timeout: 6000 }).catch(() => {});
           const g = await measure(page);
           await shot(page, name, tag);
           const problems = audit(g, n, spectator).concat(errors.map((e) => 'JavaScript error: ' + e));

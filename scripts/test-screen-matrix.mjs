@@ -104,7 +104,7 @@ async function bigBetMyTurn(page) {
     f.socket.receive(f.envelope(f.MSG.T.PlayersActionDone, 45, [[1, 0, GAME], [2, 0, opp], [3, 0, 1], [4, 0, 4], [5, 0, 1500], [6, 0, 1500], [7, 0, 1500], [8, 0, 1500]]));
     f.socket.receive(f.envelope(f.MSG.T.PlayersTurn, 42, [[1, 0, GAME], [2, 0, ME], [3, 0, 1]])); }, { ME, GAME });
   await page.locator('#s-game.active .act-buttons-row .btn-action').first().waitFor({ timeout: 5000 });
-  await page.waitForFunction(() => !document.querySelector('.fly-card, .fly-chip'), null, { timeout: 3000 }).catch(() => {});
+  await page.waitForFunction(() => !document.querySelector('.fly-card, .fly-chip'), null, { timeout: 6000 }).catch(() => {});
   await settle(page);
 }
 // Names the audits above skip on purpose (player data, not translated text)
@@ -236,7 +236,7 @@ async function runDevice(browser, name, descriptor, engine) {
       await step(label, browser, descriptor, shotName, `table-${t.spectator ? 'spectator' : 'seated'}-${String(t.seats).padStart(2, '0')}`, async (page) => {
         await openTable(page, base, { seats: t.seats, spectator: !!t.spectator, board: 'river', turn: 'first', stopAt: 'lobby' }); await dismissBanner(page);
         await enterTable(page, { seats: t.seats, spectator: !!t.spectator, board: 'river', turn: 'first' });
-        if (!t.spectator) await bigBetMyTurn(page); else { await page.waitForFunction(() => !document.querySelector('.fly-card, .fly-chip'), null, { timeout: 3000 }).catch(() => {}); await settle(page); }
+        if (!t.spectator) await bigBetMyTurn(page); else { await page.waitForFunction(() => !document.querySelector('.fly-card, .fly-chip'), null, { timeout: 6000 }).catch(() => {}); await settle(page); }
         return (await tableProblems(page, t.seats, !!t.spectator)).concat((await uiAudit(page, '#s-game')).map((l) => 'text - ' + l));
       });
     }

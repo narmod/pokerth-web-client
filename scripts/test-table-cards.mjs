@@ -81,22 +81,9 @@ const comm = els['g-comm'];
 ok((comm.innerHTML.match(/class="pk[ "]/g) || []).length === 5, 'renderComm : 5 emplacements rendus');
 ok(comm.innerHTML.includes('pk-river'), 'renderComm : classe pk-river sur la 5e carte');
 
-// animateCardDeal : cartes volantes ajoutées au body puis nettoyées
+// animateCardDeal: scripts/test-deal-anim.mjs
 S._lastPixPos = [{ left: 100, top: 200 }, { left: 300, top: 200 }];
 S._potCenter = { x: 250, y: 150 };
-bodyKids.length = 0;
-T.animateCardDeal();
-await new Promise((r) => setTimeout(r, 1500));
-ok(bodyKids.length === 4, 'animateCardDeal : 2 joueurs × 2 cartes volantes (' + bodyKids.length + ')');
-ok(bodyKids[0].className.includes('fly-card'), 'animateCardDeal : classe fly-card');
-
-// Classic layout: neither flying cards nor flying chips, like the widget client
-bodyKids.length = 0;
-window._classicOn = true;
-T.animateCardDeal();
-await new Promise((r) => setTimeout(r, 300));
-ok(bodyKids.length === 0, 'animateCardDeal: no flying cards in the Classic layout');
-window._classicOn = false;
 
 // animateChipToPot : jeton depuis le siège du joueur, montant formaté
 S.seats = [1, 2]; S.myId = 1;
@@ -110,7 +97,7 @@ ok(bodyKids.length === 0, 'animateChipToPot : pid inconnu → aucun jeton');
 
 // Ponts window
 ok(window.renderComm === T.renderComm && window.renderMyCards === T.renderMyCards &&
-   window.animateCardDeal === T.animateCardDeal && window._setCanShow === T._setCanShow,
+   window._setCanShow === T._setCanShow,
    'ponts window.* en place');
 
 console.log(fail ? `\n${fail}/${n} ÉCHECS` : `\n${n}/${n} OK`);

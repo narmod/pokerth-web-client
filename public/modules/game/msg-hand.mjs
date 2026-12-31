@@ -28,7 +28,8 @@ import { t } from '../i18n.mjs';
 import { _groupThousands } from '../ui/fmt.mjs';
 import { cardName } from '../ui/deck.mjs';
 import { _fmtBlindsCountdown, _startBlindsCountdown, _stopBlindsCountdown } from '../ui/game-info.mjs';
-import { _setCanShow, renderMyCards, renderComm, animateCardDeal } from '../ui/table-cards.mjs';
+import { _setCanShow, renderMyCards, renderComm } from '../ui/table-cards.mjs';
+import { animateCardDeal, dealCatchUp, dealFinish } from '../ui/deal-fx.mjs';
 import { determineShowList, buildShowCtx, firstAfterDealer, trackLastActionPid } from './showlist.mjs';
 import { clearTurnNotif } from '../ui/action-bar.mjs';
 import { renderPreFlopStrength, renderOddsMonitor, _hsHide } from '../ui/odds-panel.mjs';
@@ -618,7 +619,7 @@ function onHandStart(sub) {
     // succession. autoScaleTable() is enough — it adjusts the CSS
     // transform of the parent without touching the seat DOM at all.
     setTimeout(autoScaleTable, 100);
-    setTimeout(animateCardDeal, 200);
+    animateCardDeal();
     setTimeout(renderPreFlopStrength, 350);
     setTimeout(renderOddsMonitor, 400); // moniteur d'odds (préflop)
     // Init stats
@@ -661,6 +662,7 @@ function onPlayersTurn(sub) {
     S._actionSent = false;   // a new turn: whatever I sent has been answered
     S.turnPid   = Proto.u32(sub, 2);
     S.gameState = Proto.u32(sub, 3);
+    if (S.turnPid === S.myId) dealCatchUp(S.myId);
     // Defensive guard: if the server (older PokerTH versions, e.g.
     // the Debian 1.1.2-2 package) mistakenly sends PlayersTurn for
     // a player who has already left the table, ignore it. The
@@ -721,6 +723,7 @@ function onPlayersActionDone(sub) {
     // gameId=1, playerId=2, gameState=3, playerAction=4, totalPlayerBet=5, playerMoney=6, highestSet=7, minimumRaise=8
     const pid    = Proto.u32(sub, 2);
     const action = Proto.u32(sub, 4);
+    if (action > 0) dealCatchUp(pid);   // 0: a blind
     const bet    = Proto.u32(sub, 5);
     const money  = Proto.u32(sub, 6);
     S.highestBet   = Proto.u32(sub, 7);
@@ -835,6 +838,7 @@ function _beginStreet(dealMs) {
 }
 
 function onDealFlop(sub) {
+    dealFinish();
     _beginStreet(520);   // flop échelonné 0/120/240 ms + fondu 260 ms
     // DealFlopCardsMessage : deux formats possibles selon la version proto.
     // Essai A : gameId=1, card1=2, card2=3, card3=4 (proto officiel actuel)
@@ -884,6 +888,7 @@ function onDealFlop(sub) {
 }
 
 function onDealTurn(sub) {
+    dealFinish();
     _beginStreet(280);   // turn immédiat + fondu 260 ms
     // Fix : utiliser sub[2] pour détecter la présence du champ
     const tv = sub[2] !== undefined ? Proto.u32(sub, 2) : Proto.u32(sub, 1);
@@ -915,6 +920,7 @@ function onDealTurn(sub) {
 }
 
 function onDealRiver(sub) {
+    dealFinish();
     _beginStreet(280);   // river immédiate + fondu 260 ms
     // Fix : sub[2] présent ? utiliser field 2 ; sinon field 1
     // rv || fallback est FAUX pour rv=0 (carte 2♦)
@@ -945,6 +951,7 @@ function onDealRiver(sub) {
 }
 
 function onAllInShowCards(sub) {
+    dealFinish();
     // Show cards of all-in players during the hand
     // AllInShowCardsMessage: gameId=1, playersAllIn=2 (repeated PlayerAllIn {playerId=1, allInCard1=2, allInCard2=3})
     // ClientState: an AllInShowCards message IS the all-in condition; every
@@ -986,6 +993,7 @@ function _logOwnHas() {
 }
 
 function onEndOfHandShow(sub) {
+    dealFinish();
     // Showdown : la barre d'action est morte jusqu'à la main suivante, sinon on
     // clique d'avance pour la manche d'après (parité QML « inShowdown »).
     S._inShowdown = true;
@@ -1198,6 +1206,7 @@ function onEndOfHandShow(sub) {
 }
 
 function onEndOfHandHide(sub) {
+    dealFinish();
     // playerId=2, moneyWon=3, playerMoney=4
     const pid  = Proto.u32(sub, 2);
     const won  = Proto.u32(sub, 3);
@@ -1290,6 +1299,7 @@ function onYourActionRejected(sub) {
 }
 
 function onAfterHandShowCards(sub) {
+    dealFinish();
     S._inShowdown = true;
     // Show volontaire d'un joueur (rediffusion serveur du
     // ShowMyCardsRequest). PlayerResult : playerId=1, resultCard1=2,
@@ -1310,6 +1320,7 @@ function onAfterHandShowCards(sub) {
 }
 
 function onEndOfGame(sub) {
+    dealFinish();
     const winnerPid = Proto.u32(sub, 2);
     const _egPlace = Proto.u32(sub, 3);    // offline: classement à l'élimination (0 si absent)
     const _egElim  = !!Proto.u32(sub, 4);  // offline: joueur humain éliminé

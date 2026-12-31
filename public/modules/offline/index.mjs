@@ -63,6 +63,7 @@ export function createSocket(config){
   // Classic table: speed slider and Stop / Start button, live during the game.
   if (typeof window !== 'undefined' && window.PokerOffline) {
     window.PokerOffline.setSpeed = (v)=>{ server.cfg.guiSpeed = Math.max(1, Math.min(11, v|0)); };
+    window.PokerOffline.getSpeed = ()=> server.cfg.guiSpeed;
     window.PokerOffline.isPaused = ()=> !!server._pendingNext && !server.stopped && Date.now() >= (server._pausedAt || 0);
   }
   return new FakeSocket(server);

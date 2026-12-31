@@ -50,6 +50,9 @@ highlights below.
   it with the server's rule over thousands of games. Goes further than upstream `31ade1f8`, which only keeps the last stack seen.
 
 ### Added
+- **Dealing animation of the QML client** (`web.48`, upstream `4f775334`, `b47297a2`, `a286b5f9`, by sp0ck after our `animateCardDeal`) —
+  `modules/ui/deal-fx.mjs` ports `DealCardFx.qml`: a card every 150 ms, 450 ms of flight, the cards at the seats hidden by a style rule
+  until they land. It lives in the table layer now (below windows and panels). `scripts/test-deal-anim.mjs`.
 - **Chat limit while typing, password selected on focus, substitute for a missing card** (`web.43`, upstream `697c07d8`, `35da223b`) —
   `modules/ui/chat-limit.mjs` counts the 128 bytes of the server in the lobby and table chat (the private messages did it already).
 - **Invite-only hint** (`web.41`, upstream `66431fef`) — one second after joining or creating an invite-only game, once per browser

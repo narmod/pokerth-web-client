@@ -1,78 +1,59 @@
 #!/usr/bin/env node
-// The card-dealing animation earned two complaints on the forum: no way to
-// switch it off, and cards flying to the chairs of knocked-out players late
-// in the game. This test drives animateCardDeal with immediate timers and
-// checks both: the advanced option (pth_deal_anim, web, default ON) silences
-// it entirely, and the targets are only the seats actually dealt this hand —
-// derived from the pid list the seat renderer publishes alongside the pixel
-// positions. Run: node scripts/test-deal-anim.mjs
+// Dealing animation (modules/ui/deal-fx.mjs): the order and pace of the official
+// client's DealCardFx, the switches, and that nobody waits for his cards.
+// Forum reports kept from the first version: it can be switched off, and no card
+// flies to a knocked-out player. Run: node scripts/test-deal-anim.mjs
 globalThis.window = globalThis;
 const store = {};
-globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null),
-  setItem(k, v) { store[k] = String(v); }, removeItem(k) { delete store[k]; } };
-function makeEl() { return { style: {}, children: [], textContent: '', innerHTML: '',
-  className: '', dataset: {}, _cls: new Set(),
-  classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
-  appendChild(c) { this.children.push(c); }, remove() {}, addEventListener() {},
-  querySelector: () => null, querySelectorAll: () => [] }; }
-const els = {};
-const bodyKids = [];
-globalThis.document = { readyState: 'complete', addEventListener() {},
-  querySelectorAll: () => [], querySelector: () => null,
-  documentElement: { getAttribute: () => null },
-  body: { appendChild(el) { bodyKids.push(el); } },
-  getElementById: (id) => (els[id] = els[id] || makeEl()),
-  createElement: () => makeEl() };
-globalThis.requestAnimationFrame = (fn) => fn();
-window.renderSeats = () => {};
-window.renderMyTurnActions = () => {};
+globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem(k, v) { store[k] = String(v); }, removeItem(k) { delete store[k]; } };
+const body = new Set(), byId = {};
+let log = [];
+const el = () => { const e = { style: {}, className: '', textContent: '', children: [], classList: { contains: () => false },
+  remove() { body.delete(e); }, appendChild() {}, animate(fr, o) { e.frames = fr; e.opt = o; } }; return e; };
+globalThis.document = { hidden: false, addEventListener() {}, querySelectorAll: () => [], getElementById: (id) => byId[id] || null,
+  createElement: () => el(), head: { appendChild(e) { byId[e.id] = e; } }, body: { appendChild(e) { body.add(e); log.push(e); } } };
+// A clock of our own: the timers run in order, without waiting.
+let now = 0, q = [], seq = 0;
+globalThis.setTimeout = (fn, ms) => { q.push({ at: now + (ms || 0), id: ++seq, fn }); return seq; };
+globalThis.clearTimeout = (id) => { q = q.filter((x) => x.id !== id); };
+const until = (t) => { for (;;) { q.sort((a, b) => a.at - b.at || a.id - b.id); if (!q.length || q[0].at > t) break; const x = q.shift(); now = x.at; x.fn(); } now = t; };
 
 const { S } = await import('../public/modules/game/state.mjs');
-const T = await import('../public/modules/ui/table-cards.mjs');
-
+const D = await import('../public/modules/ui/deal-fx.mjs');
 let n = 0, fail = 0;
-function ok(cond, msg) { n++; if (!cond) { fail++; console.error('  \u2717', msg); } else console.log('  \u2713', msg); }
+const ok = (c, m) => { n++; if (!c) { fail++; console.error('  ✗', m); } else console.log('  ✓', m); };
 
-// Four chairs around the felt: me (10), two live opponents, one busted.
-S.myId = 10;
+ok(D.dealOrder([1, 2, 3], 2, () => true).map((f) => f.pid + ':' + f.card).join(' ') === '3:0 1:0 2:0 3:1 1:1 2:1', 'two rounds, first the player after the dealer');
+ok(D.dealPace(false, 11) === 1 && D.dealPace(true, 4) === 1 && D.dealPace(true, 1) === 1 && Math.abs(D.dealPace(true, 9) - 20 / 70) < 1e-9 && D.dealPace(true, 11) === 0, 'pace: local games above the default speed deal faster, not at all at the last one');
+
+S.myId = 10; S.dealerPid = 10; S.seats = [10, 20, 30, 40, 50];
 S._potCenter = { x: 200, y: 150 };
-S._lastPixPos  = [{ left: 100, top: 300 }, { left: 60, top: 80 }, { left: 340, top: 80 }, { left: 200, top: 40 }];
-S._lastPixPids = [10, 20, 30, 40];
-S.seatData = {
-  10: { money: 3000, active: true },
-  20: { money: 1500, active: true },
-  30: { money: 2200, active: true },
-  40: { money: 0, active: false },        // knocked out last hand
-};
+S._lastPixPids = [10, 20, 30, 40, 50];
+S._lastPixPos = [{ left: 100, top: 300 }, { left: 60, top: 80 }, { left: 340, top: 80 }, { left: 200, top: 40 }, { left: 20, top: 40 }];
+S.seatData = { 10: { money: 3000, active: true }, 20: { money: 1500, active: true }, 30: { money: 2200, active: true }, 40: { money: 0, active: false }, 50: { money: 900, active: true, gone: true } };
+const css = () => (byId['deal-fx-css'] || {}).textContent || '';
 
-// Immediate timers so the whole choreography runs synchronously.
-const realSetTimeout = globalThis.setTimeout;
-globalThis.setTimeout = (fn) => { fn(); return 0; };
+D.animateCardDeal();
+ok(/"10"/.test(css()) && /"20"/.test(css()) && /"30"/.test(css()) && !/"40"|"50"/.test(css()), 'the cards at the seats are hidden until they land, not those of players who are out');
+until(300); ok(body.size === 1, 'one card after the other');
+until(700); ok(/"20"\] \.seat-holecards>\.pk~\.pk\{/.test(css()), 'the first card of the first player has landed, the second is still to come');
+until(5000);
+ok(log.length === 6 && body.size === 0 && css() === '', '2 cards for each of the 3 players, everything removed at the end (' + log.length + ')');
+ok(log.map((e) => e._pid).join() === '20,30,10,20,30,10' && log.filter((e) => /mine/.test(e.className)).length === 2, 'in the order of the deal');
+const end = log[0].frames[12].transform;
+ok(/translate\(60\.0px,80\.0px\)/.test(end) && /scale\(1\.0000\)|scale\(0\./.test(end), 'lands at the seat');
 
-// 1. Option off → not a single flying card.
-store['pth_deal_anim'] = '0';
-T.animateCardDeal();
-ok(bodyKids.length === 0, 'option off: no flying card is created');
+log = []; D.animateCardDeal(); until(now + 450); D.dealCatchUp(10);
+ok(!/"10"/.test(css()) && /"20"|"30"/.test(css()), 'my turn: my cards are there at once, the others go on');
+until(now + 5000); ok(!log.some((e) => e._pid === 10), 'and none flies to me any more');
+log = []; D.animateCardDeal(); until(now + 450); D.dealFinish(); ok(body.size === 0 && css() === '' , 'board cards or a showdown end it');
+until(now + 5000); ok(log.length === 2, 'no card after that (' + log.length + ')');
 
-// 2. Default (no stored value) → animation on, but only for seats dealt in.
-delete store['pth_deal_anim'];
-T.animateCardDeal();
-ok(bodyKids.length === 6, '2 cards for each of the 3 live seats, none for the busted one (got ' + bodyKids.length + ')');
-const bustedTargets = bodyKids.filter((el) => el.style.left === (200 - 13) + 'px' && el.style.top === (40 - 18) + 'px');
-ok(bustedTargets.length === 0, 'no card lands on the knocked-out chair');
-const mine = bodyKids.filter((el) => /\bmine\b/.test(el.className));
-ok(mine.length === 2, 'my two cards carry the .mine class (got ' + mine.length + ')');
-const liveTargets = [[100, 300], [60, 80], [340, 80]];
-const missed = liveTargets.filter(([L, Tp]) =>
-  bodyKids.filter((el) => el.style.left === (L - 13) + 'px' && el.style.top === (Tp - 18) + 'px').length !== 2);
-ok(missed.length === 0, 'each live seat receives exactly two cards');
-
-// 3. Renderer predates the pid list (length mismatch) → legacy behaviour, all seats.
-bodyKids.length = 0;
-S._lastPixPids = [10, 20];              // stale, misaligned
-T.animateCardDeal();
-ok(bodyKids.length === 8, 'without an aligned pid list, the legacy all-seats behaviour is kept');
-
-globalThis.setTimeout = realSetTimeout;
-console.log(fail ? `\n${fail}/${n} \u00c9CHECS` : `\n${n}/${n} OK`);
+const off = (m) => { log = []; D.animateCardDeal(); until(now + 5000); ok(!log.length && css() === '', m); };
+store.pth_deal_anim = '0'; off('option off'); delete store.pth_deal_anim;
+window._pthFeatureOff = { deal_anim: true }; off('switched off by the admin'); window._pthFeatureOff = null;
+window._classicOn = true; off('Classic layout'); window._classicOn = false;
+window.matchMedia = () => ({ matches: true }); off('reduced motion'); window.matchMedia = null;
+document.hidden = true; off('page in the background'); document.hidden = false;
+console.log(fail ? `\n${fail}/${n} FAILED` : `\n${n}/${n} OK`);
 process.exit(fail ? 1 : 0);

@@ -61,63 +61,7 @@ window._refreshOwnCards = function () {
   try { if (S.seats.length) window.renderSeats(); } catch (e) {}
 };
 
-// ── Distribution des cartes ──
-function animateCardDeal() {
-  if (window._classicOn) return; // no flying cards in the widget client
-  // Option avancée « Animation de la distribution » (web, défaut ON) —
-  // désactivable, demande du forum : le va-et-vient des cartes distrait.
-  // L'interrupteur admin (deal_anim) prime sur le choix du joueur.
-  try { if (window._pthFeatureOff && window._pthFeatureOff.deal_anim) return; if (localStorage.getItem('pth_deal_anim') === '0') return; } catch (e) {}
-  if (!S._lastPixPos.length) return;
-  var cx = S._potCenter.x, cy = S._potCenter.y;
-  if (!cx) return;
-  // Cibles : uniquement les sièges réellement servis cette main. pixPos est
-  // aligné 1:1 sur la liste de pids publiée par le renderer (_lastPixPids) ;
-  // un siège parti, éliminé ou inactif ne reçoit pas de cartes — le même
-  // rapport signalait des cartes volant vers les places des joueurs sortis.
-  // Sans liste de pids (rendu antérieur), on garde l'ancien comportement.
-  var pids = (S._lastPixPids && S._lastPixPids.length === S._lastPixPos.length) ? S._lastPixPids : null;
-  var targets = [];
-  for (var ti = 0; ti < S._lastPixPos.length; ti++) {
-    if (pids) {
-      var sd = S.seatData[pids[ti]];
-      if (!sd || sd.gone || sd.active === false || (sd.money != null && sd.money <= 0)) continue;
-      targets.push({ pos: S._lastPixPos[ti], me: pids[ti] === S.myId });
-    } else {
-      targets.push({ pos: S._lastPixPos[ti], me: ti === 0 });
-    }
-  }
-  var n = targets.length; // nombre de joueurs servis
-  if (!n) return;
-  var delay = 0;
-  var STEP = 180; // ms entre chaque carte
-  // 2 cartes par joueur, dealer en premier
-  for (var card = 0; card < 2; card++) {
-    for (var i = 0; i < n; i++) {
-      (function(pos, d, isMe) {
-        setTimeout(function() {
-          var el = document.createElement('div');
-          el.className = 'fly-card' + (isMe ? ' mine' : '');
-          el.style.left = (cx - 13) + 'px';
-          el.style.top  = (cy - 18) + 'px';
-          el.style.transform = 'rotate(' + (Math.random()*16-8) + 'deg) scale(0.7)';
-          el.style.opacity = '1';
-          document.body.appendChild(el);
-          requestAnimationFrame(function() {
-            el.style.left = (pos.left - 13) + 'px';
-            el.style.top  = (pos.top  - 18) + 'px';
-            el.style.transform = 'rotate(0deg) scale(1)';
-          });
-          setTimeout(function() {
-            el.style.opacity = '0';
-            setTimeout(function() { el.remove(); }, 200);
-          }, 380);
-        }, d);
-      })(targets[i].pos, delay, targets[i].me);
-      delay += STEP;
-    }
-  }
-}
+// The dealing animation is in deal-fx.mjs.
 
 // ── Jeton qui glisse vers le pot ──
 function animateChipToPot(pid, amount) {
@@ -187,9 +131,9 @@ function renderComm(animate, isRiver) {
   try { if (window._miniBoardSync) window._miniBoardSync(); } catch (e) {}
 }
 
-export { _setCanShow, _ownCardsHidden, renderMyCards, animateCardDeal,
+export { _setCanShow, _ownCardsHidden, renderMyCards,
          animateChipToPot, renderComm };
 
 for (const [k, v] of Object.entries({ _setCanShow, _ownCardsHidden,
-  renderMyCards, animateCardDeal, animateChipToPot, renderComm }))
+  renderMyCards, animateChipToPot, renderComm }))
   window[k] = v;

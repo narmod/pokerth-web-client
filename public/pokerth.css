@@ -4212,14 +4212,12 @@ body:not(.adv-no-chatnick) #g-chat-msgs .msg .who { cursor: pointer; -webkit-use
 
 /* Carte volante lors de la distribution */
 .fly-card {
-  position: fixed; pointer-events: none; z-index: 400;
-  width: 26px; height: 37px;
+  position: fixed; left: 0; top: 0; pointer-events: none; z-index: 28;
+  width: 26px; height: 37px;                /* size and way: ui/deal-fx.mjs */
   background: var(--card-back) center / 100% 100% no-repeat, #16301a;
   border-radius: var(--r-xs); border: 1px solid rgba(255,255,255,0.25);
   box-shadow: 0 3px 10px rgba(0,0,0,0.5);
-  transition: left 0.42s cubic-bezier(.2,.8,.3,1),
-              top  0.42s cubic-bezier(.2,.8,.3,1),
-              transform 0.42s ease, opacity 0.15s ease;
+  will-change: transform;
 }
 
 /* Jeton volant vers le pot */
