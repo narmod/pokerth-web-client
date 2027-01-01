@@ -1,4 +1,9 @@
-2026-12-31 version 2.1.12-web.48 (current series):
+2027-01-01 version 2.2.0-web.0 (current series):
+- new: the web client now follows PokerTH 2.2.0 and introduces itself to the server as version 2.2.0
+- new: Classic layout, prepared over the last weeks and part of 2.2.0: on a computer the web client can look like the former PokerTH desktop client (Advanced options › User interface › Layout), by sp0ck
+- note: since PokerTH 2.2.0 the official server no longer accepts the old widget client - the web client and the QML client go on as before
+
+2026-12-31 version 2.1.12-web.48:
 - improvement: the dealing animation as in the QML client: one large card after the other, starting with the player after the dealer; a card shows at a seat once it has landed, your own turn over then, and whoever acts has the cards at once (Modern layout)
 - improvement: local games deal faster above the default game speed
 - bugfix: the flying cards no longer pass over the winner window and the panels
