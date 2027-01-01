@@ -168,7 +168,7 @@ export const strings = {
   advSecHelp: "アシスト", advHandsBtn: "テーブルにポーカー役アイコンを表示",
   advSecSeats: "席",
   advSecKeys: "キーボードショートカット",
-  advAnimCards: "カードアニメーション", advDealAnim:"カード配りアニメーション（飛ぶカード）",
+  advAnimCards: "カードアニメーション", advDealAnim:"カード配りアニメーション（飛ぶカード）", advDealStyle:"配り方のスタイル", dealOneByOne:"カードが1枚ずつ届く", dealAtOnce:"カードをすぐに表示",
   advFadeLosers: "ショーダウンで負けカードを薄くする",
   advOwnClick: "タップで自分のカードを表示",
   advFocusBet: "自分のターンでベット欄にフォーカス",

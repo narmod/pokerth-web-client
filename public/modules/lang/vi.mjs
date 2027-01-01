@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Hỗ trợ", advHandsBtn: "Hiện biểu tượng các bộ bài poker trên bàn",
   advSecSeats: "Chỗ ngồi",
   advSecKeys: "Phím tắt",
-  advAnimCards: "Hoạt ảnh lá bài", advDealAnim:"Hoạt ảnh chia bài (lá bài bay)",
+  advAnimCards: "Hoạt ảnh lá bài", advDealAnim:"Hoạt ảnh chia bài (lá bài bay)", advDealStyle:"Kiểu chia bài", dealOneByOne:"Lá bài đến từng lá một", dealAtOnce:"Thấy bài ngay lập tức",
   advFadeLosers: "Làm mờ bài thua khi lật bài",
   advOwnClick: "Hiện bài của tôi khi chạm",
   advFocusBet: "Tập trung ô cược vào lượt của tôi",

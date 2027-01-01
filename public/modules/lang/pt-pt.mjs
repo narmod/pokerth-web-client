@@ -170,7 +170,7 @@ export const strings = {
   advSecHelp: "Assistência", advHandsBtn: "Mostrar o ícone das mãos de póquer",
   advSecSeats: "Lugares",
   advSecKeys: "Atalhos de teclado",
-  advAnimCards: "Animações das cartas", advDealAnim:"Animação da distribuição (cartas a voar)",
+  advAnimCards: "Animações das cartas", advDealAnim:"Animação da distribuição (cartas a voar)", advDealStyle:"Estilo da distribuição", dealOneByOne:"As cartas chegam uma a uma", dealAtOnce:"Cartas visíveis de imediato",
   advFadeLosers: "Esbater cartas perdedoras no showdown",
   advOwnClick: "Mostrar as minhas cartas ao tocar",
   advFocusBet: "Focar o campo de aposta na minha vez",

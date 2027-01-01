@@ -67,11 +67,19 @@ function dress() {
 }
 // Picker with previews (settings dialog, « Game table style » / « Card deck style » / flipside)
 window._clsPick = async function (kind) {
-  const cat = await catalogue(), list = kind === 'backs' ? backs(cat) : cat[kind], key = kind.slice(0, -1), dir = kind === 'tables' ? 'table' : 'cards';
+  await css();
   const dlg = document.createElement('dialog'); dlg.id = 'cls-pick';
   const h = document.createElement('div'); h.className = 'ph'; h.textContent = window.clsText(kind);
   const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', window.t('closeTooltip')); x.onclick = () => dlg.close(); h.appendChild(x);
-  const g = document.createElement('div'); g.className = 'pg'; dlg.append(h, g);
+  dlg.append(h, await grid(kind));
+  dlg.addEventListener('close', () => dlg.remove());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  document.body.appendChild(dlg); dlg.showModal();
+};
+// The choices of one kind, used by the picker and by Advanced options › Style.
+async function grid(kind) {
+  const cat = await catalogue(), list = kind === 'backs' ? backs(cat) : cat[kind], key = kind.slice(0, -1), dir = kind === 'tables' ? 'table' : 'cards';
+  const g = document.createElement('div'); g.className = 'pg';
   const cur = pickOf(list, get(key)).id;
   for (const s of list) {
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', s.id === cur ? 'true' : 'false');
@@ -86,9 +94,25 @@ window._clsPick = async function (kind) {
     };
     g.appendChild(b);
   }
-  dlg.addEventListener('close', () => dlg.remove());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  document.body.appendChild(dlg); dlg.showModal();
+  return g;
+}
+// Advanced options › Style while the layout is Classic: its own table styles,
+// decks and card backs. Returns false when the layout is Modern.
+let paneTab = 'tables';
+window._clsStylePane = function (host) {
+  if (!chosen()) return false;
+  host.className = 'cls-pane'; host.textContent = '';
+  const bar = document.createElement('div'), out = document.createElement('div'); bar.className = 'cls-pt'; bar.setAttribute('role', 'tablist');
+  const show = (kind) => {
+    paneTab = kind;
+    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === kind ? 'true' : 'false'));
+    grid(kind).then((g) => { if (paneTab === kind) out.replaceChildren(g); }).catch((e) => console.error('[classic]', e));
+  };
+  for (const k of ['tables', 'decks', 'backs']) {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.textContent = window.clsText(k); b.onclick = () => show(k); bar.appendChild(b);
+  }
+  host.append(bar, out); show(paneTab);
+  return true;
 };
 
 async function on() {

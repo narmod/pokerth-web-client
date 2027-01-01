@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Asistence", advHandsBtn: "Zobrazit ikonu pokerových kombinací na stole",
   advSecSeats: "Místa",
   advSecKeys: "Klávesové zkratky",
-  advAnimCards: "Animace karet", advDealAnim:"Animace rozdávání (létající karty)",
+  advAnimCards: "Animace karet", advDealAnim:"Animace rozdávání (létající karty)", advDealStyle:"Styl rozdávání", dealOneByOne:"Karty přicházejí jedna po druhé", dealAtOnce:"Karty hned viditelné",
   advFadeLosers: "Ztlumit prohrávající karty při showdownu",
   advOwnClick: "Zobrazit mé karty klepnutím",
   advFocusBet: "Zaměřit pole sázky při mém tahu",

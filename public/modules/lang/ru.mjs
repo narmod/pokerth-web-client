@@ -174,7 +174,7 @@ export const strings = {
   advSecHelp: "Помощник", advHandsBtn: "Показывать значок покерных комбинаций на столе",
   advSecSeats: "Места",
   advSecKeys: "Горячие клавиши",
-  advAnimCards: "Анимации карт", advDealAnim:"Анимация раздачи (летящие карты)",
+  advAnimCards: "Анимации карт", advDealAnim:"Анимация раздачи (летящие карты)", advDealStyle:"Стиль раздачи", dealOneByOne:"Карты приходят по одной", dealAtOnce:"Карты видны сразу",
   advFadeLosers: "Затемнять проигравшие карты на вскрытии",
   advOwnClick: "Показывать мои карты по нажатию",
   advFocusBet: "Фокус на поле ставки в мой ход",

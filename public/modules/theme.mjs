@@ -550,6 +550,7 @@ function _cardbackImport(file) {
       if (data.length > 250000) data = cv.toDataURL('image/jpeg', 0.7);
       localStorage.setItem('pth_cardback_img', data);
       cardbackApply('custom');
+      if (_clsPane && _clsPane.isConnected) window._clsStylePane(_clsPane);   // « Imported image » is one of the Classic backs too
     } catch (e) {}
     try { URL.revokeObjectURL(url); } catch (e) {}
     if (_body) _render();
@@ -1605,6 +1606,8 @@ function openThemePanel(ev) {
   document.addEventListener('keydown', _panelEsc);
 }
 
+var _clsPane = null;   // styles of the Classic layout in Advanced options › Style
+
 // ── Exports + legacy global compatibility ──
 export { PALETTES, TABLES, DECKS, PRESETS, AXES, makeAxis, applyPreset, activePreset, openThemePanel, closeThemePanel };
 
@@ -1613,7 +1616,15 @@ window.openThemePanel = openThemePanel;
 // facon QML : on reutilise le meme _render (onglets + listes) en ciblant le host.
 window.renderThemeInto = function(host){
   if(!host) return;
-  _body = host; _activeTab = _savedStyleTab();
+  host.textContent = ''; _body = host; _activeTab = _savedStyleTab();
+  // Classic layout: its own styles first; those below only dress the modern table.
+  _clsPane = document.createElement('div');
+  if (window._clsStylePane && window._clsStylePane(_clsPane)) {
+    var more = document.createElement('details'), sum = document.createElement('summary'), box = document.createElement('div');
+    more.className = 'cls-modern'; sum.textContent = window.clsText('layout') + ' : ' + window.clsText('modern');
+    more.appendChild(sum); more.appendChild(box); host.appendChild(_clsPane); host.appendChild(more);
+    _body = box;
+  } else _clsPane = null;
   try { _render(); } catch(e){}
   try { _loadGalleryDecks(); _loadGalleryTables(); _loadGallerySeats(); _loadImportedTables(); _loadImportedDecks(); _loadImportedSeats(); } catch(e){}
 };

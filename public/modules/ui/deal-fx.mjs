@@ -6,6 +6,8 @@
 // dealer; a card shows at a seat only once it has landed, and my own turn over
 // then. The game does not wait: whoever acts, and I when it is my turn, has the
 // cards at once.
+// Our first style is still there as an option (pth_deal_old): every hand shows
+// at once and small cards fly over the seats, for show only.
 import { S } from '../game/state.mjs';
 
 const STEP = 150, FLIGHT = 450, UNIT = 70;   // UNIT: pacing unit of the default game speed
@@ -131,10 +133,31 @@ function takeOff(f, pace) {
   }, ms);
 }
 
+const old = () => { try { return localStorage.getItem('pth_deal_old') === '1'; } catch (e) { return false; } };
+/** The first style: nothing is hidden, 26 × 37 px cards from the pot to the seats. */
+function dealLight() {
+  const { x: cx, y: cy } = S._potCenter || {}, pids = S._lastPixPids || [], pos = S._lastPixPos || [];
+  const to = pids.map((pid, i) => ({ pid, p: pos[i] })).filter((t) => t.p && served(t.pid));
+  if (!cx || !to.length) { dealFinish(); return; }
+  [...to, ...to].forEach((t, i) => later(() => {
+    if (!enabled() || !onTable()) { dealFinish(); return; }
+    const el = document.createElement('div'), at = (x, y, tf) => { el.style.left = (x - 13) + 'px'; el.style.top = (y - 18) + 'px'; el.style.transform = tf; };
+    el.className = 'fly-card light' + (t.pid === S.myId ? ' mine' : '');
+    at(cx, cy, 'rotate(' + (Math.random() * 16 - 8) + 'deg) scale(0.7)');
+    (document.getElementById('g-table-zone') || document.body).appendChild(el);
+    run.els.add(el);
+    requestAnimationFrame(() => at(t.p.left, t.p.top, 'rotate(0deg) scale(1)'));
+    later(() => { el.style.opacity = '0'; }, 380);
+    later(() => { el.remove(); if (run) run.els.delete(el); }, 580);
+  }, i * 180));
+  later(dealFinish, to.length * 360 + 600);
+}
+
 /** At the start of a hand, right after the seats have been drawn. */
 export function animateCardDeal() {
   dealFinish();
   if (!enabled() || !onTable()) return;
+  if (old()) { run = { dealt: {}, timers: [], els: new Set() }; later(dealLight, LEAD); return; }
   const pace = dealPace(!!window._offlineMode, window.PokerOffline && window.PokerOffline.getSpeed && window.PokerOffline.getSpeed());
   const list = dealOrder(S.seats || [], S.dealerPid, served);
   if (!pace || !list.length) return;

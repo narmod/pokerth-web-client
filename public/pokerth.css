@@ -4219,6 +4219,12 @@ body:not(.adv-no-chatnick) #g-chat-msgs .msg .who { cursor: pointer; -webkit-use
   box-shadow: 0 3px 10px rgba(0,0,0,0.5);
   will-change: transform;
 }
+/* The first style (option « Cards visible at once »): small cards over the seats */
+.fly-card.light {
+  transition: left 0.42s cubic-bezier(.2,.8,.3,1),
+              top  0.42s cubic-bezier(.2,.8,.3,1),
+              transform 0.42s ease, opacity 0.15s ease;
+}
 
 /* Jeton volant vers le pot */
 .fly-chip {

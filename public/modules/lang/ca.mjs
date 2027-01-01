@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Assistència", advHandsBtn: "Mostra la icona de les mans de pòquer",
   advSecSeats: "Seients",
   advSecKeys: "Dreceres de teclat",
-  advAnimCards: "Animacions de les cartes", advDealAnim:"Animació del repartiment (cartes voladores)",
+  advAnimCards: "Animacions de les cartes", advDealAnim:"Animació del repartiment (cartes voladores)", advDealStyle:"Estil del repartiment", dealOneByOne:"Les cartes arriben una a una", dealAtOnce:"Cartes visibles de seguida",
   advFadeLosers: "Atenua les cartes perdedores al showdown",
   advOwnClick: "Mostra les meves cartes en tocar",
   advFocusBet: "Focus al camp d'aposta al meu torn",

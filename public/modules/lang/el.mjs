@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Υποβοήθηση", advHandsBtn: "Εμφάνιση εικονιδίου συνδυασμών πόκερ στο τραπέζι",
   advSecSeats: "Θέσεις",
   advSecKeys: "Συντομεύσεις πληκτρολογίου",
-  advAnimCards: "Κινούμενα φύλλα", advDealAnim:"Κίνηση μοιράσματος (ιπτάμενα φύλλα)",
+  advAnimCards: "Κινούμενα φύλλα", advDealAnim:"Κίνηση μοιράσματος (ιπτάμενα φύλλα)", advDealStyle:"Στυλ μοιράσματος", dealOneByOne:"Τα φύλλα έρχονται ένα ένα", dealAtOnce:"Τα φύλλα φαίνονται αμέσως",
   advFadeLosers: "Θάμπωμα χαμένων φύλλων στο showdown",
   advOwnClick: "Εμφάνιση των φύλλων μου με άγγιγμα",
   advFocusBet: "Εστίαση στο πεδίο στοιχήματος στη σειρά μου",

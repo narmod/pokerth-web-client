@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Játéksegéd", advHandsBtn: "Póker kéz-kombinációk ikonjának megjelenítése az asztalon",
   advSecSeats: "Helyek",
   advSecKeys: "Billentyűparancsok",
-  advAnimCards: "Lapanimációk", advDealAnim:"Osztás animációja (repülő lapok)",
+  advAnimCards: "Lapanimációk", advDealAnim:"Osztás animációja (repülő lapok)", advDealStyle:"Osztás stílusa", dealOneByOne:"A lapok egyenként érkeznek", dealAtOnce:"A lapok azonnal láthatók",
   advFadeLosers: "Vesztes lapok halványítása a showdownnál",
   advOwnClick: "Lapjaim mutatása koppintásra",
   advFocusBet: "Tétmező fókuszálása a körömben",

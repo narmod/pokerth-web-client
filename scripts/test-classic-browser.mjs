@@ -211,6 +211,14 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
         assert.match(await css(v), new RegExp('/' + id + '/')); assert.equal(await page.locator('#cls-pick').count(), 0);
       }
     });
+    await check('Advanced options, Style: the Classic styles, applied to the running table', async () => {
+      await page.evaluate(() => { window.openAdvancedOptions(); document.querySelector('.adv-cat[data-cat="style"]').click(); });
+      const g = page.locator('#adv-theme-host .cls-pane .pg button'); await g.first().waitFor();
+      assert.equal(await g.count(), 24); assert.equal(await page.locator('#adv-theme-host .cls-modern .tp-row').first().isVisible(), false);
+      await g.filter({ has: page.locator('img[src*="/golden_palms/"]') }).click(); await page.waitForTimeout(400);
+      assert.match(await page.evaluate(() => document.getElementById('cls-table').style.getPropertyValue('--c-Table')), /golden_palms/);
+      await page.evaluate(() => window.closeAdvancedOptions());
+    });
     await check('card backs: the deck\'s own, those of the official client, the imported picture', async () => {
       const src = () => page.evaluate(() => getComputedStyle(document.querySelector('#cls-table .ccb')).backgroundImage);
       const pick = async (n) => {

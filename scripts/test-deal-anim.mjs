@@ -49,6 +49,16 @@ until(now + 5000); ok(!log.some((e) => e._pid === 10), 'and none flies to me any
 log = []; D.animateCardDeal(); until(now + 450); D.dealFinish(); ok(body.size === 0 && css() === '' , 'board cards or a showdown end it');
 until(now + 5000); ok(log.length === 2, 'no card after that (' + log.length + ')');
 
+// The first style, an option: everything visible at once, small cards for show.
+globalThis.requestAnimationFrame = (fn) => fn();
+store.pth_deal_old = '1'; log = []; let hid = ''; D.animateCardDeal(); hid += css(); until(now + 700); hid += css();
+ok(log.length > 1 && log.every((e) => /light/.test(e.className)), 'former style: the small cards fly');
+until(now + 6000); hid += css();
+ok(hid === '' && log.length === 6 && body.size === 0 && log.map((e) => e._p || e.style.left).join() === '87px,47px,327px,87px,47px,327px', 'former style: no hand is ever hidden, 2 cards for each player still in');
+log = []; D.animateCardDeal(); until(now + 450); D.dealFinish(); ok(body.size === 0, 'former style: the board ends it'); until(now + 5000);
+{ store.pth_deal_anim = '0'; log = []; D.animateCardDeal(); until(now + 5000); ok(!log.length, 'former style: the switch still turns it off'); delete store.pth_deal_anim; }
+delete store.pth_deal_old;
+
 const off = (m) => { log = []; D.animateCardDeal(); until(now + 5000); ok(!log.length && css() === '', m); };
 store.pth_deal_anim = '0'; off('option off'); delete store.pth_deal_anim;
 window._pthFeatureOff = { deal_anim: true }; off('switched off by the admin'); window._pthFeatureOff = null;

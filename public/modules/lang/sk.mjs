@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Asistencia", advHandsBtn: "Zobraziť ikonu pokrových kombinácií na stole",
   advSecSeats: "Miesta",
   advSecKeys: "Klávesové skratky",
-  advAnimCards: "Animácie kariet", advDealAnim:"Animácia rozdávania (lietajúce karty)",
+  advAnimCards: "Animácie kariet", advDealAnim:"Animácia rozdávania (lietajúce karty)", advDealStyle:"Štýl rozdávania", dealOneByOne:"Karty prichádzajú po jednej", dealAtOnce:"Karty hneď viditeľné",
   advFadeLosers: "Stlmiť prehrávajúce karty pri showdowne",
   advOwnClick: "Zobraziť moje karty klepnutím",
   advFocusBet: "Zameranie poľa stávky pri mojom ťahu",

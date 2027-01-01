@@ -173,7 +173,7 @@ export const strings = {
   advSecHelp: "सहायक", advHandsBtn: "टेबल पर पोकर हैंड आइकन दिखाएँ",
   advSecSeats: "सीटें",
   advSecKeys: "कीबोर्ड शॉर्टकट",
-  advAnimCards: "पत्तों के एनिमेशन", advDealAnim:"कार्ड बाँटने का एनिमेशन (उड़ते कार्ड)",
+  advAnimCards: "पत्तों के एनिमेशन", advDealAnim:"कार्ड बाँटने का एनिमेशन (उड़ते कार्ड)", advDealStyle:"बाँटने की शैली", dealOneByOne:"कार्ड एक-एक करके आते हैं", dealAtOnce:"कार्ड तुरंत दिखते हैं",
   advFadeLosers: "शोडाउन पर हारने वाले पत्ते फीके करें",
   advOwnClick: "टैप पर मेरे पत्ते दिखाएं",
   advFocusBet: "मेरी बारी पर दांव फ़ील्ड पर फ़ोकस करें",

@@ -176,7 +176,7 @@ export const strings = {
   advSecHelp: "Assistenz", advHandsBtn: "Symbol der Pokerblätter auf dem Tisch anzeigen",
   advSecSeats: "Plätze",
   advSecKeys: "Tastenkürzel",
-  advAnimCards: "Kartenanimationen", advDealAnim:"Austeil-Animation (fliegende Karten)",
+  advAnimCards: "Kartenanimationen", advDealAnim:"Austeil-Animation (fliegende Karten)", advDealStyle:"Austeil-Stil", dealOneByOne:"Karten kommen einzeln an", dealAtOnce:"Karten sofort sichtbar",
   advFadeLosers: "Verlierende Karten beim Showdown abblenden",
   advOwnClick: "Meine Karten per Tippen zeigen",
   advFocusBet: "Einsatzfeld bei meinem Zug fokussieren",

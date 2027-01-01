@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Asistentas", advHandsBtn: "Rodyti pokerio kombinacijų piktogramą ant stalo",
   advSecSeats: "Vietos",
   advSecKeys: "Spartieji klavišai",
-  advAnimCards: "Kortų animacijos", advDealAnim:"Kortų dalijimo animacija (skrendančios kortos)",
+  advAnimCards: "Kortų animacijos", advDealAnim:"Kortų dalijimo animacija (skrendančios kortos)", advDealStyle:"Dalijimo stilius", dealOneByOne:"Kortos atkeliauja po vieną", dealAtOnce:"Kortos matomos iš karto",
   advFadeLosers: "Pritemdyti pralaiminčias kortas per showdown",
   advOwnClick: "Rodyti mano kortas palietus",
   advFocusBet: "Fokusas į statymo lauką per mano ėjimą",

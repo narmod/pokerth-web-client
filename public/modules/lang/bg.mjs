@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Асистент", advHandsBtn: "Показвай иконата с покер комбинациите на масата",
   advSecSeats: "Места",
   advSecKeys: "Клавишни комбинации",
-  advAnimCards: "Анимации на картите", advDealAnim:"Анимация на раздаването (летящи карти)",
+  advAnimCards: "Анимации на картите", advDealAnim:"Анимация на раздаването (летящи карти)", advDealStyle:"Стил на раздаване", dealOneByOne:"Картите идват една по една", dealAtOnce:"Картите се виждат веднага",
   advFadeLosers: "Затъмняване на губещите карти при разкриване",
   advOwnClick: "Покажи картите ми с докосване",
   advFocusBet: "Фокус върху полето за залог на моя ред",

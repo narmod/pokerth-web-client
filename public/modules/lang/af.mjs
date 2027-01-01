@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Bystand", advHandsBtn: "Wys die pokerhande-ikoon op die tafel",
   advSecSeats: "Sitplekke",
   advSecKeys: "Sleutelbordkortpaaie",
-  advAnimCards: "Kaartanimasies", advDealAnim:"Kaartuitdeel-animasie (vlieënde kaarte)",
+  advAnimCards: "Kaartanimasies", advDealAnim:"Kaartuitdeel-animasie (vlieënde kaarte)", advDealStyle:"Uitdeelstyl", dealOneByOne:"Kaarte kom een vir een aan", dealAtOnce:"Kaarte dadelik sigbaar",
   advFadeLosers: "Verloorkaarte vervaag by die wysing",
   advOwnClick: "Wys my kaarte met 'n tik",
   advFocusBet: "Fokus insetveld op my beurt",

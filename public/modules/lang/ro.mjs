@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Asistență", advHandsBtn: "Afișează pictograma mâinilor de poker pe masă",
   advSecSeats: "Locuri",
   advSecKeys: "Scurtături de tastatură",
-  advAnimCards: "Animații ale cărților", advDealAnim:"Animația împărțirii cărților (cărți zburătoare)",
+  advAnimCards: "Animații ale cărților", advDealAnim:"Animația împărțirii cărților (cărți zburătoare)", advDealStyle:"Stilul împărțirii", dealOneByOne:"Cărțile sosesc una câte una", dealAtOnce:"Cărți vizibile imediat",
   advFadeLosers: "Estompează cărțile pierzătoare la showdown",
   advOwnClick: "Arată-mi cărțile la atingere",
   advFocusBet: "Focus pe câmpul de pariu la rândul meu",

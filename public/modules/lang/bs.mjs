@@ -175,7 +175,7 @@ export const strings = {
   advSecHelp: "Asistencija", advHandsBtn: "Prikaži ikonu poker kombinacija na stolu",
   advSecSeats: "Mjesta",
   advSecKeys: "Tipkovni prečaci",
-  advAnimCards: "Animacije karata", advDealAnim:"Animacija dijeljenja (leteće karte)",
+  advAnimCards: "Animacije karata", advDealAnim:"Animacija dijeljenja (leteće karte)", advDealStyle:"Stil dijeljenja", dealOneByOne:"Karte stižu jedna po jedna", dealAtOnce:"Karte odmah vidljive",
   advFadeLosers: "Zatamni gubitničke karte u showdownu",
   advOwnClick: "Prikaži moje karte dodirom",
   advFocusBet: "Fokus na polje uloga u mom potezu",

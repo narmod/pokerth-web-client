@@ -168,7 +168,7 @@ export const strings = {
   advSecHelp: "Avustus", advHandsBtn: "Näytä pokerikäsien kuvake pöydällä",
   advSecSeats: "Paikat",
   advSecKeys: "Pikanäppäimet",
-  advAnimCards: "Korttianimaatiot", advDealAnim:"Jakoanimaatio (lentävät kortit)",
+  advAnimCards: "Korttianimaatiot", advDealAnim:"Jakoanimaatio (lentävät kortit)", advDealStyle:"Jakotyyli", dealOneByOne:"Kortit saapuvat yksitellen", dealAtOnce:"Kortit näkyvät heti",
   advFadeLosers: "Häivytä häviävät kortit showdownissa",
   advOwnClick: "Näytä korttini napauttamalla",
   advFocusBet: "Kohdista panoskenttä vuorollani",

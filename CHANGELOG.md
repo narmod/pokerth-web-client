@@ -15,6 +15,11 @@ release (`pokerth/pokerth` `v2.2.0`, `21f93f41`). Per-build detail is on the
 [GitHub Releases](https://github.com/narmod/pokerth-web-client/releases) page;
 highlights below.
 
+### Added
+- **Two dealing styles** (`web.1`, asked for by a player) — `pth_deal_old` brings the first `animateCardDeal` back (`dealLight()` in
+  `ui/deal-fx.mjs`): nothing is hidden, small cards fly over the seats. The choreography of `DealCardFx.qml` stays the default.
+- **Classic styles in Advanced options › Style** (`web.1`) — `window._clsStylePane()`; the Modern styles are folded below it.
+
 ### Changed
 - **Upstream 2.2.0** (`web.0`) — version bumped in the three version files and in the two build-id fallbacks
   (`net/messages.mjs`, `proto/index.mjs`): the client introduces itself as 2.2.0. No protocol change (5.1), and no version floor for

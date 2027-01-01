@@ -168,7 +168,7 @@ export const strings = {
   advSecHelp: "Assistanse", advHandsBtn: "Vis ikonet med pokerhender på bordet",
   advSecSeats: "Plasser",
   advSecKeys: "Hurtigtaster",
-  advAnimCards: "Kortanimasjoner", advDealAnim:"Utdelingsanimasjon (flyvende kort)",
+  advAnimCards: "Kortanimasjoner", advDealAnim:"Utdelingsanimasjon (flyvende kort)", advDealStyle:"Utdelingsstil", dealOneByOne:"Kortene kommer ett om gangen", dealAtOnce:"Kortene er synlige med en gang",
   advFadeLosers: "Ton ned tapende kort ved showdown",
   advOwnClick: "Vis kortene mine ved trykk",
   advFocusBet: "Fokuser innsatsfeltet på min tur",

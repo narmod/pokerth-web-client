@@ -171,7 +171,7 @@ export const strings = {
   advSecHelp: "Asistan", advHandsBtn: "Poker el sıralaması simgesini masada göster",
   advSecSeats: "Koltuklar",
   advSecKeys: "Klavye kısayolları",
-  advAnimCards: "Kart animasyonları", advDealAnim:"Kart dağıtma animasyonu (uçan kartlar)",
+  advAnimCards: "Kart animasyonları", advDealAnim:"Kart dağıtma animasyonu (uçan kartlar)", advDealStyle:"Dağıtma stili", dealOneByOne:"Kartlar tek tek gelir", dealAtOnce:"Kartlar hemen görünür",
   advFadeLosers: "Showdown'da kaybeden kartları soldur",
   advOwnClick: "Dokununca kartlarımı göster",
   advFocusBet: "Sıram geldiğinde bahis alanına odaklan",

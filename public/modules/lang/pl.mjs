@@ -175,7 +175,7 @@ export const strings = {
   advSecHelp: "Asysta", advHandsBtn: "Pokaż ikonę układów pokerowych na stole",
   advSecSeats: "Miejsca",
   advSecKeys: "Skróty klawiszowe",
-  advAnimCards: "Animacje kart", advDealAnim:"Animacja rozdawania (latające karty)",
+  advAnimCards: "Animacje kart", advDealAnim:"Animacja rozdawania (latające karty)", advDealStyle:"Styl rozdawania", dealOneByOne:"Karty przychodzą po kolei", dealAtOnce:"Karty widoczne od razu",
   advFadeLosers: "Przyciemniaj przegrane karty na showdownie",
   advOwnClick: "Pokaż moje karty po dotknięciu",
   advFocusBet: "Fokus na pole zakładu w mojej kolejce",

@@ -174,7 +174,7 @@ export const strings = {
   advSecHelp: "Assistentie", advHandsBtn: "Pictogram met pokerhanden op tafel tonen",
   advSecSeats: "Plaatsen",
   advSecKeys: "Sneltoetsen",
-  advAnimCards: "Kaartanimaties", advDealAnim:"Deelanimatie (vliegende kaarten)",
+  advAnimCards: "Kaartanimaties", advDealAnim:"Deelanimatie (vliegende kaarten)", advDealStyle:"Deelstijl", dealOneByOne:"Kaarten komen één voor één", dealAtOnce:"Kaarten meteen zichtbaar",
   advFadeLosers: "Verliezende kaarten vervagen bij showdown",
   advOwnClick: "Mijn kaarten tonen bij tikken",
   advFocusBet: "Focus op inzetveld bij mijn beurt",

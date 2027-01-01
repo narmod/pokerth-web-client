@@ -169,7 +169,7 @@ export const strings = {
   advSecHelp: "Асистенција", advHandsBtn: "Прикажи икону покер комбинација на столу",
   advSecSeats: "Места",
   advSecKeys: "Пречице тастатуре",
-  advAnimCards: "Анимације карата", advDealAnim:"Анимација дељења (летеће карте)",
+  advAnimCards: "Анимације карата", advDealAnim:"Анимација дељења (летеће карте)", advDealStyle:"Стил дељења", dealOneByOne:"Карте стижу једна по једна", dealAtOnce:"Карте одмах видљиве",
   advFadeLosers: "Затамни губитничке карте на отварању",
   advOwnClick: "Прикажи моје карте додиром",
   advFocusBet: "Фокус на поље улога у мом потезу",

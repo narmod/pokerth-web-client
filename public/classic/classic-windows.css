@@ -54,3 +54,15 @@ html[data-cls-lobby] #pm-modal .pm-msgs { background: var(--qb); border: 1px sol
 html[data-cls-lobby] #s-connect .card label { letter-spacing: normal; text-transform: none; font-size: 13px; color: var(--qt); }
 html[data-cls-lobby] #adv-modal .adv-cat.is-active .adv-cat-lbl { color: var(--qt); } html[data-cls-lobby] #adv-modal .adv-subtab.is-active { color: #fff; }
 html[data-cls-lobby] #about-page { background: var(--qw); color: var(--qt); }
+
+/* Advanced options › Style: the styles of the Classic layout */
+.cls-pane .cls-pt { display: flex; gap: 2px; margin-bottom: 10px; border-bottom: 1px solid var(--ql2, #5a5a5a); }
+.cls-pane .cls-pt button { padding: 8px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--qt2, #c8c8c8); font: inherit; font-weight: 600; cursor: pointer; }
+.cls-pane .cls-pt button[aria-selected=true] { color: var(--qt, #fff); border-bottom-color: #308cc6; }
+.cls-pane .pg { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.cls-pane .pg button { display: flex; flex-direction: column; gap: 2px; padding: 8px; text-align: left; color: var(--qt, #fff); background: var(--qb, #242424); border: 2px solid var(--ql2, #5a5a5a); font: inherit; font-size: 13px; cursor: pointer; }
+.cls-pane .pg button:hover, .cls-pane .pg button[aria-pressed=true] { border-color: #308cc6; }
+.cls-pane .pg button[aria-pressed=true] { box-shadow: 0 0 0 1px #308cc6; background: rgba(48,140,198,.22); }
+.cls-pane .pg img { width: 100%; height: 96px; object-fit: contain; margin-bottom: 4px; }
+.cls-pane .pg span { color: var(--qt2, #c8c8c8); font-size: 12px; }
+.cls-modern { margin-top: 14px; } .cls-modern > summary { padding: 8px 0; cursor: pointer; color: var(--qt, #fff); font-weight: 600; }
