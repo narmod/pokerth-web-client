@@ -27,6 +27,10 @@ highlights below.
 - **Classic styles in Advanced options › Style** (`web.1`) — `window._clsStylePane()`; the Modern styles are folded below it.
 
 ### Changed
+- **Letterbox tiles regenerated seamlessly** (`web.9`, reported by ollika) — a tile upscaled in isolation no longer tiles: its
+  borders get edge artefacts, visible as a grid every ~109 px in the letterbox bands of fixed styles. All 14 `tabletile@2x.webp`
+  were redone with wrap context (source tiled 3×3 → Real-ESRGAN → centre crop), which also matches the denoised look of the
+  adjacent `table@2x` surface.
 - **The whole Classic gallery regenerated at 2x** (`web.8`, follows `web.7`) — every style's table picture, letterbox tile and
   UI bitmaps (seats, pucks, buttons, card holders, tool boxes, hand ranking, avatars), all 24 card decks, the gallery card backs
   and the shared action pictures ship `@2x` twins (Real-ESRGAN x2plus, tiled inference past 700², alpha upscaled separately over

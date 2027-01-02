@@ -1,3 +1,6 @@
+2027-01-02 version 2.2.0-web.9 (current series):
+- improvement: the bands that frame a fixed-size table style (danuxi and friends) on large screens now show a clean, seamless weave instead of a pixelated pattern (thanks ollika)
+
 2027-01-02 version 2.2.0-web.8 (current series):
 - improvement: every Classic table style, card deck, card back and button was redrawn at double size - the whole Classic layout stays sharp on 2K/4K screens and retina laptops, whatever the style (follows web.7, which covered danuxi only)
 
