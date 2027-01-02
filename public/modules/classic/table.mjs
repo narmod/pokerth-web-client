@@ -481,7 +481,7 @@ export class ClassicTable {
     let r = S.seats.slice();
     const me = r.indexOf(S.myId);
     if (me > 0) r = r.slice(me).concat(r.slice(0, me));
-    if (opt('remove_gone', false)) { const k = r.filter((p) => !(S.seatData[p] || {}).gone); if (k.length) r = k; }
+    if (opt('remove_gone', false)) { const k = r.filter((p) => { const d = S.seatData[p] || {}; return !(d.gone || d.outGone); }); if (k.length) r = k; }
     return r;
   }
 
@@ -553,8 +553,12 @@ export class ClassicTable {
 
   seat(s, i, pid, alive, sp, keep, shown) {
     const d = pid != null ? S.seatData[pid] || {} : null;
-    // who left stays on the seat, dimmed, as in SeatBox.qml
     const present = !!d, active = present && !d.gone && d.active !== false;
+    // Widget/QML parity: who left, and who was eliminated once the next hand
+    // has started (.outGone), is no longer drawn — the box is hidden but the
+    // seat keeps its place (no re-seating). A player just busted stays
+    // visible, dimmed, until the next hand starts.
+    s.e.style.visibility = present && (d.gone || d.outGone) ? 'hidden' : '';
     const old = s.pid; s.pid = present ? pid : null;
     const turn = present && pid === S.turnPid;
     bg(s.e, 'Player' + (isBottomSeat(i) ? 'Bottom' : 'Top') + 'Seat' + (turn ? 'Active' : 'Inactive'));

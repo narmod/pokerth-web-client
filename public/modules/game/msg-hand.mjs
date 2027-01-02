@@ -291,7 +291,7 @@ function onGameStartRejoin(sub) {
       if (!S.seatData[pid]) S.seatData[pid] = {};
       Object.assign(S.seatData[pid], {
         money: stacks[pid] != null ? stacks[pid] : (S.gameStartMoney || 3000),
-        bet: 0, action: '', active: true, folded: false, gone: false
+        bet: 0, action: '', active: true, folded: false, gone: false, outGone: false
       });
     }
     S._seatStackAtHandStart = {};
@@ -571,14 +571,13 @@ function onHandStart(sub) {
 
     // Reset seat data for new hand. IMPORTANT exclusions:
     //  - .gone pids (player left voluntarily, GamePlayerLeft set
-    //    this) → keep as ghost seats forever.
+    //    this) → their box is no longer drawn (QML parity).
     //  - players with money <= 0 (eliminated last hand by losing
-    //    their stack, e.g. lost an all-in) → keep .active = false
-    //    so window.renderSeats keeps the .seat-out greyed-out class and
-    //    OUT badge, and skip them in the dealer rotation. The
-    //    server doesn't deal them cards anyway; this just prevents
-    //    the UI from showing them as live + clearing their stale
-    //    cards from the previous hand.
+    //    their stack, e.g. lost an all-in) → keep .active = false,
+    //    and mark .outGone: they stayed visible, faded, through the
+    //    showdown and the between-hands pause; from this hand on the
+    //    box is hidden like the QML reserved placeholder (the seat
+    //    keeps its place on the ring, nothing moves around).
     for (const pid of S.seats) {
       var __sd = S.seatData[pid];
       if (!__sd || __sd.gone) continue;
@@ -597,6 +596,7 @@ function onHandStart(sub) {
       // bare `money > 0` check was making EVERY seat look OUT.
       var __knownBust = (__sd.money != null && __sd.money <= 0);
       __sd.active = !__knownBust;
+      if (__knownBust) __sd.outGone = true;   // QML parity: eliminated box vanishes with the new hand
       // getMyRoundStartCash() (clienthand.cpp): stack at the start of the hand,
       // needed by determinePlayerNeedToShowCards() to compare how much each
       // player put in when two hands have the same value.

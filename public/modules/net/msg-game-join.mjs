@@ -344,6 +344,7 @@ function onGamePlayerJoined(sub) {
     // We reset it to false here because the same pid can rejoin (rare,
     // but possible if the player closes and reopens the tab fast).
     S.seatData[pid].gone = false;
+    S.seatData[pid].outGone = false;
     // ── SPECTATOR LATE-ARRIVAL FIX — spectator mode ONLY ──
     // When the game has already started, a spectator appends late-arriving
     // pids straight to seats[] — the only path that learns about players
@@ -516,7 +517,7 @@ function onPlayerIdChanged(sub) {
     // some consumers hold a reference to the array.
     for (let i = S.seats.length - 1; i > 0; i--) if (S.seats.indexOf(S.seats[i]) < i) S.seats.splice(i, 1);
     if (S.players[oldPid] !== undefined) { S.players[newPid] = S.players[oldPid]; delete S.players[oldPid]; }
-    if (S.seatData[oldPid]) { S.seatData[newPid] = S.seatData[oldPid]; delete S.seatData[oldPid]; S.seatData[newPid].gone = false; }
+    if (S.seatData[oldPid]) { S.seatData[newPid] = S.seatData[oldPid]; delete S.seatData[oldPid]; S.seatData[newPid].gone = false; S.seatData[newPid].outGone = false; }
     if (S._seatStackAtHandStart && S._seatStackAtHandStart[oldPid] != null) {
       S._seatStackAtHandStart[newPid] = S._seatStackAtHandStart[oldPid];
       delete S._seatStackAtHandStart[oldPid];

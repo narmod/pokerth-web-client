@@ -236,7 +236,7 @@ function renderSeatsImmediate() {
   // la table de placement du nouveau compte (slots QML M→sièges + échelle
   // bisectée), exactement comme si la partie avait ce nombre de joueurs. ──
   if (window._advGet('remove_gone', false)) {
-    var _kept = rotated.filter(function (p) { var _sg = S.seatData[p]; return !(_sg && _sg.gone); });
+    var _kept = rotated.filter(function (p) { var _sg = S.seatData[p]; return !(_sg && (_sg.gone || _sg.outGone)); });
     if (_kept.length) rotated = _kept;
   }
   try { window._seatCount = rotated.length; } catch (e) {}
@@ -738,7 +738,10 @@ function renderSeatsImmediate() {
     const isDealer = pid === S.dealerPid;
     const isActive = pid === S.turnPid;
     const isOut  = sd.active === false; // eliminated or sitting out this hand
-    const isGone = !!sd.gone; // player left the table — ghost seat
+    // Hidden seat (QML keepEmptySeats parity): the player left the table
+    // (.gone) OR was eliminated and the next hand has started (.outGone).
+    // The box is not drawn but keeps its slot — nothing moves.
+    const isGone = !!(sd.gone || sd.outGone);
     // Ghost seats take precedence over eliminated: a gone player gets
     // the minimal-visibility .seat-ghost class instead of .seat-out.
     // The two are mutually exclusive (gone implies active=false), but

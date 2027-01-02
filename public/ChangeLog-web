@@ -1,3 +1,7 @@
+2027-01-02 version 2.2.0-web.3 (current series):
+- bugfix: players who leave the table, and players knocked out once the next hand starts, now disappear from the table instead of lingering as a faded box - their seat keeps its place so nobody else moves, as in the QML client and the former desktop client; a player who just busted stays visible, dimmed, until the next deal (thanks JeffHG)
+- bugfix: the Game speed setting works for local training games again - it was silently ignored when a game was started through the quick path, and changing it during a game now takes effect right away, in step with the Classic layout's speed slider (thanks JeffHG)
+
 2027-01-02 version 2.2.0-web.2 (current series):
 - bugfix: a drifting or stuck game controller could steal the focus over and over - the highlight frame kept jumping onto the guest checkbox of the login screen and typing a name or password became impossible; the controller now yields to the mouse and the keyboard, and never takes the cursor out of a field you clicked yourself
 

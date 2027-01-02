@@ -725,6 +725,16 @@ function advPrefSet(mode, field, el) {
   d[field] = v;
   try { localStorage.setItem(key, JSON.stringify(d)); } catch (e) {}
   try { _cfgSyncMark(field); } catch (e) {}   // sync compte (no-op si désactivée)
+  // QML 2.2.0 parity ("settings take effect at the running table"): changing
+  // the local Game speed applies to the running training game right away —
+  // same pipe as the Classic speed slider, which also keeps both in sync.
+  if (field === 'guiSpeed' && mode === 'local' && window._offlineMode) {
+    var _gs = parseInt(v, 10);
+    if (_gs >= 1 && _gs <= 11) {
+      try { if (window.PokerOffline && window.PokerOffline.setSpeed) window.PokerOffline.setSpeed(_gs); } catch (e) {}
+      try { if (window._clsSpeedSync) window._clsSpeedSync(_gs); } catch (e) {}
+    }
+  }
 }
 window.advPrefSet = advPrefSet;
 function _advSyncPrefs() {
@@ -8489,7 +8499,12 @@ const App = (() => {
       // ce qui ferait échouer/fermer la création côté serveur.
       var _autoName = 'WebGame-' + S.myName + '-' + Math.random().toString(36).slice(2, 5);
       S._createSentAt = Date.now();   // tells a rate-limit refusal apart (net/msg-game-join.mjs)
-      send(MSG.buildCreateGame(_safeGameName(_autoName), n, d.blind, d.stack, d.timeout));
+      // Forum report (JeffHG): opts was left out here, so the per-mode
+      // defaults and the player's saved preferences (Game speed above all,
+      // but also raise-every and the delay between hands) were silently
+      // replaced by buildCreateGame's hardcoded fallbacks.
+      send(MSG.buildCreateGame(_safeGameName(_autoName), n, d.blind, d.stack, d.timeout,
+        { guiSpeed: d.guiSpeed, raiseEvery: d.raiseEvery, delayHands: d.delayHands }));
     },
 
     cancelQuickCreate() {
@@ -13024,7 +13039,7 @@ window.App = App;
   }, { passive:false });
 })();
 
-window.BUILD_VERSION='2.2.0-web.2'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
+window.BUILD_VERSION='2.2.0-web.3'; try{ var b=document.getElementById('cf-build'); if(b) b.textContent='\u00b7 build '+window.BUILD_VERSION; }catch(e){} })();
 
 /* theme-color du navigateur : suit le thème actif ou la palette High contrast
    (Android, Safari, iOS standalone récent). Lit --theme-color et met

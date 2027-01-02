@@ -35,6 +35,15 @@ Per-build detail is on the
 highlights below.
 
 ### Fixed
+- **Departed and eliminated players linger as faded boxes** (`web.3`, forum report by JeffHG) — QML `keepEmptySeats` parity: a seat
+  whose player left (`.gone`) or busted with the next hand started (new `.outGone`, stamped in the HandStart reset of
+  `game/msg-hand.mjs`) is no longer drawn — `.seat-ghost` is now `visibility:hidden` (Modern) and the Classic box hides too — while
+  keeping its slot, so nothing re-seats. A player who just busted stays dimmed through the showdown and inter-hand pause. The
+  *Remove departed players* option (re-seat) now also removes eliminated players, matching `keepEmptySeats=false`.
+- **Game speed ignored in local training games** (`web.3`, forum report by JeffHG) — the quick-create path sent
+  `buildCreateGame` without `opts`, so the per-mode defaults and saved preferences (guiSpeed, raiseEvery, delayHands) fell back to
+  hardcoded values; and changing the setting mid-game now drives `PokerOffline.setSpeed` live (QML 2.2.0 "settings take effect at
+  the running table"), kept in sync with the Classic speed slider both ways (`window._clsSpeedSync`).
 - **A drifting gamepad could fight the mouse for the focus** (`web.2`, reported by ollika) — a pad with a drifting stick or stuck
   button re-activated controller navigation every frame and `setCur()` stole the focus on each auto-repeat, pinning the `.pad-cur`
   ring on the login screen's guest checkbox and making the name/password fields untypable (only killing Chrome, which drops the

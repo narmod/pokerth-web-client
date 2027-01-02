@@ -7276,11 +7276,11 @@ body.spectator-nosend #g-reaction-panel { display: none !important; }
    inspection but doesn't compete for the player's attention.
 
    Difference at a glance:
-     .seat-out   = eliminated, still at the table → opacity 0.35 + OUT badge
-     .seat-ghost = left the table → opacity 0.15, no text, no badge */
+     .seat-out   = just eliminated, shown faded until the next hand starts
+     .seat-ghost = left or eliminated → NOT drawn (QML keepEmptySeats parity:
+                   the seat keeps its place on the ring, the box is invisible) */
 .seat.seat-ghost {
-  opacity: 0.15;
-  filter: grayscale(1);
+  visibility: hidden;
   pointer-events: none;
 }
 .seat.seat-ghost .seat-name,
