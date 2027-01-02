@@ -39,6 +39,10 @@ const GLYPHS = {
 };
 export const HOLD_MS = 600;          // Y held this long = All-In
 const REPEAT_DELAY = 380, REPEAT_EVERY = 110;
+// Real mouse/keyboard input silences the pad this long: a drifting stick or a
+// stuck button can never fight the pointer for the focus (seen in the field:
+// a phantom pad kept re-focusing the guest checkbox of the login screen).
+const QUIET_MS = 1500;
 const STICK_ON = 0.55, STICK_OFF = 0.35, TRIGGER_ON = 0.12, SCROLL_DEAD = 0.2;
 
 // Physical button of each role (A/B swapped by the Nintendo option).
@@ -58,7 +62,7 @@ export function padStyle(id) {
 }
 
 var st = {
-  raf: 0, seen: false, style: 'xb',
+  raf: 0, seen: false, style: 'xb', quietUntil: 0,
   prev: [], dir: null, dirNext: 0, stickDir: null,
   holdAt: -1, holdDone: false,
   betNext: 0, betSteps: 0,
@@ -112,10 +116,12 @@ function setActive(on) {
   if (!on) ctl.clearRing();
 }
 function onOtherInput(e) {
-  if (!document.body || !document.body.classList.contains('pad-active')) return;
   if (e && e.isTrusted === false) return;    // our own synthetic events
+  // The player is using the mouse or the keyboard: the pad yields (QUIET_MS).
+  try { st.quietUntil = (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now()) + QUIET_MS; } catch (err) {}
   // Typing in a field the pad opened (on-screen keyboard) keeps the ring.
   if (e && e.type === 'keydown' && isTextField(e.target)) return;
+  if (!document.body || !document.body.classList.contains('pad-active')) return;
   setActive(false);
 }
 
@@ -194,6 +200,9 @@ export function padTick(now) {
   try { focused = document.visibilityState !== 'hidden' && (typeof document.hasFocus !== 'function' || document.hasFocus()); } catch (e) {}
   // A hidden mini-game (modules/games/shell.mjs) reads the pad itself.
   if (!opt('pad_on', true) || !focused || window._pthPadOwner) { st.prev = s.pressed; ctl.holdEnd(); st.holdAt = -1; return; }
+  // Mouse/keyboard just used: the pad stays silent for a moment (QUIET_MS),
+  // so held or drifting input cannot re-activate the ring or move it.
+  if (now < st.quietUntil) { st.prev = s.pressed; ctl.holdEnd(); st.holdAt = -1; st.dir = null; return; }
   var prev = st.prev;
   st.prev = s.pressed;
   var down = function (b) { return !!s.pressed[b] && !prev[b]; };

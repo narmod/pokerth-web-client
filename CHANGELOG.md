@@ -35,6 +35,12 @@ Per-build detail is on the
 highlights below.
 
 ### Fixed
+- **A drifting gamepad could fight the mouse for the focus** (`web.2`, reported by ollika) — a pad with a drifting stick or stuck
+  button re-activated controller navigation every frame and `setCur()` stole the focus on each auto-repeat, pinning the `.pad-cur`
+  ring on the login screen's guest checkbox and making the name/password fields untypable (only killing Chrome, which drops the
+  phantom pad until the next button press, cleared it). Real pointer/keyboard input now silences the pad for 1.5 s
+  (`QUIET_MS`, `ui/gamepad.mjs`), and `setCur()` never blurs or refocuses away from a text field the player focused themselves —
+  only fields the pad opened (`st.padField`, `ui/ctl-nav.mjs`) are its to manage.
 - **Classic: no flying cards while dealing; no invitations from spectators** (`web.47`, upstream `f06251fe`) — `animateCardDeal` is a
   Modern effect, like the flying chips; `canInviteFromCurrentGame()` is false while watching.
 - **Log download, « ? » on the music player button, five stale tests** (`web.46`) — a cancelled `/admin/logs/download` closes its file;

@@ -63,6 +63,7 @@ var st = {
   glyph: function (role) { return role; },
   kbLegend: function () { return ''; },
   kbReturn: null,
+  padField: null,        // text field the PAD focused itself (typeInto)
   onTurnHook: null,
   badge: null
 };
@@ -246,11 +247,19 @@ function setCur(el, scope) {
   st.ringEl = ringTarget(el);
   st.ringEl.classList.add('pad-cur');
   var ae = document.activeElement;
+  // A text field the PLAYER focused (mouse, touch, Tab) is never robbed: the
+  // ring may move on, but the caret stays where the player put it. Only a
+  // field the pad focused itself (typeInto) is ours to blur.
+  var playerField = !!(ae && ae !== document.body && isTextField(ae) && ae !== st.padField);
   if (isTextField(el)) {
     // Never focus a text field on the way through: phones would pop the
     // on-screen keyboard. 'ok' focuses it.
-    if (ae && ae !== document.body && isTextField(ae) && typeof ae.blur === 'function') ae.blur();
-  } else if (ae !== el) {
+    if (ae && ae !== document.body && isTextField(ae) && !playerField && typeof ae.blur === 'function') {
+      if (ae === st.padField) st.padField = null;
+      ae.blur();
+    }
+  } else if (ae !== el && !playerField) {
+    if (ae === st.padField) st.padField = null;
     try { el.focus({ preventScroll: true }); } catch (e) {}
   }
   try { st.ringEl.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
@@ -344,6 +353,7 @@ function typeInto(el) {
     if (kb) { st.zone = kb; ensureRing(kb, [kb]); }
     return;
   }
+  st.padField = el;
   try { el.focus(); } catch (e) {}
 }
 function activate(el) {

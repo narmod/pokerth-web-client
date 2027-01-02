@@ -1,4 +1,7 @@
-2027-01-02 version 2.2.0-web.1 (current series):
+2027-01-02 version 2.2.0-web.2 (current series):
+- bugfix: a drifting or stuck game controller could steal the focus over and over - the highlight frame kept jumping onto the guest checkbox of the login screen and typing a name or password became impossible; the controller now yields to the mouse and the keyboard, and never takes the cursor out of a field you clicked yourself
+
+2027-01-02 version 2.2.0-web.1:
 - new: choose the dealing style: "Cards arrive one by one" as in the QML client, or "Cards visible at once", our former one, where your two cards are there from the start (Advanced options, User interface, Cards)
 - improvement: Classic layout: its table styles, card decks and card backs are now in Advanced options, Style, too - also from the lobby; until now only the Settings menu of the table had them, and the styles offered there did nothing in Classic
 
