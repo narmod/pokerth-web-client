@@ -469,6 +469,15 @@ export class ClassicTable {
     this.pic.style.backgroundSize = tw * g.scale + 'px ' + th * g.scale + 'px' + (this.st.TableTile ? ', ' + tile + 'px ' + tile + 'px' : '');
     this.pic.style.backgroundPosition = ix + 'px ' + iy + 'px' + (this.st.TableTile ? ', ' + ix + 'px ' + iy + 'px' : '');
     this.pic.classList.toggle('tiled', !!this.st.TableTile);
+    // 2x art (web extension, Table2x/TableTile2x in our style.json, drawn by
+    // Real-ESRGAN from the 1x originals): used as soon as the picture is
+    // enlarged past ~1.25, where the widget-sized art turns to mush on
+    // 2K/4K screens (report by ollika). backgroundSize above already maps
+    // it to the same logical size, so only the sharpness changes.
+    this.pic.style.backgroundImage = g.scale > 1.25 && this.st.Table2x
+      ? 'url("' + this.st._base + this.st.Table2x + '")'
+        + (this.st.TableTile ? ', url("' + this.st._base + (this.st.TableTile2x || this.st.TableTile) + '")' : '')
+      : '';
   }
 
   // ── Drawing ──────────────────────────────────────────────────────────────

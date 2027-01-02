@@ -27,6 +27,11 @@ highlights below.
 - **Classic styles in Advanced options › Style** (`web.1`) — `window._clsStylePane()`; the Modern styles are folded below it.
 
 ### Changed
+- **danuxi table art regenerated at 2x** (`web.7`, reported by ollika) — the style's `table.webp`/`tabletile.webp` are 1024×600
+  widget-era art; no rendering trick can add detail back (a HQ-resample prototype showed no visible gain over the browser's own
+  filtering). The pictures were upscaled with Real-ESRGAN (x2plus) and shipped as `table@2x.webp`/`tabletile@2x.webp` (98 KB),
+  declared by new web-only `Table2x`/`TableTile2x` keys in our `style.json` (the de/nl variants reference danuxi1's files);
+  `place()` swaps them in past scale 1.25. Derivation noted in `ATTRIBUTION.md`. Other fixed styles can follow the same path.
 - **Classic table sharp at high resolutions** (`web.5`, reported by ollika) — the 1024×602 canvas is enlarged with CSS `zoom`
   instead of `transform: scale()` where supported (Chrome/Edge/Safari, Firefox 126+; transform fallback kept): the subtree is
   re-laid out at the zoomed size, so text, emojis and SVG rasterise at device resolution (QML parity: `tableTextRender` switches

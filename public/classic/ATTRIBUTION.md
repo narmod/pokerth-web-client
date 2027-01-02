@@ -6,7 +6,9 @@ itself rebuilds the widget client of the **PokerTH project** pixel for pixel.
 <https://github.com/pokerth/pokerth> — AGPL-3.0.
 
 The pictures come unchanged from that repository (`data/gfx/`), converted to
-WebP by `scripts/build-classic-assets.py`. Credits as stated upstream in
+WebP by `scripts/build-classic-assets.py`. The `*@2x.webp` files are derived
+works: the same pictures enlarged twofold with Real-ESRGAN (x2plus model) so
+the table stays legible on 2K/4K screens — same authors, same licence. Credits as stated upstream in
 `data/data-copyright.txt`:
 
 | Files | Origin |

@@ -124,5 +124,7 @@
  "TableWidth": 1024,
  "TableHeight": 600,
  "TableEdgeColor": "000A3D",
- "TableTile": "tabletile.webp"
+ "TableTile": "tabletile.webp",
+ "Table2x": "../danuxi1/table@2x.webp",
+ "TableTile2x": "../danuxi1/tabletile@2x.webp"
 }

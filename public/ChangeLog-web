@@ -1,3 +1,6 @@
+2027-01-02 version 2.2.0-web.7 (current series):
+- improvement: the danuxi table pictures were redrawn at double size - on 2K/4K screens the wall, the chairs and the wooden rail stay detailed instead of turning blurry when the table is enlarged (thanks ollika)
+
 2027-01-02 version 2.2.0-web.6 (current series):
 - new: Classic layout: the bell that mutes the chat notification sound sits in the chat tab, next to the reactions button - same switch as the Modern chat panel's bell (thanks ollika)
 
