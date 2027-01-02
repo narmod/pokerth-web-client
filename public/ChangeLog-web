@@ -1,3 +1,6 @@
+2027-01-02 version 2.2.0-web.5 (current series):
+- improvement: the Classic table is sharp on 2K/4K screens - names, amounts, chat and cards are now drawn at the real screen resolution instead of being blown up, so the enlarged table no longer looks blurry (thanks ollika)
+
 2027-01-02 version 2.2.0-web.4 (current series):
 - new: Classic layout: the blinds are shown permanently at the right end of the menu bar - current small/big blind and, when they rise, the countdown to the next raise; a click explains the schedule; follows the existing "Blinds badge in the status bar" option (thanks JeffHG)
 

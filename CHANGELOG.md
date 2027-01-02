@@ -24,6 +24,11 @@ highlights below.
 - **Classic styles in Advanced options › Style** (`web.1`) — `window._clsStylePane()`; the Modern styles are folded below it.
 
 ### Changed
+- **Classic table sharp at high resolutions** (`web.5`, reported by ollika) — the 1024×602 canvas is enlarged with CSS `zoom`
+  instead of `transform: scale()` where supported (Chrome/Edge/Safari, Firefox 126+; transform fallback kept): the subtree is
+  re-laid out at the zoomed size, so text, emojis and SVG rasterise at device resolution (QML parity: `tableTextRender` switches
+  to vector QtRendering off scale 1). Geometry unchanged (`left/top ÷ k`, own-seat box identical to 0.01 px). Style-pack bitmaps
+  (1× widget art) scale as before — their softness is inherent and matches the QML client.
 - **Upstream 2.2.0** (`web.0`) — version bumped in the three version files and in the two build-id fallbacks
   (`net/messages.mjs`, `proto/index.mjs`): the client introduces itself as 2.2.0. No protocol change (5.1), and no version floor for
   the web client type on either server release, so it logs in to a 2.1.12 server as well. What 2.2.0 brings (Classic layout, blinds in

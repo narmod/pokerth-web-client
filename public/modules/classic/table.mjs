@@ -432,8 +432,25 @@ export class ClassicTable {
     const g = layout(w, h, this.st), px = (e, x, y) => { e.style.left = x + 'px'; e.style.top = y + 'px'; };
     const cx = (w - g.w * g.scale) / 2, cy = MENU_H + (h - g.h * g.scale) / 2;
     this.canvas.style.width = g.w + 'px'; this.canvas.style.height = g.h + 'px';
-    this.canvas.style.left = cx + 'px'; this.canvas.style.top = cy + 'px';
-    this.canvas.style.transform = 'scale(' + g.scale + ')';
+    // CSS zoom instead of transform: scale() wherever the browser has it:
+    // the canvas is RELAID OUT at the zoomed size, so text, emojis and SVG
+    // are rasterised at the real device resolution — on a 2K/4K screen the
+    // table is sharp where the transform gave upscaled, blurry glyphs
+    // (report by ollika). Same QML intent: tableTextRender switches to the
+    // vector QtRendering as soon as canvasScale leaves 1. Geometry is
+    // unchanged: zoom multiplies the canvas's own left/top too, hence ÷ k
+    // (verified: own-seat box identical to 0.01 px either way). Bitmaps of
+    // the style packs scale exactly as before.
+    if (this._zoomOk == null) { try { this._zoomOk = !!(window.CSS && CSS.supports && CSS.supports('zoom', '2')); } catch (e) { this._zoomOk = false; } }
+    if (this._zoomOk) {
+      this.canvas.style.transform = '';
+      this.canvas.style.zoom = String(g.scale);
+      this.canvas.style.left = (cx / g.scale) + 'px'; this.canvas.style.top = (cy / g.scale) + 'px';
+    } else {
+      this.canvas.style.zoom = '';
+      this.canvas.style.left = cx + 'px'; this.canvas.style.top = cy + 'px';
+      this.canvas.style.transform = 'scale(' + g.scale + ')';
+    }
     this.seats.forEach((s, i) => px(s.e, g.seats[i][0], g.seats[i][1]));
     px(this.bd, 212 + g.boardX, 154 + g.boardY); px(this.ct, 428 + g.ctrlX, 399 + g.ctrlY);
     px(this.lb, 2, 414 + g.toolY); px(this.rb, 762 + g.rightX, 414 + g.toolY);
