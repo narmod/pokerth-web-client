@@ -10,7 +10,7 @@
 // Kai Philipp (sp0ck), https://github.com/pokerth/pokerth — AGPL-3.0.
 // ═══════════════════════════════════════════════════════════════════
 import { S } from '../game/state.mjs';
-import { loadStyle, styleVars, catalogue, pickOf } from './style.mjs';
+import { loadStyle, styleVars, catalogue, pickOf, IMGSET, pic2x } from './style.mjs';
 import { ClassicTable } from './table.mjs';
 import { lobbyOn, lobbyOff } from './lobby.mjs';
 
@@ -53,9 +53,10 @@ async function load() {
   const id = pickOf(c.tables, get('table')).id, d = pickOf(c.decks, get('deck'));
   const st = await loadStyle(id).catch(() => loadStyle('default'));
   const v = styleVars(st, st._base);
-  v['--c-deck'] = 'url("/classic/cards/' + d.id + '/deck.webp")';
+  // Every gallery deck ships a deck@2x.webp twin (see ATTRIBUTION.md).
+  v['--c-deck'] = IMGSET ? pic2x('/classic/cards/' + d.id + '/', 'deck.webp') : 'url("/classic/cards/' + d.id + '/deck.webp")';
   const b = backs(c).find((x) => x.id === get('back')) || {};
-  if (b.src) v['--c-back'] = 'url("' + b.src + '")';
+  if (b.src) v['--c-back'] = (IMGSET && b.src[0] === '/') ? pic2x('', b.src) : 'url("' + b.src + '")';
   st._vars = v; st._big = !!d.big; st._back = !!b.src;
   return st;
 }

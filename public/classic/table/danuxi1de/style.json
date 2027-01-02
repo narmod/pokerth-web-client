@@ -126,5 +126,6 @@
  "TableEdgeColor": "000A3D",
  "TableTile": "tabletile.webp",
  "Table2x": "../danuxi1/table@2x.webp",
- "TableTile2x": "../danuxi1/tabletile@2x.webp"
+ "TableTile2x": "../danuxi1/tabletile@2x.webp",
+ "Assets2x": "1"
 }

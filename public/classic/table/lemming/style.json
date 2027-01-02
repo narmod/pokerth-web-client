@@ -124,5 +124,6 @@
  "ChatLogTextSize": "12",
  "TableWidth": 1920,
  "TableHeight": 1080,
- "TableEdgeColor": "1A1A1A"
+ "TableEdgeColor": "1A1A1A",
+ "Assets2x": "1"
 }

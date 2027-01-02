@@ -108,5 +108,8 @@
  "TableWidth": 1024,
  "TableHeight": 600,
  "TableEdgeColor": "140817",
- "TableTile": "tabletile.webp"
+ "TableTile": "tabletile.webp",
+ "Table2x": "table@2x.webp",
+ "TableTile2x": "tabletile@2x.webp",
+ "Assets2x": "1"
 }

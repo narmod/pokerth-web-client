@@ -27,6 +27,13 @@ highlights below.
 - **Classic styles in Advanced options › Style** (`web.1`) — `window._clsStylePane()`; the Modern styles are folded below it.
 
 ### Changed
+- **The whole Classic gallery regenerated at 2x** (`web.8`, follows `web.7`) — every style's table picture, letterbox tile and
+  UI bitmaps (seats, pucks, buttons, card holders, tool boxes, hand ranking, avatars), all 24 card decks, the gallery card backs
+  and the shared action pictures ship `@2x` twins (Real-ESRGAN x2plus, tiled inference past 700², alpha upscaled separately over
+  a mean-colour matte). Delivery: `Table2x`/`TableTile2x` keys (big pictures, swapped in by `place()` past scale 1.25) and
+  `Assets2x=1` + `image-set(url(…@2x.webp) 2x)` in `styleVars` — the 2x descriptor halves the intrinsic size, so every
+  `background` drawn at intrinsic size (classic.css sets no background-size) keeps its 1x geometry; browsers without `image-set`
+  keep the 1x urls. ~900 files, ≈12 MB, loaded per style on demand.
 - **danuxi table art regenerated at 2x** (`web.7`, reported by ollika) — the style's `table.webp`/`tabletile.webp` are 1024×600
   widget-era art; no rendering trick can add detail back (a HQ-resample prototype showed no visible gain over the browser's own
   filtering). The pictures were upscaled with Real-ESRGAN (x2plus) and shipped as `table@2x.webp`/`tabletile@2x.webp` (98 KB),

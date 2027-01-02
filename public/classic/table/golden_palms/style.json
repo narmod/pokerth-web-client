@@ -103,5 +103,7 @@
  "PlayerInfoHintTextColor": "FFFF00",
  "TableWidth": 1600,
  "TableHeight": 1200,
- "TableEdgeColor": "023202"
+ "TableEdgeColor": "023202",
+ "Table2x": "table@2x.webp",
+ "Assets2x": "1"
 }

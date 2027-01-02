@@ -48,13 +48,27 @@ export function normalizeStyle(raw) {
   return st;
 }
 
+// image-set(…2x) support: twins drawn by Real-ESRGAN ship next to the 1x
+// pictures ("<name>@2x.webp", web-only). The 2x descriptor HALVES the
+// intrinsic size, so every rule that draws at intrinsic size (buttons,
+// pucks, card sprites — classic.css sets no background-size) keeps its 1x
+// geometry while the rasteriser gets double the pixels: sharp on 2K/4K
+// screens and retina laptops alike. Styles opt in with Assets2x=1 in our
+// style.json, written only once every picture has its twin.
+export const IMGSET = (() => {
+  try { return typeof CSS !== 'undefined' && !!CSS.supports && CSS.supports('background-image', 'image-set(url("a.webp") 2x)'); }
+  catch (e) { return false; }
+})();
+export const pic2x = (base, v) => 'image-set(url("' + base + String(v).replace(/\.webp$/i, '@2x.webp') + '") 2x)';
+
 // { css custom property: value } — colours as #rrggbb, pictures as url().
 export function styleVars(st, base) {
   const out = {};
+  const hi = IMGSET && String(st.Assets2x) === '1';
   for (const k of Object.keys(st)) {
     const v = String(st[k]);
     if (/Color$/.test(k) && /^[0-9a-f]{6}$/i.test(v)) out['--c-' + k] = '#' + v;
-    else if (/^[\w./-]+\.webp$/i.test(v)) out['--c-' + k] = 'url("' + base + v + '")';
+    else if (/^[\w./-]+\.webp$/i.test(v)) out['--c-' + k] = hi ? pic2x(base, v) : 'url("' + base + v + '")';
   }
   const px = parseInt(st.ChatLogTextSize, 10);
   out['--c-logpx'] = (px >= 6 && px <= 24 ? px : 11) + 'px';

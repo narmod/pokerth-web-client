@@ -1,3 +1,6 @@
+2027-01-02 version 2.2.0-web.8 (current series):
+- improvement: every Classic table style, card deck, card back and button was redrawn at double size - the whole Classic layout stays sharp on 2K/4K screens and retina laptops, whatever the style (follows web.7, which covered danuxi only)
+
 2027-01-02 version 2.2.0-web.7 (current series):
 - improvement: the danuxi table pictures were redrawn at double size - on 2K/4K screens the wall, the chairs and the wooden rail stay detailed instead of turning blurry when the table is enlarged (thanks ollika)
 

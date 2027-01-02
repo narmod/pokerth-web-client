@@ -101,5 +101,7 @@
  "ChatLogTextSize": "11",
  "TableWidth": 1400,
  "TableHeight": 916,
- "TableEdgeColor": "020E0C"
+ "TableEdgeColor": "020E0C",
+ "Table2x": "table@2x.webp",
+ "Assets2x": "1"
 }

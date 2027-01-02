@@ -226,9 +226,11 @@ await runPlan('Classic table (browser)', reporter, async (browser, name, descrip
         await page.keyboard.press('Escape'); await page.waitForTimeout(100);
       };
       await page.evaluate(() => localStorage.setItem('pth_cardback_img', 'data:image/png;base64,iVBORw0KGgo='));
-      await pick(2); assert.match(await src(), /\/classic\/back\/mile_high_club\.webp/);
+      // image-set(…@2x.webp 2x) since the 2x art (the 1x url stays the
+      // fallback for browsers without image-set)
+      await pick(2); assert.match(await src(), /\/classic\/back\/mile_high_club(@2x)?\.webp/);
       await pick(4); assert.match(await src(), /data:image\/png/);
-      await pick(0); assert.match(await src(), /\/classic\/cards\/bella_union\/deck\.webp/);
+      await pick(0); assert.match(await src(), /\/classic\/cards\/bella_union\/deck(@2x)?\.webp/);
     });
     await check('Ctrl keys of the View menu; copy and « select all » stay in a text field', async () => {
       const tab = (s, i) => page.evaluate(([q, n]) => { const b = document.querySelector('#cls-table .' + q); return !b.classList.contains('off') && b.querySelectorAll('.ctt')[n].classList.contains('on'); }, [s, i]);

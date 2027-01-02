@@ -14,6 +14,7 @@
 // ═══════════════════════════════════════════════════════════════════
 import { S } from '../game/state.mjs';
 import { layout, isBottomSeat, puckOf, flipTimes, fadeTime, dealTimes, timeoutWidth, bestFive, MENU_H } from './geometry.mjs';
+import { IMGSET, pic2x } from './style.mjs';
 import { openSeatMenu } from '../ui/seat-menu.mjs';
 import { notes } from '../notes/index.mjs';
 import { _oddsCompute, _ensurePhe, _pheReady, _pheStrength } from '../game/cards.mjs';
@@ -670,7 +671,7 @@ export class ClassicTable {
 
     const won = !!(window._sdWinners && window._sdWinners.has(pid));
     const a = active ? (won ? 7 : (d.act || 0)) : 0;
-    if (s._a !== a) { s._a = a; const own = a && !opt('poker_en', false) && 'Action' + ['', 'Fold', 'Check', 'Call', 'Bet', 'Raise', 'AllIn', 'Winner'][a] + 'I18NPic'; s.act.style.backgroundImage = !a ? 'none' : own && this.st[own] ? 'var(--c-' + own + ')' : 'url("/classic/action/' + ACTIONS[a] + '.webp")'; }
+    if (s._a !== a) { s._a = a; const own = a && !opt('poker_en', false) && 'Action' + ['', 'Fold', 'Check', 'Call', 'Bet', 'Raise', 'AllIn', 'Winner'][a] + 'I18NPic'; s.act.style.backgroundImage = !a ? 'none' : own && this.st[own] ? 'var(--c-' + own + ')' : (IMGSET ? pic2x('/classic/action/', ACTIONS[a] + '.webp') : 'url("/classic/action/' + ACTIONS[a] + '.webp")'); }
     show(s.act, a > 0);
     if (me) {
       const can = !!window._canShowCards; show(this.showBtn, can);
