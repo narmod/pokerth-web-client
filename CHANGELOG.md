@@ -27,6 +27,12 @@ highlights below.
 - **Classic styles in Advanced options › Style** (`web.1`) — `window._clsStylePane()`; the Modern styles are folded below it.
 
 ### Changed
+- **Stale style.json hid the 2x art for a day** (`web.10`, reported by ollika — `/diag` showed web.9 yet danuxi alone stayed
+  pixelated while its byte-identical German twin was clean) — `.json` was missing from the always-revalidate list in proxy.js,
+  so `style.json`/`styles.json` shipped with `max-age=86400`: a style visited before a deploy kept its old description (no
+  `Table2x`/`Assets2x` keys) for up to a day, while a never-visited style fetched fresh. Fix on both sides: the client versions
+  the gallery-JSON URLs (`?v=BUILD_VERSION`, heals existing caches at the next update), and proxy.js serves `.json` with
+  `no-cache, must-revalidate` + ETag (needs a proxy restart on deploy).
 - **Letterbox tiles regenerated seamlessly** (`web.9`, reported by ollika) — a tile upscaled in isolation no longer tiles: its
   borders get edge artefacts, visible as a grid every ~109 px in the letterbox bands of fixed styles. All 14 `tabletile@2x.webp`
   were redone with wrap context (source tiled 3×3 → Real-ESRGAN → centre crop), which also matches the denoised look of the

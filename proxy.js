@@ -16810,7 +16810,9 @@ const httpServer = http.createServer((req, res) => {
            : 'application/octet-stream';
     // CSS/JS/MJS must always revalidate so a deploy is picked up without a
     // hard refresh; static media (images/fonts) can still be cached a day.
-    const isCode = ext === '.css' || ext === '.js' || ext === '.mjs';
+    // .json joined the list in web.10: a style.json cached for a day kept
+    // the classic styles' old look after a deploy (stale 2x keys — ollika).
+    const isCode = ext === '.css' || ext === '.js' || ext === '.mjs' || ext === '.json';
     // Fonts change only with a font update, which renames nothing but is
     // rare: a month, revalidated in the background past that.
     const isFont = ext === '.woff' || ext === '.woff2';

@@ -1,3 +1,6 @@
+2027-01-02 version 2.2.0-web.10 (current series):
+- bugfix: a Classic table style you had already used could keep its OLD look for up to a day after an update (the browser cached its description file) - the sharp 2x art now shows up for everyone right away; a style never opened before was always fine, which is why danuxi looked worse than its German twin (thanks ollika for the detective work)
+
 2027-01-02 version 2.2.0-web.9 (current series):
 - improvement: the bands that frame a fixed-size table style (danuxi and friends) on large screens now show a clean, seamless weave instead of a pixelated pattern (thanks ollika)
 

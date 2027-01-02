@@ -75,17 +75,25 @@ export function styleVars(st, base) {
   return out;
 }
 
+// The gallery JSONs were served with max-age=86400 until web.10: a returning
+// player could keep a style.json from BEFORE the 2x art for a whole day —
+// danuxi looked pixelated while a never-visited variant, fetched fresh, was
+// clean (report by ollika, /diag at web.9). Versioning the URL skips every
+// stale copy the moment the client updates; the server now also serves
+// .json with no-cache for everyone else.
+const VQ = () => { try { return 'v=' + encodeURIComponent(window.BUILD_VERSION || '0'); } catch (e) { return 'v=0'; } };
+
 // Catalogue of the gallery (public/classic/styles.json).
 let cat = null;
 export async function catalogue() {
-  if (!cat) { const r = await fetch('/classic/styles.json'); if (!r.ok) throw new Error('styles.json: HTTP ' + r.status); cat = await r.json(); }
+  if (!cat) { const r = await fetch('/classic/styles.json?' + VQ()); if (!r.ok) throw new Error('styles.json: HTTP ' + r.status); cat = await r.json(); }
   return cat;
 }
 export const pickOf = (list, id) => list.find((x) => x.id === id) || list[0];
 
 export async function loadStyle(name) {
   const dir = BASE + encodeURIComponent(name) + '/';
-  const r = await fetch(dir + 'style.json');
+  const r = await fetch(dir + 'style.json?' + VQ());
   if (!r.ok) throw new Error('style ' + name + ': HTTP ' + r.status);
   const st = normalizeStyle(await r.json());
   st._name = name; st._base = dir;
