@@ -16,6 +16,9 @@ release (`pokerth/pokerth` `v2.2.0`, `21f93f41`). Per-build detail is on the
 highlights below.
 
 ### Added
+- **Classic: permanent blinds badge in the menu bar** (`web.4`, forum request by JeffHG) — right end of the Classic menu bar,
+  mirroring the Modern band's chip (current SB/BB, raise countdown, click → schedule popup; 100 ms tick keeps the minutes-mode
+  countdown current). Honours the existing `blinds_badge` option (default on) — no new i18n key needed.
 - **Two dealing styles** (`web.1`, asked for by a player) — `pth_deal_old` brings the first `animateCardDeal` back (`dealLight()` in
   `ui/deal-fx.mjs`): nothing is hidden, small cards fly over the seats. The choreography of `DealCardFx.qml` stays the default.
 - **Classic styles in Advanced options › Style** (`web.1`) — `window._clsStylePane()`; the Modern styles are folded below it.

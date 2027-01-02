@@ -1,3 +1,6 @@
+2027-01-02 version 2.2.0-web.4 (current series):
+- new: Classic layout: the blinds are shown permanently at the right end of the menu bar - current small/big blind and, when they rise, the countdown to the next raise; a click explains the schedule; follows the existing "Blinds badge in the status bar" option (thanks JeffHG)
+
 2027-01-02 version 2.2.0-web.3 (current series):
 - bugfix: players who leave the table, and players knocked out once the next hand starts, now disappear from the table instead of lingering as a faded box - their seat keeps its place so nobody else moves, as in the QML client and the former desktop client; a player who just busted stays visible, dimmed, until the next deal (thanks JeffHG)
 - bugfix: the Game speed setting works for local training games again - it was silently ignored when a game was started through the quick path, and changing it during a game now takes effect right away, in step with the Classic layout's speed slider (thanks JeffHG)

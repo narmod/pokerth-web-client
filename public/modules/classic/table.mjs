@@ -252,6 +252,12 @@ export class ClassicTable {
     // the mouse leaves the keyboard to the table (Qt.NoFocus)
     root.addEventListener('mousedown', (ev) => { if (ev.target.closest && ev.target.closest('button,input[type=range]') && ev.button === 0 && !ev.target.closest('input[type=range]')) ev.preventDefault(); });
     this.buildMenu();
+    // Blinds badge at the right end of the menu bar (forum request, JeffHG):
+    // fed by the very chip of the Modern status band, and honouring the same
+    // "Blinds badge in the status bar" option (blinds_badge, default on).
+    this.bl = el('cblinds', this.menu, 'button'); this.bl.type = 'button';
+    this.bl.addEventListener('click', () => { if (window.showBlindsInfo) window.showBlindsInfo(); });
+    show(this.bl, false);
   }
 
   button(parent, kind, c, fn) {
@@ -398,7 +404,7 @@ export class ClassicTable {
     });
     this.ro = new ResizeObserver(() => { this.place(); }); this.ro.observe(this.root);
     this.onLang = () => this.draw(); document.addEventListener('pth:langchange', this.onLang);
-    this.tick = setInterval(() => this.timeout(), 100);
+    this.tick = setInterval(() => { this.timeout(); this.blinds(!!(S.seats.length && S._gameStarted)); }, 100);
     this.place(); this.render();
   }
   // Another style at the running table
@@ -523,6 +529,7 @@ export class ClassicTable {
     }
 
     this.controls();
+    this.blinds(shown);
 
     // spectators: number, names in the tooltip
     const sn = [...(S._specPids || [])].map((p) => S.players[p] || '#' + p); if (S._amSpectator) sn.unshift(S.myName);
@@ -549,6 +556,19 @@ export class ClassicTable {
     cls(this.br, 'blink', this.break === 2); this.br.disabled = this.break === 1;
     text(this.br, window._offlineMode ? window.clsText(this.break === 2 ? 'start' : 'stop') : window.clsText('lobby'));
     this.chance(false);
+  }
+
+  // Blinds badge: mirror the Modern band's chip (text + tooltip). Called on
+  // every render and from the 100 ms tick, so the minutes-mode countdown
+  // (#blinds-cd, retimed each second by the Modern code) stays current.
+  blinds(shown) {
+    if (!this.bl) return;
+    const src = document.querySelector('#g-blinds-slot .blinds-next');
+    const on = opt('blinds_badge', true) && shown && !!src;
+    const txt = on ? (tr('blinds') + ': ' + src.textContent.replace(/\s+/g, ' ').trim()) : '';
+    if (this._blTxt !== txt) { this._blTxt = txt; text(this.bl, txt); show(this.bl, !!txt); }
+    const tt = on && src.title ? src.title : '';
+    if (this.bl.title !== tt) this.bl.title = tt;
   }
 
   seat(s, i, pid, alive, sp, keep, shown) {

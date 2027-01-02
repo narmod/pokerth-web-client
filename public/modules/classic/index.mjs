@@ -137,6 +137,8 @@ async function on() {
 // The Game speed setting (Settings → Local game) changed while a Classic
 // table is open: follow it live — slider thumb and label included.
 window._clsSpeedSync = function (v) { if (table) { table._sp = v; table.draw(); } };
+// An advanced option the Classic table displays changed: redraw it.
+window._clsDraw = function () { if (table) table.draw(); };
 
 function off() {
   if (!table) return;
