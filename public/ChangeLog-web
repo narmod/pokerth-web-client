@@ -1,3 +1,6 @@
+2027-01-02 version 2.2.0-web.6 (current series):
+- new: Classic layout: the bell that mutes the chat notification sound sits in the chat tab, next to the reactions button - same switch as the Modern chat panel's bell (thanks ollika)
+
 2027-01-02 version 2.2.0-web.5 (current series):
 - improvement: the Classic table is sharp on 2K/4K screens - names, amounts, chat and cards are now drawn at the real screen resolution instead of being blown up, so the enlarged table no longer looks blurry (thanks ollika)
 

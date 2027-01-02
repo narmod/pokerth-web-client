@@ -16,6 +16,9 @@ release (`pokerth/pokerth` `v2.2.0`, `21f93f41`). Per-build detail is on the
 highlights below.
 
 ### Added
+- **Classic: chat-mute bell** (`web.6`, reported by ollika) — the game-chat sound toggle lives in the Modern panel's header,
+  which stays behind when the Classic tab borrows the messages and input row; the bell now sits in the borrowed input row next
+  to the reactions button, driving the same `setGameChatSoundMuted` state (`ui/chat.mjs`), `.muted` look included.
 - **Classic: permanent blinds badge in the menu bar** (`web.4`, forum request by JeffHG) — right end of the Classic menu bar,
   mirroring the Modern band's chip (current SB/BB, raise countdown, click → schedule popup; 100 ms tick keeps the minutes-mode
   countdown current). Honours the existing `blinds_badge` option (default on) — no new i18n key needed.

@@ -160,7 +160,7 @@ body.conn-lost #cls-table .cbtn { opacity: .42; pointer-events: none; }
 #cls-table .cchat .chat-input { flex: 0 0 25px; display: flex; align-items: stretch; gap: 0; height: 25px; margin: 0; padding: 0; border-top: 2px solid var(--c-TabWidgetBorderColor) !important; background: var(--c-ChatLogBgColor); }
 #cls-table .cchat .chat-input input { flex: 1; width: 0; height: auto; padding: 0 4px; border-radius: 0; color: var(--c-ChatLogTextColor); background: transparent; font: var(--c-logpx)/20px var(--f1); outline: none; -webkit-user-select: text; user-select: text; }
 #cls-table .cchat .chat-input button { flex: 0 0 22px; width: 22px; height: auto; border-radius: 0; font-size: 12px; line-height: 1; color: var(--c-TabWidgetTextColor); background: transparent; }
-#cls-table .cchat .chat-input .cls-react { order: 1; } #cls-table .cchat .chat-input .chat-send { order: 2; }
+#cls-table .cchat .chat-input .cls-mute { order: 1; } #cls-table .cchat .chat-input .cls-react { order: 2; } #cls-table .cchat .chat-input .chat-send { order: 3; }
 #cls-table .cchat .chat-emoji-panel { position: absolute; left: 0; right: 0; bottom: 25px; max-height: 120px; overflow: auto; z-index: 3; background: var(--c-TabWidgetBgColor); }
 
 #cls-table .caway { padding: 9px 0 0 9px; }

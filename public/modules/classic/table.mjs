@@ -393,6 +393,15 @@ export class ClassicTable {
       this.re.addEventListener('click', () => window.toggleReactionPanel && window.toggleReactionPanel());
     }
     if (row) row.appendChild(this.re);
+    // Bell that mutes the game-chat notification sound (report by ollika):
+    // the Modern bell lives in the borrowed panel's HEADER, which stays in
+    // the hidden Modern drawer — same state, same .muted look, next to the
+    // reactions button.
+    if (row && !this.mu) {
+      this.mu = document.createElement('button'); this.mu.type = 'button'; this.mu.className = 'chat-mute-btn cls-mute'; this.mu.textContent = '\uD83D\uDD14';
+      this.mu.addEventListener('click', () => { if (window.App && window.App.toggleGameChatMute) window.App.toggleGameChatMute(); this.muteUI(); });
+    }
+    if (row) { row.appendChild(this.mu); this.muteUI(); }
     if (window._offlineMode && (S.handNum || 0) <= 1) S._playingMode = 0;        // a new local game starts with manual actions
     this.lt.go(window._offlineMode ? 0 : 1); this.rt.go(0); this.lt.picked = () => this.tabPicked();
     cls(this.lb, 'off', !opt('classic_left', true)); cls(this.rb, 'off', !opt('classic_right', true));
@@ -556,6 +565,7 @@ export class ClassicTable {
 
     // tool boxes
     this.lt.title(0, window.clsText('hands')); this.lt.title(1, tr('chatTooltip')); this.lt.off(1, !!window._offlineMode);
+    this.muteUI();
     text(this.noteSave, window.clsText('save'));
     if (this.re) show(this.re, !window._reactMuted && !window._offlineMode);     // DisableEmojiReactions
     this.rt.title(0, tr('gipTabLog')); this.rt.title(1, window.clsText('away')); this.rt.title(2, window.clsText('chance')); this.rt.off(2, !opt('show_odds', true));
@@ -573,6 +583,16 @@ export class ClassicTable {
     cls(this.br, 'blink', this.break === 2); this.br.disabled = this.break === 1;
     text(this.br, window._offlineMode ? window.clsText(this.break === 2 ? 'start' : 'stop') : window.clsText('lobby'));
     this.chance(false);
+  }
+
+  // Chat-mute bell: reflect the shared game-chat mute state (ui/chat.mjs).
+  muteUI() {
+    if (!this.mu) return;
+    const m = !!(window.isGameChatSoundMuted && window.isGameChatSoundMuted());
+    this.mu.classList.toggle('muted', m);
+    this.mu.setAttribute('aria-pressed', m ? 'true' : 'false');
+    const t = tr('chatMuteTitle');
+    if (this.mu.title !== t) { this.mu.title = t; this.mu.setAttribute('aria-label', t); }
   }
 
   // Blinds badge: mirror the Modern band's chip (text + tooltip). Called on
